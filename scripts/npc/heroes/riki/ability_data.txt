@@ -202,7 +202,8 @@ DOTAAbilities
         {
             "damage_multiplier"             
             {
-                "value"     "0.6 0.8 1.0 1.25 1.5 1.75 2.0 2.25"
+                "value"     "0.75"
+                "hero_levelup"      "+0.03"     // 100 ур. героя: 0.75 + 3.0 + талант 0.25 = x4 (без явного ключа наследовалось ванильное +0.05/ур. -> x7)
                 "special_bonus_unique_riki_1"       "+0.25"
                 "CalculateSpellDamageTooltip"   "0"
                 "DamageTypeTooltip"         "DAMAGE_TYPE_NONE"
@@ -295,7 +296,7 @@ DOTAAbilities
 			{
 				"value"		"650"
 			}
-			"attack_count"	"5 6 6 7 7 7 8"
+			"attack_count"	"3 4 4 5 5 5 5"
 			"damage_pct"	"30 35 40 45 50 55 60"
 			"agility_pct"
 			{

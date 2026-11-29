@@ -1,3 +1,4 @@
+require("lib/innate_scale")
 
 BaseClass = class({})
 huntress_hunter_instinct = BaseClass
@@ -73,15 +74,14 @@ function huntress_hunter_instinct_modifier:GetModifierTotalDamageOutgoing_Percen
     -- This means the target is isolated from their team
     -- бонус растёт с уровнем героя
     local ability = self:GetAbility()
-    local level = caster:GetLevel()
 
     if #nearby_enemies <= 1 then
-        return (self.alone_damage_pct + ability:GetSpecialValueFor("alone_per_level") * level)
+        return InnateScale:Get(ability, "alone_damage_pct")
     end
 
     -- рядом с целью не больше двух её союзников - тоже "отставшая"
     if #nearby_enemies <= 3 then
-        return (self.isolated_damage_pct + ability:GetSpecialValueFor("isolated_per_level") * level)
+        return InnateScale:Get(ability, "isolated_damage_pct")
     end
 
     return 0

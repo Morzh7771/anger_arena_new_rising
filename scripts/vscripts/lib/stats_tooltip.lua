@@ -28,7 +28,10 @@ local EXTRA = {
 	{ "attack", "aa_stats_cleave",         { "cleave_damage_percent", "cleave_percent", "cleave_pct" }, "sum", "%" },
 	{ "attack", "aa_stats_lifesteal",      { "lifesteal_percent", "lifesteal_pct" },                 "sum", "%" },
 	{ "magic",  "aa_stats_spell_lifesteal",{ "spell_lifesteal", "spell_lifesteal_pct", "spell_lifesteal_percent" }, "sum", "%" },
-	{ "magic",  "aa_stats_aoe_bonus",      { "aoe_bonus", "bonus_aoe", "bonus_aoe_radius" },         "sum", "" },
+	-- AOE_BONUS_CONSTANT в движке не стакается, берётся наибольший; bonus_aoe_radius
+	-- (Crimson Guard и т.п.) - радиус самого предмета, а не бонус. Lua-источники
+	-- досчитываются в CollectExtra по их модификаторам.
+	{ "magic",  "aa_stats_aoe_bonus",      { "aoe_bonus", "bonus_aoe" },                             "max", "", "aoe" },
 	{ "magic",  "aa_stats_magic_pierce",   { "magic_resist_reduction", "spell_pierce_pct" },         "sum", "%" },
 }
 
@@ -62,6 +65,15 @@ local function CollectExtra(unit)
 					v = math.abs(v)
 					if row[4] == "max" then value = math.max(value, v) else value = value + v end
 					break
+				end
+			end
+		end
+		if row[6] == "aoe" then
+			-- реальное значение Lua-модификаторов (Void Shackles, Gleipnir 2)
+			for _, mod in pairs(unit:FindAllModifiers()) do
+				if mod.GetModifierAoEBonusConstant then
+					local ok, v = pcall(mod.GetModifierAoEBonusConstant, mod, {})
+					if ok and type(v) == "number" then value = math.max(value, v) end
 				end
 			end
 		end
@@ -147,6 +159,9 @@ function StatsTooltip:OnRequest(data)
 		attack_speed = unit:GetDisplayAttackSpeed(),
 		attack_speed_bonus = 0,
 		cast_range = unit:GetCastRangeBonus(),
+		-- дальность атаки: базовая из KV + бонус (итог минус база)
+		attack_range = unit:GetBaseAttackRange(),
+		attack_range_bonus = unit:Script_GetAttackRange() - unit:GetBaseAttackRange(),
 		damage_reduction = reduction,
 		extra = extra,
 	})

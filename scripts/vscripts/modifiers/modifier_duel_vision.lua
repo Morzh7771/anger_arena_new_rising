@@ -8,9 +8,12 @@ end
 function modifier_duel_vision:OnCreated(params)
     self.radius = 900 
     self.team = params.team
-    print("visionMod")
+	-- вьюер ставим раз в 0.1 с вместо каждого кадра: живёт чуть дольше тика
+	-- (без мигания), радиус покрывает путь героя за тик - видимость та же
+	self.interval = 0.1
 	if IsServer() then
-		self:StartIntervalThink(FrameTime())
+		self:StartIntervalThink(self.interval)
+		self:OnIntervalThink()
 	end
 end
 function modifier_duel_vision:OnIntervalThink()
@@ -18,7 +21,8 @@ function modifier_duel_vision:OnIntervalThink()
 	if not self:GetParent():IsAlive() then return end
     local hero = self:GetParent()
 
-	AddFOWViewer(hero:GetOpposingTeamNumber(), hero:GetAbsOrigin(), 10, FrameTime(), false)
+	local radius = 10 + hero:GetIdealSpeed() * self.interval
+	AddFOWViewer(hero:GetOpposingTeamNumber(), hero:GetAbsOrigin(), radius, self.interval + FrameTime(), false)
 end
 
 function modifier_duel_vision:IsAura()

@@ -277,10 +277,16 @@
 		"AbilityValues"
 		{
 			"isolation_radius"			"400"
-			"isolated_damage_pct"		"20"
-			"alone_damage_pct"			"40"
-			"isolated_per_level"			"0.3"	// за уровень героя
-			"alone_per_level"			"0.5"	// за уровень героя
+			"isolated_damage_pct"
+			{
+				"value"			"20"
+				"hero_levelup"	"+0.3"	// за уровень героя
+			}
+			"alone_damage_pct"
+			{
+				"value"			"40"
+				"hero_levelup"	"+0.5"	// за уровень героя
+			}
 		}
 	}
 }

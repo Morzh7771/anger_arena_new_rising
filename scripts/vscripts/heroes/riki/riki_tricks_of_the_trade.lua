@@ -151,10 +151,14 @@ function modifier_riki_tricks_of_the_trade_aa:OnIntervalThink()
 		ParticleManager:SetParticleControl(self.fx, 0, self.center)
 	end
 
+	-- со включённой Брошкой атаки Рики магические и бьют неуязвимых к атакам (Muerta в ульте, эфир)
+	local brooch = parent:HasModifier("modifier_revenants_brooch_custom_counter")
+		or parent:HasModifier("modifier_item_revenants_brooch_counter")
+	local flags = DOTA_UNIT_TARGET_FLAG_NO_INVIS + DOTA_UNIT_TARGET_FLAG_FOW_VISIBLE
+	if not brooch then flags = flags + DOTA_UNIT_TARGET_FLAG_NOT_ATTACK_IMMUNE end
 	local units = FindUnitsInRadius(parent:GetTeamNumber(), self.center, nil, self.radius,
 		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC,
-		DOTA_UNIT_TARGET_FLAG_NO_INVIS + DOTA_UNIT_TARGET_FLAG_FOW_VISIBLE + DOTA_UNIT_TARGET_FLAG_NOT_ATTACK_IMMUNE,
-		FIND_ANY_ORDER, false)
+		flags, FIND_ANY_ORDER, false)
 
 	local heroes, creeps = {}, {}
 	for _, u in ipairs(units) do

@@ -1,5 +1,6 @@
+require("lib/innate_scale")
 -- Joe Black: Reaper's Toll (врождённая). Заклинания Джо наносят больше урона врагам ниже
--- health_threshold% здоровья: +(damage_per_level × уровень)%.
+-- health_threshold% здоровья: +bonus_damage_pct% (hero_levelup в KV).
 
 joe_black_reapers_toll = class({})
 
@@ -30,5 +31,5 @@ function modifier_joe_black_reapers_toll:GetModifierTotalDamageOutgoing_Percenta
 	if not params.inflictor or params.damage_category ~= DOTA_DAMAGE_CATEGORY_SPELL then return 0 end
 	if not target or target:IsNull() or target:GetHealthPercent() >= ability:GetSpecialValueFor("health_threshold") then return 0 end
 
-	return ability:GetSpecialValueFor("damage_per_level") * parent:GetLevel()
+	return InnateScale:Get(ability, "bonus_damage_pct")
 end

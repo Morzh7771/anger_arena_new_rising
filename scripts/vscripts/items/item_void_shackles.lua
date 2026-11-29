@@ -131,7 +131,8 @@ modifier_item_void_shackles_passive = class({
     GetModifierManaBonus = function (self) return self:GetAbility():GetSpecialValueFor("bonus_mana") end,
     GetModifierPreAttack_BonusDamage = function (self) return self:GetAbility():GetSpecialValueFor("bonus_damage") end,
     GetModifierPhysicalArmorBonus = function (self) return self:GetAbility():GetSpecialValueFor("bonus_armor") end,
-    GetModifierAoeBonusConstant = function (self) return self:GetAbility():GetSpecialValueFor("bonus_aoe") end,
+    -- имя строго с "AoE": с "Aoe" движок функцию не находил и радиус не рос
+    GetModifierAoEBonusConstant = function (self) return self:GetAbility():GetSpecialValueFor("bonus_aoe") end,
 })
 
 -- Рут: как у Глейпнира (молнии на ногах)

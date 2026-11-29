@@ -47,10 +47,7 @@ function monkey_king_wukongs_command_aa:Precache(context)
 end
 
 function monkey_king_wukongs_command_aa:GetCastRange(location, target)
-	if self:GetCaster():HasScepter() then
-		return self:GetSpecialValueFor("cast_range_scepter")
-	end
-
+	-- аганим дальность не меняет, только перезарядку (радиус растит талант monkey_king_6)
 	return self:GetSpecialValueFor("cast_range")
 end
 
@@ -68,6 +65,29 @@ end
 
 local SOLDIER_MODIFIER = "modifier_monkey_king_wukongs_command_aa_soldier"
 local BASE_MODIFIER = "modifier_monkey_king_wukongs_command_aa_soldier_base"
+
+-- AddNoDraw героя не прячет его вещи (dota_item_wearable - отдельные дети):
+-- без этого солдаты из пула продолжали стоять видимыми после конца арены.
+local function SetSoldierDrawn(soldier, drawn)
+	if not soldier or soldier:IsNull() then return end
+
+	if drawn then soldier:RemoveNoDraw() else soldier:AddNoDraw() end
+
+	for _, child in pairs(soldier:GetChildren()) do
+		if child and not child:IsNull() and child:GetClassname() == "dota_item_wearable" then
+			if drawn then child:RemoveEffects(EF_NODRAW) else child:AddEffects(EF_NODRAW) end
+		end
+	end
+end
+
+-- копии предметов MK: в запасе солдату не нужны (их эффекты тоже висели видимыми)
+local function ClearSoldierItems(soldier)
+	for slot = 0, 16 do
+		local item = soldier:GetItemInSlot(slot)
+
+		if item then UTIL_Remove(item) end
+	end
+end
 
 -- новый солдат в пул (герой того же имени, что и кастер - работает и у Рубика)
 function monkey_king_wukongs_command_aa:CreatePoolSoldier()
@@ -123,11 +143,7 @@ function monkey_king_wukongs_command_aa:PrepareSoldier(soldier)
 	end
 
 	-- старые копии предметов долой, кладём текущие предметы MK
-	for slot = 0, 8 do
-		local item = soldier:GetItemInSlot(slot)
-
-		if item then UTIL_Remove(item) end
-	end
+	ClearSoldierItems(soldier)
 
 	for slot = 0, 5 do
 		local item = caster:GetItemInSlot(slot)
@@ -402,7 +418,7 @@ function modifier_monkey_king_wukongs_command_aa_soldier:OnCreated(params)
 	self.spot = GetGroundPosition(Vector(params.x, params.y, 0), nil)
 
 	-- уровень, предметы и урон MK солдат получил в PrepareSoldier
-	parent:RemoveNoDraw()
+	SetSoldierDrawn(parent, true)
 	parent:SetForwardVector(caster:GetForwardVector())
 
 	self.spot_fx = ParticleManager:CreateParticle("particles/units/heroes/hero_monkey_king/monkey_king_fur_army_positions.vpcf", PATTACH_WORLDORIGIN, nil)
@@ -488,7 +504,8 @@ function modifier_monkey_king_wukongs_command_aa_soldier:OnDestroy()
 	-- обратно в пул: прячется (база включает режим "в запасе"), не умирает
 	parent:SetForceAttackTarget(nil)
 	parent:Stop()
-	parent:AddNoDraw()
+	ClearSoldierItems(parent)
+	SetSoldierDrawn(parent, false)
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -509,7 +526,13 @@ function modifier_monkey_king_wukongs_command_aa_soldier_base:OnCreated()
 
 	if not IsServer() then return end
 
-	self:GetParent():AddNoDraw()
+	local parent = self:GetParent()
+
+	SetSoldierDrawn(parent, false)
+	-- вещи героя могут докрепиться на следующих кадрах
+	Timers:CreateTimer(0.1, function()
+		if parent and not parent:IsNull() and not parent:HasModifier(SOLDIER_MODIFIER) then SetSoldierDrawn(parent, false) end
+	end)
 end
 
 function modifier_monkey_king_wukongs_command_aa_soldier_base:IsReserve()

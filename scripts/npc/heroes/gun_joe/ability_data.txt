@@ -129,10 +129,16 @@
 				"value"										"3"
 				"special_bonus_unique_gun_joe_rapid_cooldown"	"-2"
 			}
-			"bonus_attackspeed"			"30"
-			"attackspeed_per_level"		"1.5"
-			"bonus_movespeed"			"10"
-			"movespeed_per_level"		"0.2"
+			"bonus_attackspeed"
+			{
+				"value"			"30"
+				"hero_levelup"	"+1.5"	// за уровень героя
+			}
+			"bonus_movespeed"
+			{
+				"value"			"10"
+				"hero_levelup"	"+0.2"	// за уровень героя
+			}
 		}
 	}
 

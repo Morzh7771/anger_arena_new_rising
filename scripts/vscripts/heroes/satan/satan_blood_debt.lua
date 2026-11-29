@@ -1,3 +1,4 @@
+require("lib/innate_scale")
 
 BaseClass = class({})
 satan_blood_debt = BaseClass
@@ -58,7 +59,7 @@ if IsServer() then
 	-- потолок долга растёт с уровнем героя
 	function satan_blood_debt_counter:MaxDebt()
 		local ability = self:GetAbility()
-		return self.max_bonus_damage + (ability and ability:GetSpecialValueFor("max_damage_per_level") or 0) * self:GetParent():GetLevel()
+		return (ability and InnateScale:Get(ability, "max_bonus_damage") or self.max_bonus_damage)
 	end
 
 	function satan_blood_debt_counter:SetDebt(value)

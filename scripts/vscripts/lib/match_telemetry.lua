@@ -146,6 +146,37 @@ end
 -- (0 unspecified, 1 hero kill, 2 creep kill, 3 roshan, 4 tome, 5 outpost...). Сводка "xp_src".
 local xpAgg = {}
 
+-- Камбэк за убийство (lib/comeback_system.lua): кто кого убил, ценность команд на героя, кому сколько
+-- золота и опыта ушло и нетворсы участников. Событие "comeback", страница /farm на сайте статистики.
+function MatchTelemetry.OnComeback(data)
+	if not data or not PidOk(data.killer) then return end
+
+	local function NW(pid)
+		local nw = 0
+		pcall(function()
+			nw = (MatchTracker and MatchTracker.NetWorthOf) and MatchTracker.NetWorthOf(pid) or PlayerResource:GetNetWorth(pid)
+		end)
+		return math.floor(nw or 0)
+	end
+
+	local function HeroName(pid)
+		local h = Hero(pid)
+		return h and h:GetUnitName() or nil
+	end
+
+	for _, p in ipairs(data.paid or {}) do
+		p.nw = NW(p.pid)
+		p.hero = HeroName(p.pid)
+		p.lvl = Hero(p.pid) and Hero(p.pid):GetLevel() or nil
+	end
+
+	data.victim_nw = PidOk(data.victim) and NW(data.victim) or nil
+	data.victim_hero = PidOk(data.victim) and HeroName(data.victim) or nil
+	data.victim_lvl = PidOk(data.victim) and Hero(data.victim) and Hero(data.victim):GetLevel() or nil
+
+	Push("comeback", data.killer, data)
+end
+
 function MatchTelemetry.OnXp(pid, xp, reason)
 	if not PidOk(pid) then return end
 	local key = pid .. "|" .. tostring(reason)

@@ -33,6 +33,7 @@ LinkLuaModifier("modifier_dominate_protection", 'lib/spawners/modifier_dominate_
 require("lib/timers")
 require("lib/spawners/camp_respawn_ring")
 require("lib/spawners/spawn_budget")
+require("lib/spawners/camp_evolution")
 
 local DEBUG = IsInToolsMode()
 local FORCE_DEBUG = false
@@ -106,7 +107,7 @@ local CAMP_POOLS = {
 	},
 	hard = {
 		leaders = {
-			P.."alpha_wolf", P.."centaur_khan", P.."warpine_raider",
+			P.."alpha_wolf", P.."centaur_khan",
 			P.."enraged_wildkin", P.."satyr_hellcaller",
 		},
 		helpers = {
@@ -134,6 +135,9 @@ local CAMP_POOLS = {
 		},
 	},
 }
+
+-- пулы нужны эволюции лагерей (lib/spawners/camp_evolution.lua)
+CreepSpawner.CAMP_POOLS = CAMP_POOLS
 
 -- случайный состав волны на count мест
 local function RollCampCreeps(spawnerType, count, fallback)
@@ -331,6 +335,11 @@ function CreepSpawner:_parseSpawners(sSettingsFile)
 				spawner_type = spawner_table["type"]
 			}
 
+			-- лагерь растёт после каждой дуэли (lib/spawners/camp_evolution.lua)
+			if tonumber(spawner_table["evolve"] or 0) == 1 then
+				CampEvolution:SetupSpawner(spawner_info)
+			end
+
 			local creeps = spawner_table["creeps"]
 			ret[spawner_info] = creeps
 
@@ -366,18 +375,89 @@ end
 
 -- в боксе стоит посторонний живой юнит: герой, вард, чужой или задоминированный
 -- крип. При таком спавнить нельзя ни стак, ни респавн
+-- Служебные и невидимые юниты, которые никогда не блокируют лагерь (2026-11-28).
+-- Раньше их касание триггера записывалось как "посторонний в боксе":
+--   паутина Broodmother (npc_dota_broodmother_web / sticky_web) - юнит-невидимка
+--     с иконкой паука; пока она висела на кемпе, кемп не спавнился;
+--   пет-косметика (modifier_aa_cosmetic_pet) - после смерти хозяина прячется
+--     AddNoDraw на месте смерти: невидимый, неуязвимый, нетаргетный "паучок"
+--     стоял в кемпе, пока хозяин не воскреснет (или навсегда, если ушёл);
+--   кастер косметики (modifier_aa_cosmetic_caster) - невидимка за героем;
+--   иконки миникарты, даммики, тинкеры, всё вне игры (OUT_OF_GAME).
+local IGNORED_BLOCKER_NAMES = {
+	["npc_dota_broodmother_web"] = true,
+	["npc_dota_broodmother_sticky_web"] = true,
+}
+
+local IGNORED_BLOCKER_MODIFIERS = {
+	"modifier_hidden_from_map",
+	"modifier_aa_cosmetic_pet",
+	"modifier_aa_cosmetic_caster",
+}
+
+function CreepSpawner:_IsIgnoredBlocker(unit)
+	if not unit or unit:IsNull() then return true end
+
+	local name = unit.GetUnitName and unit:GetUnitName() or ""
+	if IGNORED_BLOCKER_NAMES[name] then return true end
+	if name:sub(1, 15) == "npc_aa_minimap_" then return true end
+	if name:find("dummy", 1, true) or name:find("thinker", 1, true) then return true end
+
+	if unit.GetClassname and unit:GetClassname() == "npc_dota_thinker" then return true end
+	if unit.IsOutOfGame and unit:IsOutOfGame() then return true end
+
+	if unit.HasModifier then
+		for _, mod in ipairs(IGNORED_BLOCKER_MODIFIERS) do
+			if unit:HasModifier(mod) then return true end
+		end
+	end
+
+	return false
+end
+
+-- юнит реально стоит в боксе лагеря. Касание-выход (end_touch) движок не шлёт,
+-- если юнита телепортировали (SetAbsOrigin, FollowEntity) или он ушёл в
+-- состоянии без коллизии - запись в _spawnerCounts оставалась навсегда, и лагерь
+-- больше не спавнился. Проверяем по габаритам самого триггера.
+local BOX_MARGIN = 96
+
+function CreepSpawner:_IsInsideBox(spawnerName, unit)
+	local trigger = self._spawnerTriggers and self._spawnerTriggers[spawnerName]
+	if not trigger or trigger:IsNull() or not trigger.GetBoundingMins then return true end
+
+	local origin = trigger:GetAbsOrigin()
+	local mins = origin + trigger:GetBoundingMins()
+	local maxs = origin + trigger:GetBoundingMaxs()
+	-- габаритов нет (пришёл не триггер, а точка) - не гадаем, считаем внутри
+	if maxs.x - mins.x < 64 or maxs.y - mins.y < 64 then return true end
+
+	local p = unit:GetAbsOrigin()
+
+	return p.x >= mins.x - BOX_MARGIN and p.x <= maxs.x + BOX_MARGIN
+		and p.y >= mins.y - BOX_MARGIN and p.y <= maxs.y + BOX_MARGIN
+end
+
 function CreepSpawner:_IsCampBlockedByOutsiders(spawnerName)
 	local t = self._spawnerCounts[spawnerName]
 	if not t then return false end
 
+	local blocked = false
+
 	for unit, _ in pairs(t) do
-		if unit and not unit:IsNull() and unit.IsAlive and unit:IsAlive() then
-			if not self:_IsOwnCreep(spawnerName, unit) then
-				return true
+		if not unit or unit:IsNull() or not unit.IsAlive or not unit:IsAlive() then
+			-- мёртвые и удалённые больше не нужны в учёте
+			t[unit] = nil
+		elseif not self:_IsOwnCreep(spawnerName, unit) and not self:_IsIgnoredBlocker(unit) then
+			if self:_IsInsideBox(spawnerName, unit) then
+				blocked = true
+			else
+				-- ушёл без end_touch - запись протухла
+				t[unit] = nil
 			end
 		end
 	end
-	return false
+
+	return blocked
 end
 
 -- крипы лагеря стоят дома. Если нет - значит их отвели, и стак гарантирован
@@ -424,6 +504,8 @@ function CreepSpawner:HibernateUnit(unit)
 		pos         = unit:GetAbsOrigin(),
 		forward     = unit:GetForwardVector(),
 		elite       = unit:HasModifier("modifier_creep_elite"),
+		tier        = unit._aa_creep_tier,	-- тир, с которым крип стоял (CreepLeveling)
+		evo_stage   = unit._aa_evo_stage,	-- ступень эволюции лагеря (CampEvolution)
 		meta        = meta,
 		spawner_info = unit.spawner_info,
 	}
@@ -452,7 +534,10 @@ function CreepSpawner:RestoreHibernatedUnit(rec)
 	creep:AddNewModifier(creep, nil, "modifier_dominate_protection", { duration = -1 })
 
 	creep.spawner_info = spawner_info
-	self:_notifyCallbackList(self.onSpawnCallbacks, { creep = creep, spawner_info = spawner_info, elite = rec.elite })
+	-- rec.fresh: крипа заменила эволюция лагеря - он новой ступени, без отставания тира
+	creep._aa_evo_stage = rec.fresh and spawner_info.evo_stage or rec.evo_stage
+	-- restored: крип стоял на незафармленном споте - CreepLeveling даёт ему тир ниже текущего
+	self:_notifyCallbackList(self.onSpawnCallbacks, { creep = creep, spawner_info = spawner_info, elite = rec.elite, restored = not rec.fresh, prev_tier = rec.tier })
 
 	return creep
 end
@@ -580,8 +665,9 @@ function CreepSpawner:_ScheduleRespawn(spawner_info)
 		callback = function()
 			self._spawnerRespawnTimer[name] = false
 
-			if not self.spawnEnabled then return nil end
-			if self:_GetCampPopulation(name) > 0 then return nil end
+			-- респавна не будет - круг убрать, иначе висел до конца игры
+			if not self.spawnEnabled then CampRespawnRing:Stop(name, true) return nil end
+			if self:_GetCampPopulation(name) > 0 then CampRespawnRing:Stop(name) return nil end
 
 			-- BLOCK CHECK HERE
 			if self:_IsCampBlockedByOutsiders(name) then
@@ -629,6 +715,9 @@ function CreepSpawner:_SpawnWaveUnits(spawner_info, waveId)
 	local kv_list = {}
 	for _, n in pairs(kv_names) do kv_list[#kv_list + 1] = n end
 	local creep_names = RollCampCreeps(spawner_info.spawner_type, #kv_list, kv_list)
+	-- ступень, по которой катился состав: если дуэль кончится, пока пак в очереди,
+	-- эволюция лагеря этих крипов потом заменит
+	local evoStage = spawner_info.evo_stage
 
 	local mult = self:_GetPackMultiplier()
 
@@ -696,6 +785,7 @@ function CreepSpawner:_SpawnWaveUnits(spawner_info, waveId)
 				creep:AddNewModifier(creep, nil, "modifier_dominate_protection", { duration = -1 })
 
 				creep.spawner_info = spawner_info
+				creep._aa_evo_stage = evoStage
 				self:_notifyCallbackList(self.onSpawnCallbacks, { creep = creep, spawner_info = spawner_info, elite = elite })
 			end
 
@@ -871,9 +961,15 @@ local AvailableUnits = {
 	["npc_dota_rattletrap_cog"] = 1,
 }
 
-function CreepSpawner:_OnEnterTrigger(spawnName, trigger)
+function CreepSpawner:_OnEnterTrigger(spawnName, trigger, box)
 	if self._spawnerCounts[spawnName] == nil then return end
 	self._spawnerCounts[spawnName][trigger] = true
+
+	-- сам триггер лагеря: по его габаритам проверяем протухшие записи
+	if box then
+		self._spawnerTriggers = self._spawnerTriggers or {}
+		self._spawnerTriggers[spawnName] = box
+	end
 
 	if self:_IsOwnCreep(spawnName, trigger) then
 		self._spawnerBoxSeen[spawnName] = true
@@ -905,8 +1001,7 @@ function creep_spawner_on_start_touch(trigger, data)
 	if not must then return end
 
 	if activator:IsOther() and not AvailableUnits[activator:GetUnitName()] then return end
-
-	CreepSpawner:_OnEnterTrigger(spawnName, activator)
+	CreepSpawner:_OnEnterTrigger(spawnName, activator, trigger)
 end
 
 function creep_spawner_on_end_touch(trigger, data)

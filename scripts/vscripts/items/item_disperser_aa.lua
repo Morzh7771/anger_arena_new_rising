@@ -60,7 +60,7 @@ function modifier_item_disperser_aa:OnAttackLanded(params)
     if params.attacker == self:GetParent() then
     	if params.no_attack_cooldown then return end
         -- отладочный print убран: горячий путь (каждый удар/лечение)
-    	if self:GetParent():FindAllModifiersByName("modifier_item_disperser_aa")[1] ~= self then return end
+    	if self:GetParent():FindModifierByName("modifier_item_disperser_aa") ~= self then return end
 			local damage_per_burn = self:GetAbility():GetSpecialValueFor("damage_per_burn")
             local mana_burn_pct = params.target:GetMaxMana() * self:GetAbility():GetSpecialValueFor("mana_burn_pct") / 100
             -- сжигание маны с действенностью атаки (apply_effectiveness, как feedback_mana_burn).

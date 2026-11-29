@@ -12,7 +12,7 @@ require("lib/attack_potency")
 --   bonus_mana, max_mana_pct, mana_regen, manacost_reduction
 --   health_bonus, health_regen, max_health_pct, health_restoration
 --   bonus_damage, max_health_to_damage_pct (% макс. HP к урону атаки), base_attack_damage
---   bonus_attack_speed, attack_speed_pct, bat_reduce (% BAT), bonus_attack_range(_melee)
+--   bonus_attack_speed, attack_speed_pct, bat_reduce (% BAT, считает modifier_bat), bonus_attack_range(_melee)
 --   armor, evasion, magic_res, status_resistance, slow_resist, knockback_resist, incoming_damage
 --   bonus_night_vision, vision_pct, cast_range_bonus, cast_speed, cooldown_reduction
 --   spell_amp, debuff_amp, attack_lifesteal, spell_lifesteal
@@ -22,9 +22,8 @@ require("lib/attack_potency")
 
 LinkLuaModifier("modifier_item_aa_enhancement", "items/item_aa_enhancement", LUA_MODIFIER_MOTION_NONE)
 
--- Знак для MODIFIER_PROPERTY_BASE_ATTACK_TIME_PERCENTAGE: снижение BAT на bat_reduce %.
--- Если в панели статов BAT с Crude/Manic вырос, а не упал - поменять на 1.
-local BAT_PCT_SIGN = -1
+-- bat_reduce (Crude/Manic) считает modifier_bat множителем к своей BAT-константе:
+-- движковый BASE_ATTACK_TIME_PERCENTAGE поверх неё не срабатывал (Manic "не работал").
 
 local NAMES = {
 	"quickened", "vital", "brawny", "tough", "alert", "mystical",
@@ -76,7 +75,6 @@ local DECLARED = {
 	"MODIFIER_PROPERTY_BASEDAMAGEOUTGOING_PERCENTAGE",
 	"MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT",
 	"MODIFIER_PROPERTY_ATTACKSPEED_PERCENTAGE",
-	"MODIFIER_PROPERTY_BASE_ATTACK_TIME_PERCENTAGE",
 	"MODIFIER_PROPERTY_ATTACK_RANGE_BONUS",
 	"MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS",
 	"MODIFIER_PROPERTY_EVASION_CONSTANT",
@@ -142,7 +140,6 @@ end
 function M:GetModifierBaseDamageOutgoing_Percentage() return self:V("base_attack_damage") end
 function M:GetModifierAttackSpeedBonus_Constant() return self:V("bonus_attack_speed") end
 function M:GetModifierAttackSpeedPercentage() return self:V("attack_speed_pct") end
-function M:GetModifierBaseAttackTimePercentage() return BAT_PCT_SIGN * self:V("bat_reduce") end
 function M:GetModifierAttackRangeBonus()
 	if self:GetParent():IsRangedAttacker() then return self:V("bonus_attack_range") end
 	return self:V("bonus_attack_range_melee")
@@ -238,12 +235,21 @@ end
 function M:OnIntervalThink()
 	local parent = self:GetParent()
 	if not parent or parent:IsNull() or not parent:IsRealHero() or parent:IsTempestDouble() then return end
+	-- чара медведя друида тоже даёт золото (решение владельца 2026-11-29)
 
 	self.gold_left = self.gold_left + self:V("bonus_gpm") / 60
 	local gold = math.floor(self.gold_left)
 	if gold <= 0 then return end
 	self.gold_left = self.gold_left - gold
 
-	local give = function () parent:ModifyGold(gold, true, 0) end
+	-- у медведя своего золота нет - начисляем игроку-владельцу
+	local pid = parent:GetPlayerOwnerID()
+	local give = function ()
+		if string.find(parent:GetUnitName() or "", "npc_dota_lone_druid_bear", 1, true) == 1 and pid and pid >= 0 then
+			PlayerResource:ModifyGold(pid, gold, true, 0)
+		else
+			parent:ModifyGold(gold, true, 0)
+		end
+	end
 	if AATagGold then AATagGold("enhancement_greedy", give) else give() end
 end

@@ -22,7 +22,11 @@
 		"AbilityValues"
 		{
 			"health_threshold"			"50"
-			"damage_per_level"			"0.5"
+			"bonus_damage_pct"
+			{
+				"value"			"0"
+				"hero_levelup"	"+0.5"	// за уровень героя
+			}
 		}
 	}
 

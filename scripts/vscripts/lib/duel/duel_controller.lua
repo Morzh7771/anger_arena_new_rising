@@ -125,11 +125,7 @@ function DuelController:_StartDuel()
 		["item_vision"] = 10,
 		["item_aeon_disk"] = 10,
 	}
-		function RespawnHeroes(tbl)
-			for _, hero in pairs(tbl) do
-				if not hero:IsAlive() then
-					hero:RespawnHero(false, false)
-				end
+		local function RefreshUnit(hero)
 				for i = 0, hero:GetAbilityCount() - 1 do
 					local ability = hero:GetAbilityByIndex( i )
 					if ability then
@@ -157,8 +153,21 @@ function DuelController:_StartDuel()
 						end
 					end
 				end
+		end
+
+		function RespawnHeroes(tbl)
+			for _, hero in pairs(tbl) do
+				if not hero:IsAlive() then
+					hero:RespawnHero(false, false)
+				end
+				RefreshUnit(hero)
+				-- медведь друида - как герой: его скиллы и предметы тоже откатываются
+				if LoneDruidBear and LoneDruidBear.GetBears then
+					for _, bear in ipairs(LoneDruidBear:GetBears(hero)) do
+						RefreshUnit(bear)
+					end
+				end
 			end
-			
 		end
 
 		RespawnHeroes(radiantHeroes)
@@ -207,6 +216,9 @@ function DuelController:_OnDuelSkipped()
 
 	if KillFeed then KillFeed:DuelSkipped() end
 
+	-- цикл засчитан и для эволюции лагерей, как для тиров нейтралок
+	if CampEvolution then CampEvolution:OnDuelEnd( self:GetDuelCycle() ) end
+
 	if MadstoneSystem then
 		MadstoneSystem:OnDuelEnd( self:GetDuelCycle() )
 	end
@@ -222,6 +234,9 @@ function DuelController:_OnDuelEnd(winnerTeam)
 	end
 
 	if EndGameStats then EndGameStats:OnDuelEnd(winnerTeam) end
+
+	-- лагеря-ваканы растут на ступень (lib/spawners/camp_evolution.lua)
+	if CampEvolution then CampEvolution:OnDuelEnd( self:GetDuelCycle() ) end
 
 	local allowedTeams = {
 		[DOTA_TEAM_GOODGUYS] = "#duel_end_win_radiant",

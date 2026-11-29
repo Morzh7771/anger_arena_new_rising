@@ -56,6 +56,9 @@ modifier_power_treads_3 = class({
 	OnIntervalThink = function (self)
 		local caster = self:GetCaster()
 		if caster and caster.CalculateStatBonus then caster:CalculateStatBonus(true) end
+		-- иллюзия тред не переключает: режим взят у героя при создании, одного
+		-- пересчёта хватает (раньше каждая копия PL пересчитывала статы дважды в секунду)
+		if caster and caster.IsIllusion and caster:IsIllusion() then self:StartIntervalThink(-1) end
 	end,
 	DeclareFunctions =	function (self) return
 	{

@@ -321,8 +321,11 @@
 		"AbilityValues"
 		{
 			"heal_per_mana"				"15"
-			"spell_lifesteal_pct"				"3"
-			"spell_lifesteal_per_level"				"0.25"	// за уровень героя
+			"spell_lifesteal_pct"
+			{
+				"value"			"3"
+				"hero_levelup"	"+0.25"	// за уровень героя
+			}
 		}
 	}
 }

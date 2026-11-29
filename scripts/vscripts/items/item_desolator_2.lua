@@ -61,8 +61,9 @@ function modifier_item_desolator_2:OnAttackLanded(kv)
     local disarmor = math.floor((base_armor + (armor + own + sword) * pct / 100) * potency + 0.5)
     if potency < 1 and own > disarmor then disarmor = own end
 
-    if target:HasModifier("modifier_item_desolator_2_disarmor") then
-        target:FindModifierByName("modifier_item_desolator_2_disarmor"):ForceRefresh()
+    local existing = target:FindModifierByName("modifier_item_desolator_2_disarmor")
+    if existing then
+        existing:ForceRefresh()
     else
         target:AddNewModifier(parent, ability, "modifier_item_desolator_2_disarmor", {duration = duration})
     end

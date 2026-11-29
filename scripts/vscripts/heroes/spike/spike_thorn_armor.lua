@@ -1,4 +1,5 @@
--- Spike: Thorn Armor (врождённая). +(bonus_armor + armor_per_level × уровень) брони.
+require("lib/innate_scale")
+-- Spike: Thorn Armor (врождённая). +bonus_armor (hero_levelup в KV) брони.
 -- Враг, ударивший Спайка в ближнем бою, получает физический урон = броня Спайка × armor_damage_mult.
 
 spike_thorn_armor = class({})
@@ -26,7 +27,7 @@ function modifier_spike_thorn_armor:GetModifierPhysicalArmorBonus()
 	local parent = self:GetParent()
 	local ability = self:GetAbility()
 	if not ability or parent:PassivesDisabled() then return 0 end
-	return ability:GetSpecialValueFor("bonus_armor") + ability:GetSpecialValueFor("armor_per_level") * parent:GetLevel()
+	return InnateScale:Get(ability, "bonus_armor")
 end
 
 function modifier_spike_thorn_armor:OnAttackLanded(params)

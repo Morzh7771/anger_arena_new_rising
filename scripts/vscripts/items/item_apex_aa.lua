@@ -23,6 +23,20 @@ end
 
 function modifier_item_apex_aa:OnIntervalThink()
     if not IsServer() then return end
+    -- иллюзия: бонус = бонус героя, один раз. Свой счёт от собственных статов
+    -- (в которые входит этот же бонус) сходился у каждой копии по-своему и
+    -- дёргал полный пересчёт статов 10 раз в секунду на каждой иллюзии
+    local parent = self:GetParent()
+    if parent:IsIllusion() then
+        local src = AAGetIllusionSource and AAGetIllusionSource(parent)
+        local src_mod = src and src:FindModifierByName("modifier_item_apex_aa")
+        if src_mod and src_mod.str_bonus then
+            self.str_bonus, self.agi_bonus, self.int_bonus = src_mod.str_bonus, src_mod.agi_bonus, src_mod.int_bonus
+            self:StartIntervalThink(-1)
+            parent:CalculateStatBonus(true)
+            return
+        end
+    end
     local s, a, i = self.str_bonus, self.agi_bonus, self.int_bonus
     self.str_bonus = self:GetParent():GetStrength() / 100 * self.primary_attribute_pct
     self.agi_bonus = self:GetParent():GetAgility() / 100 * self.primary_attribute_pct

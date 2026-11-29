@@ -17,6 +17,31 @@ function BaseClass:Precache(context)
 end
 guardian_of_the_ancients_confident_stance = BaseClass
 LinkLuaModifier( "guardian_of_the_ancients_confident_stance_on", "heroes/guardian_of_the_ancients/confident_stance", LUA_MODIFIER_MOTION_NONE)    
+LinkLuaModifier( "guardian_of_the_ancients_confident_stance_watch", "heroes/guardian_of_the_ancients/confident_stance", LUA_MODIFIER_MOTION_NONE)
+
+-- Сторож: стойка - только переключатель игрока. Если бафф сняли со стороны
+-- (очистка на дуэли, RemoveModifier), а кнопка горит - возвращаем бафф.
+function BaseClass:GetIntrinsicModifierName() return "guardian_of_the_ancients_confident_stance_watch" end
+
+guardian_of_the_ancients_confident_stance_watch = class({
+    IsHidden = function() return true end,
+    IsPurgable = function() return false end,
+    RemoveOnDeath = function() return false end,
+})
+function guardian_of_the_ancients_confident_stance_watch:OnCreated()
+    if IsServer() then self:StartIntervalThink(0.5) end
+end
+function guardian_of_the_ancients_confident_stance_watch:OnIntervalThink()
+    local ability = self:GetAbility()
+    local parent = self:GetParent()
+    if not ability or ability:IsNull() or not parent:IsAlive() then return end
+    local has = parent:HasModifier("guardian_of_the_ancients_confident_stance_on")
+    if ability:GetToggleState() and not has then
+        parent:AddNewModifier(parent, ability, "guardian_of_the_ancients_confident_stance_on", {})
+    elseif not ability:GetToggleState() and has then
+        parent:RemoveModifierByName("guardian_of_the_ancients_confident_stance_on")
+    end
+end
 
 function BaseClass:OnToggle()
     if not IsServer() then return end
@@ -33,12 +58,15 @@ end
 
 guardian_of_the_ancients_confident_stance_on = class({
     IsHidden = function(self) return false end,
+    IsPurgable = function(self) return false end,
+    IsPurgeException = function(self) return false end,
     DeclareFunctions = function(self)return {
 		MODIFIER_PROPERTY_FIXED_ATTACK_RATE,
 		MODIFIER_PROPERTY_BASEATTACK_BONUSDAMAGE,
         MODIFIER_PROPERTY_BASEDAMAGEOUTGOING_PERCENTAGE,
 	}end,
     GetModifierFixedAttackRate = function(self) 
+        if self:GetParent():PassivesDisabled() then return end
         if(self:GetParent():GetIncreasedAttackSpeed(false) > 0.67) then
             if self:GetAbility():GetSpecialValueFor("atack_rate") ~= 0 and self:GetParent():HasModifier("modifier_guardian_of_the_ancients_command_height") then
                 return  self:GetAbility():GetSpecialValueFor("atack_rate_ult") 
@@ -48,6 +76,7 @@ guardian_of_the_ancients_confident_stance_on = class({
         end
     end,
     GetModifierBaseAttack_BonusDamage = function(self)
+        if self:GetParent():PassivesDisabled() then return end
         if(self:GetParent():GetIncreasedAttackSpeed(false) > 0.67) then
             return self:GetAbility():GetSpecialValueFor('damage_const_bonus') * ((self:GetParent():GetIncreasedAttackSpeed(false)-0.67)*100) 
         end
@@ -64,6 +93,7 @@ function guardian_of_the_ancients_confident_stance_on:OnCreated()
 	end
 end
 function guardian_of_the_ancients_confident_stance_on:GetModifierBaseDamageOutgoing_Percentage() 
+    if self:GetParent():PassivesDisabled() then return end
     if self:GetAbility():GetSpecialValueFor('damage_amp_bonus') > 0 then
         if(self:GetParent():GetIncreasedAttackSpeed(false) > 0.67) then
             local attackspeed = math.floor((self:GetParent():GetIncreasedAttackSpeed(false)-0.67) * 100)

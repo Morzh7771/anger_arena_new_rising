@@ -14,8 +14,9 @@
 	                   (Huntress Aim Shot, оружие Gun Joe и т.п.) - находятся сами;
 	  bat_dynamic    - "снизить BAT на X" (стакаются с убыванием, см. Recalc).
 
+	Чары Crude/Manic (bat_reduce, %) - тоже здесь, множителем к итогу (EnhancementBatPct).
 	НЕ сюда: эффекты, которые движок применяет ПОВЕРХ константы сам, иначе снижение
-	будет двойным: чары Crude/Manic (bat_reduce, %), Insatiable Hunger у Broodmother
+	будет двойным: Insatiable Hunger у Broodmother
 	(bat_bonus от таланта). Проверка - строка [modifier_bat] в консоли против панели статов.
 
 	Итог передаётся клиенту стаками (сотые доли), чтобы панель статов видела то же.
@@ -100,6 +101,14 @@ local function ValueFrom(modifier, key)
 	return ability:GetSpecialValueFor(key)
 end
 
+-- bat_reduce чары в нейтральном пассивном слоте (безделушка правит его через GetSpecialValueFor)
+local ENHANCEMENT_SLOT = DOTA_ITEM_NEUTRAL_PASSIVE_SLOT or 17
+local function EnhancementBatPct(parent)
+	local item = parent:GetItemInSlot(ENHANCEMENT_SLOT)
+	if not item or item:IsNull() then return 0 end
+	return math.max(0, math.min(item:GetSpecialValueFor("bat_reduce") or 0, 90))
+end
+
 function modifier_bat:Recalc()
 	local parent = self:GetParent()
 	if not parent or parent:IsNull() then return end
@@ -169,7 +178,9 @@ function modifier_bat:Recalc()
 
 	local gap = math.max(0, constant - SOFT_FLOOR)
 	local delta = gap * (1 - factor)
-	local stacks = math.floor(math.max(MIN_BAT, constant - delta) * 100 + 0.5)
+	-- чара Crude/Manic: -bat_reduce % к итогу
+	local bat = (constant - delta) * (1 - EnhancementBatPct(parent) / 100)
+	local stacks = math.floor(math.max(MIN_BAT, bat) * 100 + 0.5)
 
 	if stacks ~= self:GetStackCount() then
 		self:SetStackCount(stacks)

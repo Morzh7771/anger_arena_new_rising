@@ -1,4 +1,5 @@
 require('lib/utils')
+require('lib/brood_webs')
 
 local STUN_MODIFIER			= "modifier_dissapear"			-- IMPORTANT, its stun that gets hero before change to other hero!
 local RADIANT_BASE_POINT 	= "RADIANT_BASE"				-- Game teleport to this point before change hero
@@ -132,9 +133,8 @@ function ChangeHero(player, oldHero, newHeroName, successCallback, failedCallbac
 			_DeleteAllControlUnits(player, "npc_dota_earth_spirit_stone")
 		end
 
-		if oldHero:GetUnitName() == "npc_dota_hero_broodmother" then
-			_DeleteAllControlUnits(player, "npc_dota_broodmother_web")
-		end
+		-- паутины Broodmother - у любого героя игрока (FindAllByName их не находил)
+		RemoveBroodWebs(playerid)
 
 		if oldHero:GetUnitName() == "npc_dota_hero_lone_druid" then
 			_DeleteAllControlUnits(player, "npc_dota_lone_druid_bear")

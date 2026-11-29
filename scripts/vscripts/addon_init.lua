@@ -35,6 +35,7 @@ safe_require('lib/talent_support')
 safe_require('lib/base_lua_helpers')
 -- действенность атаки (Item Potency) для наших проков, нужна и клиенту (тултипы дебафов)
 safe_require('lib/attack_potency')
+safe_require('lib/innate_scale')
 safe_require('lib/special_bonus_base_aa/Special_bonus_base_aa')
 
 -- Усиления нейтралок от Dormant Curio и Enchanter's Bauble (их вешает
@@ -46,6 +47,12 @@ LinkLuaModifier("modifier_boss_slayer_fatigue", "modifiers/modifier_boss_slayer_
 LinkLuaModifier("modifier_aa_underdog", "modifiers/modifier_aa_underdog", LUA_MODIFIER_MOTION_NONE)
 -- Фарм героев: эффекты способностей против крипов (lib/hero_farm.lua)
 LinkLuaModifier("modifier_aa_hero_farm", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
+-- аганим медведя Лон Друида (Summon Lone Druid)
+LinkLuaModifier("modifier_lone_druid_summon_druid_aa_bear", "heroes/lone_druid/lone_druid_spirit_bear_summon_druid_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_lone_druid_summon_druid_aa_guard", "heroes/lone_druid/lone_druid_spirit_bear_summon_druid_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_lone_druid_summon_druid_aa_stored", "heroes/lone_druid/lone_druid_spirit_bear_summon_druid_aa", LUA_MODIFIER_MOTION_NONE)
+-- заряды Unknown Amulet на герое (items/item_unknown_amulet.lua)
+LinkLuaModifier("modifier_item_unknown_amulet_charges", "modifiers/modifier_item_unknown_amulet_charges", LUA_MODIFIER_MOTION_NONE)
 -- замах крипов перед скиллом (2026-11-22)
 LinkLuaModifier("modifier_aa_creep_telegraph", "modifiers/modifier_aa_creep_telegraph", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_creep_windup", "modifiers/modifier_aa_creep_telegraph", LUA_MODIFIER_MOTION_NONE)
@@ -57,6 +64,7 @@ LinkLuaModifier("modifier_boss_true_sight", "lib/boss/modifier_boss_true_sight",
 LinkLuaModifier("modifier_boss_leash", "lib/boss/modifier_boss_leash", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_farm_burn", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_farm_jingu", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_farm_jingu_counter", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_farm_flux", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_neutral_potency", "modifiers/modifier_aa_neutral_potency", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_creep_shard_haste", "modifiers/modifier_creep_shard", LUA_MODIFIER_MOTION_NONE)
@@ -65,6 +73,7 @@ LinkLuaModifier("modifier_creep_shard_regen", "modifiers/modifier_creep_shard", 
 LinkLuaModifier("modifier_aa_enchanters_bauble", "modifiers/modifier_aa_neutral_potency", LUA_MODIFIER_MOTION_NONE)
 -- Общий модификатор статов всех чар (item_aa_enhancement_*)
 LinkLuaModifier("modifier_item_aa_enhancement", "items/item_aa_enhancement", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_fountain_attack_swipes", "fountain/fountain_attack", LUA_MODIFIER_MOTION_NONE)
 
 -- Модификатор круга захвата рун (lib/capture_points). Линкуем здесь, а не в
 -- самом lib-файле: тот серверный, и клиент без этого модификатор не знает -
@@ -99,6 +108,7 @@ LinkLuaModifier("modifier_item_desolator_2_disarmor", "items/item_desolator_2", 
 LinkLuaModifier("modifier_item_void_shackles_passive", "items/item_void_shackles", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_void_shackles_root", "items/item_void_shackles", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_void_shackles_nullify", "items/item_void_shackles", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_bloodstone", "items/item_bloodstone", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_rebels_sword_disarmor", "items/rebels_sword/rebels_sword", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_rebels_sword_leash", "items/rebels_sword/rebels_sword", LUA_MODIFIER_MOTION_NONE)
 
@@ -133,6 +143,8 @@ LinkLuaModifier("modifier_mid_teleport_speed", "abilities/mid_teleport", LUA_MOD
 -- бонусы героя от статов: клиенту нужен для панели статов и тултипов
 LinkLuaModifier("modifier_aa_hero", "modifiers/modifier_aa_hero", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_summon_power", "modifiers/modifier_summon_power", LUA_MODIFIER_MOTION_NONE)
+-- потолок скорости паучков Broodmother в паутине (lib/brood_spider_limit)
+LinkLuaModifier("modifier_brood_spider_speed_cap", "modifiers/modifier_brood_spider_speed_cap", LUA_MODIFIER_MOTION_NONE)
 -- урна/вессел на Lua (items/item_urn_aa) и их стаки за убийства (lib/urn_charges)
 LinkLuaModifier("modifier_urn_soul_stacks", "modifiers/modifier_urn_soul_stacks", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_urn_aa_passive", "items/item_urn_aa", LUA_MODIFIER_MOTION_NONE)
@@ -158,3 +170,5 @@ function CEntityInstance:GetNetworkableEntityInfo(key)
 end
 LinkLuaModifier("modifier_tiny_insurmountable_lua", "heroes/tiny/tiny_insurmountable", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_bat", "modifiers/modifier_bat", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_spectre_desolate_aa", "heroes/spectre/spectre_desolate", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_underlord_atrophy_pct", "heroes/abyssal_underlord/modifier_underlord_atrophy_pct", LUA_MODIFIER_MOTION_NONE)

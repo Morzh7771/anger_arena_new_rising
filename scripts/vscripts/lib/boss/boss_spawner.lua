@@ -135,10 +135,10 @@ function BossSpawner:CheckSpawn(boss, firstTime)
 	print("[BossSpawner] Boss", boss.name, "spawning after", spawnDelay, "seconds")
 	print(spawnDelay)
 
-	-- ротация: встанет там, где по сетке будет стоять к максимальному времени
-	if not firstTime and boss.rotation then
-		boss:SetRotationIndex(boss:RotationTarget(GameRules:GetDOTATime(false, false) + maxDelay))
-	end
+	-- ротация: раньше точку респавна сразу брали по сетке на момент maxDelay, и круг
+	-- вставал на другой стороне карты от места смерти (2026-11-29). Теперь босс
+	-- встаёт там, где умер (круг под ним), а на свою точку по сетке его потом
+	-- перевезёт обычная ротация (_RotationTick, канал после тишины).
 
 	-- премиум: точное время респавна (lib/boss_timers_premium.lua)
 	if AABossTimers then pcall(AABossTimers.Scheduled, AABossTimers, boss.name, boss.point, spawnDelay) end

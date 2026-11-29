@@ -82,9 +82,47 @@ function modifier_aa_hero:DeclareFunctions()
 		MODIFIER_EVENT_ON_DEATH,
 		MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE,
 		MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE,
+		MODIFIER_PROPERTY_AOE_BONUS_CONSTANT,
+		MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PHYSICAL,
+		MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_MAGICAL,
+		MODIFIER_PROPERTY_ABSOLUTE_NO_DAMAGE_PURE,
 	}
 	return funcs
 end
+
+-- Gleipnir 2 (BaseClass item_gungir): ванильный модификатор у него радиус спеллов
+-- не увеличивал. AOE_BONUS_CONSTANT не стакается (берётся наибольший), поэтому
+-- дубля с ванильным бонусом нет.
+-- Имя строго GetModifierAoEBonusConstant (заглавная E): с "Aoe" движок функцию
+-- не находил и бонус был 0. Модификатор есть и на клиенте, круг и тултип совпадают.
+function modifier_aa_hero:GetModifierAoEBonusConstant()
+	local parent = self:GetParent()
+	if not parent.GetItemInSlot then return 0 end
+	local best = 0
+	for slot = 0, 5 do
+		local item = parent:GetItemInSlot(slot)
+		if item and not item:IsNull() and item:GetAbilityName() == "item_gungir_2" then
+			best = math.max(best, item:GetSpecialValueFor("bonus_aoe"))
+		end
+	end
+	return best
+end
+
+-- Ливер: герой не получает урон от источников дальше LEAVER_DAMAGE_RANGE
+-- (расстояние от атакующего/кастера до героя)
+local LEAVER_DAMAGE_RANGE = 2000
+function modifier_aa_hero:LeaverFarDamage(params)
+	if not IsServer() then return 0 end
+	local parent = self:GetParent()
+	local attacker = params.attacker
+	if not attacker or attacker:IsNull() or attacker == parent then return 0 end
+	if not parent:IsRealHero() or not parent.IsPlayerAbandoned or not parent:IsPlayerAbandoned() then return 0 end
+	if (attacker:GetAbsOrigin() - parent:GetAbsOrigin()):Length2D() > LEAVER_DAMAGE_RANGE then return 1 end
+	return 0
+end
+function modifier_aa_hero:GetAbsoluteNoDamagePhysical(params) return self:LeaverFarDamage(params) end
+function modifier_aa_hero:GetAbsoluteNoDamageMagical(params) return self:LeaverFarDamage(params) end
+function modifier_aa_hero:GetAbsoluteNoDamagePure(params) return self:LeaverFarDamage(params) end
 function GetPlayerSteamID(heroEntity)
     local playerID = heroEntity:GetPlayerID()
     if playerID and playerID ~= -1 then
@@ -111,11 +149,34 @@ end
 function modifier_aa_hero:GetModifierIgnoreMovespeedLimit()
     return 1
 end
-function modifier_aa_hero:GetModifierBonusStats_Strength() if self:GetParent():HasModifier("bonus_str_tome") and self:GetParent():FindModifierByName('bonus_str_tome'):GetStackCount() > 1 then return self:GetParent():FindModifierByName('bonus_str_tome'):GetStackCount() end end
-function modifier_aa_hero:GetModifierBonusStats_Agility() if self:GetParent():HasModifier("bonus_agi_tome") and self:GetParent():FindModifierByName('bonus_agi_tome'):GetStackCount() > 1 then return self:GetParent():FindModifierByName('bonus_agi_tome'):GetStackCount() end end
-function modifier_aa_hero:GetModifierBonusStats_Intellect() if self:GetParent():HasModifier("bonus_int_tome") and self:GetParent():FindModifierByName('bonus_int_tome'):GetStackCount() > 1 then return self:GetParent():FindModifierByName('bonus_int_tome'):GetStackCount() end end
+-- стаки книг: хэндл модификатора кэшируется (геттеры статов движок зовёт
+-- на каждом пересчёте, у PL с десятком копий - очень часто)
+function modifier_aa_hero:TomeStacks(name)
+	self.tome_mods = self.tome_mods or {}
+	local mod = self.tome_mods[name]
+	if not mod or mod:IsNull() then
+		mod = self:GetParent():FindModifierByName(name)
+		self.tome_mods[name] = mod
+	end
+	local stacks = mod and mod:GetStackCount() or 0
+	if stacks > 1 then return stacks end
+end
+function modifier_aa_hero:GetModifierBonusStats_Strength() return self:TomeStacks("bonus_str_tome") end
+function modifier_aa_hero:GetModifierBonusStats_Agility() return self:TomeStacks("bonus_agi_tome") end
+function modifier_aa_hero:GetModifierBonusStats_Intellect() return self:TomeStacks("bonus_int_tome") end
 
+-- лимит скорости: перебор всех модификаторов не чаще раза в 0.1 с
 function modifier_aa_hero:GetModifierMoveSpeed_Limit( params )
+	local now = GameRules:GetGameTime()
+	if self.ms_limit_time and now - self.ms_limit_time < 0.1 and now >= self.ms_limit_time then
+		return self.ms_limit_value
+	end
+	self.ms_limit_value = self:CalcMoveSpeedLimit()
+	self.ms_limit_time = now
+	return self.ms_limit_value
+end
+
+function modifier_aa_hero:CalcMoveSpeedLimit()
 	-- FindAllModifiers есть только на сервере; на клиенте модификатор тоже живёт
 	local parent = self:GetParent()
 	for _, mod in ipairs(parent.FindAllModifiers and parent:FindAllModifiers() or {}) do

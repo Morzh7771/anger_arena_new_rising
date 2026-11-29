@@ -1,3 +1,4 @@
+require("lib/innate_scale")
 -- Gun Joe: Rapid (врождённая). Порт из Angel Arena Global, переделано во врождённую со скейлом от уровня.
 -- Пока Джо cooldown секунд не получает урона от вражеских героев, у него бонус к скорости атаки
 -- и скорости передвижения. Урон от героя сбивает бонус (способность уходит в перезарядку).
@@ -46,17 +47,16 @@ function modifier_gun_joe_rapid:IsActive()
 	return ability and Ready(ability) and not self:GetParent():PassivesDisabled()
 end
 
-function modifier_gun_joe_rapid:Value(base_key, level_key)
-	local ability = self:GetAbility()
-	return ability:GetSpecialValueFor(base_key) + ability:GetSpecialValueFor(level_key) * self:GetParent():GetLevel()
+function modifier_gun_joe_rapid:Value(key)
+	return InnateScale:Get(self:GetAbility(), key)
 end
 
 function modifier_gun_joe_rapid:GetModifierMoveSpeedBonus_Percentage()
-	if self:IsActive() then return self:Value("bonus_movespeed", "movespeed_per_level") end
+	if self:IsActive() then return self:Value("bonus_movespeed") end
 end
 
 function modifier_gun_joe_rapid:GetModifierAttackSpeedBonus_Constant()
-	if self:IsActive() then return self:Value("bonus_attackspeed", "attackspeed_per_level") end
+	if self:IsActive() then return self:Value("bonus_attackspeed") end
 end
 
 function modifier_gun_joe_rapid:OnTakeDamage(params)

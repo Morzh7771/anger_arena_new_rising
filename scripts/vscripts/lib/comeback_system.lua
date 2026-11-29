@@ -144,6 +144,9 @@ function ComebackSystem:OnKill( killerPlayerID, killerTeam, victimPlayerID, vict
 
 	local killerGold, killerXP = totalGold, totalXP
 
+	-- телеметрия: кому сколько ушло (lib/match_telemetry.lua, MatchTelemetry.OnComeback)
+	local paid = {}
+
 	if nPlayers > 0 then
 		local sharedGold = totalGold * GOLD_TO_TEAMMATES / 100
 		local sharedXP = totalXP * GOLD_TO_TEAMMATES / 100
@@ -154,11 +157,29 @@ function ComebackSystem:OnKill( killerPlayerID, killerTeam, victimPlayerID, vict
 		for playerid, hero in pairs(mates) do
 			GiveGoldTo(playerid, sharedGold / nPlayers, deadHero)
 			GiveXPTo(hero, sharedXP / nPlayers)
+			table.insert(paid, { pid = playerid, gold = math.floor(sharedGold / nPlayers), xp = math.floor(sharedXP / nPlayers) })
 		end
 	end
 
 	GiveGoldTo(killerPlayerID, killerGold, deadHero)
 	GiveXPTo(PlayerResource:GetSelectedHeroEntity(killerPlayerID), killerXP)
+	table.insert(paid, 1, { pid = killerPlayerID, gold = math.floor(killerGold), xp = math.floor(killerXP), killer = 1 })
+
+	if MatchTelemetry and MatchTelemetry.OnComeback then
+		pcall(MatchTelemetry.OnComeback, {
+			killer = killerPlayerID,
+			victim = victimPlayerID,
+			minute = math.floor(minute * 10 + 0.5) / 10,
+			killer_team_value = math.floor(killerValue / killerCount),
+			victim_team_value = math.floor(victimValue / victimCount),
+			gap = math.floor(gap),
+			min_gap = math.floor(minGap),
+			gold = math.floor(totalGold),
+			xp = math.floor(totalXP),
+			level_gap = levelGap,
+			paid = paid,
+		})
+	end
 end
 
 function ComebackSystem:_Init()

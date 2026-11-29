@@ -78,6 +78,7 @@ function MadstoneSystem:Init()
 	self.offers        = {}
 	self.craftedTier   = {}	-- [playerID] = разряд, на котором уже был крафт
 	self.baubleCrafts  = {}	-- [playerID] = сколько раз создавал Enchanter's Bauble
+	self.freeCrafts    = {}	-- [playerID] = разряд бесплатного крафта (Лон Друид)
 
 	self:_LoadConfig()
 	self:_LoadTiers()
@@ -380,7 +381,21 @@ function MadstoneSystem:IsReroll(playerID, tier)
 	return self.craftedTier[playerID] == tier
 end
 
+-- Бесплатный крафт: у Лон Друида один оплаченный крафт - это выбор и себе,
+-- и медведю (lib/lone_druid_bear.lua). Скрафтил медведю - герою следующий
+-- крафт этого разряда даром, и наоборот.
+function MadstoneSystem:IsFreeCraft(playerID, tier)
+	return self.freeCrafts ~= nil and self.freeCrafts[playerID] == tier
+end
+
 function MadstoneSystem:GetPlayerCraftCost(playerID, tier)
+	if self:IsFreeCraft(playerID, tier) then return 0 end
+
+	return self:GetRawCraftCost(playerID, tier)
+end
+
+-- цена без бесплатного крафта: по ней копятся безумруды
+function MadstoneSystem:GetRawCraftCost(playerID, tier)
 	if self:IsReroll(playerID, tier) then
 		return self:GetRerollCost(tier)
 	end
@@ -524,7 +539,7 @@ function MadstoneSystem:_Grant(playerID, amount)
 	local tier = self:GetAllowedTier()
 
 	if tier > 0 then
-		local room = self:GetPlayerCraftCost(playerID, tier) - self:GetMadstones(playerID)
+		local room = self:GetRawCraftCost(playerID, tier) - self:GetMadstones(playerID)
 
 		amount = math.min(amount, room)
 	end
@@ -897,6 +912,14 @@ function MadstoneSystem:OnCraftRequest(event)
 
 	if not playerID or playerID < 0 then return end
 
+	-- выбор для медведя Лон Друида - своё предложение, lib/lone_druid_bear.lua
+	if tonumber(event.bear) == 1 then
+		if LoneDruidBear and LoneDruidBear.OnBearCraft then
+			LoneDruidBear:OnBearCraft(event)
+		end
+		return
+	end
+
 	local offer = self.offers[playerID]
 
 	if not offer then return end
@@ -955,6 +978,13 @@ function MadstoneSystem:OnCraftRequest(event)
 
 	self.madstones[playerID] = self:GetMadstones(playerID) - cost
 	self.offers[playerID] = nil
+
+	-- оплаченный крафт Лон Друида: медведю выбор даром; бесплатный - тратится
+	if self:IsFreeCraft(playerID, tier) then
+		self.freeCrafts[playerID] = nil
+	elseif LoneDruidBear and LoneDruidBear.GrantBearCraft then
+		LoneDruidBear:GrantBearCraft(playerID, tier)
+	end
 
 	-- дальше на этом разряде - уже реролл
 	self.craftedTier[playerID] = tier
@@ -1186,6 +1216,12 @@ function MadstoneSystem:_Push(playerID)
 	end
 
 	CustomNetTables:SetTableValue(NET_TABLE, tostring(playerID), data)
+
+	-- меню крафта медведя Лон Друида (ключ "<playerID>_bear")
+	if LoneDruidBear and LoneDruidBear.PushBear then
+		local ok, err = pcall(LoneDruidBear.PushBear, LoneDruidBear, playerID)
+		if not ok then print("[Madstone] bear push: " .. tostring(err)) end
+	end
 end
 
 function MadstoneSystem:_PushAll()

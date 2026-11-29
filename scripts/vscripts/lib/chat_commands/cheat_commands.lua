@@ -33,6 +33,7 @@ end
 
 require('lib/attentions')
 require('lib/utils')
+require('lib/brood_webs')
 require('lib/duel/duel_controller')
 require("lib/spawners/creep_spawner")
 require("lib/spawners/camp_sleep")
@@ -323,6 +324,7 @@ local function _SwitchHeroPrecached(player, heroName)
 	local xp = hero:GetCurrentXP() or 0
 
 	PrecacheUnitByNameAsync(heroName, function()
+		RemoveBroodWebs(playerid)
 		PlayerResource:ReplaceHeroWith( playerid, heroName, gold, xp )
 	end, playerid)
 end

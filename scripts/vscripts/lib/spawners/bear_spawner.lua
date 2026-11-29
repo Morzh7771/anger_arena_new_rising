@@ -36,6 +36,7 @@ function BearSpawner:SpawnBear()
         local spawner_pos = spawner.pos + offset
         local creep = CreateUnitByName("npc_aa_creep_centaur_big", spawner_pos, true, nil, nil, DOTA_TEAM_NEUTRALS)
         creep:AddNewModifier(creep, nil,'modifier_stuck_count', {duration = -1} ):SetStackCount(death)
+        BearSpawner:TagForTelemetry(creep)
     end
 end
 function BearSpawner:ReSpawnBear()
@@ -62,6 +63,15 @@ function BearSpawner:ReSpawnBear()
 	creep:SetBaseDamageMax( death * 3 )
 
 	creep:SetHealth( creep:GetMaxHealth() )
+	BearSpawner:TagForTelemetry(creep)
+end
+
+-- "Не-Медведи" на миде в телеметрии лагерей (lib/match_telemetry.lua: camp_gold, creep_kill) идут как кемп "bear" (юнит npc_aa_creep_centaur_big, в игре "It's not a Bear");
+-- уровень кемпа - счётчик death, от него растут баунти и статы
+function BearSpawner:TagForTelemetry(creep)
+	creep._aa_camp = 'bear'
+	creep._aa_camp_level = death
+	creep._aa_spawned_at = GameRules:GetGameTime()
 end
 function BearSpawner:InitDeath()
     Timers:CreateTimer(BearRespawnTime+0.00075*death, function()

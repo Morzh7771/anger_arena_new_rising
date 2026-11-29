@@ -50,13 +50,24 @@ function item_chainmail_aa:OnSpellStart()
 	local caster = self:GetCaster()
 	if not CanEat(caster) then return end
 
+	-- предмет живёт до следующего тика: второе нажатие за это время игнорируем
+	if self.eaten then return end
+	self.eaten = true
+	self:SetActivated(false)
+
 	local mod = caster:FindModifierByName("modifier_item_chainmail_eaten")
 		or caster:AddNewModifier(caster, nil, "modifier_item_chainmail_eaten", {})
 	if mod then mod:SetStackCount(mod:GetStackCount() + 1) end
 
 	caster:EmitSound("Hero_Rattletrap.Overclock.Cast")
-	caster:RemoveItem(self)
-	if caster.CalculateStatBonus then caster:CalculateStatBonus(true) end
+	-- RemoveItem(self) прямо в OnSpellStart = краш: движок трогает предмет после
+	-- возврата из каста. Удаляем на следующем тике.
+	local item = self
+	Timers:CreateTimer(0, function()
+		if item:IsNull() or caster:IsNull() then return end
+		caster:RemoveItem(item)
+		if caster.CalculateStatBonus then caster:CalculateStatBonus(true) end
+	end)
 end
 
 --------------------------------------------------------------------------------

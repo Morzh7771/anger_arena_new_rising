@@ -79,11 +79,15 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"						"spectre_desolate"
+		// Lua-версия (по крипам всегда, сплеш): vscripts/heroes/spectre/spectre_desolate.lua
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"heroes/spectre/spectre_desolate"
+		"AbilityTextureName"			"spectre_desolate"
 		"MaxLevel"						"1"
 		"Innate"						"1"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_PURE"
+		"AbilityUnitTargetFlags"		"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
 		"AbilitySound"					"Hero_Spectre.Desolate"
 		"IsBreakable"					"1"
@@ -111,6 +115,12 @@ DOTAAbilities
 			{
 				"value"	"2"
 				"special_bonus_unique_spectre_desolate_agi_dmg_pct" "+3"
+			}
+			"splash_pct"			"50"
+			"splash_radius"
+			{
+				"value"						"300"
+				"affected_by_aoe_increase"	"1"
 			}
 			"illusion_damage_outgoing"
 			{

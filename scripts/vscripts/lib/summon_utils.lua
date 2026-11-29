@@ -105,6 +105,14 @@ SummonUtils.POWER_EXTRA_NAME_PARTS = {
 -- кому положен modifier_summon_power
 function SummonUtils:IsPowerTarget(unit)
 	if self:IsSummon(unit) then return true end
+
+	-- медведь Lone Druid для движка IsRealHero, но бафф суммонов получает (владелец 2026-11-29)
+	if unit and not unit:IsNull() and unit:IsAlive() and not unit:IsIllusion()
+		and string.find(unit:GetUnitName() or "", "npc_dota_lone_druid_bear", 1, true) == 1 then
+		local owner = self:GetOwnerHero(unit)
+
+		if owner ~= nil and not owner:IsNull() and owner ~= unit then return true end
+	end
 	if not unit or unit:IsNull() or not unit:IsAlive() or unit:IsIllusion() then return false end
 
 	-- Статичные стрелки из файлов героев (скелеты Клинкза, варды Шамана/Пугны и т.п.): у них
@@ -167,6 +175,12 @@ function SummonUtils:FindSummons(hero)
 
 	for _, unit in ipairs(units) do
 		if unit ~= hero and self:IsSummon(unit, hero) then
+			table.insert(result, unit)
+		-- медведь друида для движка IsRealHero и в IsSummon отсекается, но на
+		-- дуэль должен ехать вместе с друидом
+		elseif unit ~= hero and unit:IsAlive() and not unit:IsIllusion()
+			and string.find(unit:GetUnitName() or "", "npc_dota_lone_druid_bear", 1, true) == 1
+			and (unit:GetPlayerOwnerID() == hero:GetPlayerOwnerID() or self:GetOwnerHero(unit) == hero) then
 			table.insert(result, unit)
 		end
 	end

@@ -50,7 +50,6 @@ DOTAAbilities
 				"burn_damage"					
 				{
 					"value"					"1.5 1.75 2 2.25 2.5 2.75 3"
-					"special_bonus_unique_underlord_4"	"+1"
 				}
 				"burn_interval"					"1.0"
 				"burn_duration"					"2.0"
@@ -151,13 +150,13 @@ DOTAAbilities
 			}
 			"bonus_damage_from_creep"
 			{
-				"value"							"2 5 8 12 15 18 21"
+				"value"							"2 4 7 10 13 15 18"
 				"special_bonus_unique_underlord_3"	"+10%"
 				"CalculateSpellDamageTooltip"	"0"
 			}
 			"bonus_damage_from_hero"
 			{
-				"value"							"20 40 50 60 70 80 90"
+				"value"							"17 34 43 51 60 68 77"
 				"special_bonus_unique_underlord_3"	"+10%"
 				"CalculateSpellDamageTooltip"	"0"
 			}
@@ -301,7 +300,7 @@ DOTAAbilities
 				{
 					"special_bonus_scepter"	"+1"
 				}
-				"warp_channel_duration"			"3.5"
+				"warp_channel_duration"			"3.5 3.2 2.8 2.5 2.2 1.8 1.5"
 				"distance_from_fountain"		"1425"
 				"dps"							
 				{
@@ -433,21 +432,16 @@ DOTAAbilities
         //-------------------------------------------------------------------------------------------------------------
 
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
-        "MaxLevel"                      "4"
+        "MaxLevel"                      "1"
         "Innate"                        "1"
-        "DependentOnAbility"            "abyssal_underlord_dark_portal"
         "IsBreakable"                   "1"
 
         "AbilityValues"
         {
-            "damage_reduction"      
-            {
-                "value"     "4 6 8 10"
-                "special_bonus_unique_underlord_7"  "+4"
-            }
             "bonus_ms"              
             {
-                "value"         "5 10 15 20"
+                "value"         "5"
+                "hero_levelup"  "+0.25"     // явно: иначе наследуется ванильное +0.5/ур. Ур.20: 10, ур.40: 15, ур.60: 20, ур.100: 30
                 "special_bonus_unique_underlord_7"  "+5"
             }
             "dark_portal_multiplier"            "2"
@@ -562,6 +556,20 @@ DOTAAbilities
         "AbilityType"                   "ABILITY_TYPE_ATTRIBUTES"
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
         "ad_linked_abilities"           "abyssal_underlord_atrophy_aura"
+    }
+
+    //=================================================================================================================
+    // Ability: Special Bonus - % базового урона за стак Atrophy Aura (modifier_underlord_atrophy_pct)
+    //=================================================================================================================
+    "special_bonus_unique_abyssal_underlord_atrophy_pct"
+    {
+    	"BaseClass"					"special_bonus_base"
+        "AbilityType"                   "ABILITY_TYPE_ATTRIBUTES"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+        "AbilityValues"
+        {
+            "value"                     "0.1"
+        }
     }
 
     //=================================================================================================================

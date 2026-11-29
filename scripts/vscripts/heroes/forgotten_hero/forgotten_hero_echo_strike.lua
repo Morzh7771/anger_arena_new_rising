@@ -1,5 +1,6 @@
+require("lib/innate_scale")
 -- Forgotten Hero: Echo Strike (врождённая). Каждая attacks_needed-я атака бьёт дважды:
--- сразу следом идёт эхо-удар с бонусом (bonus_damage_pct + damage_per_level × уровень)% урона.
+-- сразу следом идёт эхо-удар с бонусом (bonus_damage_pct, hero_levelup в KV)% урона.
 
 forgotten_hero_echo_strike = class({})
 
@@ -61,7 +62,7 @@ function modifier_forgotten_hero_echo_strike_bonus:IsPurgable() return false end
 function modifier_forgotten_hero_echo_strike_bonus:OnCreated()
 	local ability = self:GetAbility()
 	if not ability then self.bonus = 0 return end
-	self.bonus = ability:GetSpecialValueFor("bonus_damage_pct") + ability:GetSpecialValueFor("damage_per_level") * self:GetParent():GetLevel()
+	self.bonus = InnateScale:Get(ability, "bonus_damage_pct")
 end
 
 function modifier_forgotten_hero_echo_strike_bonus:DeclareFunctions()

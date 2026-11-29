@@ -39,6 +39,14 @@ function Special_bonus_base_aa:OnAbilityLearned(event)
 		end
 	end
 
+	-- Underlord: % базового урона за стаки Atrophy Aura (heroes/abyssal_underlord)
+	if event.abilityname == "special_bonus_unique_abyssal_underlord_atrophy_pct" then
+		local hero = PlayerResource:GetSelectedHeroEntity(event.PlayerID)
+		if hero and not hero:IsNull() then
+			hero:AddNewModifier(hero, hero:FindAbilityByName(event.abilityname), "modifier_underlord_atrophy_pct", {})
+		end
+	end
+
 	if string.match(event.abilityname, "^special_bonus_base_aa")then
         local hero = PlayerResource:GetSelectedHeroEntity( event.PlayerID )
         local modifierName = "modifier_"..string.match(event.abilityname, "^special_bonus_base_aa_(.-)_")

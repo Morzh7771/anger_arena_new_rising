@@ -96,6 +96,9 @@ local function Jitter()
 	return RandomFloat(1 - STAT_JITTER, 1 + STAT_JITTER)
 end
 
+-- на сколько тиров ниже текущего встают крипы, проспавшие повышение тира на споте
+local RESTORED_TIER_LAG = 2
+
 function CreepLeveling:OnSpawnCallback( event )
 	local creep 		= event.creep 
 	local spawner_info 	= event.spawner_info
@@ -126,6 +129,22 @@ function CreepLeveling:OnSpawnCallback( event )
 		for _, info in pairs(self.stats[spawner_type]) do
 			total = total + 1
 			if tonumber(info["hero_avg_level"]) <= seek_creep_level then tier = tier + 1 end
+		end
+		-- Крип вернулся из сна (стоял на незафармленном споте): не эволюционирует сразу
+		-- до текущего тира, а встаёт на RESTORED_TIER_LAG ниже (не ниже 1 и не ниже
+		-- тира, с которым стоял). Свежий спавн после фарма - текущий тир, как раньше.
+		if event.restored then
+			local want = math.min(tier, math.max(1, tier - RESTORED_TIER_LAG, tonumber(event.prev_tier) or 1))
+			if want < tier then
+				local sorted = {}
+				for _, info in pairs(self.stats[spawner_type]) do table.insert(sorted, info) end
+				table.sort(sorted, function(a, b) return tonumber(a["hero_avg_level"]) < tonumber(b["hero_avg_level"]) end)
+				if sorted[want] then
+					seek_spawn_info = sorted[want]
+					seek_creep_level = tonumber(seek_spawn_info["hero_avg_level"])
+					tier = want
+				end
+			end
 		end
 		creep._aa_creep_tier = tier
 		-- для телеметрии creep_kill: по какому уровню героев выбран тир и когда встал

@@ -18,7 +18,7 @@ DOTAAbilities
 		// Cost
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityManaCost"				"0"
-		"AbilityCooldown"				"6 5.5 5 4.5 4 3.5 3"
+		"AbilityCooldown"				"6 5.5 5 4.5 4 3.5 0"
 
 		// Special
 		//-------------------------------------------------------------------------------------------------------------
@@ -30,10 +30,6 @@ DOTAAbilities
 				"special_bonus_unique_outworld_devourer"	"+5"
 			}
 			"mana_cost_percentage"							"30"
-			"bounce_radius"
-			{
-				"value"										"0"			
-			}
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
 	}
@@ -163,6 +159,7 @@ DOTAAbilities
 		"Innate"						"1"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_5"
+		"IsBreakable"					"1"
 
 		// Time		
 		//-------------------------------------------------------------------------------------------------------------
@@ -178,7 +175,7 @@ DOTAAbilities
 			{
 				"value"		"40"
 				"hero_levelup"	"+5"
-				"levelup_interval" "5"
+				"levelup_interval" "16"		// 100 ур.: 40 + 6x5 = 70%, как 30 ур. в доте
 				"special_bonus_unique_outworld_devourer_flux_restore" "+5"
 			}
 
@@ -186,7 +183,7 @@ DOTAAbilities
 			{
 				"value"		"25"
 				"hero_levelup"	"+5"
-				"levelup_interval" "5"
+				"levelup_interval" "16"
 				"special_bonus_unique_outworld_devourer_flux_restore" "+5"
 			}
 
@@ -212,9 +209,6 @@ DOTAAbilities
 		"AbilitySound"					"Hero_ObsidianDestroyer.SanityEclipse"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_4"
 
-		// Time		
-		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"90"
 
 		// Cost
 		//-------------------------------------------------------------------------------------------------------------

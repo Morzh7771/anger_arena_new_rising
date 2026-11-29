@@ -120,8 +120,11 @@
 		"AbilityValues"
 		{
 			"root_delay"			"1"
-			"damage_reduction"				"12"
-			"reduction_per_level"				"0.25"	// за уровень героя
+			"damage_reduction"
+			{
+				"value"			"12"
+				"hero_levelup"	"+0.25"	// за уровень героя
+			}
 		}
 	}
 	"guardian_of_the_ancients_confident_stance"

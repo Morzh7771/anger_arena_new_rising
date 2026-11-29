@@ -1,5 +1,6 @@
 item_repick_hero = class({})
 LinkLuaModifier("modifier_item_repick", "items/item_repick_hero", LUA_MODIFIER_MOTION_NONE)
+if IsServer() then require('lib/brood_webs') end
 local attribute_table = {
 	["DOTA_ATTRIBUTE_STRENGTH"] = DOTA_ATTRIBUTE_STRENGTH,
 	["DOTA_ATTRIBUTE_AGILITY"] = DOTA_ATTRIBUTE_AGILITY,
@@ -125,6 +126,7 @@ function item_repick_hero:PickHero(player, newHeroName)
 
     -- без прекеша новый герой появляется с error-моделью и без партиклов у способностей
     PrecacheUnitByNameAsync(newHeroName, function()
+        RemoveBroodWebs(playerid) -- паутины старого героя не оставляем
         local newhero = PlayerResource:ReplaceHeroWith( playerid, newHeroName, gold, xp )
 
         if not newhero or newhero:IsNull() then return end

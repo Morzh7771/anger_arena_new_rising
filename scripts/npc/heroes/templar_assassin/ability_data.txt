@@ -122,6 +122,8 @@ DOTAAbilities
 		"BaseClass"			"templar_assassin_psi_blades"
 		"MaxLevel"		"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		// флаг читает modifier_generic_debuff_immune (BKB): без него чистый урон способности режется до 0
+		"AbilityUnitTargetFlags"		"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_PURE"	
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
 	

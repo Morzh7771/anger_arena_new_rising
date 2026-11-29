@@ -48,6 +48,8 @@ modifier_item_dark_edge = class({
         if not IsServer() then return end
         self.ww_time = -100
         self.backstab_records = {}
+        -- иллюзии предметы не применяют, Shadow Walk на них не бывает - думалка не нужна
+        if self:GetParent():IsIllusion() then return end
         self:StartIntervalThink(FrameTime())
     end,
     OnIntervalThink = function (self)
@@ -61,7 +63,6 @@ modifier_item_dark_edge = class({
         if recent or self:GetParent():HasModifier("modifier_item_silver_edge_windwalk") then
             self.backstab_records[keys.record] = true
             self.ww_time = -100 -- один удар из инвиза - один брейк
-            print("[AA.silver] удар из инвиза помечен, record " .. tostring(keys.record))
         end
     end,
     OnAttackRecordDestroy = function (self, keys)
@@ -81,7 +82,6 @@ modifier_item_dark_edge = class({
                 self.backstab_records[keys.record] = nil
                 if target:GetTeamNumber() ~= self:GetParent():GetTeamNumber() and not target:IsBuilding() and not target:IsMagicImmune() then
                     target:AddNewModifier(self:GetParent(), ability, "modifier_item_dark_edge_debuff", {duration = ability:GetSpecialValueFor("backstab_duration") * potency})
-                    print("[AA.silver] брейк на " .. target:GetUnitName() .. " на " .. tostring(ability:GetSpecialValueFor("backstab_duration")) .. " с")
                 end
             end
         end

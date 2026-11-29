@@ -102,13 +102,19 @@ function C:Owns(pid, id)
 	return false
 end
 
+-- Можно ли носить: предмет в инвентаре; картинки похвалы (слот tip) - у всех премиум-игроков
+function C:CanWear(pid, slot, id)
+	if self:Owns(pid, id) then return true end
+	return slot == "tip" and self:IsPremium(pid)
+end
+
 -- Предмет (таблица из каталога), если слот надет и игрок может его носить: премиум или предмет в инвентаре
 function C:GetEquipped(pid, slot)
 	local e = self.equipped[pid]
 	local id = e and e[slot]
 
 	if not id then return nil end
-	if not self:Owns(pid, id) then return nil end
+	if not self:CanWear(pid, slot, id) then return nil end
 
 	return CosmeticsFindItem(slot, id)
 end
@@ -420,7 +426,7 @@ function C:OnEquip(data)
 	-- носить можно только то, что есть в инвентаре (премиум ничего не открывает) (снять - всегда)
 	local current = self.equipped[pid] and self.equipped[pid][slot]
 
-	if current ~= item_id and not self:Owns(pid, item_id) then
+	if current ~= item_id and not self:CanWear(pid, slot, item_id) then
 		return Result(player, false, "premium", slot)
 	end
 

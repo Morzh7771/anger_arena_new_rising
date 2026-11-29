@@ -1,5 +1,6 @@
+require("lib/innate_scale")
 -- Hola: Divine Retribution (врождённая). Когда Хола лечит союзника, ближайший к нему враг
--- (в радиусе radius) получает чистый урон: (damage_pct + damage_per_level × уровень)% от лечения.
+-- (в радиусе radius) получает чистый урон: damage_pct% (hero_levelup в KV) от лечения.
 -- Зовётся из hola_grace.lua и hola_stomp.lua через HolaRetribution(caster, target, heal).
 
 hola_divine_retribution = class({})
@@ -20,7 +21,7 @@ function HolaRetribution(caster, target, heal)
 	local enemy = enemies[1]
 	if not enemy then return end
 
-	local pct = ability:GetSpecialValueFor("damage_pct") + ability:GetSpecialValueFor("damage_per_level") * caster:GetLevel()
+	local pct = InnateScale:Get(ability, "damage_pct")
 
 	ApplyDamage({
 		victim		= enemy,

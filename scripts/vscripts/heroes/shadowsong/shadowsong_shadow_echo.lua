@@ -1,3 +1,4 @@
+require("lib/innate_scale")
 
 BaseClass = class({})
 shadowsong_shadow_echo = BaseClass
@@ -50,7 +51,7 @@ if IsServer() then
 		local parent = self:GetParent()
 		-- вампиризм с магии растёт с уровнем героя
 		local ability = self:GetAbility()
-		local pct = self.spell_lifesteal_pct + (ability and ability:GetSpecialValueFor("spell_lifesteal_per_level") or 0) * parent:GetLevel()
+		local pct = (ability and InnateScale:Get(ability, "spell_lifesteal_pct") or self.spell_lifesteal_pct)
 		local heal_amount = params.original_damage * pct / 100
 
 		if heal_amount > 0 then

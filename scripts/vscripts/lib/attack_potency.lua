@@ -41,12 +41,12 @@ local ILLUSION_DEFAULT = 35
 
 -- способности, которые ставят потенцию атаки в X% (множитель)
 local MULT_SOURCES = {
-	{ mod = "modifier_windrunner_focusfire", ability = "windrunner_focusfire", key = "focusfire_attack_effectiveness", default = 75 },
+	{ mod = "modifier_windrunner_focusfire", ability = "windrunner_focusfire", key = "focusfire_attack_effectiveness", default = 150 },
 	{ mod = "modifier_ember_spirit_sleight_of_fist_caster", ability = "ember_spirit_sleight_of_fist", key = "attack_effectiveness", default = 80 },
 	{ mod = "modifier_pangolier_swashbuckle_attack", ability = "pangolier_swashbuckle", key = "potency", default = 60 },
-	{ mod = "modifier_sand_king_scorpion_strike_attack_bonus", ability = "sand_king_pinpoint", key = "potency", default = 60 },
-	{ mod = "modifier_sand_king_scorpion_strike_attack_bonus_inner", ability = "sand_king_pinpoint", key = "potency", default = 60 },
-	{ mod = "modifier_sand_king_scorpion_strike_attack_bonus_outer", ability = "sand_king_pinpoint", key = "potency", default = 60 },
+	{ mod = "modifier_sand_king_scorpion_strike_attack_bonus", ability = "sandking_scorpion_strike", key = "potency", default = 60 },
+	{ mod = "modifier_sand_king_scorpion_strike_attack_bonus_inner", ability = "sandking_scorpion_strike", key = "potency", default = 60 },
+	{ mod = "modifier_sand_king_scorpion_strike_attack_bonus_outer", ability = "sandking_scorpion_strike", key = "potency", default = 60 },
 	-- только доп. цели Flak Cannon (основная цель атаки - полная потенция)
 	{ mod = "modifier_gyrocopter_flak_cannon", ability = "gyrocopter_flak_cannon", key = "attack_effectiveness", default = 50, secondary = true },
 }

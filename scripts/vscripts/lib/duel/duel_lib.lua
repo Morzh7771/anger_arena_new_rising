@@ -341,6 +341,22 @@ function DuelLibrary:Precache( context )
 	PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_chen.vsndevts", context)
 end
 
+-- все иллюзии героев игроков обеих команд (и у мёртвых хозяев - те тоже уходят на трибуну)
+function DuelLibrary:_KillIllusions()
+	for _, team in ipairs({ DOTA_TEAM_GOODGUYS, DOTA_TEAM_BADGUYS }) do
+		local units = FindUnitsInRadius(team, Vector(0, 0, 0), nil, FIND_UNITS_EVERYWHERE,
+			DOTA_UNIT_TARGET_TEAM_FRIENDLY, DOTA_UNIT_TARGET_HERO,
+			DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD + DOTA_UNIT_TARGET_FLAG_DEAD,
+			FIND_ANY_ORDER, false)
+		for _, unit in ipairs(units) do
+			if unit and not unit:IsNull() and unit:IsIllusion() and unit:IsAlive()
+				and (unit:GetPlayerOwnerID() or -1) >= 0 then
+				unit:ForceKill(false)
+			end
+		end
+	end
+end
+
 function DuelLibrary:IsDuelActive()
 	return self.duelActive
 end
@@ -396,6 +412,11 @@ function DuelLibrary:StartDuel(radiant_heroes, dire_heroes, hero_count, onDuelEn
 
 	local radiant_warriors = GetHeroesToDuelFromTeamTable(radiant_heroes, radiantCount)
 	local dire_warriors    = GetHeroesToDuelFromTeamTable(dire_heroes, direCount)
+
+	-- иллюзии героев не едут ни на арену, ни на трибуну (SummonUtils их не
+	-- считает суммонами) и оставались фармить карту, пока хозяин на дуэли.
+	-- Убираем все иллюзии участников дуэли до её начала (до duelActive)
+	self:_KillIllusions()
 
 	self:SetDoorsState( false )
 
@@ -499,10 +520,8 @@ function DuelLibrary:DeathListener( event )
 	if not self:IsDuelActive() then return end
 
 	local killedUnit = EntIndexToHScript( event.entindex_killed )
-	local killedTeam = killedUnit:GetTeam()
-	local hero = EntIndexToHScript( event.entindex_attacker )
-	local heroTeam = hero:GetTeam()
-	
+	local hero = event.entindex_attacker and EntIndexToHScript( event.entindex_attacker )
+
 	if not killedUnit or not IsValidEntity(killedUnit) or not killedUnit:IsRealHero() or _IsSpiritBear(killedUnit) then return end
 
 	if DuelLibrary:IsDuelActive() and not killedUnit:IsReincarnating() then
@@ -586,7 +605,21 @@ function DuelLibrary:_MoveSummonsToDuel(hero, checkfunc)
 
 	local center = hero:GetAbsOrigin()
 
-	for _, summon in ipairs(SummonUtils:FindSummons(hero)) do
+	local summons = SummonUtils:FindSummons(hero)
+
+	-- Медведь друида: ищем по playerID (lib/lone_druid_bear.lua). Через
+	-- FindSummons он не находился - владелец медведя по GetOwner ненадёжен.
+	if LoneDruidBear and LoneDruidBear.GetBears then
+		local seen = {}
+		for _, s in ipairs(summons) do seen[s] = true end
+		for _, bear in ipairs(LoneDruidBear:GetBears(hero)) do
+			if not seen[bear] and bear:IsAlive() then
+				table.insert(summons, bear)
+			end
+		end
+	end
+
+	for _, summon in ipairs(summons) do
 		self:_RecordPos(summon)
 
 		summon:Stop()

@@ -14,10 +14,163 @@ if not IsServer() then return end
 ]]
 
 require('lib/summon_utils')
+require('lib/brood_spider_limit') -- не больше 20 пауков Broodmother
 
 SummonPower = SummonPower or {}
 
 local MODIFIER = "modifier_summon_power"
+
+-- ---------------------------------------------------------------- доли хозяина
+-- Бонусы modifier_summon_power ДЕЛЯТСЯ на число живых суммонов хозяина
+-- (2026-11-28): один суммон получает 100%, десять - по 1/10. Умер суммон -
+-- остальные сразу пересчитываются и забирают его долю (ХП с сохранением
+-- процента здоровья). Все бонусы делятся линейно (броня - плоское число, её
+-- доля тоже плоская). ХП делится только между теми, кому ХП положено (без
+-- зомби Андаинга, змеек Шамана и т.п. - modifier.no_health).
+--
+-- Статы героя опрашивает ОДИН таймер на хозяина раз в update_interval, а не
+-- каждый суммон сам: при 20 пауках это 1 опрос вместо 20.
+
+local CONFIG
+
+local function Num(key)
+	if not CONFIG then
+		local kv = LoadKeyValues("scripts/npc/summon_power.kv") or {}
+		CONFIG = kv.summon_power or kv
+	end
+
+	return tonumber(CONFIG[key]) or 0
+end
+
+-- groups[hero] = { members = { [modifier] = true }, timer = name }
+SummonPower.groups = SummonPower.groups or {}
+
+local function IsLiveMember(mod)
+	if not mod or mod:IsNull() then return false end
+
+	local parent = mod:GetParent()
+	return parent ~= nil and not parent:IsNull() and parent:IsAlive()
+end
+
+function SummonPower:Register(hero, mod)
+	if not hero or hero:IsNull() or not mod then return end
+
+	local group = self.groups[hero]
+
+	if not group then
+		group = { members = {} }
+		self.groups[hero] = group
+	end
+
+	group.members[mod] = true
+	self:_ScheduleRecalc(hero, group)
+	self:_StartGroupTimer(hero, group)
+end
+
+-- Пересчёт долей батчем (2026-11-29): при перепризыве пауков за кадр
+-- появлялись/умирали десятки суммонов, и каждый Register сразу пересчитывал
+-- ВСЕХ суммонов хозяина - N^2 ApplyShare, CalculateGenericBonuses и пакетов
+-- клиентам. Теперь любые изменения состава за RECALC_DELAY сливаются в один
+-- пересчёт на хозяина.
+SummonPower.RECALC_DELAY = 0.15
+
+function SummonPower:_ScheduleRecalc(hero, group)
+	if group.pending then return end
+	group.pending = true
+
+	Timers:CreateTimer(self.RECALC_DELAY, function()
+		group.pending = nil
+		if hero:IsNull() or self.groups[hero] ~= group then return nil end
+		self:RecalculateGroup(hero)
+		return nil
+	end)
+end
+
+function SummonPower:Unregister(hero, mod)
+	local group = hero and self.groups[hero]
+	if not group then return end
+
+	group.members[mod] = nil
+
+	-- в кадр смерти юнит ещё числится живым - пересчёт позже, один на всех
+	self:_ScheduleRecalc(hero, group)
+end
+
+function SummonPower:_StartGroupTimer(hero, group)
+	if group.timer then return end
+
+	local interval = Num("update_interval")
+	if interval <= 0 then interval = 1 end
+
+	group.timer = DoUniqueString("summon_power_group")
+
+	Timers:CreateTimer(group.timer, {
+		endTime = interval,
+		callback = function()
+			if self.groups[hero] ~= group then return nil end
+
+			if hero:IsNull() or not self:RecalculateGroup(hero) then
+				-- суммонов не осталось - группа и таймер больше не нужны
+				self.groups[hero] = nil
+				group.timer = nil
+				return nil
+			end
+
+			return interval
+		end
+	})
+end
+
+-- полные (неделённые) бонусы от статов героя - один опрос героя на всю группу
+function SummonPower:GetFullValues(hero)
+	local agi = hero:GetAgility()
+	local str = hero:GetStrength()
+	local int = hero:GetIntellect(false)
+
+	return {
+		armor = hero:GetPhysicalArmorValue(false) * Num("armor_pct") / 100,
+		attack_speed = hero:GetIncreasedAttackSpeed(false) * 100 * Num("attack_speed_pct") / 100,
+		move_speed = agi * Num("move_speed_per_agi"),
+		pierce = math.min(agi * Num("armor_pierce_per_agi"), Num("armor_pierce_max")),
+		damage = hero:GetAverageTrueAttackDamage(nil) * Num("damage_pct") / 100 + int * Num("damage_per_int"),
+		health = hero:GetMaxHealth() * Num("health_pct") / 100,
+		resist = math.min(str * Num("damage_resist_per_str"), Num("damage_resist_max")),
+		magic_resist = math.min(int * Num("magic_resist_per_int"), Num("magic_resist_max")),
+	}
+end
+
+-- пересчитать доли всех суммонов хозяина; false - живых суммонов нет
+function SummonPower:RecalculateGroup(hero)
+	local group = self.groups[hero]
+	if not group or not hero or hero:IsNull() then return false end
+
+	local count, hp_count = 0, 0
+
+	for mod, _ in pairs(group.members) do
+		if IsLiveMember(mod) then
+			count = count + 1
+			if not mod.no_health then hp_count = hp_count + 1 end
+		else
+			group.members[mod] = nil
+		end
+	end
+
+	if count == 0 then return false end
+
+	local full = self:GetFullValues(hero)
+	local share = {}
+
+	for key, value in pairs(full) do share[key] = value / count end
+
+	local hp_share = hp_count > 0 and full.health / hp_count or 0
+
+	for mod, _ in pairs(group.members) do
+		share.health = mod.no_health and 0 or hp_share
+		mod:ApplyShare(share)
+	end
+
+	return true
+end
 
 function SummonPower:TryApply(unit)
 	if not unit or unit:IsNull() then return true end
@@ -58,7 +211,8 @@ if not SummonPower.listening then
 		local unit = event.entindex and EntIndexToHScript(event.entindex)
 
 		if not unit or unit:IsNull() then return end
-		if unit.IsRealHero and unit:IsRealHero() then return end
+		if unit.IsRealHero and unit:IsRealHero()
+			and string.find(unit:GetUnitName() or "", "npc_dota_lone_druid_bear", 1, true) ~= 1 then return end
 		if unit:HasModifier(MODIFIER) then return end
 
 		if SummonPower:TryApply(unit) then return end
@@ -82,7 +236,9 @@ end
 SummonPower.SWEEP_INTERVAL = 1
 
 function SummonPower:SweepDominated()
-	for _, team in ipairs({ DOTA_TEAM_GOODGUYS, DOTA_TEAM_BADGUYS, DOTA_TEAM_NEUTRALS }) do
+	-- Без DOTA_TEAM_NEUTRALS (2026-11-28): задоминированный крип переходит в команду
+	-- хозяина, а поиск по нейтралам каждую секунду перебирал все ~400 крипов лагерей
+	for _, team in ipairs({ DOTA_TEAM_GOODGUYS, DOTA_TEAM_BADGUYS }) do
 		local units = FindUnitsInRadius(team, Vector(0, 0, 0), nil, FIND_UNITS_EVERYWHERE,
 			DOTA_UNIT_TARGET_TEAM_FRIENDLY, DOTA_UNIT_TARGET_ALL, -- свои у каждой команды: без тройного прохода по всем юнитам
 			DOTA_UNIT_TARGET_FLAG_NOT_ILLUSIONS, FIND_ANY_ORDER, false)

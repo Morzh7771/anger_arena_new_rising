@@ -22,8 +22,11 @@
 		"AbilityValues"
 		{
 			"radius"			"700"
-			"damage_pct"			"20"
-			"damage_per_level"			"0.5"
+			"damage_pct"
+			{
+				"value"			"20"
+				"hero_levelup"	"+0.5"	// за уровень героя
+			}
 		}
 	}
 

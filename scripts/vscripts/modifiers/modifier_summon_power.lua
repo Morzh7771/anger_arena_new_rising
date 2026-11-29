@@ -33,7 +33,11 @@ function modifier_summon_power:IsPurgable() return false end
 function modifier_summon_power:RemoveOnDeath() return true end
 function modifier_summon_power:GetTexture() return "beastmaster_inner_beast" end
 
-if IsServer() then require('lib/summon_utils') end
+if IsServer() then
+	require('lib/summon_utils')
+	-- SummonPower (lib/summon_power.lua) грузит addon_game_mode.lua: тут не require,
+	-- чтобы при раннем создании модификатора не тянуть Timers до их загрузки
+end
 
 -- Модификатор выдаётся двумя путями:
 --   1) постоянный модификатор способности summon_power_passive, прописанной
@@ -76,9 +80,14 @@ function modifier_summon_power:OnCreated()
 		or string.find(pclass, "clinkz_skeleton", 1, true) ~= nil
 		or string.find(pname, "clinkz_skeleton", 1, true) ~= nil
 
-	-- первый пересчёт кадром позже: владельца способности часто ставят
-	-- сразу после создания юнита, а клиент в кадр создания модификатор не знает
-	self.first_think = true
+	-- Хозяина ищем кадром позже: владельца способности часто ставят сразу после
+	-- создания юнита, а клиент в кадр создания модификатор не знает.
+	-- Своего периодического Think у суммона больше НЕТ (2026-11-28): раньше каждый
+	-- суммон раз в секунду сам опрашивал статы героя и при любом их колебании
+	-- пересчитывал себе бонусы и слал клиенту пакет - 20 пауков = 20 опросов героя
+	-- и до 20 CalculateGenericBonuses в секунду (и столько же на каждом клиенте).
+	-- Теперь статы героя считает один общий таймер на хозяина (lib/summon_power.lua)
+	-- и раздаёт суммонам доли через ApplyShare.
 	self:StartIntervalThink(FrameTime())
 end
 
@@ -105,6 +114,7 @@ function modifier_summon_power:GetHero()
 	return hero
 end
 
+-- Think работает только пока ищем хозяина
 function modifier_summon_power:OnIntervalThink()
 	local hero = self:GetHero()
 
@@ -115,18 +125,21 @@ function modifier_summon_power:OnIntervalThink()
 		return
 	end
 
-	self:Recalculate(hero)
+	self:StartIntervalThink(-1)
+	self:SetStackCount(1) -- видимый бафф только у тех, кому он реально даёт статы
 
-	if self.first_think then
-		self.first_think = false
-		self:SetStackCount(1) -- видимый бафф только у тех, кому он реально даёт статы
+	-- в общую группу хозяина: она сразу пересчитает доли всех его суммонов
+	-- (батчем через RECALC_DELAY; статы и ХП выставит ApplyShare - свой
+	-- CalculateGenericBonuses тут лишний, доли ещё нулевые)
+	if SummonPower and SummonPower.Register then SummonPower:Register(hero, self) end
+end
 
-		local parent = self:GetParent()
-		parent:CalculateGenericBonuses()
-		parent:SetHealth(parent:GetMaxHealth())
+function modifier_summon_power:OnDestroy()
+	if not IsServer() then return end
 
-		local interval = Num("update_interval")
-		self:StartIntervalThink(interval > 0 and interval or 1)
+	-- суммон выбыл - его доля уходит остальным суммонам хозяина
+	if self.hero and SummonPower and SummonPower.Unregister then
+		SummonPower:Unregister(self.hero, self)
 	end
 end
 
@@ -134,28 +147,20 @@ function modifier_summon_power:IsHidden()
 	return self:GetStackCount() == 0
 end
 
-function modifier_summon_power:Recalculate(hero)
-	local agi = hero:GetAgility()
-	local str = hero:GetStrength()
-	local int = hero:GetIntellect(false)
+-- Пороги, ниже которых изменение доли не пересылается клиенту и не пересчитывает
+-- статы юнита: статы героя мелко колеблются от баффов, а каждый пересчёт - это
+-- CalculateGenericBonuses на сервере и на клиентах плюс сетевой пакет.
+local EPS = {
+	armor = 0.1, attack_speed = 1, move_speed = 1, pierce = 0.1,
+	damage = 1, health = 5, resist = 0.1, magic_resist = 0.1,
+}
 
-	local values = {
-		armor = hero:GetPhysicalArmorValue(false) * Num("armor_pct") / 100,
-		attack_speed = hero:GetIncreasedAttackSpeed(false) * 100 * Num("attack_speed_pct") / 100,
-		move_speed = agi * Num("move_speed_per_agi"),
-		pierce = math.min(agi * Num("armor_pierce_per_agi"), Num("armor_pierce_max")),
-		damage = hero:GetAverageTrueAttackDamage(nil) * Num("damage_pct") / 100 + int * Num("damage_per_int"),
-		-- зомби Андаинга лезут из надгробия десятками: бонус ХП им не даём
-		health = self.no_health and 0 or hero:GetMaxHealth() * Num("health_pct") / 100,
-		resist = math.min(str * Num("damage_resist_per_str"), Num("damage_resist_max")),
-		magic_resist = math.min(int * Num("magic_resist_per_int"), Num("magic_resist_max")),
-	}
-
-	-- ничего не поменялось - ни пересылки клиенту, ни пересчёта статов
+-- values - доля этого суммона, посчитанная группой хозяина (lib/summon_power.lua)
+function modifier_summon_power:ApplyShare(values)
 	local changed = false
 
 	for key, value in pairs(values) do
-		if math.abs((self[key] or 0) - value) >= 0.01 then changed = true end
+		if math.abs((self[key] or 0) - value) >= (EPS[key] or 0.01) then changed = true end
 	end
 
 	if not changed then return end
@@ -166,15 +171,14 @@ function modifier_summon_power:Recalculate(hero)
 
 	self:SendBuffRefreshToClients()
 
-	-- движок кэширует статы юнита и пересчитывал их только по событию
-	-- (например, атаке суммона) - до первой тычки бонуса не было видно
+	-- движок кэширует статы юнита и пересчитывает их только по событию
 	local parent = self:GetParent()
 	local pct = parent:GetHealthPercent()
 
 	parent:CalculateGenericBonuses()
 
 	-- ХП сменилось: держим тот же процент здоровья
-	if math.abs(self.health - old_health) >= 1 then
+	if math.abs(self.health - old_health) >= 1 and parent:IsAlive() then
 		parent:SetHealth(math.max(1, parent:GetMaxHealth() * pct / 100))
 	end
 end
@@ -215,7 +219,8 @@ function modifier_summon_power:DeclareFunctions()
 		MODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS,
 		MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
 		MODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT,
-		MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
+		-- урон от статов хозяина - в базовый (белый), а не бонусный зелёный
+		MODIFIER_PROPERTY_BASEATTACK_BONUSDAMAGE,
 		MODIFIER_PROPERTY_EXTRA_HEALTH_BONUS,
 		MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE,
 		MODIFIER_PROPERTY_TOOLTIP,
@@ -229,7 +234,7 @@ end
 function modifier_summon_power:GetModifierPhysicalArmorBonus() return self.armor end
 function modifier_summon_power:GetModifierAttackSpeedBonus_Constant() return self.attack_speed end
 function modifier_summon_power:GetModifierMoveSpeedBonus_Constant() return self.move_speed end
-function modifier_summon_power:GetModifierPreAttack_BonusDamage() return self.damage end
+function modifier_summon_power:GetModifierBaseAttack_BonusDamage() return self.damage end
 function modifier_summon_power:GetModifierExtraHealthBonus() return self.health end
 function modifier_summon_power:GetModifierIncomingDamage_Percentage() return -self.resist end
 function modifier_summon_power:GetModifierMagicalResistanceBonus() return self.magic_resist end

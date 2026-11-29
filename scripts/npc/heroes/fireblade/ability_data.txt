@@ -352,14 +352,20 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"max_bonus_damage_pct"				"40"
-			"max_spell_amp"				"30"
+			"max_bonus_damage_pct"
+			{
+				"value"			"40"
+				"hero_levelup"	"+1"	// за уровень героя
+			}
+			"max_spell_amp"
+			{
+				"value"			"30"
+				"hero_levelup"	"+0.6"	// за уровень героя
+			}
 			"check_interval"
 			{
 				"value"				"0.25"
 			}
-			"damage_per_level"				"1"	// за уровень героя
-			"spell_amp_per_level"				"0.6"	// за уровень героя
 		}
 	}
 }

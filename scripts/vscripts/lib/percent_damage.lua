@@ -406,6 +406,8 @@ function DamageFromAgi(keys)
 	local damage 			= keys.damage
 
 	if not ability then return end
+	-- сплеш Desolate уже несёт долю урона от ловкости
+	if ability._aa_no_attr_bonus then return end
 	
 	local percent_damage = ability:GetSpecialValueFor("damage_pct") / 100
 	return percent_damage * caster:GetAgility()

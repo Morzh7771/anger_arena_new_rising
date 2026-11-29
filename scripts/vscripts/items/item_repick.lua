@@ -1,6 +1,7 @@
 item_repick = class({})
 LinkLuaModifier("modifier_item_repick", "items/item_repick", LUA_MODIFIER_MOTION_NONE)
 local hero_table = require('lib/hero_table')
+if IsServer() then require('lib/brood_webs') end
 function item_repick:GetIntrinsicModifierName()
     return "modifier_item_repick"
 end
@@ -23,6 +24,7 @@ function item_repick:OnSpellStart()
         -- набор, а надетая игроком косметика остаётся nonresident и вместо неё
         -- рисуется error-модель.
         PrecacheUnitByNameAsync(newHeroName, function()
+            RemoveBroodWebs(playerid) -- паутины старого героя не оставляем
             local hero = PlayerResource:ReplaceHeroWith( playerid, newHeroName, gold, xp )
 
             if not hero or hero:IsNull() then return end

@@ -110,44 +110,38 @@ function modifier_item_trisula:OnAttackLanded(params)
 
 	if not units_in_radius then return end
 
-	CreateParticleForCleave("particles/econ/items/faceless_void/faceless_void_weapon_bfury/faceless_void_weapon_bfury_cleave.vpcf", radius, target)
+	-- партикл клива: у толпы иллюзий (PL) по одной цели не спавним дубль чаще раза
+	-- в 0.1 с - урон клива считается как раньше, на каждый удар
+	local now = GameRules:GetGameTime()
+	if not caster:IsIllusion() or not target.aa_trisula_fx_time or now - target.aa_trisula_fx_time >= 0.1 or now < target.aa_trisula_fx_time then
+		target.aa_trisula_fx_time = now
+		CreateParticleForCleave("particles/econ/items/faceless_void/faceless_void_weapon_bfury/faceless_void_weapon_bfury_cleave.vpcf", radius, target)
+	end
+	local cleave_physical_pierce = self:GetAbility():GetSpecialValueFor('cleave_physical_pierce')
 
     -- отладочный print убран: горячий путь (каждый удар/лечение)
 
 	for _,x in pairs(units_in_radius) do
-		if x ~= params.target or x:IsIllusion() then
-		    local dmg = 0
-		    local cleave_physical_pierce = self:GetAbility():GetSpecialValueFor('cleave_physical_pierce')
-		    local result_armor = x:GetPhysicalArmorValue(false) / 100 * (100 - cleave_physical_pierce)
-		    local dmg_ref = params.original_damage * Util:ArmorDamageReductionByNumber(result_armor) * potency
-
-			if x:IsCreep() then
-				dmg = dmg_ref / 100 * self.cleave_damage_creep
-			end
+		-- основная цель уже получила удар; каждый юнит в радиусе получает клив ровно один раз
+		if x ~= target then
+			local result_armor = x:GetPhysicalArmorValue(false) / 100 * (100 - cleave_physical_pierce)
+			local dmg_ref = params.original_damage * Util:ArmorDamageReductionByNumber(result_armor) * potency
+			local pct = 0
 			if x:IsIllusion() then
-				dmg = dmg_ref / 100 * self.cleave_damage_illusion -- / 100 * self.cleave_illusion_pure
-
+				pct = self.cleave_damage_illusion
+			elseif x:IsHero() then
+				pct = self.cleave_damage_hero
+			elseif x:IsCreep() then
+				pct = self.cleave_damage_creep
+			end
+			if pct > 0 then
 				ApplyDamage({ victim = x,
 							  attacker = caster,
-							  damage = dmg,
+							  damage = dmg_ref / 100 * pct,
 							  damage_type = DAMAGE_TYPE_PHYSICAL,
 							  damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR + DOTA_DAMAGE_FLAG_TRISULA,
-							  ability = params.ability}) --deal damage
-
-				dmg = dmg_ref / 100 * self.cleave_damage_illusion -- / 100 * (100 - self.cleave_illusion_pure)
+							  ability = params.ability })
 			end
-			if x:IsHero() then
-				dmg = dmg_ref / 100 * self.cleave_damage_hero
-			end
-			if x:GetUnitName() == "npc_tree_thinker" then
-				return
-			end
-			ApplyDamage({ victim = x,
-						  attacker = caster,
-						  damage = dmg,
-						  damage_type = DAMAGE_TYPE_PHYSICAL,
-						  damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR + DOTA_DAMAGE_FLAG_TRISULA,
-						  ability = params.ability}) --deal damage
 		end
 	end
 

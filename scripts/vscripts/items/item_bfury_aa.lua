@@ -145,6 +145,11 @@ function modifier_item_bfury_aa:OnAttackLanded( params )
 
 	local potency = AttackPotency:Get(caster, params)
 	if potency <= 0 then return end
+	-- Boundless Strike Monkey King: удары по линии клевят в половину силы
+	if caster:HasModifier("modifier_monkey_king_boundless_strike_crit") then
+		potency = potency * self:GetAbility():GetSpecialValueFor("boundless_strike_cleave_pct") / 100
+		if potency <= 0 then return end
+	end
 	local team = caster:GetTeamNumber()
 	local position = target:GetAbsOrigin()
 
@@ -181,7 +186,7 @@ function modifier_item_bfury_aa:OnAttackLanded( params )
 							  attacker = caster,
 							  damage = dmg,
 							  damage_type = DAMAGE_TYPE_PHYSICAL,
-							  damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR + DOTA_DAMAGE_FLAG_TRISULA,
+							  damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR + DOTA_DAMAGE_FLAG_TRISULA + DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION,
 							  ability = params.ability}) --deal damage
 
 				dmg = dmg_ref / 100 * self.cleave_damage_illusion -- / 100 * (100 - self.cleave_illusion_pure)
@@ -196,7 +201,7 @@ function modifier_item_bfury_aa:OnAttackLanded( params )
 						  attacker = caster,
 						  damage = dmg,
 						  damage_type = DAMAGE_TYPE_PHYSICAL,
-						  damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR + DOTA_DAMAGE_FLAG_TRISULA,
+						  damage_flags = DOTA_DAMAGE_FLAG_IGNORES_PHYSICAL_ARMOR + DOTA_DAMAGE_FLAG_TRISULA + DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION,
 						  ability = params.ability}) --deal damage
 		end
 	end

@@ -317,10 +317,13 @@
 		"AbilityValues"
 		{
 			"debt_pct"				"15"
-			"max_bonus_damage"				"50"
+			"max_bonus_damage"
+			{
+				"value"			"50"
+				"hero_levelup"	"+5"	// за уровень героя
+			}
 			"decay_per_second"				"20"	// % от потолка в секунду
 			"decay_delay"				"3.0"
-			"max_damage_per_level"				"5"	// за уровень героя
 		}
 	}
 }

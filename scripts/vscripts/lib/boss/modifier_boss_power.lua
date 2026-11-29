@@ -72,7 +72,19 @@ function mod:GetModifierIncomingDamage_Percentage(params)
 		mult = mult * (1 - fatigue:GetReductionPct() / 100)
 	end
 
-	return (mult - 1) * 100
+	if mult >= 1 then return 0 end
+
+	-- Входящие % движок складывает: Menace Shadow Demon (+X%) прибавился бы к нашему
+	-- -Y% и обошёл снижение. Срезаем и его тем же множителем: итог = mult * (1 + X).
+	local amp = 0
+	for _, m in pairs(self:GetParent():FindAllModifiersByName("modifier_shadow_demon_menace_crushed")) do
+		local ab = m:GetAbility()
+		if ab and not ab:IsNull() then
+			amp = amp + ab:GetSpecialValueFor("stack") * math.max(1, m:GetStackCount())
+		end
+	end
+
+	return (mult - 1) * 100 - amp * (1 - mult)
 end
 
 function mod:OnTakeDamage(params)

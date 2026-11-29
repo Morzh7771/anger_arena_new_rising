@@ -37,6 +37,15 @@ local CAMP_ICON_UNITS = {
 	-- Бесконечные стоят всегда, поэтому иконка остаётся постоянной, как у порталов.
 }
 
+-- Лагеря-ваканы (lib/spawners/camp_evolution.lua): иконка по ступени лагеря.
+-- Ванильные значки: creepcamp - малый, _mid - средний, _big - большой.
+local EVOLVE_ICON_UNITS = {
+	easy    = "npc_aa_minimap_icon_camp",
+	normal  = "npc_aa_minimap_icon_camp_mid",
+	hard    = "npc_aa_minimap_icon_camp_big",
+	ancient = "npc_aa_minimap_icon_camp_ancient",
+}
+
 -- какая иконка у какой руны. На точках богатства попеременно лежат богатство и
 -- мудрость, поэтому там стоят оба юнита и горит тот, чья руна сейчас.
 -- Руна усиления случайного типа - как в доте, знак вопроса.
@@ -160,8 +169,20 @@ function MinimapSpots:_CollectCamps()
 		if #icon.linked > 0 then
 			local copyName = CAMP_ICON_UNITS[icon.unit:GetUnitName()]
 
+			-- лагерь-вакан: по юниту на каждую ступень, горит текущая
+			local evoInfo = nil
+			for _, name in pairs(icon.linked) do
+				local info = spawners[name]
+				if info and info.evolve then evoInfo = info break end
+			end
+
 			-- крипы стоят с первой секунды, так что иконку сразу видят все
-			local spot = NewSpot("camp", "camp", icon.pos, true, { camp = copyName })
+			local spot
+			if evoInfo then
+				spot = NewSpot("camp", evoInfo.spawner_type, icon.pos, true, EVOLVE_ICON_UNITS)
+			else
+				spot = NewSpot("camp", "camp", icon.pos, true, { camp = copyName })
+			end
 			spot.spawners = icon.linked
 
 			-- оригинал - здание, его значок не спрятать; нужен он был только
@@ -293,6 +314,20 @@ function MinimapSpots:OnCampSpawn(spawnerName)
 			for _, name in pairs(spot.spawners) do
 				if name == spawnerName then
 					Reset(spot)
+					break
+				end
+			end
+		end
+	end
+end
+
+-- лагерь-вакан вырос: меняем значок (stageType - easy/normal/hard/ancient)
+function MinimapSpots:SetCampIcon(spawnerName, stageType)
+	for _, spot in pairs(self.spots or {}) do
+		if spot.kind == "camp" and spot.icons[TEAMS[1]][stageType] then
+			for _, name in pairs(spot.spawners) do
+				if name == spawnerName then
+					spot.icon = stageType
 					break
 				end
 			end

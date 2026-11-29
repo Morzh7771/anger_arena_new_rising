@@ -94,6 +94,7 @@ safe_require('lib/creep_pickups')
 safe_require('lib/spawners/creep_active_ai')
 safe_require('lib/spawners/camp_sleep')
 safe_require('lib/neutral/madstone_system')
+safe_require('lib/lone_druid_bear') -- после madstone: оборачивает _EquipNeutral
 safe_require('lib/timers')
 safe_require('lib/attentions')
 safe_require('lib/team_helper')
@@ -469,6 +470,56 @@ function AACopyIllusionTomes(illusion, source)
 	end
 end
 
+-- для item_lua/модификаторов: у кого иллюзия берёт значения
+function AAGetIllusionSource(illusion)
+	if not illusion or illusion:IsNull() then return nil end
+	return AAIllusionSource(illusion)
+end
+
+-- уровни способностей и талантов копии = уровни героя (только копия самого себя)
+function AASyncIllusionAbilityLevels(illusion, source)
+	if not source or source:IsNull() or illusion:GetUnitName() ~= source:GetUnitName() then return end
+	for i = 0, source:GetAbilityCount() - 1 do
+		local ab = source:GetAbilityByIndex(i)
+		if ab then
+			local copy = illusion:FindAbilityByName(ab:GetAbilityName())
+			if copy and copy:GetLevel() ~= ab:GetLevel() then copy:SetLevel(ab:GetLevel()) end
+		end
+	end
+end
+
+-- Наши таланты special_bonus_base_aa_* дают статы Lua-модификатором, который
+-- вешается только при изучении на героя - иллюзии их не получали. Копируем
+-- модификаторы с готовыми числами героя один раз, без пересчёта по тику
+-- (modifier_talant_stat_refresher на иллюзию не вешается)
+function AACopyIllusionTalentStats(illusion, source)
+	if not source or source:IsNull() then return end
+	local changed = false
+	-- уже есть на иллюзии (повторный вызов не дублирует): по талантам
+	local have = {}
+	for _, mod in pairs(illusion:FindAllModifiers()) do
+		local ab = mod:GetAbility()
+		if ab and not ab:IsNull() then have[ab:GetAbilityName() .. "|" .. mod:GetName()] = true end
+	end
+	for _, mod in pairs(source:FindAllModifiers()) do
+		local ab = mod:GetAbility()
+		local abname = ab and not ab:IsNull() and ab:GetAbilityName() or ""
+		if string.find(abname, "special_bonus_base_aa", 1, true) == 1 then
+			local copy_ab = illusion:FindAbilityByName(abname)
+			local name = mod:GetName()
+			if copy_ab and not have[abname .. "|" .. name] then
+				have[abname .. "|" .. name] = true
+				local copy = illusion:AddNewModifier(illusion, copy_ab, name, {duration = -1})
+				if copy then
+					copy.value, copy.str, copy.agi, copy.int = mod.value, mod.str, mod.agi, mod.int
+					changed = true
+				end
+			end
+		end
+	end
+	if changed then illusion:CalculateStatBonus(true) end
+end
+
 function AAFixIllusionHealth(illusion)
 	if not illusion or illusion:IsNull() or not illusion.aa_illusion_hp_pct then return end
 	illusion:CalculateStatBonus(true)
@@ -517,7 +568,11 @@ function AASetupIllusionStats(illusion)
 	Timers:CreateTimer(FrameTime(), function()
 		if illusion and not illusion:IsNull() and illusion:IsAlive() then
 			local src = AAIllusionSource(illusion) or source
-			if src and not src:IsNull() then AACopyIllusionTomes(illusion, src) end
+			if src and not src:IsNull() then
+				AASyncIllusionAbilityLevels(illusion, src)
+				AACopyIllusionTomes(illusion, src)
+				AACopyIllusionTalentStats(illusion, src)
+			end
 			AAFixIllusionHealth(illusion)
 		end
 		return nil
@@ -695,6 +750,10 @@ function AngelArena:InitGameMode()
 
 	-- книги с зажатым Shift применяются сразу после покупки
 	ShiftBuy:Init()
+
+	-- кулдауны предметов в тайнике идут, кроме Refresher и Midas (как в доте)
+	local stash_cd = safe_require('lib/stash_cooldown')
+	if StashCooldown then StashCooldown:Init() end
 	if GameRules:IsCheatMode()then
 		cheat = true
 	end
@@ -935,18 +994,14 @@ function AngelArena:OnRuneActivate(event)
 
 		if KillFeed then KillFeed:Rune("wisdom", playerid, team, xp_without_mods) end
 	end
+	-- Unknown Amulet: заряды на герое (modifier_item_unknown_amulet_charges), предмет их зеркалит
 	local item
 	for i = 0, 5 do
 		item = hero:GetItemInSlot(i)
-		if item and item:GetPurchaser() == hero then
-			if item and (item:GetName() == "item_unknown_amulet")then
-				if item:GetCurrentCharges() < 4 then
-					item:SetCurrentCharges(item:GetCurrentCharges() + 2)
-				else
-					item:SetCurrentCharges(item:GetCurrentCharges() + 1)
-				return 
-				end 
-			end
+		if item and item:GetName() == "item_unknown_amulet" then
+			require("lib/unknown_amulet_charges")
+			UnknownAmuletAddCharges(hero, item:GetCurrentCharges() < 4 and 2 or 1)
+			return
 		end
 	end
 end
@@ -1555,7 +1610,14 @@ function AngelArena:OnNPCSpawned(keys)
 
 					for i = 0, original_hero:GetAbilityCount() - 1 do
 						ability = original_hero:GetAbilityByIndex(i)
-						if ability then spawnedUnit:AddAbility(ability:GetAbilityName()) end
+						if ability then
+							local copy = spawnedUnit:AddAbility(ability:GetAbilityName())
+							-- уровни сразу как у героя: Lua-иллюзии (Spirit Lance) получают
+							-- уровни от движка раньше этого обработчика, движковые (Juxtapose,
+							-- Doppelganger) - позже; после пересоздания первые оставались
+							-- с изученными на 0 (в т.ч. таланты на статы) - статы копий различались
+							if copy and copy:GetLevel() ~= ability:GetLevel() then copy:SetLevel(ability:GetLevel()) end
+						end
 					end
 				end
 
@@ -1808,16 +1870,8 @@ function AngelArena:OnHeroDeath(dead_hero, killer)
 
 	ComebackSystem:OnKill( killer:GetPlayerOwnerID(), killer:GetTeamNumber(), dead_hero:GetPlayerOwnerID(), dead_hero:GetTeamNumber() )
 
-	if dead_hero:HasInventory() and dead_hero.IsReincarnating and not dead_hero:IsReincarnating() then
-		local item
-		for i = 0, 8 do
-			item = dead_hero:GetItemInSlot(i)
-
-			if item and (item:GetName() == "item_unknown_amulet") then
-					item:SetCurrentCharges(item:GetCurrentCharges() - (item:GetCurrentCharges() * 0.3) )
-			end
-		end
-	end
+	-- потеря зарядов Unknown Amulet - в modifier_item_unknown_amulet_charges:OnDeath
+	-- (на герое, при любой смерти, где бы ни лежал амулет)
 end
 -- Ключ способности для журнала урона и статистики: доп. урон колбэков идёт от
 -- divine_intervention, вместо него пишем "<настоящий скилл или предмет>#bonus".

@@ -9,6 +9,7 @@ modifier_aa_hero_farm = class({})
 
 LinkLuaModifier("modifier_aa_farm_burn", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_farm_jingu", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_farm_jingu_counter", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_farm_flux", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
 
 function modifier_aa_hero_farm:IsHidden() return true end
@@ -206,16 +207,18 @@ H.npc_dota_hero_lone_druid = {
 local BEAR = {
 	attack = function(self, p)
 		local bear = self:GetParent()
-		local owner = bear:GetOwner()
-		if not owner or owner:IsNull() or not owner.FindAbilityByName then return end
-		local ab = Ability(owner, "lone_druid_spirit_bear")
-		if not ab then return end
-		local pct = ab:GetSpecialValueFor("creep_cleave_pct")
-		if pct <= 0 then return end
-		self.busy = true
-		DoCleaveAttack(bear, p.target, ab, p.damage * pct / 100, 150, 360, 650,
-			"particles/items_fx/battlefury_cleave.vpcf")
-		self.busy = false
+		-- владелец по playerID: GetOwner медведя ненадёжен, из-за него сплэша
+		-- не было вовсе (плейтест 2026-11-29)
+		local owner = LoneDruidBear and LoneDruidBear:GetOwnerHero(bear)
+			or (SummonUtils and SummonUtils:GetOwnerHero(bear))
+		local ab = owner and not owner:IsNull() and owner.FindAbilityByName
+			and owner:FindAbilityByName("lone_druid_spirit_bear")
+		local pct = ab and ab:GetSpecialValueFor("creep_cleave_pct") or 0
+		local radius = ab and ab:GetSpecialValueFor("creep_splash_radius") or 0
+		if pct <= 0 then pct = 30 end
+		if radius <= 0 then radius = 300 end
+		-- урон по площади вокруг цели: соседние крипы, без самой цели
+		self:Splash(p.target, radius, p.damage * pct / 100, DAMAGE_TYPE_PHYSICAL, ab or nil)
 	end,
 }
 
@@ -258,9 +261,14 @@ H.npc_dota_hero_monkey_king = {
 		if parent:HasModifier("modifier_monkey_king_quadruple_tap_bonuses") then return end
 		local ab = Ability(parent, "monkey_king_jingu_mastery")
 		if not ab then return end
-		self.mk_hits = (self.mk_hits or 0) + 1
-		if self.mk_hits < ab:GetSpecialValueFor("creep_required_hits") then return end
-		self.mk_hits = 0
+		-- видимый счётчик ударов по крипам (как ванильный счётчик Jingu на герое-цели)
+		local counter = parent:FindModifierByName("modifier_aa_farm_jingu_counter")
+			or parent:AddNewModifier(parent, ab, "modifier_aa_farm_jingu_counter", {})
+		if not counter then return end
+		counter:SetDuration(ab:GetSpecialValueFor("counter_duration"), true)
+		counter:IncrementStackCount()
+		if counter:GetStackCount() < ab:GetSpecialValueFor("creep_required_hits") then return end
+		counter:Destroy()
 		local mod = parent:AddNewModifier(parent, ab, "modifier_aa_farm_jingu", { duration = ab:GetSpecialValueFor("creep_buff_duration") })
 		if mod then mod:SetStackCount(ab:GetSpecialValueFor("creep_charges")) end
 	end,
@@ -397,8 +405,11 @@ function modifier_aa_farm_jingu:DeclareFunctions()
 end
 
 -- вампиризм Jingu остаётся полным (как у Ксена), заряд тратится на попадании
+-- только урон самой атаки: сплэш Battle Fury и прочие ApplyDamage без inflictor
+-- (категория SPELL) заряды не тратят
 function modifier_aa_farm_jingu:OnTakeDamage(p)
 	if not IsServer() or p.attacker ~= self:GetParent() or p.inflictor or not IsFarmCreep(p.unit) then return end
+	if p.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then return end
 	local ab = self:GetAbility()
 	if ab then
 		local heal = p.damage * ab:GetSpecialValueFor("lifesteal") / 100
@@ -424,6 +435,12 @@ function modifier_aa_farm_jingu:GetModifierProcAttack_BonusDamage_Physical(p)
 	if not IsServer() or not IsFarmCreep(p.target) then return 0 end
 	return self:Bonus()
 end
+
+-- Счётчик ударов по крипам до зарядов Jingu
+modifier_aa_farm_jingu_counter = class({})
+
+function modifier_aa_farm_jingu_counter:IsPurgable() return false end
+function modifier_aa_farm_jingu_counter:GetTexture() return "monkey_king_jingu_mastery" end
 
 --------------------------------------------------------------------------------
 -- Flux Арк Вардена на крипах. На основной цели бьёт только когда ванильный

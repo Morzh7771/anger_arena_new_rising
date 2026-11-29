@@ -82,7 +82,8 @@ function CampRespawnRing:Start(name, pos, duration, radius, windowFrom)
 		ParticleManager:SetParticleControl(window, 17, Vector(duration, windowFrom, 0))
 	end
 
-	self._rings[name] = { ring = ring, clock = clock, window = window }
+	self:_EnsureWatchdog()
+	self._rings[name] = { ring = ring, clock = clock, window = window, endAt = GameRules:GetGameTime() + duration }
 end
 
 -- immediate - убрать без эффекта исчезновения. На респавне эффект, наоборот,
@@ -105,4 +106,29 @@ function CampRespawnRing:StopAll()
 	for name, _ in pairs(self._rings) do
 		self:Stop(name, true)
 	end
+end
+
+-- Сторож: часы дошли до конца, а круг всё стоит - значит его забыли снять
+-- (кемп заспавнился мимо Stop, таймер респавна потерялся и т.п.). Нормальный
+-- путь за это время либо снимает круг, либо ставит новый через Start.
+-- Проверка раз в 3 с по таблице кругов - без поиска юнитов, почти бесплатно.
+local OVERDUE = 5
+
+-- файл грузится раньше lib/timers - сторож стартует с первого круга
+function CampRespawnRing:_EnsureWatchdog()
+	if CampRespawnRing._watchdog or not Timers then return end
+	CampRespawnRing._watchdog = true
+	Timers:CreateTimer(3, function()
+		local ok, err = pcall(function()
+			local now = GameRules:GetGameTime()
+			for name, entry in pairs(CampRespawnRing._rings) do
+				if entry.endAt and now > entry.endAt + OVERDUE then
+					print("[CampRespawnRing] круг " .. tostring(name) .. " завис на " .. string.format("%.0f", now - entry.endAt) .. " с - убираем")
+					CampRespawnRing:Stop(name, true)
+				end
+			end
+		end)
+		if not ok then print("[CampRespawnRing] сторож: " .. tostring(err)) end
+		return 3
+	end)
 end

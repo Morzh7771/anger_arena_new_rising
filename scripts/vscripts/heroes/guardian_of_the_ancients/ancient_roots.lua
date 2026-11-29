@@ -1,5 +1,6 @@
+require("lib/innate_scale")
 -- Guardian of the Ancients: Ancient Roots (врождённая). Постоял на месте root_delay сек. - получает
--- (damage_reduction + reduction_per_level × уровень)% снижения входящего урона, пока не сдвинется.
+-- damage_reduction% (hero_levelup в KV) снижения входящего урона, пока не сдвинется.
 -- Работает в паре с Command Height (там герой и так стоит на месте).
 
 guardian_of_the_ancients_ancient_roots = class({})
@@ -71,7 +72,7 @@ end
 function modifier_guardian_of_the_ancients_ancient_roots_active:GetModifierIncomingDamage_Percentage()
 	local ability = self:GetAbility()
 	if not ability then return 0 end
-	return -(ability:GetSpecialValueFor("damage_reduction") + ability:GetSpecialValueFor("reduction_per_level") * self:GetParent():GetLevel())
+	return -InnateScale:Get(ability, "damage_reduction")
 end
 
 -- лианы обвивают ноги: видно, что Страж вкопался

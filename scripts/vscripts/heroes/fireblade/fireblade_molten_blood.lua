@@ -1,3 +1,4 @@
+require("lib/innate_scale")
 
 BaseClass = class({})
 fireblade_molten_blood = BaseClass
@@ -26,9 +27,8 @@ function fireblade_molten_blood_stacks:CacheValues()
     if not ability then return end
 
     -- потолки растут с уровнем героя
-    local level = self:GetParent():GetLevel()
-    self.max_bonus_damage_pct   = ability:GetSpecialValueFor("max_bonus_damage_pct") + ability:GetSpecialValueFor("damage_per_level") * level
-    self.max_spell_amp          = ability:GetSpecialValueFor("max_spell_amp") + ability:GetSpecialValueFor("spell_amp_per_level") * level
+    self.max_bonus_damage_pct   = InnateScale:Get(ability, "max_bonus_damage_pct")
+    self.max_spell_amp          = InnateScale:Get(ability, "max_spell_amp")
     self.check_interval         = ability:GetSpecialValueFor("check_interval")
 end
 
