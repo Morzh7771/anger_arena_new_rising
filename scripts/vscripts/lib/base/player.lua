@@ -178,7 +178,15 @@ function PlayerResource:__Tick()
 	for playerid = 0, PlayerResource:GetPlayerCount() do
 		local v = self.__internal__["playerid_info"]["connection_times"][playerid] or TIME_TO_LEAVE
 
-		if not PlayerResource:IsConnected(playerid) then 
+		-- Цикл идёт до GetPlayerCount() включительно, то есть на один ID дальше
+		-- последнего игрока. Этот "игрок" никогда не подключён и через
+		-- TIME_TO_LEAVE "ливал": "?" в килфиде, бонус убийств врагам, плашки.
+		-- Ливером считаем только настоящего игрока Света/Тьмы с героем.
+		if not PlayerResource:IsValidPlayerID(playerid)
+			or (PlayerResource:GetTeam(playerid) ~= DOTA_TEAM_GOODGUYS and PlayerResource:GetTeam(playerid) ~= DOTA_TEAM_BADGUYS)
+			or not PlayerResource:GetSelectedHeroEntity(playerid) then
+			-- пропускаем
+		elseif not PlayerResource:IsConnected(playerid) then
 
 			if v > 0 then
 				v = v - 1

@@ -183,6 +183,13 @@ function SummonPower:TryApply(unit)
 
 	unit:AddNewModifier(hero, nil, MODIFIER, {})
 
+	-- видимая пассивка с коэффициентами, как у суммонов из файлов героев. Бафф
+	-- уже висит - её собственный не создаётся (summon_power_passive.lua)
+	if not unit:HasAbility("summon_power_passive") then
+		local ability = unit:AddAbility("summon_power_passive")
+		if ability then ability:SetLevel(1) end
+	end
+
 	return true
 end
 

@@ -219,6 +219,9 @@ function C:OnPlayersInfo(rows)
 				-- спавне: асинхронная загрузка посреди боя даёт фриз у всех клиентов
 				if self:IsPremium(pid) then pcall(self.PrefetchHero, self, pid) end
 
+				-- подсказки-плашки: настройка игрока и число игр для режима "авто" (lib/hud_alerts.lua)
+				if HudAlerts and HudAlerts.OnPlayerInfo then pcall(HudAlerts.OnPlayerInfo, HudAlerts, pid, row) end
+
 				-- прогресс (пасс, осколки, сундуки, задания) приходит в том же ответе (progression.py)
 				if type(row.progress) == "table" and AAProgression then pcall(AAProgression.Set, AAProgression, pid, row.progress) end
 

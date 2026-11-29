@@ -13,6 +13,8 @@ local DUEL_WINNER_GOLD_MULTIPLER = 150
 local DUEL_WINNER_EXP_MULTIPLER = 75
 local DUEL_GOLD_PER_MINUTE = 30
 local DUEL_GIVE_VISION_TIME = 30
+-- за сколько секунд до первой дуэли плашка о дуэлях
+local FIRST_DUEL_ALERT_SEC = 15
 
 DuelController = DuelController or class({})
 
@@ -39,6 +41,9 @@ function DuelController:IsLastDuelTeam( val )
 end
 
 function DuelController:AddLastDuelTeam( val )
+	-- плашки "выиграйте дуэль - победа" / "враги набрали лимит" (lib/hud_alerts.lua)
+	if HudAlerts then pcall(HudAlerts.OnKillLimitReached, HudAlerts, val) end
+
 	if DuelLibrary:IsDuelActive() then
 		table.insert( self.delayedLastDuel, val )
 	else
@@ -351,6 +356,11 @@ function DuelController:_OnTick( isEnd )
 			VisionHero(radiantHeroes)
 			VisionHero(direHeroes)
 		end
+	end
+	-- перед первой дуэлью - плашка, как устроены дуэли (lib/hud_alerts.lua)
+	if nCountdown == FIRST_DUEL_ALERT_SEC and not self.freeze and not isEnd
+		and not DuelLibrary:IsDuelActive() and self:GetDuelCycle() == 0 and HudAlerts then
+		pcall(HudAlerts.OnFirstDuelSoon, HudAlerts, FIRST_DUEL_ALERT_SEC)
 	end
 	-- аура телепорта на всех живых героях за 3 с до переноса на дуэль
 	if nCountdown == 3 and not self.freeze and not isEnd and not DuelLibrary:IsDuelActive() then

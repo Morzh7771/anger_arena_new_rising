@@ -138,8 +138,14 @@ end
 function monkey_king_wukongs_command_aa:PrepareSoldier(soldier)
 	local caster = self:GetCaster()
 
+	-- обычно пул уже прокачан в фоне (PrewarmPool); защита от вечного цикла,
+	-- если HeroLevelUp перестал поднимать уровень (кастомная таблица опыта)
 	while soldier:GetLevel() < caster:GetLevel() do
+		local before = soldier:GetLevel()
+
 		soldier:HeroLevelUp(false)
+
+		if soldier:GetLevel() == before then break end
 	end
 
 	-- старые копии предметов долой, кладём текущие предметы MK
@@ -473,8 +479,16 @@ function modifier_monkey_king_wukongs_command_aa_soldier:UpdateTarget()
 		and parent:CanEntityBeSeenByMyTeam(target)
 		and not target:IsAttackImmune()
 
+	-- без цели ищем раз в 0.2 с, а не каждый тик: два FindUnitsInRadius
+	-- на каждого из 14+ солдат 10 раз в секунду
+	if not valid and not target and self.standing_idle_skip then
+		self.standing_idle_skip = false
+		return
+	end
+
 	if not valid then
 		target = self:FindTarget()
+		self.standing_idle_skip = not target
 		self.target = target
 
 		if target then
@@ -594,6 +608,7 @@ function modifier_monkey_king_wukongs_command_aa_scepter:OnCreated()
 	if not IsServer() then return end
 
 	self.next_spawn = 0
+	self.prewarm_after = GameRules:GetGameTime() + 5
 	self:StartIntervalThink(0.25)
 
 	-- солдаты - герои-юниты того же имени с дефолтными вещами: догружаем их
@@ -609,12 +624,65 @@ function modifier_monkey_king_wukongs_command_aa_scepter:OnCreated()
 	end
 end
 
+-- Фоновая подготовка пула: раньше на касте в один кадр создавалось 14+ героев
+-- и каждый догонял уровень MK циклом HeroLevelUp (сотни апов разом - фриз).
+-- Теперь пул заранее добирается по одному солдату за тик, а уровни солдат в
+-- запасе подтягиваются понемногу. На касте остаётся только остаток.
+local PREWARM_LEVELUPS_PER_TICK = 4
+
+function modifier_monkey_king_wukongs_command_aa_scepter:PrewarmPool(caster, ability)
+	if ability:IsStolen() then return end
+	-- ждём асинхронный прекеш вещей героя, иначе солдаты с ERROR
+	if GameRules:GetGameTime() < (self.prewarm_after or 0) then return end
+
+	local need = ability:GetSpecialValueFor("num_first_soldiers") + ability:GetSpecialValueFor("num_second_soldiers")
+		+ math.max(0, ability:GetSpecialValueFor("num_third_soldiers")) + 1 -- +1 под солдата аганима
+
+	ability.pool = ability.pool or {}
+
+	for i = #ability.pool, 1, -1 do
+		local soldier = ability.pool[i]
+
+		if not soldier or soldier:IsNull() then table.remove(ability.pool, i) end
+	end
+
+	if #ability.pool < need then
+		local soldier = ability:CreatePoolSoldier()
+
+		if soldier then table.insert(ability.pool, soldier) end
+		return
+	end
+
+	local budget = PREWARM_LEVELUPS_PER_TICK
+	local level = caster:GetLevel()
+
+	for _, soldier in ipairs(ability.pool) do
+		if not soldier:HasModifier(SOLDIER_MODIFIER) then
+			while budget > 0 and soldier:GetLevel() < level do
+				local before = soldier:GetLevel()
+
+				soldier:HeroLevelUp(false)
+				budget = budget - 1
+
+				if soldier:GetLevel() == before then budget = 0 end -- уровень не растёт - не крутим
+			end
+
+			if budget <= 0 then return end
+		end
+	end
+end
+
 function modifier_monkey_king_wukongs_command_aa_scepter:OnIntervalThink()
 	local caster = self:GetParent()
 	local ability = self:GetAbility()
 
-	if not ability or ability:IsNull() or ability:GetLevel() < 1 then return end
-	if not caster:IsRealHero() or not caster:HasScepter() then return end
+	if not ability or ability:IsNull() then return end
+	if not caster:IsRealHero() then return end
+
+	-- пул готовим сразу с появления героя, ещё до изучения ульта
+	self:PrewarmPool(caster, ability)
+
+	if ability:GetLevel() < 1 or not caster:HasScepter() then return end
 	if not caster:IsAlive() or caster:IsInvisible() then return end
 	if caster:HasModifier("modifier_monkey_king_bounce_perch") or caster:HasModifier("modifier_monkey_king_tree_dance_hidden") then return end
 

@@ -90,6 +90,7 @@ safe_require('lib/spawners/creep_spawner')
 safe_require('lib/spawners/creep_leveling')
 safe_require('lib/spawners/creep_ability_level')
 safe_require('lib/afk_tracker')
+safe_require('lib/reconnect_team_fix')
 safe_require('lib/creep_pickups')
 safe_require('lib/spawners/creep_active_ai')
 safe_require('lib/spawners/camp_sleep')
@@ -147,6 +148,8 @@ safe_require('lib/farm_claims')
 safe_require('lib/strategy_buy')
 -- "Отстающая команда": бафф отстающей по нетворсу команде до 30-й минуты (lib/underdog.lua)
 safe_require('lib/underdog')
+-- плашки-алерты справа: боссы, дуэли, руны, тиры нейтралок, союзники (lib/hud_alerts.lua)
+safe_require('lib/hud_alerts')
 -- тип атаки героя не застревает после чужих форм (Wolf Bite через Morphling и т.п.)
 safe_require('lib/attack_capability_guard')
 -- Фарм героев: эффекты способностей против крипов (lib/hero_farm.lua)
@@ -958,6 +961,8 @@ function AngelArena:OnRuneActivate(event)
 
 		-- в фиде, как в доте, только база "+N всем героям", без бонусов мидаса и алхимика
 		if KillFeed then KillFeed:Rune("bounty", playerid, team, gold_without_mods) end
+		-- первая баунти команды - плашка про Hand of Midas (lib/hud_alerts.lua)
+		if HudAlerts then pcall(HudAlerts.OnRune, HudAlerts, "bounty", team) end
 	end
 	if runeid == DOTA_RUNE_XP then
 		-- игровые часы, а не время с запуска сервера: GetGameTime включал загрузку
@@ -995,6 +1000,8 @@ function AngelArena:OnRuneActivate(event)
 		end)
 
 		if KillFeed then KillFeed:Rune("wisdom", playerid, team, xp_without_mods) end
+		-- первая мудрость команды - плашка про расписание и Talisman of Mastery (lib/hud_alerts.lua)
+		if HudAlerts then pcall(HudAlerts.OnRune, HudAlerts, "wisdom", team) end
 	end
 	-- Unknown Amulet: заряды на герое (modifier_item_unknown_amulet_charges), предмет их зеркалит
 	local item
@@ -1029,6 +1036,9 @@ function AngelArena:OnAbandoned(arg)
 		return
 	end
 
+	-- плашка союзникам ушедшего: его золото делится между ними (lib/hud_alerts.lua)
+	if HudAlerts then pcall(HudAlerts.OnAllyLeft, HudAlerts, playerid, abaddonTeam) end
+
 	local kills = _G.Kills[heroTeam] or 0
 	local diff = (KILL_LIMIT - kills)
 
@@ -1043,11 +1053,16 @@ function AngelArena:OnAbandoned(arg)
 	end
 	if connectedHeroes == 0 then return end
 
-	kills = kills + math.ceil(diff / (connectedHeroes + 1))
+	local added = math.ceil(diff / (connectedHeroes + 1))
+
+	kills = kills + added
 
 	if kills > KILL_LIMIT then return end
 
 	_G.Kills[heroTeam] = kills
+
+	-- плашка врагам ушедшего: сколько убийств им засчитано (lib/hud_alerts.lua)
+	if HudAlerts then pcall(HudAlerts.OnEnemyLeft, HudAlerts, playerid, heroTeam, added) end
 
 	local GameMode = GameRules:GetGameModeEntity()
 

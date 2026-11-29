@@ -121,7 +121,14 @@ function modifier_summon_power:OnIntervalThink()
 	if not hero then
 		-- хозяина нет полсекунды - юнит не суммон героя (или исключён), бафф не нужен
 		self.wait = (self.wait or 0) + 1
-		if self.wait >= 15 then self:Destroy() end
+		if self.wait >= 15 then
+			-- бафа нет - и пассивку Summon Power не показываем (надгробие, мины и т.п.)
+			local ability = self:GetAbility()
+			if ability and not ability:IsNull() and ability:GetAbilityName() == "summon_power_passive" then
+				ability:SetHidden(true)
+			end
+			self:Destroy()
+		end
 		return
 	end
 

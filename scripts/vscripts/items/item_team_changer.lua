@@ -14,6 +14,7 @@ function ChangeTeam(keys)
 
 	GameRules:SetCustomGameTeamMaxPlayers(newTeam, GameRules:GetCustomGameTeamMaxPlayers(newTeam) + 1)
 	PlayerResource:SetPlayerTeam(playerId, newTeam)
+	if ReconnectTeamFix then ReconnectTeamFix:Remember(playerId, newTeam) end
 	GameRules:SetCustomGameTeamMaxPlayers(oldTeam, GameRules:GetCustomGameTeamMaxPlayers(oldTeam) - 1)
 
 	FindClearSpaceForUnit(caster, FindFountain(newTeam):GetAbsOrigin(), true)

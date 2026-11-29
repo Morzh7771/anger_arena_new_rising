@@ -62,6 +62,11 @@ local function CalcPct(team, other)
 end
 
 local function ApplyTeam(team, pct)
+	-- бафф только что появился - плашка команде, один раз за игру (lib/hud_alerts.lua)
+	if pct > 0 and (U.pct[team] or 0) <= 0 and HudAlerts then
+		pcall(HudAlerts.OnUnderdog, HudAlerts, team, pct)
+	end
+
 	U.pct[team] = pct
 
 	for pid = 0, DOTA_MAX_TEAM_PLAYERS - 1 do

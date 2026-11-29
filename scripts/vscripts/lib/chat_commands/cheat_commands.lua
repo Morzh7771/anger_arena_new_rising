@@ -17,6 +17,7 @@ Cheat lobby commands
  -kl [r|d] 50            -- поставить команде счёт убийств (без r/d - своей команде)
  -aa_boss pudge [2]      -- тестовый босс перед героем (2 = как после 2 смертей), -aa_boss_clear, -aa_boss_list
  -bf                     -- снять с себя (и своих самонов) усталость после убийства боссов
+ -alert <id>|all         -- показать себе плашку-алерт (lib/hud_alerts.lua), без id - список
 ]]
 
 Commands = Commands or class({})
@@ -388,6 +389,18 @@ function Commands:kl(player, arg)
 		Attentions:SendAttentionText("#aa_last_duel_coming", 10, 2)
 		if KillFeed then KillFeed:LastDuel() end
 	end
+end
+
+-- -alert goal / -alert all / -alert: плашки справа (lib/hud_alerts.lua) себе,
+-- без проверки "один раз", с тестовыми числами
+function Commands:alert(player, arg)
+	if not HudAlerts or not player then return end
+
+	local id = arg and arg[1] and tostring(arg[1]):lower()
+
+	if id and HudAlerts:Test(player:GetPlayerID(), id) then return end
+
+	Attentions:SendChatMessage("-alert <id>|all: " .. table.concat(HudAlerts:TestIds(), " "))
 end
 
 function Commands:fog(player, arg)

@@ -207,6 +207,9 @@ function BossClass:Spawn()
 	self.unit = unit
 	self.lastAttackAlert = nil
 
+	-- первый настоящий босс за игру - плашка "боссы появились" (lib/hud_alerts.lua)
+	if HudAlerts then pcall(HudAlerts.OnBossSpawned, HudAlerts, self.kind) end
+
 	return unit
 end
 
@@ -315,6 +318,11 @@ function BossClass:OnDeath(killerTeam,killer)
 		TeamHelper:ApplyForHeroes(killerTeam, function(_, hero)
 			hero:AddNewModifier(hero, nil, "modifier_boss_slayer_fatigue", { duration = fatigue })
 		end)
+	end
+
+	-- плашки: "враги убили первого босса", "на вас усталость" (lib/hud_alerts.lua)
+	if HudAlerts then
+		pcall(HudAlerts.OnBossKilled, HudAlerts, killerTeam, self.kind, fatigue, BOSS_SLAYER_FATIGUE_PCT or 30)
 	end
 
 	if KillFeed then KillFeed:Boss(killer, unit:GetUnitName(), self.kind, killerTeam, bountyGold, bountyGold / 2) end

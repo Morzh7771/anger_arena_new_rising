@@ -1280,13 +1280,32 @@
     }
 
 	// Бафф суммонов от характеристик хозяина (modifiers/modifier_summon_power.lua).
-	// Прописана всем юнитам героев в heroes/*/unit.txt (Ability20).
+	// Прописана всем юнитам героев в heroes/*/unit.txt (Ability20), прочим суммонам
+	// её выдаёт lib/summon_power.lua. Видимая: в тултипе коэффициенты.
+	// AbilityValues только для тултипа, считает бафф по scripts/npc/summon_power.kv -
+	// числа держать одинаковыми.
 	"summon_power_passive"
 	{
 		"BaseClass"			"ability_lua"
 		"ScriptFile"		"abilities/summon_power_passive"
 		"AbilityTextureName"	"beastmaster_inner_beast"
-		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"MaxLevel"			"1"
+
+		"AbilityValues"
+		{
+			"armor_pct"					"17"
+			"attack_speed_pct"			"17"
+			"move_speed_per_agi"		"0.56"
+			"armor_pierce_per_agi"		"0.11"
+			"armor_pierce_max"			"39"
+			"damage_pct"				"11"
+			"damage_per_int"			"0.22"
+			"magic_resist_per_int"		"0.11"
+			"magic_resist_max"			"34"
+			"health_pct"				"17"
+			"damage_resist_per_str"		"0.05"
+			"damage_resist_max"			"20"
+		}
 	}
 }

@@ -415,6 +415,8 @@ function MadstoneSystem:OnDuelEnd(duelCount)
 
 	if newTier > oldTier then
 		if KillFeed then KillFeed:NeutralTier(newTier) end
+		-- плашка "открыт тир, как крафтить" (lib/hud_alerts.lua)
+		if HudAlerts then pcall(HudAlerts.OnNeutralTier, HudAlerts, newTier) end
 
 		-- разряд сменился: старые предложения больше не годятся
 		self.offers = {}
