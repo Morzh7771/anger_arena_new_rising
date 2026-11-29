@@ -410,30 +410,41 @@ function H:OnUnderdog(team, pct)
 end
 
 -- Купил или собрал Aghanim's Scepter - подсказка, что с Тормента падает
--- поглощаемый (item_ultimate_scepter_roshan). Один раз игроку. Ловим появление
--- в инвентаре, а не покупку: сборка из компонентов покупкой скипетра не считается.
+-- поглощаемый (item_ultimate_scepter_roshan). Один раз игроку. Слушаем и
+-- появление в инвентаре, и покупку, и сборку - что придёт первым.
+-- Поля - игровых событий (resource/game.gameevents 7.42):
+--   dota_inventory_item_added { itemname, inventory_player_id, inventory_parent_entindex, ... }
+--   dota_item_purchased / dota_item_combined { PlayerID, itemname }
+-- НЕ item_entindex_const / inventory_parent_entindex_const - это поля фильтра
+-- ItemAddedToInventoryFilter, в событии их нет: из-за этого плашка молчала.
 local SCEPTER_ITEM = "item_ultimate_scepter"
 
 function H:_OnItemAdded(event)
-	local item = event.item_entindex_const and EntIndexToHScript(event.item_entindex_const)
+	if tostring(event.itemname or "") ~= SCEPTER_ITEM then return end
 
-	if not item or item:IsNull() or item:GetAbilityName() ~= SCEPTER_ITEM then return end
+	local pid = tonumber(event.PlayerID) or tonumber(event.inventory_player_id)
 
-	local unit = event.inventory_parent_entindex_const and EntIndexToHScript(event.inventory_parent_entindex_const)
-	local pid = unit and not unit:IsNull() and unit.GetPlayerOwnerID and unit:GetPlayerOwnerID()
+	if pid == nil or pid < 0 then
+		local unit = event.inventory_parent_entindex and EntIndexToHScript(event.inventory_parent_entindex)
+		pid = unit and not unit:IsNull() and unit.GetPlayerOwnerID and unit:GetPlayerOwnerID() or nil
+	end
 
 	if pid == nil or pid < 0 then return end
 
 	self:ShowOnce("aghanim_tormentor_" .. pid, "aghanim_tormentor", { pid = pid })
 end
 
-if not H.listening then
-	H.listening = true
+-- свой флаг: старый H.listening остаётся после перезагрузки скриптов, а новые
+-- события надо подписать; обработчик берётся из H при каждом вызове
+if not H.listeningScepter then
+	H.listeningScepter = true
 
-	ListenToGameEvent("dota_inventory_item_added", function(event)
-		local ok, err = pcall(H._OnItemAdded, H, event)
-		if not ok then print("[HudAlerts] item: " .. tostring(err)) end
-	end, nil)
+	for _, name in ipairs({ "dota_inventory_item_added", "dota_item_purchased", "dota_item_combined" }) do
+		ListenToGameEvent(name, function(event)
+			local ok, err = pcall(H._OnItemAdded, H, event)
+			if not ok then print("[HudAlerts] item: " .. tostring(err)) end
+		end, nil)
+	end
 end
 
 -- Ливер (AngelArena:OnAbandoned, на него же lib/base/player.lua пропускает
