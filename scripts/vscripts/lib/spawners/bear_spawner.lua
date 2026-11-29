@@ -6,10 +6,7 @@ local spawner_name = 'target_mark_spawner_jungle_type0'
 local CREEP_RANDOM_OFFSET = 50
 local death = 1
 local BearRespawnTime = 1.3
--- награда Не-Медведя от счётчика death (см. ReSpawnBear)
-local BEAR_GOLD_PER_DEATH = 1.0
-local BEAR_GOLD_CAP = 600
-local BEAR_XP_PER_DEATH = 3.5
+-- потолок опыта Не-Медведя (см. ReSpawnBear); золото без потолка
 local BEAR_XP_CAP = 2500
 function emptyFunc(...)
 end 
@@ -56,12 +53,11 @@ function BearSpawner:ReSpawnBear()
     if death < math.floor(GameRules:GetDOTATime( false, false ) / 60 * 18) then
         death = death + 1
     end
-    -- Награда растёт линейно от счётчика и упирается в потолок (2026-11-29). Раньше было
-    -- 10 + 0.007 * death^2: к 50-й минуте медведь давал ~5500 золота, мид приносил в ~10 раз
-    -- больше лесного фарма. Потолок: мид примерно в 1.7 раза богаче леса на 100-м уровне.
-    creep:SetDeathXP( math.min(BEAR_XP_CAP, 10 + BEAR_XP_PER_DEATH * death) )
-	creep:SetMaximumGoldBounty( math.min(BEAR_GOLD_CAP, 10 + BEAR_GOLD_PER_DEATH * death) )
-	creep:SetMinimumGoldBounty( math.min(BEAR_GOLD_CAP, 10 + BEAR_GOLD_PER_DEATH * death) * 0.94 )
+    -- Золото растёт без потолка: это ключевая механика мида, кто фармит медведей - богаче всех.
+    -- Опыт упирается в BEAR_XP_CAP (2026-11-29), чтобы мид не перекачивал лес по уровням.
+    creep:SetDeathXP( math.min(BEAR_XP_CAP, 10+0.0200*death^2) )
+	creep:SetMaximumGoldBounty( 10+0.0070*death^2 )
+	creep:SetMinimumGoldBounty( 10+0.0066*death^2 )
 
 	creep:SetBaseMaxHealth( creep:GetMaxHealth() + death * 35 )
 	creep:SetMaxHealth( creep:GetMaxHealth() + death * 35 )
