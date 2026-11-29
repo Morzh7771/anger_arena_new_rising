@@ -275,9 +275,12 @@ function CreepLeveling:_teamAverageLevel(team)
 	return sum / count
 end
 
--- Уровень лагеря: средний уровень своей команды + половина среднего уровня
--- вражеской (свой средний + 0.5 * вражеский средний). Половина - по имени точки
--- (RADIANT_/DIRE_). Команда без активных игроков в расчёт не идёт.
+-- Уровень лагеря: взвешенное среднее своей и вражеской команды, своя весит
+-- вдвое больше: (свой + 0.5 * вражеский) / 1.5. Результат в масштабе уровня
+-- героя, поэтому пороги hero_avg_level в creep_stats.kv работают как написаны.
+-- До 2026-11-29 деления не было (свой + 0.5 * вражеский), и тиры включались
+-- в ~1.45 раза раньше порога. Половина - по имени точки (RADIANT_/DIRE_).
+-- Команда без активных игроков в расчёт не идёт.
 local ENEMY_WEIGHT = 0.5
 
 function CreepLeveling:_calculateCampLevel(spawnerName)
@@ -288,7 +291,7 @@ function CreepLeveling:_calculateCampLevel(spawnerName)
 	local a = self:_teamAverageLevel(own)
 	local b = self:_teamAverageLevel(enemy)
 
-	if a and b then return a + b * ENEMY_WEIGHT end
+	if a and b then return (a + b * ENEMY_WEIGHT) / (1 + ENEMY_WEIGHT) end
 	return a or b or 1
 end
 
