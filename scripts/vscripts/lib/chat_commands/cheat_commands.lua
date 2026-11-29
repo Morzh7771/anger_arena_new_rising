@@ -386,7 +386,8 @@ function Commands:kl(player, arg)
 
 	if count >= (_G.KILL_LIMIT or KILL_LIMIT) and not DuelController:IsLastDuelTeam(team) then
 		DuelController:AddLastDuelTeam(team)
-		Attentions:SendAttentionText("#aa_last_duel_coming", 10, 2)
+		-- вместо красной надписи - плашка "решающая дуэль" (lib/hud_alerts.lua)
+		if not HudAlerts then Attentions:SendAttentionText("#aa_last_duel_coming", 10, 2) end
 		if KillFeed then KillFeed:LastDuel() end
 	end
 end

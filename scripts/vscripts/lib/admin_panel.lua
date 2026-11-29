@@ -414,7 +414,8 @@ ACTIONS.set_kill_limit = function(pid, d)
 	for _, team in ipairs({ DOTA_TEAM_GOODGUYS, DOTA_TEAM_BADGUYS }) do
 		if (_G.Kills and _G.Kills[team] or 0) >= n and not DuelController:IsLastDuelTeam(team) then
 			DuelController:AddLastDuelTeam(team)
-			Attentions:SendAttentionText("#aa_last_duel_coming", 10, 3)
+			-- вместо красной надписи - плашка "решающая дуэль" (lib/hud_alerts.lua)
+			if not HudAlerts then Attentions:SendAttentionText("#aa_last_duel_coming", 10, 3) end
 			if KillFeed then KillFeed:LastDuel() end
 		end
 	end

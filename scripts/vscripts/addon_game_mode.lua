@@ -1899,7 +1899,8 @@ function AngelArena:OnEntityKilled(event)
 	for _, teamNumber in pairs(allowedTeams) do
 		if _G.Kills[teamNumber] >= KILL_LIMIT and not DuelController:IsLastDuelTeam(teamNumber) then
 			DuelController:AddLastDuelTeam( teamNumber )
-			Attentions:SendAttentionText("#aa_last_duel_coming", 10, 3)
+			-- вместо красной надписи - плашка "решающая дуэль" (AddLastDuelTeam -> lib/hud_alerts.lua)
+			if not HudAlerts then Attentions:SendAttentionText("#aa_last_duel_coming", 10, 3) end
 			if KillFeed then KillFeed:LastDuel() end
 		end
 	end

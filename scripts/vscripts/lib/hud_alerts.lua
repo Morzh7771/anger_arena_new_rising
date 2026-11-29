@@ -13,6 +13,8 @@ if not IsServer() then return end
 --        показываем;
 --   mode "on" / "off" - всегда / никогда;
 --   off[блок] - выключенные блоки (BLOCKS), действуют при "auto" и "on".
+-- Исключение - блоки ALWAYS ("решающая дуэль", заменяет красную надпись по
+-- центру): показываются всем всегда, при любом mode, выключаются только своим off.
 -- Настройка хранится на бэкенде: POST /api/settings/hints, в ответах lookup и
 -- /api/match/start поле hints; там же games (рейтинговые игры) и patch_games
 -- (законченные игры на текущем патче).
@@ -30,7 +32,8 @@ H.teamKilledBoss = H.teamKilledBoss or {}  -- [команда] = убила на
 
 local TEAMS = { DOTA_TEAM_GOODGUYS, DOTA_TEAM_BADGUYS }
 
-local ICON_SKULL   = "s2r://panorama/images/control_icons/24px/skull.vsvg"
+-- боссы на миникарте - значок логова Рошана (minimap_roshancamp), тут та же морда
+local ICON_ROSHAN  = "s2r://panorama/images/hud/icon_roshan_psd.vtex"
 local ICON_KILLS   = "s2r://panorama/images/challenges/icon_challenges_xkills_png.vtex"
 local ICON_DUEL    = "s2r://panorama/images/dota_plus/shop_killstreak_png.vtex"
 local ICON_BOUNTY  = "s2r://panorama/images/hud/timer/bounty_rune_png.vtex"
@@ -46,9 +49,9 @@ local ICON_ALLY    = "s2r://panorama/images/hud/reborn/icon_disconnect_png.vtex"
 -- test - переменные для тестовой команды (настоящие подставляет вызов).
 local DEFS = {
 	goal                = { icon = ICON_KILLS,   style = "Goal",   duration = 12, test = function() return { limit = _G.KILL_LIMIT or 0 } end },
-	bosses_spawned      = { icon = ICON_SKULL,   style = "Goal",   duration = 12 },
-	enemy_first_boss    = { icon = ICON_SKULL,   style = "Danger", duration = 12 },
-	no_boss_yet         = { icon = ICON_SKULL,   style = "Danger", duration = 14, test = function() return { min = 25 } end },
+	bosses_spawned      = { icon = ICON_ROSHAN,  style = "Goal",   duration = 12 },
+	enemy_first_boss    = { icon = ICON_ROSHAN,  style = "Danger", duration = 12 },
+	no_boss_yet         = { icon = ICON_ROSHAN,  style = "Danger", duration = 14, test = function() return { min = 25 } end },
 	boss_fatigue        = { icon = ICON_FATIGUE, style = "Info",   duration = 12, test = function() return { pct = 30, time = 150 } end },
 	duel_soon           = { icon = ICON_DUEL,    style = "Goal",   duration = 14, test = function() return { sec = 15 } end },
 	decisive_ours       = { icon = ICON_DUEL,    style = "Goal",   duration = 12 },
@@ -65,10 +68,14 @@ local DEFS = {
 
 -- Блоки для настройки игрока (порядок - как во вкладке "Подсказки").
 -- Токены названий: #aa_hints_block_<блок>.
-local BLOCKS = { "basics", "bosses", "economy", "team" }
+local BLOCKS = { "decisive", "basics", "bosses", "economy", "team" }
+
+-- не подсказка, а важное событие матча: видят все, mode не действует
+local ALWAYS = { decisive = true }
 
 local BLOCK_OF = {
-	goal = "basics", duel_soon = "basics", decisive_ours = "basics", decisive_enemy = "basics",
+	decisive_ours = "decisive", decisive_enemy = "decisive",
+	goal = "basics", duel_soon = "basics",
 	bosses_spawned = "bosses", enemy_first_boss = "bosses", no_boss_yet = "bosses",
 	boss_fatigue = "bosses", aghanim_tormentor = "bosses",
 	bounty_rune = "economy", wisdom_rune = "economy", neutral_tier = "economy", underdog = "economy",
@@ -159,11 +166,12 @@ end
 
 function H:Wants(pid, id)
 	local p = self:Prefs(pid)
+	local block = BLOCK_OF[id]
+
+	if block and ALWAYS[block] then return not p.off[block] end
 
 	if p.mode == "off" then return false end
 	if p.mode == "auto" and not self:AutoOn(pid) then return false end
-
-	local block = BLOCK_OF[id]
 
 	return not (block and p.off[block])
 end
