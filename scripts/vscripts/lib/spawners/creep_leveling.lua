@@ -174,11 +174,10 @@ function CreepLeveling:OnSpawnCallback( event )
 	end
 	-- поздняя игра: вместо двойных паков (см. CreepSpawner:_GetPackMultiplier) крип даёт больше
 	local timeMult = CreepLeveling:BountyTimeMult()
-	local goldMult = CreepLeveling:GoldTimeMult()
 
 	creep:SetDeathXP( seek_spawn_info.exp * AMPLIFY_BOUNTY_ELITE * timeMult )
-	creep:SetMinimumGoldBounty( seek_spawn_info.gold_min * AMPLIFY_BOUNTY_ELITE * goldMult )
-	creep:SetMaximumGoldBounty( seek_spawn_info.gold_max * AMPLIFY_BOUNTY_ELITE * goldMult )
+	creep:SetMinimumGoldBounty( seek_spawn_info.gold_min * AMPLIFY_BOUNTY_ELITE * timeMult )
+	creep:SetMaximumGoldBounty( seek_spawn_info.gold_max * AMPLIFY_BOUNTY_ELITE * timeMult )
 
 	local hpRoll = Jitter()
 	creep:SetBaseMaxHealth( hpRoll * seek_spawn_info.hp * AMPLIFY_STAT_ELITE * AMPLIFY_STAT_ELITE_HEALTH)
@@ -197,19 +196,7 @@ function CreepLeveling:OnSpawnCallback( event )
 	--creep:AddNewModifier(nil,nil,"modifier_creep_level",{duration = -1}):SetStackCount(level)
 end
 
--- Множитель золота лесных крипов по времени: (минута / GOLD_TIME_REF_MIN)^2, не меньше 1.
--- Растёт по квадрату, как золото Не-Медведей на миде (10 + 0.007 * death^2, death до 18 в минуту),
--- поэтому отношение "мид / лес" не расползается со временем: фармер медведей богаче всей
--- команды, которая фармит весь лес, примерно в 1.2 раза, а не в 4-5 (2026-11-29).
--- 24.5 мин -> 1.0, 30 -> 1.5, 45 -> 3.4, 60 -> 6.0.
-local GOLD_TIME_REF_MIN = 24.5
-
-function CreepLeveling:GoldTimeMult()
-	local time_min = GameRules:GetDOTATime(false, false) / 60
-	return math.max(1, (time_min / GOLD_TIME_REF_MIN) ^ 2)
-end
-
--- Множитель опыта по времени (золото считает GoldTimeMult).
+-- Множитель награды (золото и опыт) по игровому времени на момент спавна крипа.
 -- Замена двойных паков с 25-й минуты; стартовые значения - на пробу, потом смотрим по логам.
 local BOUNTY_TIME_STEPS = {
 	{ min = 50, mult = 1.6 },

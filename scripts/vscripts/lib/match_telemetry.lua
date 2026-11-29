@@ -228,7 +228,6 @@ local function CreepKill(apid, killed)
 		life     = killed._aa_spawned_at and math.floor(now - killed._aa_spawned_at) or nil,
 		stack    = stack,
 		time_mult = CreepLeveling and CreepLeveling.BountyTimeMult and CreepLeveling:BountyTimeMult() or nil,
-		gold_mult = CreepLeveling and CreepLeveling.GoldTimeMult and CreepLeveling:GoldTimeMult() or nil,
 		unit     = killed:GetUnitName(),
 		klvl     = hero and hero:GetLevel() or nil,
 		khero    = hero and hero:GetUnitName() or nil,
