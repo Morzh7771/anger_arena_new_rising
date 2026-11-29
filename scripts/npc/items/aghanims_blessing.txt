@@ -1,0 +1,41 @@
+"DOTAAbilities"
+{
+	// Aghanim's Blessing из магазина: Aghanim's Scepter + Boss Soul (2026-11-29).
+	// Тот же поглощаемый скипетр, что падает с Торментора (item_ultimate_scepter_roshan),
+	// но отдельным предметом: только его можно разобрать обратно на скипетр и душу,
+	// а дроп с Торментора разобрать нельзя (иначе душа и скипетр бесплатно).
+	"item_recipe_ultimate_scepter_roshan_aa"
+	{
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"BaseClass"						"item_recipe_arcane_boots"
+		"ItemCost"						"0"
+		"ItemShopTags"					""
+
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_ultimate_scepter_roshan_aa"
+		"ItemRequirements"
+		{
+			"01"						"item_ultimate_scepter;item_boss_soul"
+		}
+	}
+
+	"item_ultimate_scepter_roshan_aa"
+	{
+		"BaseClass"						"item_ultimate_scepter_roshan"
+		"AbilityTextureName"			"item_ultimate_scepter_roshan"
+		"Model"							"models/props_gameplay/aghanim_scepter.vmdl"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+
+		"ItemCost"						"12200"
+		"ItemShopTags"					"int;str;agi;mana_pool;health_pool;hard_to_tag"
+		"ItemQuality"					"rare"
+		"ItemAliases"					"aghanim's blessing;scepter;agh"
+
+		"ItemPurchasable"				"1"
+		"ItemSellable"					"0"
+		"ItemKillable"					"1"
+		"IsTempestDoubleClonable"		"0"
+		"ItemShareability"				"ITEM_FULLY_SHAREABLE"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_ALWAYS"
+	}
+}

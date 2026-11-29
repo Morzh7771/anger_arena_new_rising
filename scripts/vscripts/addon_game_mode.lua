@@ -1120,7 +1120,30 @@ local function ClaimBossItem(event)
 	item:SetPurchaser(owner)
 end
 
+-- Бесплатный рецепт (ItemCost 0, например у предметов с Boss Soul) при разборке
+-- выпадал в инвентарь отдельным предметом: без иконки и с замком, продать и
+-- использовать нельзя (плейтест 29.11, Ogre). Такой рецепт в инвентарь не пускаем
+-- и удаляем: для сборки он не нужен, движок подставляет его сам.
+local function IsFreeRecipe(event)
+	local item = event.item_entindex_const and EntIndexToHScript(event.item_entindex_const)
+	if not item or item:IsNull() then return false end
+	if item:GetAbilityName():sub(1, 12) ~= "item_recipe_" or item:GetCost() > 0 then return false end
+
+	Timers:CreateTimer(function()
+		if not item:IsNull() then
+			local container = item:GetContainer()
+			if container and not container:IsNull() then UTIL_Remove(container) end
+			if not item:IsNull() then UTIL_Remove(item) end
+		end
+	end)
+	return true
+end
+
 function AngelArena:ItemAddedFilter(event)
+	local okFree, free = pcall(IsFreeRecipe, event)
+	if not okFree then print("[ItemAddedFilter] free recipe: " .. tostring(free)) end
+	if okFree and free then return false end
+
 	local ok, err = pcall(ClaimBossItem, event)
 	if not ok then print("[ItemAddedFilter] " .. tostring(err)) end
 	return true

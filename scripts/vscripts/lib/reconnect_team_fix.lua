@@ -20,7 +20,7 @@ local function MoveUnit(unit, team, pos)
 	if not unit or unit:IsNull() or unit:GetTeamNumber() == team then return false end
 	unit:SetTeam(team)
 	if pos then FindClearSpaceForUnit(unit, pos, true) end
-	Timers:NextTick(function()
+	Timers:CreateTimer(function()
 		if not unit:IsNull() and ReloadUnitModifiers then pcall(ReloadUnitModifiers, unit) end
 	end)
 	return true
