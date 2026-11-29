@@ -102,6 +102,7 @@
     "item_revenants_brooch_custom_3"
     {
         "BaseClass"                     "item_lua"
+        "ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_ALWAYS"
         "ScriptFile"                    "items/item_revenants_brooch_custom"
         "ItemBaseLevel"					"3"
         "AbilityTextureName"            "revenants_brooch_custom_3"

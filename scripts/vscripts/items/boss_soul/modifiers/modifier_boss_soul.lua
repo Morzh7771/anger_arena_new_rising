@@ -20,7 +20,9 @@ function mod:OnCreated( kv )
 
 	if not ability then return end
 
-	ability:SetPurchaser( parent )
+	-- владельца при попадании в инвентарь ставит AngelArena:ItemAddedFilter;
+	-- тут только для героя, чтобы медведь или курьер не стали владельцем
+	if parent:IsRealHero() then ability:SetPurchaser( parent ) end
 end
 
 mod.OnRefresh = mod.OnCreated

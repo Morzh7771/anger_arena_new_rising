@@ -138,6 +138,7 @@
     "item_pipe_custom_3"
     {
 		"BaseClass"				        "item_lua"
+		"ItemDisassembleRule"		"DOTA_ITEM_DISASSEMBLE_ALWAYS"
 		"ScriptFile"			        "items/item_pipe_custom"
         "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
 		"FightRecapLevel"				"2"

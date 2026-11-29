@@ -840,6 +840,8 @@ function AngelArena:InitGameMode()
 	GameMode:SetRuneSpawnFilter(Safe_Wrap(AngelArena, "ModifierRuneSpawn"), self)
 	GameMode:SetModifyGoldFilter(Safe_Wrap(AngelArena, "GoldFilter"), self)
 	GameMode:SetModifyExperienceFilter(Safe_Wrap(AngelArena, "ExperienceFilter"), self)
+	-- без Safe_Wrap: при ошибке он вернёт nil, и предмет не попадёт в инвентарь
+	GameMode:SetItemAddedToInventoryFilter(Dynamic_Wrap(AngelArena, "ItemAddedFilter"), self)
 	-- AttributeDerivedStats
 	--GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_MAGIC_RESISTANCE_PERCENT, 0)
 	--GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_STATUS_RESISTANCE_PERCENT, 0)
@@ -1076,6 +1078,39 @@ function AngelArena:OnConnectFull(event)
 	CustomGameEventManager:Send_ServerToAllClients("MakeNeutralItemsInShopColored", {})
 	PlayerResource:OnPlayerConnected(playerID, event.userid)
 end
+-- Боссовый лут общий: владельцем души (и аганима/шарда с Торментора)
+-- становится тот, к кому она попала, ещё до попадания в слот. Так на
+-- предмете не пишется чужой владелец, а рецепты с душой собираются
+-- сразу при подборе/передаче, без выкладывания на землю.
+local SHARED_BOSS_ITEMS = {
+	item_boss_soul = true,
+	item_ultimate_scepter_roshan = true,
+	item_aghanims_shard_roshan = true,
+}
+
+local function ClaimBossItem(event)
+	local item = event.item_entindex_const and EntIndexToHScript(event.item_entindex_const)
+	local unit = event.inventory_parent_entindex_const and EntIndexToHScript(event.inventory_parent_entindex_const)
+
+	if not item or item:IsNull() or not unit or unit:IsNull() then return end
+	if not SHARED_BOSS_ITEMS[item:GetAbilityName()] then return end
+
+	local owner = unit
+	if not unit:IsRealHero() and unit.GetPlayerOwnerID then
+		local pid = unit:GetPlayerOwnerID()
+		local hero = pid and pid >= 0 and PlayerResource:GetSelectedHeroEntity(pid)
+		if hero then owner = hero end
+	end
+
+	item:SetPurchaser(owner)
+end
+
+function AngelArena:ItemAddedFilter(event)
+	local ok, err = pcall(ClaimBossItem, event)
+	if not ok then print("[ItemAddedFilter] " .. tostring(err)) end
+	return true
+end
+
 function AngelArena:GoldFilter(event)
 	-- доля, которую богатый герой отдал тимейту: в золото команды она уже
 	-- попала один раз, когда её получил сам герой
