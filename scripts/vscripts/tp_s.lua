@@ -14,6 +14,13 @@ function hc_menu_open(trigger)
 
 	if not player then return end
 
+	-- только собственный герой игрока: боты, которыми он управляет (-createhero),
+	-- курьеры и иллюзии появляются в зоне и открывали меню каждый раз
+	if not (activator.IsRealHero and activator:IsRealHero())
+		or PlayerResource:GetSelectedHeroEntity(player:GetPlayerID()) ~= activator then
+		return
+	end
+
 	local reason = RepickMenu:GetBlockReason()
 
 	if reason then

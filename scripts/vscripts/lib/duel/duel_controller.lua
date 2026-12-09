@@ -40,6 +40,15 @@ function DuelController:SetFreezeTimer(val)
 	self.freeze = val
 end
 
+-- Матч решён и продолжается без рейтинга (lib/match/match_over.lua): решающих дуэлей
+-- больше нет - обычные дуэли по таймеру, таймер снова идёт.
+function DuelController:ResetAfterMatch()
+	self.duelEndTeams = {}
+	self.delayedLastDuel = {}
+	self.freeze = false
+	pcall(self._UpdateCountdownUI, self)
+end
+
 function DuelController:IsLastDuelTeam( val )
 	return self.duelEndTeams[val] ~= nil
 end

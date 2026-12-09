@@ -1109,7 +1109,7 @@
 		"DOTA_Tooltip_Ability_satan_breath_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_undying_decay_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_nyx_assassin_vendetta_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
-		"DOTA_Tooltip_Ability_juggernaut_blade_fury_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_juggernaut_blade_fury_aa_changes"	"Каждый тик (0.2 сек.) наносит дополнительный урон в размере %damage_pct%%% от ловкости."
 		"DOTA_Tooltip_Ability_luna_lucent_beam_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_meepo_poof_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_mirana_starfall_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
@@ -1164,7 +1164,7 @@
 		"DOTA_Tooltip_Ability_tusk_ice_shards_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_mars_spear_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_brewmaster_cinder_brew_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
-		"DOTA_Tooltip_Ability_ember_spirit_flame_guard_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_ember_spirit_flame_guard_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от ловкости.<br>Щит: +%aa_heal_pct%%% от ловкости. Бонус уже учтён в способности."
 		"DOTA_Tooltip_Ability_ember_spirit_searing_chains_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_batrider_firefly_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_crystal_maiden_frostbite_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
@@ -1471,7 +1471,7 @@
 
 
 		//Shadow Shaman
-		"DOTA_Tooltip_Ability_shadow_shaman_shackles_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
+		"DOTA_Tooltip_Ability_shadow_shaman_shackles_aa_changes"												"Общий урон и лечение получают бонус в размере %damage_pct%%% от интеллекта."
 
 
 		//Windranger
@@ -4316,7 +4316,10 @@
         "AA_REPICK_CHANGE_TEAM"				"Сменить команду"
         "aa_change_team_not_now"			"Сменить команду можно только после конца матча"
         "aa_change_team_no_hero"			"Нет героя"
-        "aa_change_team_team_full"			"Перейти можно только в команду, где игроков меньше"
+        "aa_change_team_team_full"			"Команда заполнена"
+        "aa_change_team_fewer_only"			"Перейти можно только в команду, где игроков меньше"
+        "aa_change_team_duel"			"Нельзя сменить команду во время дуэли"
+        "aa_change_team_dead"			"Сменить команду можно только живым героем"
         "aa_alert_match_over_free_title"	"Игра окончена"
         "aa_alert_match_over_free_text"	"Рейтинг и победа уже засчитаны. Можете выходить или играть сколько хотите. В меню смены героя теперь можно сменить команду."
         "AA_END_RESUME_IN"                      "Нужно подождать: __SEC__. Потом меню закроется и игра продолжится без рейтинга."

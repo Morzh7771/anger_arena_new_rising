@@ -1976,7 +1976,9 @@ function AngelArena:OnEntityKilled(event)
 	}
 
 	for _, teamNumber in pairs(allowedTeams) do
-		if _G.Kills[teamNumber] >= KILL_LIMIT and not DuelController:IsLastDuelTeam(teamNumber) then
+		-- после решённого матча (продолжение без рейтинга) решающих дуэлей нет
+		if _G.Kills[teamNumber] >= KILL_LIMIT and not DuelController:IsLastDuelTeam(teamNumber)
+			and not (MatchOver and MatchOver:IsDecided()) then
 			DuelController:AddLastDuelTeam( teamNumber )
 			-- вместо красной надписи - плашка "решающая дуэль" (AddLastDuelTeam -> lib/match/hud_alerts.lua)
 			if not HudAlerts then Attentions:SendAttentionText("#aa_last_duel_coming", 10, 3) end

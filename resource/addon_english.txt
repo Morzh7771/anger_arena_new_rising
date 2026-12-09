@@ -1106,7 +1106,7 @@ The spire has health pips: %base_hits% + 1 per %mana_per_hit% Lich max mana. Eac
 		//Phantom Lancer
 
 		//Shadow Shaman
-		"DOTA_Tooltip_Ability_shadow_shaman_shackles_damage_pct"			"%INTELLIGENCE DAMAGE"
+		"DOTA_Tooltip_Ability_shadow_shaman_shackles_aa_changes"			"Total damage and healing gain a bonus equal to %damage_pct%%% of Intelligence."
 
 		//Windranger
 		"DOTA_Tooltip_Ability_windrunner_windrun_universal_evasion"				"%UNIVERSAL EVASION:"
@@ -3692,7 +3692,10 @@ The spire has health pips: %base_hits% + 1 per %mana_per_hit% Lich max mana. Eac
         "AA_REPICK_CHANGE_TEAM"				"Change team"
         "aa_change_team_not_now"			"You can change team only after the match is over"
         "aa_change_team_no_hero"			"No hero"
-        "aa_change_team_team_full"			"You can only move to the team with fewer players"
+        "aa_change_team_team_full"			"The team is full"
+        "aa_change_team_fewer_only"			"You can only move to the team with fewer players"
+        "aa_change_team_duel"			"You cannot change team during a duel"
+        "aa_change_team_dead"			"Your hero must be alive to change team"
         "aa_alert_match_over_free_title"	"The match is over"
         "aa_alert_match_over_free_text"	"Rating and victory are already recorded. You can leave or keep playing as long as you like. The hero change menu now lets you change team."
         "AA_END_RESUME_IN"                      "Please wait: __SEC__. Then the menu closes and the game continues unrated."
@@ -4174,7 +4177,7 @@ The spire has health pips: %base_hits% + 1 per %mana_per_hit% Lich max mana. Eac
 		"DOTA_Tooltip_Ability_satan_breath_aa_changes"	"Damage per tick gains a bonus equal to %damage_pct%%% of Strength. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_Ability_undying_decay_aa_changes"	"Gains bonus damage equal to %damage_pct%%% of Strength. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_Ability_nyx_assassin_vendetta_aa_changes"	"Gains bonus damage equal to %damage_pct%%% of Intelligence. The bonus is already included in the ability damage."
-		"DOTA_Tooltip_Ability_juggernaut_blade_fury_aa_changes"	"Damage per second gains a bonus equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
+		"DOTA_Tooltip_Ability_juggernaut_blade_fury_aa_changes"	"Each tick (0.2 sec) deals bonus damage equal to %damage_pct%%% of Agility."
 		"DOTA_Tooltip_Ability_luna_lucent_beam_aa_changes"	"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_Ability_meepo_poof_aa_changes"	"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_Ability_mirana_starfall_aa_changes"	"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
@@ -4229,7 +4232,7 @@ The spire has health pips: %base_hits% + 1 per %mana_per_hit% Lich max mana. Eac
 		"DOTA_Tooltip_Ability_tusk_ice_shards_aa_changes"	"Gains bonus damage equal to %damage_pct%%% of Strength. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_Ability_mars_spear_aa_changes"	"Gains bonus damage equal to %damage_pct%%% of Strength. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_Ability_brewmaster_cinder_brew_aa_changes"	"Gains bonus damage equal to %damage_pct%%% of total attributes. The bonus is already included in the ability damage."
-		"DOTA_Tooltip_Ability_ember_spirit_flame_guard_aa_changes"	"Damage per second gains a bonus equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
+		"DOTA_Tooltip_Ability_ember_spirit_flame_guard_aa_changes"	"Damage per second gains a bonus equal to %damage_pct%%% of Agility.<br>Shield: +%aa_heal_pct%%% of Agility. The bonus is already included in the ability."
 		"DOTA_Tooltip_Ability_ember_spirit_searing_chains_aa_changes"	"Damage per second gains a bonus equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_Ability_batrider_firefly_aa_changes"	"Damage per second gains a bonus equal to %damage_pct%%% of total attributes. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_Ability_crystal_maiden_frostbite_aa_changes"	"Damage per second gains a bonus equal to %damage_pct%%% of Intelligence. The bonus is already included in the ability damage."

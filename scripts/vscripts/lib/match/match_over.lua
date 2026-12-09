@@ -107,6 +107,10 @@ function M:Decide(team)
 			if self.finished then return end
 			self.free = true
 			self:UnfreezeAll()
+			self:StartDisconnectSweep()
+			if DuelController and DuelController.ResetAfterMatch then
+				pcall(DuelController.ResetAfterMatch, DuelController)
+			end
 			self:Publish()
 			if HudAlerts then pcall(HudAlerts.Show, HudAlerts, "match_over_free", nil, nil, true) end
 		end,
@@ -165,6 +169,71 @@ function M:Finish()
 	GameRules:SetGameWinner(self.winner)
 end
 
+local TEAM_LIMIT = 5
+
+-- Игрок в игре: подключён (боты тоже) и герой не убран за дисконнект
+local function IsActive(pid)
+	if M.removed and M.removed[pid] then return false end
+	if not PlayerResource:IsValidPlayerID(pid) then return false end
+	if PlayerResource:IsFakeClient(pid) then return true end
+	return PlayerResource:GetConnectionState(pid) == DOTA_CONNECTION_STATE_CONNECTED
+end
+
+function M:ActiveCount(team)
+	local n = 0
+	for pid = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
+		if PlayerResource:IsValidPlayerID(pid) and PlayerResource:GetTeam(pid) == team and IsActive(pid) then
+			n = n + 1
+		end
+	end
+	return n
+end
+
+-- Продолжение без рейтинга: кто отключился - его героя убираем с карты
+-- (не стоит на фонтане, не мешает переходу в эту команду). Проверка каждые CHECK_TICK.
+function M:StartDisconnectSweep()
+	self.removed = self.removed or {}
+	Timers:CreateTimer({
+		endTime = 0,
+		useGameTime = false,
+		callback = function()
+			if self.finished then return nil end
+			-- Героя не удаляем из игры (его хендл держат десятки систем) - убиваем и не
+			-- воскрешаем: с фонтана пропадает, в подсчёте команды не участвует.
+			-- Вернулся - воскрешаем на фонтане.
+			for pid = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
+				if PlayerResource:IsValidPlayerID(pid) and not PlayerResource:IsFakeClient(pid) then
+					local online = PlayerResource:GetConnectionState(pid) == DOTA_CONNECTION_STATE_CONNECTED
+					local hero = PlayerResource:GetSelectedHeroEntity(pid)
+					local ok = hero and not hero:IsNull()
+					if not online and not self.removed[pid] then
+						self.removed[pid] = true
+						print(string.format("[MatchOver] pid %d disconnected - hero removed", pid))
+						if ok then
+							pcall(function()
+								hero:SetRespawnsDisabled(true)
+								if hero:IsAlive() then hero:ForceKill(false) end
+								hero:AddNoDraw()
+							end)
+						end
+					elseif online and self.removed[pid] then
+						self.removed[pid] = nil
+						print(string.format("[MatchOver] pid %d back - hero respawned", pid))
+						if ok then
+							pcall(function()
+								hero:RemoveNoDraw()
+								hero:SetRespawnsDisabled(false)
+								if not hero:IsAlive() then hero:RespawnHero(false, false) end
+							end)
+						end
+					end
+				end
+			end
+			return CHECK_TICK
+		end,
+	})
+end
+
 -- Смена команды после конца матча (продолжение без рейтинга): игрок со всем,
 -- что у него есть, переходит к противнику. Герой - на фонтан новой команды.
 function M:ChangeTeam(pid)
@@ -172,14 +241,17 @@ function M:ChangeTeam(pid)
 
 	local hero = PlayerResource:GetSelectedHeroEntity(pid)
 	if not hero or hero:IsNull() then return false, "no_hero" end
+	if DuelLibrary and DuelLibrary.IsDuelActive and DuelLibrary:IsDuelActive() then return false, "duel" end
+	if not hero:IsAlive() then return false, "dead" end
 
 	local oldTeam = PlayerResource:GetTeam(pid)
 	local newTeam = oldTeam == DOTA_TEAM_GOODGUYS and DOTA_TEAM_BADGUYS or DOTA_TEAM_GOODGUYS
 
+	-- считаем только тех, кто в игре: отключившихся убирает StartDisconnectSweep
+	local newCount, oldCount = self:ActiveCount(newTeam), self:ActiveCount(oldTeam)
+	if newCount >= TEAM_LIMIT then return false, "team_full" end
 	-- только в команду, где игроков меньше (после перехода не станет перекоса в другую сторону)
-	if PlayerResource:GetPlayerCountForTeam(newTeam) >= PlayerResource:GetPlayerCountForTeam(oldTeam) then
-		return false, "team_full"
-	end
+	if newCount >= oldCount then return false, "fewer_only" end
 
 	GameRules:SetCustomGameTeamMaxPlayers(newTeam, GameRules:GetCustomGameTeamMaxPlayers(newTeam) + 1)
 	PlayerResource:SetPlayerTeam(pid, newTeam)
