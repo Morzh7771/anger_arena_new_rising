@@ -51,6 +51,7 @@ LinkLuaModifier("modifier_boss_mechanics", "lib/boss/modifier_boss_mechanics", L
 LinkLuaModifier("modifier_boss_cc_resist", "lib/boss/modifier_boss_mechanics", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_disarm_undispellable", "heroes/invoker/modifier_aa_disarm_undispellable", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_match_freeze", "modifiers/match/modifier_aa_match_freeze", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_match_removed", "modifiers/match/modifier_aa_match_removed", LUA_MODIFIER_MOTION_NONE)
 -- "Отстающая команда" - механика камбэка (lib/economy/underdog.lua)
 LinkLuaModifier("modifier_aa_underdog", "modifiers/modifier_aa_underdog", LUA_MODIFIER_MOTION_NONE)
 -- мана выше 65 535: видимый бафф с настоящими числами (1.11f)

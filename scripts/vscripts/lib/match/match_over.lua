@@ -48,6 +48,7 @@ function M:Publish()
 		decided = self.winner and 1 or 0,
 		left = self.left or -1,
 		pressed = self.pressed or {},
+		removed = self.removed or {},
 		free = self.free and 1 or 0,
 	})
 end
@@ -77,6 +78,8 @@ function M:Decide(team)
 
 	self.pressed = {}
 	self.left = nil
+	-- кто уже ушёл совсем - убираем сразу (дальше - таймер M.offTimer)
+	pcall(self.SweepLeavers, self)
 	self:Publish()
 
 	-- Пауза движка, которую игроки не снимут. Ставим со следующего кадра (смерть и
@@ -118,7 +121,6 @@ function M:Resume()
 	if DuelController and DuelController.ResetAfterMatch then
 		pcall(DuelController.ResetAfterMatch, DuelController)
 	end
-	self:StartDisconnectSweep()
 	self:Publish()
 	if HudAlerts then pcall(HudAlerts.Show, HudAlerts, "match_over_free", nil, nil, true) end
 end
@@ -214,69 +216,100 @@ function M:Finish()
 	GameRules:SetGameWinner(self.winner)
 end
 
-local TEAM_LIMIT = 5
+local TEAM_LIMIT   = 5    -- портретов в топбаре на команду
+local LEFT_TIMEOUT = 300  -- отключён столько секунд подряд - считается ушедшим (как в доте)
 
--- Игрок в игре: подключён (боты тоже) и герой не убран за дисконнект
-local function IsActive(pid)
-	if M.removed and M.removed[pid] then return false end
-	if not PlayerResource:IsValidPlayerID(pid) then return false end
-	if PlayerResource:IsFakeClient(pid) then return true end
-	return PlayerResource:GetConnectionState(pid) == DOTA_CONNECTION_STATE_CONNECTED
+-- Сколько секунд подряд каждый человек отключён. Считаем всю игру (реальные секунды),
+-- а убираем героев только после конца матча: до него на них набивают лимит убийств.
+M.offSec = M.offSec or {}
+
+local function IsGone(pid)
+	if PlayerResource:IsFakeClient(pid) then return false end
+	local st = PlayerResource:GetConnectionState(pid)
+	if st == DOTA_CONNECTION_STATE_ABANDONED then return true end
+	return st ~= DOTA_CONNECTION_STATE_CONNECTED and (M.offSec[pid] or 0) >= LEFT_TIMEOUT
+end
+
+if not M.offTimer then
+	M.offTimer = Timers:CreateTimer({
+		endTime = CHECK_TICK,
+		useGameTime = false,
+		callback = function()
+			for pid = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
+				if PlayerResource:IsValidPlayerID(pid) and not PlayerResource:IsFakeClient(pid) then
+					if PlayerResource:GetConnectionState(pid) == DOTA_CONNECTION_STATE_CONNECTED then
+						M.offSec[pid] = 0
+					else
+						M.offSec[pid] = (M.offSec[pid] or 0) + CHECK_TICK
+					end
+				end
+			end
+			if M.winner and not M.finished then pcall(M.SweepLeavers, M) end
+			return CHECK_TICK
+		end,
+	})
+end
+
+-- Игрок занимает место в команде (и портрет в топбаре), пока его не убрали
+local function Holds(pid)
+	return PlayerResource:IsValidPlayerID(pid) and not (M.removed and M.removed[pid])
 end
 
 function M:ActiveCount(team)
 	local n = 0
 	for pid = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
-		if PlayerResource:IsValidPlayerID(pid) and PlayerResource:GetTeam(pid) == team and IsActive(pid) then
-			n = n + 1
-		end
+		if Holds(pid) and PlayerResource:GetTeam(pid) == team then n = n + 1 end
 	end
 	return n
 end
 
--- Продолжение без рейтинга: кто отключился - его героя убираем с карты
--- (не стоит на фонтане, не мешает переходу в эту команду). Проверка каждые CHECK_TICK.
-function M:StartDisconnectSweep()
+-- После конца матча: кто ушёл совсем (покинул игру или отключён LEFT_TIMEOUT подряд),
+-- того героя убираем с карты, а портрет прячет клиент (top_bar_fix.js по state.removed).
+-- Место в команде освобождается. Вернулся - герой снова на фонтане.
+function M:SweepLeavers()
 	self.removed = self.removed or {}
-	Timers:CreateTimer({
-		endTime = 0,
-		useGameTime = false,
-		callback = function()
-			if self.finished then return nil end
-			-- Героя не удаляем из игры (его хендл держат десятки систем) - убиваем и не
-			-- воскрешаем: с фонтана пропадает, в подсчёте команды не участвует.
-			-- Вернулся - воскрешаем на фонтане.
-			for pid = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
-				if PlayerResource:IsValidPlayerID(pid) and not PlayerResource:IsFakeClient(pid) then
-					local online = PlayerResource:GetConnectionState(pid) == DOTA_CONNECTION_STATE_CONNECTED
-					local hero = PlayerResource:GetSelectedHeroEntity(pid)
-					local ok = hero and not hero:IsNull()
-					if not online and not self.removed[pid] then
-						self.removed[pid] = true
-						print(string.format("[MatchOver] pid %d disconnected - hero removed", pid))
-						if ok then
-							pcall(function()
-								hero:SetRespawnsDisabled(true)
-								if hero:IsAlive() then hero:ForceKill(false) end
-								hero:AddNoDraw()
-							end)
+	local changed = false
+
+	for pid = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
+		if PlayerResource:IsValidPlayerID(pid) then
+			local gone = IsGone(pid)
+			local hero = PlayerResource:GetSelectedHeroEntity(pid)
+			local ok = hero and not hero:IsNull()
+
+			if gone and not self.removed[pid] then
+				self.removed[pid] = 1
+				changed = true
+				print(string.format("[MatchOver] pid %d left - hero removed", pid))
+				if ok then
+					pcall(function()
+						hero:AddNewModifier(hero, nil, "modifier_aa_match_removed", {})
+						hero:AddNoDraw()
+						hero:SetRespawnsDisabled(true)
+					end)
+				end
+			elseif not gone and self.removed[pid]
+				and PlayerResource:GetConnectionState(pid) == DOTA_CONNECTION_STATE_CONNECTED then
+				self.removed[pid] = nil
+				changed = true
+				print(string.format("[MatchOver] pid %d back - hero returned", pid))
+				if ok then
+					pcall(function()
+						hero:RemoveModifierByName("modifier_aa_match_removed")
+						hero:RemoveNoDraw()
+						hero:SetRespawnsDisabled(false)
+						if not hero:IsAlive() then
+							hero:RespawnHero(false, false)
+						else
+							local f = FindFountain and FindFountain(hero:GetTeamNumber())
+							if f then FindClearSpaceForUnit(hero, f:GetAbsOrigin() + RandomVector(150), true) end
 						end
-					elseif online and self.removed[pid] then
-						self.removed[pid] = nil
-						print(string.format("[MatchOver] pid %d back - hero respawned", pid))
-						if ok then
-							pcall(function()
-								hero:RemoveNoDraw()
-								hero:SetRespawnsDisabled(false)
-								if not hero:IsAlive() then hero:RespawnHero(false, false) end
-							end)
-						end
-					end
+					end)
 				end
 			end
-			return CHECK_TICK
-		end,
-	})
+		end
+	end
+
+	if changed then self:Publish() end
 end
 
 -- Смена команды после конца матча (продолжение без рейтинга): игрок со всем,
@@ -292,7 +325,7 @@ function M:ChangeTeam(pid)
 	local oldTeam = PlayerResource:GetTeam(pid)
 	local newTeam = oldTeam == DOTA_TEAM_GOODGUYS and DOTA_TEAM_BADGUYS or DOTA_TEAM_GOODGUYS
 
-	-- считаем только тех, кто в игре: отключившихся убирает StartDisconnectSweep
+	-- считаем всех, кто держит место в команде (портрет); ушедших совсем убирает SweepLeavers
 	local newCount, oldCount = self:ActiveCount(newTeam), self:ActiveCount(oldTeam)
 	if newCount >= TEAM_LIMIT then return false, "team_full" end
 	-- только в команду, где игроков меньше (после перехода не станет перекоса в другую сторону)
