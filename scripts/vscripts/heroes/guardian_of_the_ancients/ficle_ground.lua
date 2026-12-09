@@ -117,7 +117,6 @@ function guardian_of_the_ancients_ficle_ground_thinker:OnIntervalThink()
         ParticleManager:ReleaseParticleIndex( effect_cast )
         self.impuls_now = self.impuls_now + 1
     else 
-        print('destroy')
         UTIL_Remove( self:GetParent() )
     end
 end

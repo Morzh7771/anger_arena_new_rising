@@ -36,7 +36,6 @@ modifier_assault_aa = class({
     OnCreated = function (self) 
         if IsServer() then
             self.modifier = self:GetCaster():AddNewModifier(self:GetCaster(), self:GetAbility(), "modifier_assault_aa_aura_enemy_finder", {})
-            print(self.modifier, self:GetCaster(), self:GetAbility())
         end
     end,
     GetAttributes = function (self) return MODIFIER_ATTRIBUTE_MULTIPLE + MODIFIER_ATTRIBUTE_PERMANENT end,

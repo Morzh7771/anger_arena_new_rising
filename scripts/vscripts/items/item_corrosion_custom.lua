@@ -14,9 +14,6 @@ item_corrosion_custom = class({
     OnSpellStart = function (self) 
     if not IsServer() then return end
     self:GetCaster():EmitSound("Item.Paintball.Cast")
-    for _,mod in pairs(self:GetCaster():FindAllModifiers()) do 
-        print(mod:GetName())
-    end
     ProjectileManager:CreateTrackingProjectile({
         Target = self:GetCursorTarget(),
         Source = self:GetCaster(),

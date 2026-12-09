@@ -59,8 +59,10 @@ modifier_talant_stat_refresher = class({
 		-- равно шёл 10 раз в секунду, а результат был тот же.
 		local changed = false
 
-		for _, mod in pairs(parent:FindAllModifiers()) do
-			if RECOMPUTE_MODIFIERS[mod:GetName()] then
+		-- поиск по именам, а не FindAllModifiers: тот же набор, но без таблицы
+		-- из всех модификаторов героя 10 раз в секунду (оптимизация 2026-12-09)
+		for name in pairs(RECOMPUTE_MODIFIERS) do
+			for _, mod in pairs(parent:FindAllModifiersByName(name)) do
 				local v, s, a, i = mod.value, mod.str, mod.agi, mod.int
 
 				mod:Recompute()

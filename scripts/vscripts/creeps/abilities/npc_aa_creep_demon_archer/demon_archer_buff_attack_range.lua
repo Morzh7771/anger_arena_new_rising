@@ -19,7 +19,6 @@ end
 
 ----------------------------------------------------------------------------
 function demon_archer_buff_attack_range:OnSpellStart()
-    print(self:GetCursorTarget():IsRangedAttacker())
     self.duration = self:GetSpecialValueFor("duration")
 
     self:GetCursorTarget():AddNewModifier(self:GetCaster(), self, "modifier_demon_archer_buff_attack_range", { duration = self.duration })
