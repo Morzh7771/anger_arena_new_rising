@@ -641,6 +641,10 @@ end
 
 function UpdatePlayersCount()
     if is_game_end then return end
+    -- матч уже решён (продолжение без рейтинга): пустую команду и уход всех ведёт
+    -- MatchOver. Иначе здесь замораживался таймер дуэлей навсегда, когда команда
+    -- пустела после смены команды или дисконнекта.
+    if MatchOver and MatchOver:IsDecided() then return end
 
     local teamsData = {
         [DOTA_TEAM_GOODGUYS] = 0,

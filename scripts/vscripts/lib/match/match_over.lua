@@ -3,13 +3,14 @@
 -- Победа (GameEnder:_OnEnd) не закрывает игру:
 --   1. итог и рейтинг уходят на сервер (MatchTracker), статистика - в нет-таблицу
 --      end_game_stats;
---   2. все юниты замирают (modifier_aa_match_freeze) - это пауза, которую игроки
---      не снимут (F9 не работает); у всех открывается экран статистики с кнопками
---      "Продолжить" и "Выйти" (panorama end_screen.js в режиме HUD);
---   3. "Продолжить" закрывает экран у нажавшего; первое нажатие снимает заморозку,
---      игра идёт дальше без рейтинга, дуэли обычные, можно менять команду
---      (MatchOver:ChangeTeam);
---   4. "Выйти" - в главное меню, выход безопасный (SetSafeToLeave);
+--   2. игра встаёт на паузу движка (PauseGame), а кнопка паузы у игроков выключена
+--      (SetPauseEnabled false) - снять её F9 нельзя, как на стадии пика. Если паузу
+--      всё же что-то сняло - ставим снова. У всех открывается экран статистики с
+--      кнопками "Продолжить" и "Выйти" (panorama end_screen.js в режиме HUD);
+--   3. первое "Продолжить" снимает паузу и закрывает экран у всех; игра идёт дальше
+--      без рейтинга, дуэли обычные, можно менять команду (MatchOver:ChangeTeam);
+--   4. "Выйти" - открывает меню доты, там "Отключиться" / "Покинуть игру";
+--      ливом это не считается (SetSafeToLeave);
 --   5. никого из людей нет EMPTY_TIMEOUT сек - сервер завершает игру победой той же команды.
 --
 -- нет-таблица aa_match_over, ключ "state": { winner, decided = 1, free = 0/1 }
@@ -22,7 +23,6 @@ MatchOver = {
 	finished = false,
 }
 
-local FREEZE_MOD    = "modifier_aa_match_freeze"
 local EMPTY_TIMEOUT = 300
 local CHECK_TICK    = 5
 
@@ -44,33 +44,6 @@ function M:Publish()
 	})
 end
 
--- все живые юниты карты (и нейтралы) - заморозить/разморозить
-local function AllUnits()
-	return FindUnitsInRadius(DOTA_TEAM_GOODGUYS, Vector(0, 0, 0), nil, FIND_UNITS_EVERYWHERE,
-		DOTA_UNIT_TARGET_TEAM_BOTH, DOTA_UNIT_TARGET_ALL,
-		DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES
-			+ DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD,
-		FIND_ANY_ORDER, false)
-end
-
-local function Freeze(unit)
-	if unit and not unit:IsNull() and unit.AddNewModifier and not unit:HasModifier(FREEZE_MOD) then
-		unit:AddNewModifier(unit, nil, FREEZE_MOD, {})
-	end
-end
-
-function M:FreezeAll()
-	for _, u in ipairs(AllUnits()) do Freeze(u) end
-	for _, h in ipairs(HeroList:GetAllHeroes()) do Freeze(h) end
-end
-
-function M:UnfreezeAll()
-	for _, u in ipairs(AllUnits()) do
-		if not u:IsNull() then u:RemoveModifierByName(FREEZE_MOD) end
-	end
-	for _, h in ipairs(HeroList:GetAllHeroes()) do h:RemoveModifierByName(FREEZE_MOD) end
-end
-
 -- Зовёт GameEnder:_OnEnd. true - матч решён здесь, игру не закрывать.
 function M:Decide(team)
 	if self.winner then return true end
@@ -88,20 +61,47 @@ function M:Decide(team)
 	self:Publish()
 	self:StartEmptyWatch()
 
-	-- Заморозка вместо паузы доты: паузу снимают F9, заморозку игроки снять не могут.
-	-- Снимает её только "Продолжить" (MatchOver:Resume). Таймер дуэлей стоит.
-	if DuelController and DuelController.SetFreezeTimer then
-		pcall(DuelController.SetFreezeTimer, DuelController, true)
+	-- решающих дуэлей больше нет: _OnDuelEnd после этого колбэка сразу ставит
+	-- следующий отсчёт - он должен быть обычным, а не "решающая дуэль через"
+	if DuelController and DuelController.ClearLastDuel then
+		pcall(DuelController.ClearLastDuel, DuelController)
 	end
-	self:FreezeAll()
+
+	-- Пауза движка, которую игроки не снимут. Ставим со следующего кадра (смерть и
+	-- конец дуэли доигрывают свои колбэки) и держим, пока не нажали "Продолжить".
+	Timers:CreateTimer({
+		endTime = 0.1,
+		useGameTime = false,
+		callback = function()
+			if self.free or self.finished then return nil end
+			self:Hold(true)
+			return 0.5
+		end,
+	})
 	return true
+end
+
+-- Пауза после победы: on - поставить (и переутвердить), off - снять
+function M:Hold(on)
+	local mode = GameRules:GetGameModeEntity()
+	if on then
+		if mode then pcall(mode.SetPauseEnabled, mode, false) end
+		if not GameRules:IsGamePaused() then
+			pcall(PauseGame, true)
+			CustomGameEventManager:Send_ServerToAllClients("hide_pause", { show = false })
+		end
+	else
+		pcall(PauseGame, false)
+		if mode then pcall(mode.SetPauseEnabled, mode, true) end
+		CustomGameEventManager:Send_ServerToAllClients("hide_pause", { show = true })
+	end
 end
 
 -- Игра продолжается: снять паузу, обычные дуэли, следить за отключившимися
 function M:Resume()
 	if self.free or self.finished then return end
 	self.free = true
-	self:UnfreezeAll()
+	self:Hold(false)
 	if DuelController and DuelController.ResetAfterMatch then
 		pcall(DuelController.ResetAfterMatch, DuelController)
 	end
@@ -110,7 +110,7 @@ function M:Resume()
 	if HudAlerts then pcall(HudAlerts.Show, HudAlerts, "match_over_free", nil, nil, true) end
 end
 
--- клиент: "Продолжить" - закрывает экран у нажавшего; первое нажатие снимает заморозку
+-- клиент: "Продолжить" - первое нажатие снимает паузу и закрывает экран у всех
 function M:OnContinue(pid)
 	print(string.format("[MatchOver] pid %d pressed continue", pid or -1))
 	if self.winner then self:Resume() end
@@ -272,13 +272,6 @@ function M:ChangeTeam(pid)
 	print(string.format("[MatchOver] pid %d team %d -> %d", pid, oldTeam, newTeam))
 	return true
 end
-
-ListenToGameEvent("npc_spawned", function(event)
-	if not M.winner or M.free or M.finished then return end
-	local unit = event.entindex and EntIndexToHScript(event.entindex)
-	-- что появилось во время заморозки (крипы, возрождение) - тоже замирает
-	Timers:CreateTimer(0.05, function() pcall(Freeze, unit) end)
-end, nil)
 
 -- кнопка статистики у звезды: свежие цифры в end_game_stats (после финала - итог)
 CustomGameEventManager:RegisterListener("aa_stats_request", function()
