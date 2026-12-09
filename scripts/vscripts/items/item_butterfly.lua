@@ -69,19 +69,13 @@ modifier_base_butterfly = class({
 --------------------------------------------------------------------------------
 -- Flutter (1.11f): N сек атаки по владельцу - промахи (100% уклонение, как у
 -- Butterfly: эффекты при попадании - молнии Mjollnir, баши и т.п. - не срабатывают),
--- а их урон копится. Атака с True Strike уклонение пробивает: её урон тоже не
--- проходит и копится, но эффекты при попадании у неё сработают. Потом все атаки проигрываются по владельцу за replay_duration сек
+-- а удары копятся. После Flutter каждый удар повторяется настоящей атакой того,
+-- кто бил (PerformAttack: криты, баши, молнии срабатывают). Атака с True Strike
+-- уклонение пробивает и проходит сразу, как обычная, - в список не попадает. Потом все атаки проигрываются по владельцу за replay_duration сек
 -- равномерно, каждая заново проверяет уклонение (True Strike атакующего не
 -- учитывается). Смерть или телепорт (дуэль, TP) - список сгорает.
 --------------------------------------------------------------------------------
 local TELEPORT_JUMP = 1200 -- скачок позиции за 0.1 сек = телепорт
-
-local function IsAttackDamage(params)
-	if params.inflictor then return false end
-	if params.damage_type ~= DAMAGE_TYPE_PHYSICAL then return false end
-	if params.damage_category ~= nil and params.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then return false end
-	return true
-end
 
 modifier_item_butterfly_flutter_aa = class({
 	IsHidden = function(self) return false end,
@@ -94,14 +88,13 @@ modifier_item_butterfly_flutter_aa = class({
 	DeclareFunctions = function(self) return {
 		MODIFIER_PROPERTY_EVASION_CONSTANT,
 		MODIFIER_EVENT_ON_ATTACK_FAIL,
-		MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE,
 		MODIFIER_PROPERTY_TOOLTIP,
 	} end,
 	GetModifierEvasion_Constant = function(self) return 100 end,
 	OnTooltip = function(self) return self.hits and #self.hits or 0 end,
 })
 
--- промах по владельцу (уклонение Flutter): урон атаки - в список на проигрыш
+-- промах по владельцу (уклонение Flutter): удар - в список на проигрыш
 function modifier_item_butterfly_flutter_aa:OnAttackFail(params)
 	if not IsServer() or not self.hits then return end
 	local parent = self:GetParent()
@@ -110,11 +103,7 @@ function modifier_item_butterfly_flutter_aa:OnAttackFail(params)
 	if not attacker or attacker:IsNull() or attacker == parent then return end
 	if attacker:GetTeamNumber() == parent:GetTeamNumber() then return end
 
-	local dmg = params.original_damage or params.damage
-	if not dmg or dmg <= 0 then dmg = attacker:GetAverageTrueAttackDamage(parent) end
-	if not dmg or dmg <= 0 then return end
-
-	table.insert(self.hits, { attacker = attacker, damage = dmg })
+	table.insert(self.hits, { attacker = attacker })
 	self:SetStackCount(#self.hits)
 end
 
@@ -139,17 +128,6 @@ function modifier_item_butterfly_flutter_aa:OnIntervalThink()
 		return
 	end
 	self.lastPos = pos
-end
-
-function modifier_item_butterfly_flutter_aa:GetModifierIncomingDamage_Percentage(params)
-	if not IsServer() then return 0 end
-	if not IsAttackDamage(params) then return 0 end
-	local attacker = params.attacker
-	if not attacker or attacker:IsNull() or attacker == self:GetParent() then return 0 end
-
-	table.insert(self.hits, { attacker = attacker, damage = params.original_damage or params.damage })
-	self:SetStackCount(#self.hits)
-	return -100
 end
 
 function modifier_item_butterfly_flutter_aa:OnDestroy()
@@ -195,21 +173,12 @@ function modifier_item_butterfly_replay_aa:OnIntervalThink()
 
 	self:SetStackCount(#self.hits - self.index + 1)
 
+	-- проигрываем не урон, а сам удар: полноценная атака того, кто бил (крит, баш, молнии
+	-- Mjollnir и прочие эффекты при попадании срабатывают). Уклонение и True Strike - как у
+	-- обычной атаки. Мёртвый или исчезнувший атакующий удар не наносит.
 	local attacker = hit.attacker
-	if attacker and not attacker:IsNull() then
-		-- заново проверяем уклонение - только Butterfly (bonus_evasion); True Strike атакующего не в счёт
-		if RollPercentage(math.floor(self.evasion or 0)) then
-			SendOverheadEventMessage(nil, OVERHEAD_ALERT_EVADE, parent, 0, nil)
-		else
-			ApplyDamage({
-				victim = parent,
-				attacker = attacker,
-				damage = hit.damage,
-				damage_type = DAMAGE_TYPE_PHYSICAL,
-				ability = (self:GetAbility() and not self:GetAbility():IsNull()) and self:GetAbility() or nil,
-				damage_flags = DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION + DOTA_DAMAGE_FLAG_NO_SPELL_LIFESTEAL,
-			})
-		end
+	if attacker and not attacker:IsNull() and attacker:IsAlive() then
+		attacker:PerformAttack(parent, true, true, true, true, false, false, false)
 	end
 
 	if self.index > #self.hits then self:Destroy() end
