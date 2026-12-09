@@ -2,6 +2,7 @@ LinkLuaModifier( "modifier_base_butterfly", "items/item_butterfly", LUA_MODIFIER
 LinkLuaModifier( "modifier_burning_butterfly", "items/item_butterfly", LUA_MODIFIER_MOTION_NONE )
 LinkLuaModifier( "modifier_item_butterfly_flutter_aa", "items/item_butterfly", LUA_MODIFIER_MOTION_NONE )
 LinkLuaModifier( "modifier_item_butterfly_replay_aa", "items/item_butterfly", LUA_MODIFIER_MOTION_NONE )
+LinkLuaModifier( "modifier_item_butterfly_no_truestrike_aa", "items/item_butterfly", LUA_MODIFIER_MOTION_NONE )
 
 item_sacred_butterfly = class({
 
@@ -70,8 +71,11 @@ modifier_base_butterfly = class({
 -- Flutter (1.11f): N сек атаки по владельцу - промахи (100% уклонение, как у
 -- Butterfly: эффекты при попадании - молнии Mjollnir, баши и т.п. - не срабатывают),
 -- а удары копятся. После Flutter каждый удар повторяется настоящей атакой того,
--- кто бил (PerformAttack: криты, баши, молнии срабатывают). Атака с True Strike
--- уклонение пробивает и проходит сразу, как обычная, - в список не попадает. Потом все атаки проигрываются по владельцу за replay_duration сек
+-- кто бил (PerformAttack: криты, баши, молнии срабатывают).
+-- True Strike Flutter не пробивает: у того, кто начал атаку по владельцу, состояние
+-- "не промахивается" выключено (modifier_item_butterfly_no_truestrike_aa), а снятие
+-- уклонения с владельца (EVADE_DISABLED, Bloodthorn и т.п.) перебито. Если удар всё же
+-- попал (источник True Strike не через состояние) - урон не проходит, удар копится. Потом все атаки проигрываются по владельцу за replay_duration сек
 -- равномерно, каждая заново проверяет уклонение (True Strike атакующего не
 -- учитывается). Смерть или телепорт (дуэль, TP) - список сгорает.
 --------------------------------------------------------------------------------
@@ -88,9 +92,13 @@ modifier_item_butterfly_flutter_aa = class({
 	DeclareFunctions = function(self) return {
 		MODIFIER_PROPERTY_EVASION_CONSTANT,
 		MODIFIER_EVENT_ON_ATTACK_FAIL,
+		MODIFIER_EVENT_ON_ATTACK_START,
+		MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE,
 		MODIFIER_PROPERTY_TOOLTIP,
 	} end,
 	GetModifierEvasion_Constant = function(self) return 100 end,
+	GetPriority = function(self) return MODIFIER_PRIORITY_SUPER_ULTRA end,
+	CheckState = function(self) return { [MODIFIER_STATE_EVADE_DISABLED] = false } end,
 	OnTooltip = function(self) return self.hits and #self.hits or 0 end,
 })
 
@@ -105,6 +113,34 @@ function modifier_item_butterfly_flutter_aa:OnAttackFail(params)
 
 	table.insert(self.hits, { attacker = attacker })
 	self:SetStackCount(#self.hits)
+end
+
+-- атаку по владельцу начали: у атакующего выключаем True Strike, пока идёт Flutter
+function modifier_item_butterfly_flutter_aa:OnAttackStart(params)
+	if not IsServer() then return end
+	local parent = self:GetParent()
+	if params.target ~= parent then return end
+	local attacker = params.attacker
+	if not attacker or attacker:IsNull() or attacker == parent then return end
+	if attacker:GetTeamNumber() == parent:GetTeamNumber() then return end
+
+	attacker:AddNewModifier(parent, self:GetAbility(), "modifier_item_butterfly_no_truestrike_aa", { duration = self:GetRemainingTime() + 1 })
+	self.blinded = self.blinded or {}
+	self.blinded[attacker] = true
+end
+
+-- удар всё-таки попал (True Strike не через состояние): урона нет, удар копится
+function modifier_item_butterfly_flutter_aa:GetModifierIncomingDamage_Percentage(params)
+	if not IsServer() or not self.hits then return 0 end
+	if params.inflictor or params.damage_type ~= DAMAGE_TYPE_PHYSICAL then return 0 end
+	if params.damage_category ~= nil and params.damage_category ~= DOTA_DAMAGE_CATEGORY_ATTACK then return 0 end
+	local attacker = params.attacker
+	if not attacker or attacker:IsNull() or attacker == self:GetParent() then return 0 end
+	if attacker:GetTeamNumber() == self:GetParent():GetTeamNumber() then return 0 end
+
+	table.insert(self.hits, { attacker = attacker })
+	self:SetStackCount(#self.hits)
+	return -100
 end
 
 function modifier_item_butterfly_flutter_aa:OnCreated()
@@ -133,6 +169,12 @@ end
 function modifier_item_butterfly_flutter_aa:OnDestroy()
 	if not IsServer() then return end
 	local parent = self:GetParent()
+
+	-- атакующим возвращаем True Strike: повторные удары - обычные атаки
+	for attacker in pairs(self.blinded or {}) do
+		if not attacker:IsNull() then attacker:RemoveModifierByNameAndCaster("modifier_item_butterfly_no_truestrike_aa", parent) end
+	end
+	self.blinded = nil
 	if self.burned or not parent:IsAlive() or #self.hits == 0 then return end
 
 	local ab = self:GetAbility()
@@ -183,3 +225,14 @@ function modifier_item_butterfly_replay_aa:OnIntervalThink()
 
 	if self.index > #self.hits then self:Destroy() end
 end
+
+-- на атакующем, пока у цели Flutter: "не промахивается" выключено (перебивает True Strike)
+modifier_item_butterfly_no_truestrike_aa = class({
+	IsHidden = function(self) return true end,
+	IsPurgable = function(self) return false end,
+	IsDebuff = function(self) return true end,
+	RemoveOnDeath = function(self) return true end,
+	GetAttributes = function(self) return MODIFIER_ATTRIBUTE_MULTIPLE end,
+	GetPriority = function(self) return MODIFIER_PRIORITY_SUPER_ULTRA end,
+	CheckState = function(self) return { [MODIFIER_STATE_CANNOT_MISS] = false } end,
+})
