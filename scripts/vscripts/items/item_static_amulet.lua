@@ -86,18 +86,22 @@ local blocked_abilities = {
     ["morphling_morph_agi"] = 1,
     ["item_tome_agi_3"] = 1,
     ["item_tome_agi_6"] = 1,
+    ["item_tome_agi_30"] = 1,
     ["item_tome_agi_60"] = 1,
     ["item_tome_str_3"] = 1,
     ["item_tome_str_6"] = 1,
+    ["item_tome_str_30"] = 1,
     ["item_tome_str_60"] = 1,
     ["item_tome_int_3"] = 1,
     ["item_tome_int_6"] = 1,
+    ["item_tome_int_30"] = 1,
     ["item_tome_int_60"] = 1,
     ["item_tome_lvlup"] = 1,
     ["item_tome_med"] = 1,
     ["item_branches"] = 1,
     ["item_tome_un_3"] = 1,
     ["item_tome_un_6"] = 1,
+    ["item_tome_un_30"] = 1,
     ["item_tome_un_60"] = 1,
     ["invoker_quas"] = 1,
     ["invoker_wex"] = 1,
@@ -169,9 +173,8 @@ function modifier_item_static_amulet:DealDamageAroundCaster(caster, multiplier, 
 
     for _, x in pairs(units) do
         if x and caster and x:GetTeamNumber() ~= caster:GetTeamNumber() and IsValidEntity(x) and x:IsAlive() then
-            local damage = x:GetHealth() * multiplier + damage_add
-            -- отладочный print убран: горячий путь (каждый удар/лечение)
-            ApplyDamage({ victim = x, attacker = caster, damage = damage, damage_type = DAMAGE_TYPE_MAGICAL, ability = ability })
+            Util:Damage({ victim = x, attacker = caster, ability = ability, type = DAMAGE_TYPE_MAGICAL,
+                flat = damage_add, pct_cur_hp = multiplier * 100 })
         end
     end
 end

@@ -116,14 +116,9 @@ modifier_void_spirit_astral_step_lua = class({
 function modifier_void_spirit_astral_step_lua:OnDestroy()
 	if not IsServer() then return end
 	-- Apply damage
-	local damageTable = {
-		victim = self:GetParent(),
-		attacker = self:GetCaster(),
-		damage = self:GetAbility():GetSpecialValueFor( "pop_damage" ) + self:GetParent():GetHealth() * self:GetAbility():GetSpecialValueFor( "damage_hp_pct" )/100,
-		damage_type = DAMAGE_TYPE_MAGICAL,
-		ability = self:GetAbility(), --Optional.
-	}
-	ApplyDamage(damageTable)
+	local ability = self:GetAbility()
+	Util:Damage({ victim = self:GetParent(), attacker = self:GetCaster(), ability = ability, type = DAMAGE_TYPE_MAGICAL,
+		flat = ability:GetSpecialValueFor("pop_damage"), pct_cur_hp = ability:GetSpecialValueFor("damage_hp_pct") })
 
 	-- play effects
 	self:PlayEffects()

@@ -1,0 +1,46 @@
+"DOTAAbilities"
+{
+	"item_bloodslinger"
+	{
+		// General
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_DONT_PROC_OTHER_ABILITIES"	
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"Model"							"models/props_gameplay/neutral_box.vmdl"
+		// Stats
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityCastRange"				"1200"
+		"AbilityCastPoint"				"0.2"
+		"AbilityCooldown"				"20"
+		"AbilityHealthCost"				"100"
+		"AbilitySharedCooldown"			"blood_grenade"
+
+		
+		// Item Info
+		//-------------------------------------------------------------------------------------------------------------
+		"ItemCost"						"925"
+
+		// Special	
+		//-------------------------------------------------------------------------------------------------------------
+		"AbilityValues"
+		{
+
+			"speed"					"1400"
+			"radius"				
+			{	
+				"value"						"300"
+				"affected_by_aoe_increase"	"1"
+			}
+			"movespeed_slow_min"	"-20"
+			"movespeed_slow_max"	"-40"
+			"bonus_health"			"100"
+			"bonus_mana_regen"		"1.25"
+			"bonus_intellect"		"8"
+			"damage_over_time"		"30"
+			"impact_damage"			"100"
+			"tick_rate"				"1"
+			"debuff_duration"		"5"
+		}
+	}
+}

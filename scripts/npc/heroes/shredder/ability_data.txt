@@ -31,7 +31,11 @@ DOTAAbilities
         //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
         {
-                "damage_per_second"     "70"
+                "damage_per_second"
+                {
+                	"value"		"70"
+                	"CalculateSpellDamageTooltip"	"1"
+                }
                 "duration"      "8"
                 "width"     
                 {
@@ -46,7 +50,7 @@ DOTAAbilities
                 "move_slow_pct" "30"
                 "building_dmg_pct"  "40"
                 "debuff_linger_duration"    "2.0"
-                "damage_pct"	"15"
+                "damage_pct"		"15"
         }
     }
 	"shredder_whirling_death"
@@ -83,7 +87,11 @@ DOTAAbilities
                     "value"     "325"
                     "affected_by_aoe_increase"  "1"
                 }
-				"whirling_damage"			"80 120 170 230 300 380 470"
+				"whirling_damage"
+				{
+					"value"		"80 120 170 230 300 380 470"
+					"CalculateSpellDamageTooltip"	"1"
+				}
 				"tree_damage_scale"			
 				{
                     "value"                             "11 20 30 41 53 66 81"
@@ -146,7 +154,11 @@ DOTAAbilities
                 "value"         "2200 2400 2600 2800 3000 3200 3400"
                 "special_bonus_unique_timbersaw_3"  "+75%"
             }
-			"damage"			"100 150 210 280 360 450 550"
+			"damage"
+			{
+				"value"		"100 150 210 280 360 450 550"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"tree_splinter_count"
             {
                 "value"                     "0"
@@ -326,9 +338,18 @@ DOTAAbilities
                     "value" "200"
                     "affected_by_aoe_increase"  "1"
                 }
-				"pass_damage"			"100 125 170 235 320 425 550"
-				"damage_per_second"		"50 75 100 120 150 175 200"
-				"damage_pct"			"6 7 8 9 10 11 12"
+				"pass_damage"
+				{
+					"value"		"100 125 170 235 320 425 550"
+					"CalculateSpellDamageTooltip"	"1"
+				}
+				"damage_per_second"
+				{
+					"value"		"50 75 100 120 150 175 200"
+					"CalculateSpellDamageTooltip"	"1"
+				}
+				"aa_hit_pct"		"45"
+				"aa_dot_pct"		"6 7 8 9 10 11 12"
 				"slow"
 				{
 					"value"				"5"
@@ -412,7 +433,11 @@ DOTAAbilities
                     "value"     "125"
                     "affected_by_aoe_increase"  "1" 
                 }
-                "damage"                "110 155 200 245 290 335 380"   
+                "damage"
+                {
+                	"value"		"110 155 200 245 290 335 380"
+                	"CalculateSpellDamageTooltip"	"1"
+                }
                 "damage_pct"			"60"
                 "spread"                
                 {

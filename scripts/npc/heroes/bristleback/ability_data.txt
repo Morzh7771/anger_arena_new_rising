@@ -134,10 +134,15 @@ DOTAAbilities
 				"value"			"700"
 				"affected_by_aoe_increase"	"1"
 			}
-			"quill_base_damage"		"25 45 65 85 105 125 145"
+			"quill_base_damage"
+			{
+				"value"		"25 45 65 85 105 125 145"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"quill_stack_damage"
 			{
 				"value"									"25 30 35 40 45 50 55"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_bristleback_2" 	"+20"
 			}
 			"quill_stack_duration"	"15.0"

@@ -65,8 +65,13 @@
     }
     "item_butterfly"
 	{
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		//"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_butterfly"
+		"AbilityTextureName"			"item_butterfly"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"AbilityCooldown"				"30 28 26"
+		"AbilityManaCost"				"75"
+		"AbilitySharedCooldown"			"butterfly"
         
 		"ItemBaseLevel"                 "1"
 		"ItemCost"						"4975"
@@ -84,12 +89,17 @@
 			"bonus_evasion"			    "35 40 45"
 			"bonus_attack_speed"	"30 60 120"
 			"bonus_damage"	            "25 60 170"
+            "flutter_duration"          "5"
+            "replay_duration"           "2"
 		}
 	}
     "item_sacred_butterfly"
     {       
         "BaseClass"						"item_lua"
-        "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+        "AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "AbilityCooldown"				"30 28 26"
+        "AbilityManaCost"				"75"
+        "AbilitySharedCooldown"			"butterfly"
         "AbilityTextureName"	        "sacred_butterfly"
         "ScriptFile"					"items/item_butterfly"
         "ItemBaseLevel"                 "2"
@@ -107,12 +117,17 @@
 			"bonus_attack_speed_pct"	"20 25 30"
 			"bonus_damage"	            "25 60 170"
 			"bonus_mvspd_pct"		    "0 10 15"
+            "flutter_duration"          "5"
+            "replay_duration"           "2"
         }
     }
     "item_burning_butterfly"
     {       
         "BaseClass"                     "item_lua"
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        "AbilityCooldown"               "30 28 26"
+        "AbilityManaCost"               "75"
+        "AbilitySharedCooldown"         "butterfly"
         "AbilityTextureName"            "burning_butterfly"
         "ScriptFile"                    "items/item_butterfly"
         "ItemBaseLevel"                 "3"
@@ -133,6 +148,8 @@
             "bonus_damage"              "25 60 170"
             "bonus_mvspd_pct"           "0 10 15"
             "absorb_chance"             "12"
+            "flutter_duration"          "5"
+            "replay_duration"           "2"
         }
     }
 }

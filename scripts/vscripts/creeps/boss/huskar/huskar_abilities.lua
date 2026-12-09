@@ -162,29 +162,53 @@ function vm:GetModifierHealthRegenPercentage() return self:GetAbility():GetSpeci
 huskar_boss_life_break = huskar_boss_life_break or class({})
 local lb = huskar_boss_life_break
 
+local LB_RADIUS = 175
+
 function lb:OnAbilityPhaseStart()
 	if not IsServer() then return true end
+	-- прыжок в точку, где цель стояла в начале замаха: успел отойти - увернулся
 	local t = self:GetCursorTarget()
-	if t then BossKit:TelegraphLineTo(self:GetCaster(), t, 150, self:GetCastPoint()) end
+	self.spot = t and t:GetAbsOrigin()
+	if t then
+		local c = self:GetCaster()
+		self.mark = BossKit:TelegraphLine(c:GetAbsOrigin(), self.spot, 150, self:GetCastPoint())
+		self.ring = BossKit:Telegraph(self.spot, LB_RADIUS, self:GetCastPoint())
+	end
 	return true
 end
 
+function lb:OnAbilityPhaseInterrupted()
+	BossKit:StopParticle(self.mark)
+	BossKit:StopParticle(self.ring)
+	self.mark, self.ring = nil, nil
+end
+
 function lb:OnSpellStart()
+	BossKit:StopParticle(self.mark)
+	BossKit:StopParticle(self.ring)
+	self.mark, self.ring = nil, nil
+
 	local caster = self:GetCaster()
 	local t = self:GetCursorTarget()
-	if not t then return end
+	local spot = self.spot or (t and t:GetAbsOrigin())
+	if not spot then return end
 
-	local dir = t:GetAbsOrigin() - caster:GetAbsOrigin()
+	local dir = spot - caster:GetAbsOrigin()
 	dir.z = 0
-	FindClearSpaceForUnit(caster, t:GetAbsOrigin() - dir:Normalized() * 100, true)
-	caster:FaceTowards(t:GetAbsOrigin())
-
-	BossKit:PctDamage(caster, self, t, self:GetSpecialValueFor("damage_pct"))
-	t:AddNewModifier(caster, self, "modifier_huskar_boss_break_slow", { duration = self:GetSpecialValueFor("slow_duration") })
-
-	t:EmitSound("Hero_Huskar.Life_Break.Impact")
+	FindClearSpaceForUnit(caster, spot - dir:Normalized() * 100, true)
+	caster:FaceTowards(spot)
 	caster:EmitSound("Hero_Huskar.Life_Break")
-	caster:MoveToTargetToAttack(t)
+
+	for _, h in pairs(BossKit:Enemies(caster, spot, LB_RADIUS)) do
+		if h:IsHero() then
+			BossKit:PctDamage(caster, self, h, self:GetSpecialValueFor("damage_pct"))
+			h:AddNewModifier(caster, self, "modifier_huskar_boss_break_slow", { duration = self:GetSpecialValueFor("slow_duration") })
+			h:EmitSound("Hero_Huskar.Life_Break.Impact")
+			t = t or h
+		end
+	end
+
+	if t and not t:IsNull() and t:IsAlive() then caster:MoveToTargetToAttack(t) end
 end
 
 modifier_huskar_boss_break_slow = modifier_huskar_boss_break_slow or class({})

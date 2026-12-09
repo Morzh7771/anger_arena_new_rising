@@ -7,7 +7,8 @@
 --   движковый НВ - стоимость предметов на чужих героях игрока,
 --   но не меньше "золото + предметы основного героя" (если движок их не считал)
 --   и не больше движкового НВ.
--- Плюс запас золота сверх лимита кошелька (AngelArena.tPlayers[pid].gold).
+-- Плюс запас золота сверх лимита кошелька (AngelArena.tPlayers[pid].gold)
+-- и золото прочитанных книг (hero.aa_tome_gold, пишет tome.lua).
 
 AANetWorth = AANetWorth or {}
 
@@ -55,6 +56,9 @@ local function Calc(pid)
 			nw = math.min(nw, math.max(own, nw - extra))
 		end
 	end
+
+	-- прочитанные книги: из инвентаря пропали, а золото в герое осталось (tome.lua)
+	if hero and not hero:IsNull() then nw = nw + (tonumber(hero.aa_tome_gold) or 0) + math.floor(tonumber(hero.aa_tome_unrel_gold) or 0) end
 
 	local bank = AngelArena and AngelArena.tPlayers and AngelArena.tPlayers[pid]
 

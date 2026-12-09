@@ -45,7 +45,11 @@ DOTAAbilities
 					"value"		"90"
 					"affected_by_aoe_increase"	"1"		
 				}
-				"damage_per_tick"		"50 55 60 65 70 75 80"
+				"damage_per_tick"
+				{
+					"value"		"50 55 60 65 70 75 80"
+					"CalculateSpellDamageTooltip"	"1"
+				}
 				"spell_amp"
 				{
 					"value"					"0"
@@ -96,6 +100,7 @@ DOTAAbilities
 			"attack_damage"			
 			{
 				"value"						"100 175 250 320 400 475 550"
+				"CalculateSpellDamageTooltip"	"1"
 				"LinkedSpecialBonus"		"special_bonus_unique_dark_willow_4"
 				"special_bonus_unique_dark_willow_4"				"+30"
 			}
@@ -219,7 +224,11 @@ DOTAAbilities
 				"special_bonus_unique_dark_willow_1"			"+1.5"
 			}
 			"fade_time"					"0.3"			
-			"damage"						"120 200 280 360 440 520 600"
+			"damage"
+			{
+				"value"		"120 200 280 360 440 520 600"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"attack_range_bonus"			"600"
 			"max_damage_duration"
 			{

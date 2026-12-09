@@ -26,6 +26,7 @@ SOCIAL_CATALOG = SOCIAL_CATALOG or {}
 SOCIAL_CATALOG.wheel = {
 	{
 		id = "wheel_tactics", name_ru = "Тактика", rarity = "common", premium = true,
+		free = true,   -- 1.11f: фразы набора доступны всем, без премиума и покупки
 		scope = "team",
 		phrases = {
 			{ id = "help",    text = "Нужна помощь!" },

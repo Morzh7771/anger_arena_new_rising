@@ -455,6 +455,18 @@ end
 -- Точка назначения телепорта (2026-11-16): эффект прибытия ставим туда СРАЗУ при касте и держим
 -- весь канал, как Snake Boots и как в доте. Раньше он появлялся только после прыжка героя и висел
 -- ещё TP_END_LIFE с - некрасиво. Точку берём у предмета (GetCursorPosition); не вышло - по-старому.
+-- Куда реально прилетит герой: движок притягивает телепорт к ближайшей союзной
+-- цели у точки клика (свиток - здание, ботинки - ещё и крипы, ботинки 2 - и герои).
+-- Раньше эффект ставился прямо в точку клика, а герой появлялся у башни.
+-- Если оценка всё же промахнулась, BeginTp переставит эффект при прибытии.
+local TP_TARGET_TYPES = {
+	item_tpscroll = DOTA_UNIT_TARGET_BUILDING,
+	item_travel_boots = DOTA_UNIT_TARGET_BUILDING + DOTA_UNIT_TARGET_BASIC,
+	item_travel_boots_2 = DOTA_UNIT_TARGET_BUILDING + DOTA_UNIT_TARGET_BASIC + DOTA_UNIT_TARGET_HERO,
+}
+-- прилёт дальше этого от оценки - эффект переносим в настоящую точку
+local TP_DEST_MISS = 500
+
 local function TpDestination(hero, itemName)
 	local it = itemName and hero:FindItemInInventory(itemName)
 
@@ -462,9 +474,37 @@ local function TpDestination(hero, itemName)
 
 	local ok, pos = pcall(function() return it:GetCursorPosition() end)
 
-	if not ok or not pos or (pos - hero:GetAbsOrigin()):Length2D() < TP_JUMP then return nil end
+	if not ok or not pos then return nil end
 
-	return pos
+	local units = FindUnitsInRadius(hero:GetTeamNumber(), pos, nil, FIND_UNITS_EVERYWHERE,
+		DOTA_UNIT_TARGET_TEAM_FRIENDLY, TP_TARGET_TYPES[itemName] or DOTA_UNIT_TARGET_BUILDING,
+		DOTA_UNIT_TARGET_FLAG_INVULNERABLE, FIND_CLOSEST, false)
+
+	-- как в доте: точка клика, но не дальше maximum_distance (свиток - 800) от
+	-- ближайшей союзной цели; ближе minimum_distance - ставим на это расстояние
+	local maxDist = it:GetSpecialValueFor("maximum_distance")
+	local minDist = it:GetSpecialValueFor("minimum_distance")
+	if not maxDist or maxDist <= 0 then maxDist = 0 end
+
+	for _, unit in ipairs(units) do
+		if unit ~= hero and not unit:IsNull() and unit:IsAlive() then
+			local base = unit:GetAbsOrigin()
+			local offset = pos - base
+			offset.z = 0
+			local dist = offset:Length2D()
+
+			if dist > maxDist then
+				pos = dist > 0 and base + offset:Normalized() * maxDist or base
+			elseif minDist and minDist > 0 and dist < minDist then
+				pos = dist > 0 and base + offset:Normalized() * minDist or base
+			end
+			break
+		end
+	end
+
+	if (pos - hero:GetAbsOrigin()):Length2D() < TP_JUMP then return nil end
+
+	return GetGroundPosition(pos, nil)
 end
 
 function FX.BeginTp(item, hero, pid, itemName)
@@ -492,6 +532,7 @@ function FX.BeginTp(item, hero, pid, itemName)
 
 	if dest then
 		st.dest = {}
+		st.dest_pos = dest
 
 		for _, p in ipairs(item.end_particles or {}) do
 			local idx = Spawn(p.path, PATTACH_WORLDORIGIN, nil, dest, p.cps)
@@ -521,7 +562,7 @@ function FX.BeginTp(item, hero, pid, itemName)
 		if jump >= TP_JUMP then
 			-- эффект назначения уже стоял весь канал (st.dest) - гасим вместе со стартом;
 			-- точку получить не вышло - по-старому, эффект в точке прибытия
-			local hadDest = st.dest ~= nil
+			local hadDest = st.dest ~= nil and (pos - st.dest_pos):Length2D() <= TP_DEST_MISS
 
 			FX.ClearTp(pid)
 

@@ -1,5 +1,6 @@
 require("lib/attack_potency")
 require('items.funcs.cleave')
+require("lib/attack_proc_bonus")
 DOTA_DAMAGE_FLAG_TRISULA = 524288
 
 local forbidden_modifiers = {
@@ -94,6 +95,8 @@ function modifier_item_trisula:OnAttackLanded(params)
 
 	local potency = AttackPotency:Get(caster, params)
 	if potency <= 0 then return end
+	-- original_damage без проков ProcAttack (Fury Swipes) - добавляем их, см. lib/attack_proc_bonus.lua
+	local base_damage = params.original_damage + AttackProcBonus:Take(caster, target)
 	local team = caster:GetTeamNumber()
 	local position = target:GetAbsOrigin()
 
@@ -125,7 +128,7 @@ function modifier_item_trisula:OnAttackLanded(params)
 		-- основная цель уже получила удар; каждый юнит в радиусе получает клив ровно один раз
 		if x ~= target then
 			local result_armor = x:GetPhysicalArmorValue(false) / 100 * (100 - cleave_physical_pierce)
-			local dmg_ref = params.original_damage * Util:ArmorDamageReductionByNumber(result_armor) * potency
+			local dmg_ref = base_damage * Util:ArmorDamageReductionByNumber(result_armor) * potency
 			local pct = 0
 			if x:IsIllusion() then
 				pct = self.cleave_damage_illusion
@@ -164,6 +167,8 @@ function modifier_item_trisula:DeclareFunctions()
 		MODIFIER_EVENT_ON_ATTACK_LANDED,
 		MODIFIER_PROPERTY_BASEATTACK_BONUSDAMAGE,
 		MODIFIER_PROPERTY_CASTTIME_PERCENTAGE,
+		MODIFIER_PROPERTY_SLOW_RESISTANCE_STACKING,
+		MODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING,
 		MODIFIER_PROPERTY_PROCATTACK_BONUS_DAMAGE_PHYSICAL,
 	}
 end
@@ -221,4 +226,11 @@ function modifier_item_trisula:GetModifierProcAttack_BonusDamage_Physical(keys)
 	local bonus = ability:GetSpecialValueFor("quelling_bonus") + self:GetParent():GetAverageTrueAttackDamage(self:GetParent()) * ability:GetSpecialValueFor("quelling_bonus_pct") / 100
 	if self:GetParent():IsRangedAttacker() then bonus = bonus * ability:GetSpecialValueFor("quelling_bonus_ranged_coef") / 100 end
 	return bonus
+end
+
+function modifier_item_trisula:GetModifierSlowResistance_Stacking()
+	return self:GetAbility() and self:GetAbility():GetSpecialValueFor("bonus_slow_resistance") or 0
+end
+function modifier_item_trisula:GetModifierPercentageManacostStacking()
+	return self:GetAbility() and self:GetAbility():GetSpecialValueFor("bonus_manacost_reduction") or 0
 end

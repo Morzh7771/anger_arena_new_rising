@@ -268,12 +268,15 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"						"kez_raptor_dance"
+		// Lua-версия (% макс. ХП с половинным Spell Amp): vscripts/heroes/kez/kez_raptor_dance.lua
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"heroes/kez/kez_raptor_dance"
+		"AbilityTextureName"			"kez_raptor_dance"
 		"MaxLevel"						"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC" 
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
-		"AbilityUnitDamageType"			"DAMAGE_TYPE_PURE"	
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_PHYSICAL"	
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
 		"FightRecapLevel"				"1"
 		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
@@ -282,7 +285,8 @@ DOTAAbilities
 
 		// Casting
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCastPoint"				"0.0"
+		"AbilityCastPoint"				"1.0"
+		"AbilityCastAnimation"			"ACT_DOTA_CHANNEL_ABILITY_4"
 
 		// Stats		
 		//-------------------------------------------------------------------------------------------------------------	
@@ -317,12 +321,12 @@ DOTAAbilities
 			"base_damage"				
 			{
 				"value" 				"75"
-				"DamageTypeTooltip"		"DAMAGE_TYPE_PURE"
+				"DamageTypeTooltip"		"DAMAGE_TYPE_PHYSICAL"
 			}
 			"max_health_damage_pct"		
 			{
 				"value" 				"4"
-				"DamageTypeTooltip"		"DAMAGE_TYPE_PURE"
+				"DamageTypeTooltip"		"DAMAGE_TYPE_PHYSICAL"
 			}
 			"lifesteal_pct"		"100"
 			"magic_resist"		"100"

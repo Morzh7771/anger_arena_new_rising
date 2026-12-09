@@ -42,6 +42,7 @@ DOTAAbilities
 				"damage"					
 				{
 					"value"					"8.0 15.0 22.0 29.0 36.0 43.0 50.0"
+					"CalculateSpellDamageTooltip"	"1"
 					"special_bonus_unique_viper_7"	"+25%"
 				}	
 
@@ -114,14 +115,17 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"damage_pct"		"5"
 			"min_damage"
 			{
 				"value"			"40 50 60 70 80 90 100"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_viper_3"  "+40"
 			}
 			"max_damage"
 			{
 				"value"				"150 200 250 300 350 400 450"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_viper_3"  "+40"
 			}
 			"max_duration"
@@ -217,6 +221,7 @@ DOTAAbilities
 			{
 				"special_bonus_scepter"					"=4.0"
 			}
+			"damage_pct"		"5"
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_3"
 	}
@@ -279,6 +284,7 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"damage_pct"		"15"
 			"duration"
 			{
 				"value"								"7"
@@ -287,6 +293,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"							"80.0 140.0 200.0 260.0 320.0 380.0 420.0"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_viper_2"	"+100"
 			}
 			"bonus_movement_speed"

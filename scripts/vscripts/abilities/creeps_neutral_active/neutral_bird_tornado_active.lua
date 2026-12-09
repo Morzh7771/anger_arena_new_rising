@@ -18,13 +18,8 @@ function ability:OnSpellStart()
 		DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)
 
 	for _, unit in pairs(units) do
-		ApplyDamage({
-			victim = unit,
-			attacker = caster,
-			damage = damage + unit:GetMaxHealth() * damage_health / 100,
-			damage_type = DAMAGE_TYPE_MAGICAL,
-			ability = self,
-		})
+		Util:Damage({ victim = unit, attacker = caster, ability = self, type = DAMAGE_TYPE_MAGICAL,
+			flat = damage, pct_max_hp = damage_health })
 		unit:AddNewModifier(caster, self, "modifier_neutral_creep_active", { duration = duration, slow = slow })
 	end
 end

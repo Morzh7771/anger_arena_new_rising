@@ -83,7 +83,26 @@ end
 
 -- Премиум ничего не открывает: фраза доступна, если она в инвентаре (сундук "Звуки", пасс, покупка),
 -- граффити и "дай пять" - если надет свой предмет этого слота
+-- фразы бесплатных наборов (free = true в social_catalog.lua) есть у всех (1.11f)
+local FREE_PHRASES = nil
+
+local function IsFreePhrase(id)
+	if not FREE_PHRASES then
+		FREE_PHRASES = {}
+		for _, set in ipairs(SOCIAL_CATALOG.wheel or {}) do
+			if set.free then
+				for _, ph in ipairs(set.phrases or {}) do
+					if ph.id then FREE_PHRASES[ph.id] = true end
+				end
+			end
+		end
+	end
+
+	return FREE_PHRASES[tostring(id)] == true
+end
+
 local function OwnsPhrase(pid, id)
+	if IsFreePhrase(id) then return true end
 	return CosmeticsCore ~= nil and type(CosmeticsCore.Owns) == "function" and CosmeticsCore:Owns(pid, "phrase:" .. tostring(id)) == true
 end
 

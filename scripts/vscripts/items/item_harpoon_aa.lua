@@ -11,6 +11,7 @@ MeleeSecondAttack:RegisterSecondAttack("modifier_item_harpoon_custom_cd")
 -- но двойная атака и скорость гарпуна у него должны работать (без покупки Hurricane Pike)
 local function HarpoonMeleeLike(unit)
 	return not unit:IsRangedAttacker() or unit:HasModifier("modifier_guardian_of_the_ancients_command_height")
+		or unit:HasModifier("modifier_terrorblade_metamorphosis") -- 1.11f: Terrorblade в Metamorphosis
 end
 
 

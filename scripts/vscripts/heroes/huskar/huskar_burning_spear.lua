@@ -86,7 +86,8 @@ function modifier_huskar_burning_spear_aa:OnAttackRecord(params)
 	local parent = self:GetParent()
 	local cost = parent:GetHealth() * ab:GetSpecialValueFor("health_cost") / 100
 		+ parent:GetMaxHealth() * ab:GetSpecialValueFor("max_health_cost") / 100
-	parent:ModifyHealth(math.max(1, parent:GetHealth() - cost), ab, false, 0)
+	-- SetHealth: ModifyHealth на части сборок не списывал здоровье (жалоба "копья не тратят ХП")
+	parent:SetHealth(math.max(1, parent:GetHealth() - cost))
 	self.records[params.record] = true
 	parent:EmitSound("Hero_Huskar.Burning_Spear.Cast")
 end
@@ -146,10 +147,12 @@ function modifier_huskar_burning_spear_aa_debuff:OnIntervalThink()
 	if not caster or caster:IsNull() or not ab then self:Destroy() return end
 	self:Sync()
 	if self:IsNull() then return end
-	ApplyDamage({ victim = self:GetParent(), attacker = caster,
-		damage = (ab:GetSpecialValueFor("burn_damage")
-			+ self:GetParent():GetMaxHealth() * ab:GetSpecialValueFor("burn_damage_max_pct") / 100) * self:GetStackCount() * TICK,
-		damage_type = DAMAGE_TYPE_MAGICAL, ability = ab })
+	local parent = self:GetParent()
+	local max_pct = ab:GetSpecialValueFor("burn_damage_max_pct")
+	-- по боссам горение от макс. ХП слабее
+	if parent.IsAngelArenaBoss then max_pct = max_pct * ab:GetSpecialValueFor("boss_max_pct_mult") / 100 end
+	Util:Damage({ victim = parent, attacker = caster, ability = ab, type = DAMAGE_TYPE_MAGICAL,
+		flat = ab:GetSpecialValueFor("burn_damage"), pct_max_hp = max_pct, mult = self:GetStackCount() * TICK })
 end
 
 function modifier_huskar_burning_spear_aa_debuff:OnDeath(params)

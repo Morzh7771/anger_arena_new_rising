@@ -121,6 +121,9 @@ CustomGameEventManager:RegisterListener_old("ok", function(_, data)
 end)
 
 CustomGameEventManager.RegisterListener = function(self, name, listener)
+	-- ошибки обработчика -> событие lua_error (lib/error_report.lua), ошибка пробрасывается как раньше
+	if ErrorReport then listener = ErrorReport.Guard("custom:" .. tostring(name), listener) end
+
 	return self:RegisterListener_old(name, function(player, data)
 		if data.PlayerID == nil or client_keys[data.PlayerID] == nil or data.n ~= client_keys[data.PlayerID] then
 			return

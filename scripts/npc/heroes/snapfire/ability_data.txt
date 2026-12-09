@@ -40,6 +40,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"						"100 160 220 280 340 400 460"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_snapfire_7" "+70"
 			}
 			"blast_speed"				"3000"
@@ -92,7 +93,7 @@ DOTAAbilities
 				"value"				"50"
 				"RequiresShard"				"1"
 			}
-				"damage_pct_stat"						"35"
+				"damage_pct_stat"		"60"
 			"point_blank_debuff_duration_pct"				"50"
 			"knockback_duration"				"0.0"
 		}
@@ -157,6 +158,7 @@ DOTAAbilities
 			"damage_per_impact"
 			{
 				"value"		"160 240 320 400 480 560 640"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_snapfire_mortimer_kisses_impact_damage"		"+140"
 			}
 			"duration_tooltip"		"5.5"
@@ -184,7 +186,8 @@ DOTAAbilities
 			"max_lob_travel_time"	"2.0"
 			"delay_after_last_projectile"	"0.5"
 			"burn_linger_duration"	"1.0"
-			"damage_pct"						"20"
+			"aa_hit_pct"		"60"
+			"aa_dot_pct"		"40"
 			"has_bonus_projectile"
 			{
 				"special_bonus_unique_snapfire_1"				"1"

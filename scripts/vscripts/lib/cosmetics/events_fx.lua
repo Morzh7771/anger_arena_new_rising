@@ -229,7 +229,11 @@ Timers:CreateTimer(1, function()
 	if not gm then return 1 end
 
 	gm:SetModifierGainedFilter(function(_, keys)
-		pcall(OnModifierGained, keys)
+		local ok, err = pcall(OnModifierGained, keys)
+
+		if not ok and ErrorReport then ErrorReport.Report("filter:ModifierGained", err) end
+		-- Disarm в BKB вдвое короче (lib/bkb_disarm.lua)
+		if AABkbDisarmOnModifierGained then pcall(AABkbDisarmOnModifierGained, keys) end
 
 		return true
 	end, X)

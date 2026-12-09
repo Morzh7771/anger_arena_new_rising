@@ -39,8 +39,9 @@ local ILLUSION_SOURCES = {
 -- источник не опознан: как у Manta / рядовой иллюзии
 local ILLUSION_DEFAULT = 35
 
--- способности, которые ставят потенцию атаки в X% (множитель)
+-- способности, которые ставят потенцию атаки в X%: дают прибавку (X - 100), складываются со всеми остальными
 local MULT_SOURCES = {
+	{ mod = "modifier_magnataur_empower", ability = "magnataur_empower", key = "attack_potency", default = 150 },
 	{ mod = "modifier_windrunner_focusfire", ability = "windrunner_focusfire", key = "focusfire_attack_effectiveness", default = 150 },
 	{ mod = "modifier_ember_spirit_sleight_of_fist_caster", ability = "ember_spirit_sleight_of_fist", key = "attack_effectiveness", default = 80 },
 	{ mod = "modifier_pangolier_swashbuckle_attack", ability = "pangolier_swashbuckle", key = "potency", default = 60 },
@@ -124,25 +125,27 @@ function AttackPotency:Get(attacker, params)
 	if not attacker or attacker:IsNull() then return 1 end
 	local target = params and (params.target or params.unit)
 
+	-- 1.11f: все источники СКЛАДЫВАЮТСЯ, ничего не перемножается (иначе потенция разгоняется до сотен %).
+	-- Способность "ставит X%" = прибавка (X - 100): Empower 150% -> +50, Sleight of Fist 80% -> -20.
 	local pct = 100
 	if attacker:IsIllusion() then
 		pct = self:IllusionPct(attacker)
 	end
 
+	local bonus = 0
 	for _, src in ipairs(MULT_SOURCES) do
 		if attacker:HasModifier(src.mod) then
 			local ok = true
 			if src.secondary then ok = target ~= nil and target ~= attacker:GetAttackTarget() end
-			if ok then pct = pct * SafeValue(attacker, src.ability, src.key, src.default) / 100 end
+			if ok then bonus = bonus + SafeValue(attacker, src.ability, src.key, src.default) - 100 end
 		end
 	end
 
 	-- отскок Moon Glaive: цель не та, которую Луна бьёт
 	if attacker:HasModifier("modifier_luna_moon_glaive") and target and target ~= attacker:GetAttackTarget() then
-		pct = pct * (100 - SafeValue(attacker, "luna_moon_glaive", "effectiveness_reduction_percent", 40)) / 100
+		bonus = bonus - SafeValue(attacker, "luna_moon_glaive", "effectiveness_reduction_percent", 40)
 	end
 
-	local bonus = 0
 	for _, src in ipairs(BONUS_SOURCES) do
 		if attacker:HasModifier(src.mod) then
 			bonus = bonus + SafeValue(attacker, src.ability, src.key, src.default, src.item)

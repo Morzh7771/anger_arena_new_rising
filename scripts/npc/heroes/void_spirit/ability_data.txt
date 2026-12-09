@@ -142,7 +142,6 @@ DOTAAbilities
 
 		// Damage
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityDamage"					"100.0 150.0 200.0 250.0 300.0 350.0 400.0"
 
 		// Cost
 		//-------------------------------------------------------------------------------------------------------------
@@ -152,6 +151,11 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"AbilityDamage"
+			{
+				"value"		"100.0 150.0 200.0 250.0 300.0 350.0 400.0"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"damage_pct"			"35"
 			"phase_duration"		"1.0"
 			"destination_fx_radius" // proportional to distance_offset
@@ -373,6 +377,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"					"120.0 160.0 200.0 240.0 280.0 320.0 360.0"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_void_spirit_4"    "+140"
 			}
 			"buff_duration"			"6"

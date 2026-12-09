@@ -11,6 +11,41 @@ LinkLuaModifier('modifier_dimensional_predictor_charged_dummy', 'items/dimension
 LinkLuaModifier('modifier_dimensional_predictor_charged_dummy_cd', 'items/dimensional_predictor/dimensional_predictor', LUA_MODIFIER_MOTION_NONE)
 
 --------------------------------------------------------------------------------
+-- Общий модификатор заряда: один на героя, от предмета самого высокого уровня
+--------------------------------------------------------------------------------
+local function SyncUnique(parent)
+	if not parent or parent:IsNull() or parent:IsIllusion() then return end
+
+	local best, bestLevel
+	for _, mod in pairs(parent:FindAllModifiersByName("modifier_dimensional_predictor_passive")) do
+		local ab = mod:GetAbility()
+		if ab and not ab:IsNull() then
+			local lvl = tonumber(ab:GetName():match("%d+")) or 0
+			if not best or lvl > bestLevel then best, bestLevel = ab, lvl end
+		end
+	end
+
+	local cur = parent:FindModifierByName("modifier_dimensional_predictor_passive_unique")
+	if cur and best and cur:GetAbility() == best then return end
+	if cur then cur:Destroy() end
+	if best then
+		parent:AddNewModifier(parent, best, "modifier_dimensional_predictor_passive_unique", { duration = -1 })
+	end
+end
+
+local function ScheduleUniqueSync(parent)
+	if not parent or parent:IsNull() or parent:IsIllusion() then return end
+	if parent._dp_sync_pending then return end
+	parent._dp_sync_pending = true
+	Timers:CreateTimer(FrameTime(), function()
+		if parent:IsNull() then return nil end
+		parent._dp_sync_pending = nil
+		SyncUnique(parent)
+		return nil
+	end)
+end
+
+--------------------------------------------------------------------------------
 -- Item
 --------------------------------------------------------------------------------
 item_dimensional_predictor = class({
@@ -126,18 +161,16 @@ modifier_dimensional_predictor_passive = class({
 		self.bonus_magresist = ability:GetSpecialValueFor("bonus_magresist")
 
 		if not IsServer() then return end
-		local caster = self:GetParent()
-		if caster and not caster:IsIllusion() then
-			caster:AddNewModifier(caster, ability, "modifier_dimensional_predictor_passive_unique", { duration = -1 })
-		end
+		ScheduleUniqueSync(self:GetParent())
 	end,
 
+	-- 1.11f: при апгрейде (сборка 1+1 -> 2) новый предмет появлялся раньше, чем
+	-- удалялись старые: OnDestroy старого снимал общий модификатор и его таймер
+	-- заряда, и предмет переставал работать до перекладывания. Теперь общий
+	-- модификатор пересобирается кадром позже по оставшимся предметам.
 	OnDestroy = function(self)
 		if not IsServer() then return end
-		local caster = self:GetParent()
-		if caster and not caster:IsIllusion() then
-			caster:RemoveModifierByName("modifier_dimensional_predictor_passive_unique")
-		end
+		ScheduleUniqueSync(self:GetParent())
 	end,
 
 	DeclareFunctions = function(self)
@@ -180,7 +213,8 @@ function modifier_dimensional_predictor_passive_unique:OnCreated()
 	self.radius = ability:GetSpecialValueFor("radius")
 
 	self.charged = false
-	self.timerID = "dimensional_predictor_" .. tostring(self:GetParent():entindex())
+	-- свой id у каждого экземпляра: снятие старого не гасит таймер нового
+	self.timerID = DoUniqueString("dimensional_predictor")
 
 	self:StartCharge()
 end

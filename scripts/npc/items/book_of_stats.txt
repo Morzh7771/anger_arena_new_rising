@@ -196,6 +196,202 @@
             }        
         }
     }
+    // x5 книги (1.11f): в 5 раз дороже, в 5 раз больше статов
+    "item_tome_agi_30"
+    {       
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "BaseClass"						"item_datadriven"
+        "ID"							"15601"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        
+        "AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+        "AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+        
+        "AbilityTextureName"	        "tome_agi_6"
+        "Model"							"models/gameplay/attrib_tome_xp.vmdl"
+
+
+        // Stats
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"				"0.0"
+        
+        // Item Info
+        //-------------------------------------------------------------------------------------------------------------
+        "ItemCost"						"25000"
+        "ItemQuality"					"component"
+        "ItemStackable"					"1"
+        "ItemShareability"				"ITEM_FULLY_SHAREABLE_STACKING"
+        "ItemAliases"					"agi;book;tome;stats;книга;ловкости"
+        "ItemPermanent"					"0"
+        "ItemInitialCharges"			"1"
+        "ItemKillable"                  "1"
+        "ItemSellable"                  "1"
+        "ItemDroppable"                 "1"
+        "ItemPurchasable"				"1"
+
+
+        "OnSpellStart"
+        {
+            "RunScript"
+            {
+                "Target"			"CASTER"
+                "ScriptFile"		"tome.lua"
+                "Function"			"UpgradeStats"
+                "Agi"				"50"
+            }
+            "SpendCharge"
+            {
+            }        
+        }
+        //special
+    }
+    "item_tome_int_30"
+    {       
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "BaseClass"						"item_datadriven"
+        "ID"							"15602"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        
+        "AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+        "AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+        
+        "AbilityTextureName"	        "tome_int_6"
+        "Model"							"models/gameplay/attrib_tome_xp.vmdl"
+
+
+        // Stats
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"				"0.0"
+        
+        // Item Info
+        //-------------------------------------------------------------------------------------------------------------
+        "ItemCost"						"25000"
+        "ItemQuality"					"component"
+        "ItemStackable"					"1"
+        "ItemShareability"				"ITEM_FULLY_SHAREABLE_STACKING"
+        "ItemAliases"					"int;book;tome;stats;книга;интеллект"
+        "ItemPermanent"					"0"
+        "ItemInitialCharges"			"1"
+        "ItemKillable"                  "1"
+        "ItemSellable"                  "1"
+        "ItemDroppable"                 "1"
+        "ItemPurchasable"				"1"
+
+        
+        "OnSpellStart"
+        {
+            "RunScript"
+            {
+                "Target"			"CASTER"
+                "ScriptFile"		"tome.lua"
+                "Function"			"UpgradeStats"
+                "Int"				"50"
+            }
+            "SpendCharge"
+            {
+            }        
+        }
+    }
+    "item_tome_str_30"
+    {       
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "BaseClass"						"item_datadriven"
+        "ID"							"15603"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        
+        "AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+        "AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+        
+        "AbilityTextureName"	        "tome_str_6"
+        "Model"							"models/gameplay/attrib_tome_xp.vmdl"
+
+
+        // Stats
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"				"0.0"
+        
+        // Item Info
+        //-------------------------------------------------------------------------------------------------------------
+        "ItemCost"						"25000"
+        "ItemQuality"					"component"
+        "ItemStackable"					"1"
+        "ItemShareability"				"ITEM_FULLY_SHAREABLE_STACKING"
+        "ItemAliases"					"str;book;tome;stats;книга;силы;сила"
+        "ItemPermanent"					"0"
+        "ItemInitialCharges"			"1"
+        "ItemKillable"                  "1"
+        "ItemSellable"                  "1"
+        "ItemDroppable"                 "1"
+        "ItemPurchasable"				"1"
+
+        
+        "OnSpellStart"
+        {
+            "RunScript"
+            {
+                "Target"			"CASTER"
+                "ScriptFile"		"tome.lua"
+                "Function"			"UpgradeStats"
+                "Str"				"50"
+            }
+            "SpendCharge"
+            {
+            }        
+        }
+        //special
+    }
+    "item_tome_un_30"
+    {       
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "BaseClass"						"item_datadriven"
+        "ID"							"15604"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        
+        "AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+        "AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+        
+        "AbilityTextureName"	        "tome_un_6"
+        "Model"							"models/gameplay/attrib_tome_xp.vmdl"
+
+
+        // Stats
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"				"0.0"
+        
+        // Item Info
+        //-------------------------------------------------------------------------------------------------------------
+        "ItemCost"						"57500"
+        "ItemQuality"					"component"
+        "ItemStackable"					"1"
+        "ItemShareability"				"ITEM_FULLY_SHAREABLE_STACKING"
+        "ItemAliases"					"all;book;tome;stats;gods;книга;богов;статы"
+        "ItemPermanent"					"0"
+        "ItemInitialCharges"			"1"
+        "ItemKillable"                  "1"
+        "ItemSellable"                  "1"
+        "ItemDroppable"                 "1"
+        "ItemPurchasable"				"1"
+        
+        "OnSpellStart"
+        {
+            "RunScript"
+            {
+                "Target"			"CASTER"
+                "ScriptFile"		"tome.lua"
+                "Function"			"UpgradeStats"
+                "Str"				"50"
+                "Agi"				"50"
+                "Int"				"50"
+            }
+            "SpendCharge"
+            {
+            }        
+        }
+    }
     //"item_tome_agi_60"
     //{       
     //    // General

@@ -89,7 +89,16 @@ DOTAAbilities
                 "value"             "12"               
             }
 			"prison_duration"		"1 1.5 2 2.5 3 3.5 4"
-			"damage"				"120 200 280 360 440 520 600"
+			"damage"
+			{
+				"value"				"120 200 280 360 440 520 600"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"max_mana_damage_pct"	// 1.11f: % макс. маны OD, без Spell Amp
+			{
+				"value"				"1.5 2 2.5 3 3.5 4 5"
+				"CalculateSpellDamageTooltip"	"0"
+			}
 			"has_mana_steal"
             {
                 "value"             "1"
@@ -218,7 +227,11 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"base_damage"				"200 350 500 650 800 950 1100"
+			"base_damage"
+			{
+				"value"				"200 350 500 650 800 950 1100"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"radius"                    
             {
                 "value"         "450 475 500 525 550 575 600"

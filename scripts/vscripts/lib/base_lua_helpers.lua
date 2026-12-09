@@ -94,10 +94,23 @@ function SafeCall(func, ...)
     return res
 end
 
+local function _safe_finish(where, ok, res)
+    if not ok then
+        print("========== VSCRIPT ERROR ==========")
+        print(res)
+        print("===================================")
+        if ErrorReport then ErrorReport.Report(where, res) end
+        return nil
+    end
+
+    return res
+end
+
 function Safe_Wrap(mt, name)
     local func = Dynamic_Wrap(mt, name)
+    local where = "filter:" .. tostring(name)
     return function(...)
-        return SafeCall(func, ...)
+        return _safe_finish(where, xpcall(func, _err_handler, ...))
     end
 end
 

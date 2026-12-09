@@ -75,6 +75,9 @@ item_void_stick = class({
 
 		local caster = self:GetCaster()
 		local duration = self:GetSpecialValueFor("astral_duration")
+		if self._nullified then
+			duration = duration * self:GetSpecialValueFor("nullifier_duration_pct") / 100
+		end
 
 		caster:AddNewModifier(caster, self, "modifier_item_void_stick_astral", { duration = duration })
 		caster:EmitSound("Hero_Grimstroke.InkSwell.Cast")
@@ -84,6 +87,21 @@ item_void_stick = class({
 		local caster = self:GetCaster()
 		caster:StopSound("Hero_Grimstroke.InkSwell.Cast")
 		caster:RemoveModifierByName("modifier_item_void_stick_astral")
+	end,
+
+	-- 1.11f: Nullifier на владельце в момент каста - астрал и каст вдвое короче.
+	-- Проверяем в начале каста: астрал снимает дебафы, в том числе Nullifier.
+	OnAbilityPhaseStart = function(self)
+		self._nullified = self:GetCaster():HasModifier("modifier_item_nullifier_mute")
+		return true
+	end,
+
+	GetChannelTime = function(self)
+		local base = self.BaseClass.GetChannelTime(self)
+		if self._nullified then
+			return base * self:GetSpecialValueFor("nullifier_duration_pct") / 100
+		end
+		return base
 	end,
 
 	OnSpellStart = function(self)
@@ -103,6 +121,7 @@ item_void_stick = class({
 		end
 
 		self:_EndAstral()
+		self._nullified = nil
 	end,
 })
 

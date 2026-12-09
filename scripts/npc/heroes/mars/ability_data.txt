@@ -35,9 +35,11 @@ DOTAAbilities
 		{
 			"damage"
 			{
-				"value"				"100 175 250 325 450 525 600"
+				"value"				"150 250 350 450 550 650 750"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_mars_spear_bonus_damage" "+100"
 			}
+			"damage_pct"			"80"	// урон от силы (lib/percent_damage.lua)
 			"spear_speed"		"1400"
 			"spear_width"       
             {
@@ -95,7 +97,6 @@ DOTAAbilities
 				"value"					"0"
 				"special_bonus_shard"			"0.5"
 			}
-			"damage_pct" 					"30"
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_5"
 	}
@@ -127,7 +128,7 @@ DOTAAbilities
 		{
 			"crit_mult"
 			{
-				"value"								"200 230 260 290 320 350 380"
+				"value"								"230 265 300 335 370 405 440"
 				"special_bonus_unique_mars_gods_rebuke_extra_crit"		"+150"
 				"DamageTypeTooltip"			"DAMAGE_TYPE_PHYSICAL"
 			}
@@ -146,7 +147,7 @@ DOTAAbilities
 				"value"	"2.5"
 			}
 			"activity_duration"			"2"
-			"bonus_damage_vs_heroes"	"25 75 125 175 225 275 325"
+			"bonus_damage_vs_heroes"	"50 110 165 225 285 340 400"
 			"AbilityCooldown"
 			{
 				"value"					"10"
@@ -309,13 +310,13 @@ DOTAAbilities
             "arena_kill_buff_damage_pct"
                         {
                 "value"             "0"
-                "special_bonus_scepter"			"+35"
+                "special_bonus_scepter"			"+50"
             }
             
             "arena_kill_buff_heal_pct"
             {
                 "value"             "0"
-                "special_bonus_scepter"			"+35"
+                "special_bonus_scepter"			"+50"
             }
 			"allied_reduction_pct"
 			{

@@ -10,6 +10,13 @@ function GameEnder:_OnEnd(team)
 	-- телеметрия: итог матча уходит первым делом, чтобы ошибка ниже его не съела
 	-- (lib/match_tracker.lua, только наблюдение)
 	if MatchTracker then
+		-- 1.11f: матч, закончившийся до первой дуэли (мгновенные игры, все вышли
+		-- сразу), в рейтинг не идёт - флаг unrated_reason уходит в /match/end
+		local duels = DuelLibrary and DuelLibrary.GetDuelCount and DuelLibrary:GetDuelCount() or 0
+		if duels == 0 and MatchTracker.MarkUnrated then
+			pcall(MatchTracker.MarkUnrated, MatchTracker, "before_first_duel")
+		end
+
 		local ok, err = pcall(MatchTracker.OnGameEnd, MatchTracker, team)
 		if not ok then print("[GameEnder] tracker: " .. tostring(err)) end
 	end
@@ -25,11 +32,20 @@ function GameEnder:_OnEnd(team)
 	-- победителя, поэтому публикуем её до SetGameWinner
 	if EndGameStats then EndGameStats:Finalize(team) end
 
+	-- 1.11g: игра не закрывается - карта замирает, экран итогов с "Продолжить"/"Выйти"
+	-- (lib/match_over.lua). SetGameWinner позовёт MatchOver:Finish, когда все уйдут.
+	if MatchOver then
+		local ok, decided = pcall(MatchOver.Decide, MatchOver, team)
+		if ok and decided then return end
+		print("[GameEnder] MatchOver: " .. tostring(decided))
+	end
+
 
 	GameRules:SetGameWinner(team)
 end
 
 function GameEnder:ForceEnd(iTeamNumber)
+	if MatchOver and MatchOver:IsDecided() then return end
 	local timer = self.endTimer
 
 	if timer then
@@ -41,6 +57,7 @@ function GameEnder:ForceEnd(iTeamNumber)
 end
 
 function GameEnder:StartGameEnd(iTeamNumber)
+	if self.endTimer or (MatchOver and MatchOver:IsDecided()) then return end
 	Attentions:SendAttentionText(END_MESSAGE, 10, 2)
 
 	local func = function()

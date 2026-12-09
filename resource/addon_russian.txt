@@ -33,11 +33,16 @@
 
 		"DOTA_Item_Build_Good_Choice"										"Так же полезно"
 		"aa_ib_start"		"Старт"
-		"aa_ib_ramp"		"На разгон"
-		"aa_ib_mid"		"Середина игры"
+		"aa_ib_duel1"		"Дуэль 1"
+		"aa_ib_duel2"		"Дуэль 2"
+		"aa_ib_duel3"		"Дуэль 3"
 		"aa_ib_boss1"		"Первый босс"
-		"aa_ib_bosses"		"Следующие боссы"
+		"aa_ib_boss2"		"Второй босс"
 		"aa_ib_final"		"Финальный билд"
+		"aa_ib_dmg"		"Урон"
+		"aa_ib_magic"		"Магия"
+		"aa_ib_surv"		"Выживаемость"
+		"aa_ib_move"		"Подвижность"
 
 		"AA_REPICK_MENU_PICK_GOD"											"СМЕНИТЬ ГЕРОЯ"
 		"AA_REPICK_MENU_ALREADY_PICKED"										"ГЕРОЙ УЖЕ ЗАНЯТ"
@@ -65,6 +70,9 @@
 		"duel_final_tooltip_radiant"				"Силы Света набрали лимит убийств. Если они выиграют эту дуэль - они выиграют игру."
 		"duel_final_tooltip_dire"				"Силы Тьмы набрали лимит убийств. Если они выиграют эту дуэль - они выиграют игру."
 		"duel_final_tooltip_both"				"Обе команды набрали лимит убийств. Кто выиграет эту дуэль - тот выиграет игру."
+		"duel_kills_x2_tooltip"				"С 6-й дуэли каждое убийство на дуэли идёт в лимит убийств <font color='#ffb347'>x2</font>."
+		"aa_alert_duel_double_kills_title"				"Убийства на дуэлях x{s:x}"
+		"aa_alert_duel_double_kills_text"				"С этой дуэли каждое убийство на дуэли засчитывается в лимит убийств <font color='#ffb347'>x{s:x}</font>. Выигрывайте дуэли - и игра закончится быстрее."
 		// плашка цели игры в начале матча (hud_alert.js)
 		"aa_alert_goal_title"				"Цель игры"
 		"aa_alert_goal_text"				"Наберите командой лимит убийств: <font color='#ffd76a'>{s:limit}</font>. Он показан под часами вверху. Потом выиграйте решающую дуэль.<br>Приятной игры!"
@@ -72,14 +80,14 @@
 		"aa_hints_title"				"Подсказки"
 		"aa_hints_always"				"Важные события"
 		"aa_hints_others"				"Остальные подсказки"
-		"aa_hints_block_decisive"				"Решающая дуэль"
-		"aa_hints_block_decisive_desc"				"Команда набрала лимит убийств: следующая дуэль решает игру. Видят все, режим ниже не действует"
+		"aa_hints_block_decisive"				"Решающие дуэли"
+		"aa_hints_block_decisive_desc"				"Команда набрала лимит убийств, убийства на дуэлях начали идти x2. Видят все, режим ниже не действует"
 		"aa_hints_desc"				"Плашки справа экрана, которые объясняют, что происходит в матче: дуэли, боссы, руны, нейтральные предметы."
 		"aa_hints_mode_auto"				"Авто"
 		"aa_hints_mode_on"				"Всегда"
 		"aa_hints_mode_off"				"Никогда"
-		"aa_hints_note_auto_on"				"Подсказки показываются, пока не открыт рейтинг ({s:calib} рейтинговых игр), и в первой игре на каждом новом патче. Сейчас: <font color='#7CFF6B'>показываются</font>."
-		"aa_hints_note_auto_off"				"Подсказки показываются, пока не открыт рейтинг ({s:calib} рейтинговых игр), и в первой игре на каждом новом патче. Сейчас: <font color='#ff7a5e'>не показываются</font>. Чтобы видеть их, выберите «Всегда»."
+		"aa_hints_note_auto_on"				"Подсказки показываются всем, кроме выключенных блоков ниже. Чтобы скрыть все, выберите «Никогда»."
+		"aa_hints_note_auto_off"				"Подсказки показываются всем, кроме выключенных блоков ниже. Чтобы скрыть все, выберите «Никогда»."
 		"aa_hints_note_on"				"Подсказки показываются всегда, кроме выключенных блоков ниже."
 		"aa_hints_note_off"				"Подсказки не показываются."
 		"aa_hints_blocks"				"Блоки"
@@ -113,6 +121,8 @@
 		"aa_alert_wisdom_rune_text"				"Ваша команда захватила Wisdom Rune: опыт получил каждый. Руна появляется на 5-й минуте и дальше каждые 10 минут.<br><font color='#ffd76a'>Talisman of Mastery</font> и собранные из него Healing Pendant в инвентаре дают больше опыта с руны."
 		"aa_alert_underdog_title"				"Вы отстаёте"
 		"aa_alert_underdog_text"				"Ваша команда сильно отстаёт по золоту. Пока разрыв не сократится: <font color='#ffd76a'>+{s:pct}% золота</font>, +{s:pct}% урона по крипам и -{s:pct}% урона от крипов. Фармите - бафф действует до 30:00."
+		"aa_alert_rich_tomes_title"				"Золото без дела"
+		"aa_alert_rich_tomes_text"				"У вас больше <font color='#ffd76a'>{s:gold} золота</font>. Если все слоты уже заняты предметами с боссов, вкладывайте золото в <font color='#ffd76a'>книги атрибутов</font>: половина статов с них остаётся навсегда, даже после смерти."
 		"aa_alert_ally_left_title"				"Союзник покинул игру"
 		"aa_alert_ally_left_text"				"{s:name} вышел из игры. Его золото делится между вами. На дуэль команды выходят поровну, так что на арене вас не будет меньше."
 		"aa_alert_enemy_left_title"				"Враг покинул игру"
@@ -194,6 +204,12 @@
 		"aa_stats_agility"											"Ловкость"
 		"aa_stats_intellect"										"Интеллект"
 		"aa_stats_all"												"Все"
+		"aa_stats_tome_reliable"	"Надёжные"
+		"aa_stats_tome_unreliable"	"Ненадёжные"
+		"aa_stats_tome_on_death"	"при смерти"
+		"aa_stats_tractates"	"Трактаты"
+		"aa_scoreboard_calibration"	"Калибровка"
+		"aa_rank_calibration"	"Калибровка"
 		"aa_tp_need_travel_boots"									"Телепорт к союзникам - только с Boots of Travel 2"
         "DOTA_Tooltip_ability_item_travel_boots"									"Boots of Travel"
         "DOTA_Tooltip_ability_item_travel_boots_Description"						"<h1>Улучшение свитка телепортации</h1>Свиток телепортации перезаряжается быстрее и не расходует заряды.\nБонусы к скорости передвижения от разных ботинок не складываются."
@@ -214,15 +230,19 @@
 		"DOTA_Tooltip_modifier_mid_teleport_cd"								"Откат портала"
 		"DOTA_Tooltip_modifier_mid_teleport_cd_Description"					"Портал на другую сторону карты недоступен, пока действует."
 		"DOTA_Tooltip_modifier_mid_teleport_speed"							"Спешка портала"
+		"DOTA_Tooltip_modifier_boss_cc_resist"	"Unbreakable"
+		"DOTA_Tooltip_modifier_boss_cc_resist_Description"	"Слишком долго под контролем: +%dMODIFIER_PROPERTY_TOOLTIP%%% Status Resistance. Сбрасывается после 6 сек без контроля."
 		"DOTA_Tooltip_modifier_boss_slayer_fatigue"	"Усталость от боссов"
 		"DOTA_Tooltip_modifier_boss_slayer_fatigue_Description"	"Команда недавно убивала боссов: урон по боссам снижен на %dMODIFIER_PROPERTY_TOOLTIP%%% (30%% за каждого, спадают по одному). Действует и на подконтрольных юнитов."
 		"DOTA_Tooltip_modifier_aa_underdog"	"Отстающая команда"
 		"DOTA_Tooltip_modifier_aa_underdog_Description"	"Ваша команда сильно отстаёт по нетворсу: +%dMODIFIER_PROPERTY_TOOLTIP%%% золота, +%dMODIFIER_PROPERTY_TOOLTIP%%% урона по крипам и -%dMODIFIER_PROPERTY_TOOLTIP%%% урона от крипов (кроме боссов). Растёт с отставанием от 30%% до 60%%. Пропадает, если команда впереди по убийствам. Действует до 30:00."
+		"DOTA_Tooltip_modifier_aa_mana_display"	"Mana"
+		"DOTA_Tooltip_modifier_aa_mana_display_Description"	"Мана: %dMODIFIER_PROPERTY_TOOLTIP% / %dMODIFIER_PROPERTY_TOOLTIP2%. Полоска HUD не показывает больше 65535 маны, здесь настоящие числа."
 		"aa_ping_fatigue"	"Действует {name}: урон по боссам команды уменьшен на {pct}%"
 		"DOTA_Tooltip_modifier_summon_power"								"Сила хозяина"
 		"DOTA_Tooltip_modifier_summon_power_Description"						"Суммон усилен характеристиками своего героя:<br>+%dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS% к броне<br>+%dMODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT% к скорости атаки<br>+%dMODIFIER_PROPERTY_MOVESPEED_BONUS_CONSTANT% к скорости передвижения<br>%fMODIFIER_PROPERTY_TOOLTIP%%% пробивания брони<br>+%dMODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE% к урону<br>+%dMODIFIER_PROPERTY_EXTRA_HEALTH_BONUS% к здоровью<br>%fMODIFIER_PROPERTY_TOOLTIP2%%% сопротивления урону<br>%dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%% сопротивления магии"
 		"DOTA_Tooltip_ability_summon_power_passive"				"Summon Power"
-		"DOTA_Tooltip_ability_summon_power_passive_Description"				"Суммон получает часть силы своего героя - бонусы ниже. Они делятся поровну между всеми живыми суммонами героя: один суммон получает всё, десять - по десятой части. Текущие числа - в баффе на суммоне.<br><br>Зомби Undying, змеи Shadow Shaman, варды Pugna и скелеты Clinkz здоровье не получают."
+		"DOTA_Tooltip_ability_summon_power_passive_Description"				"Суммон получает часть силы своего героя - бонусы ниже. Плоские бонусы (броня, скорость атаки, скорость бега, урон, здоровье) делятся поровну между всеми живыми суммонами героя: один суммон получает всё, десять - по десятой части. Пробивание брони и сопротивления не делятся: каждый суммон получает их полностью. Бруёлинги Brewmaster бонусы не делят: каждый получает их полностью. Текущие числа - в баффе на суммоне.<br><br>Зомби Undying, змеи Shadow Shaman, варды Pugna и скелеты Clinkz здоровье не получают."
 		"DOTA_Tooltip_ability_summon_power_passive_damage_pct"				"%УРОН (ОТ УРОНА АТАКИ ГЕРОЯ):"
 		"DOTA_Tooltip_ability_summon_power_passive_damage_per_int"				"УРОН ЗА 1 ИНТЕЛЛЕКТ:"
 		"DOTA_Tooltip_ability_summon_power_passive_armor_pct"				"%БРОНЯ (ОТ БРОНИ ГЕРОЯ):"
@@ -363,6 +383,14 @@
 
 		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_UN_6"								"Книга богов (+10)"
 		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_UN_6_Description"					"Дает герою, навсегда, 5 всех надёжных атрибутов и 5 не надёжных. Каждую смерть вы будете терять 20% не надёжных атрибутов.<br><br>Если купить с зажатым Shift, книга применяется сразу."
+		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_INT_30"	"Книга ИНТЕЛЛЕКТА (+50)"
+		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_INT_30_Description"	"Дает герою навсегда 25 надёжного интеллекта и 25 не надёжного. Каждую смерть вы будете терять 20% не надёжного интеллекта.<br><br>Если купить с зажатым Shift, книга применяется сразу."
+		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_AGI_30"	"Книга ловкости (+50)"
+		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_AGI_30_Description"	"Дает герою навсегда 25 надёжной ловкости и 25 не надёжной. Каждую смерть вы будете терять 20% не надёжной ловкости.<br><br>Если купить с зажатым Shift, книга применяется сразу."
+		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_STR_30"	"Книга силы (+50)"
+		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_STR_30_Description"	"Дает герою навсегда 25 надёжной силы и 25 не надёжной. Каждую смерть вы будете терять 20% не надёжной силы.<br><br>Если купить с зажатым Shift, книга применяется сразу."
+		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_UN_30"	"Книга богов (+50)"
+		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_UN_30_Description"	"Дает герою навсегда 25 всех надёжных атрибутов и 25 не надёжных. Каждую смерть вы будете терять 20% не надёжных атрибутов.<br><br>Если купить с зажатым Shift, книга применяется сразу."
 
 		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_MED"								"Медицинский трактат"
 		"DOTA_TOOLTIP_ABILITY_ITEM_TOME_MED_Description"					"Навсегда увеличивает здоровье вашего персонажа на 400 и ману на 200<br><br>Если купить с зажатым Shift, книга применяется сразу."
@@ -855,9 +883,7 @@
 		"DOTA_Tooltip_ability_special_bonus_unique_abaddon_damage_absorb_pct"									"+{s:bonus_damage_absorb_pct}% от здоровья героя к барьеру от Aphotic Shield."
 	
 		"DOTA_Tooltip_ability_abaddon_frostmourne_facet_abaddon_mephitic_shroud"								"Добавляет к урону от способности урон от всех атрибутов."
-		"DOTA_Tooltip_ability_abaddon_frostmourne_damage_pct"													"%ДОП. УРОН ОТ ВСЕХ АТРИБУТОВ:"
 
-		"DOTA_Tooltip_ability_wisp_spirits_damage_pct"													"%ДОП. УРОН ОТ ВСЕХ АТРИБУТОВ:"
 
 		"DOTA_Tooltip_ability_ancient_apparition_death_rime_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА ЗА ЭФФЕКТ:"
 
@@ -866,7 +892,6 @@
 
 
         //Meepo
-        "DOTA_Tooltip_ability_meepo_poof_damage_pct"															"%УРОН ОТ ЛОВКОСТИ"
         "DOTA_Tooltip_ability_meepo_ransack_damage_pct"															"%УРОН ОТ ЛОВКОСТИ"
 
 
@@ -898,40 +923,25 @@
 
 
         //Magnus
-        "DOTA_Tooltip_Ability_magnataur_shockwave_damage_pct"													"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
         //Riki
-        "DOTA_Tooltip_Ability_riki_blink_strike_damage_pct"														"%УРОН ОТ ЛОВКОСТИ"
 
         //"DOTA_Tooltip_ability_riki_backstab_Description"														"Герой уходит в тень, становясь невидимым. Каждая его атака со спины наносит дополнительный урон, который зависит от ловкости и <b><font color='#53ea48'>удавивается по существам, не являющимся героями</font></b>. При совершении атаки невидимость пропадает. Увеличивает опыт за участие в убийствах."
 
 
        	//Axe
-		"DOTA_Tooltip_Ability_axe_counter_helix_damage_pct"														"МНОЖИТЕЛЬ БРОНИ"
-		"DOTA_Tooltip_Ability_axe_culling_blade_damage_pct"														"МНОЖИТЕЛЬ БРОНИ"
 
 
 		//Earth Spirit
-		"DOTA_Tooltip_Ability_earth_spirit_boulder_smash_damage_pct"											"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_earth_spirit_geomagnetic_grip_damage_pct"											"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_earth_spirit_petrify_damage_pct"													"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_earth_spirit_magnetize_damage_pct"												"%УРОН ОТ СИЛЫ"
 
 
         //Beastmaster
-        "DOTA_Tooltip_Ability_beastmaster_primal_roar_damage_pct"           									"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 		"DOTA_Tooltip_Ability_beastmaster_drums_of_slom_damage_pct"           									"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 				
 
 		//Bane
-		"DOTA_Tooltip_Ability_bane_brain_sap_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
 		// перенос героев в родные атрибуты
-		"DOTA_Tooltip_Ability_dark_willow_bramble_maze_damage_pct"		"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_dark_willow_shadow_realm_damage_pct"		"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_dark_willow_bedlam_damage_pct"		"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_enigma_malefice_damage_pct"		"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_enigma_black_hole_damage_pct"		"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 		"DOTA_Tooltip_Ability_bane_brain_sap_heal_int_pct"		"%ЛЕЧЕНИЕ ОТ ИНТЕЛЛЕКТА"
 		"DOTA_Tooltip_Ability_phoenix_icarus_dive_max_health_damage_pct"		"%УРОН ОТ МАКС. ЗДОРОВЬЯ:"
 		"DOTA_Tooltip_Ability_phoenix_fire_spirits_max_health_damage_pct"		"%УРОН ОТ МАКС. ЗДОРОВЬЯ:"
@@ -944,7 +954,15 @@
 ТИП РАЗВЕИВАНИЯ: сильное"
 		"DOTA_Tooltip_Ability_phoenix_supernova_hp_per_extra_attack"		"ЗДОРОВЬЯ ДЛЯ ДОП. СЕГМЕНТА:"
 		"DOTA_Tooltip_Ability_phoenix_supernova_spit_invuln_duration"		"НЕУЯЗВИМОСТЬ ПОСЛЕ ВЫХОДА:"
-		"DOTA_Tooltip_ability_phoenix_supernova_scepter_description"		"Добавляет сегменты здоровья солнцу и позволяет применить способность на союзного героя, чтобы переродиться вдвоём. Если солнце уничтожат, Феникс и союзник не погибают, а выходят из него с тем здоровьем, что успели восстановить, и получают неуязвимость на %spit_invuln_duration% сек. Перезарядка способностей при этом не сбрасывается."
+		"DOTA_Tooltip_ability_lich_ice_spire_Description"		"Лич создаёт ледяной шпиль, замедляющий врагов в радиусе %aura_radius%. Шпиль существует %duration% сек.
+
+Здоровье шпиля - деления: %base_hits% + 1 за каждые %mana_per_hit% макс. маны Лича. Любая атака снимает одно деление, отскок Chain Frost на шпиль - %chain_frost_pips%. Frost Shield на шпиле восстанавливает одно деление в секунду."
+		"DOTA_Tooltip_ability_lich_ice_spire_max_hero_attacks"		""
+		"DOTA_Tooltip_ability_lich_ice_spire_max_creep_attacks"		""
+		"DOTA_Tooltip_ability_lich_ice_spire_base_hits"		"ДЕЛЕНИЙ ЗДОРОВЬЯ:"
+		"DOTA_Tooltip_ability_lich_ice_spire_mana_per_hit"		"МАКС. МАНЫ ЗА +1 ДЕЛЕНИЕ:"
+		"DOTA_Tooltip_ability_lich_ice_spire_chain_frost_pips"		"ДЕЛЕНИЙ ЗА ОТСКОК CHAIN FROST:"
+		"DOTA_Tooltip_ability_phoenix_supernova_scepter_description"		"Позволяет применить способность на союзного героя, чтобы переродиться вдвоём. Если солнце уничтожат, Феникс и союзник не погибают, а выходят из него с тем здоровьем, что успели восстановить, и получают неуязвимость на %spit_invuln_duration% сек. Перезарядка способностей при этом не сбрасывается."
 		"DOTA_Tooltip_modifier_phoenix_supernova_aa_hidden"		"Supernova"
 		"DOTA_Tooltip_modifier_phoenix_supernova_aa_hidden_Description"		"Внутри яйца."
 		"DOTA_Tooltip_modifier_phoenix_supernova_aa_spit"		"Supernova"
@@ -970,32 +988,22 @@
 		"DOTA_Tooltip_modifier_slark_essence_shift_creeps_buff_Description"		"+%dMODIFIER_PROPERTY_STATS_AGILITY_BONUS% к ловкости от ударов по крипам. Число на иконке - сколько ударов ещё действует."
 		"DOTA_Tooltip_modifier_slark_essence_shift_creeps_permanent_Description"		"+%dMODIFIER_PROPERTY_STATS_AGILITY_BONUS% к ловкости навсегда. Растёт за каждого вражеского героя, умершего рядом. Число на иконке - бонус в процентах от ловкости."
 		"DOTA_Tooltip_modifier_slark_essence_shift_creeps_permanent"		"Essence Shift: вечная ловкость"
-		"DOTA_Tooltip_Ability_bane_enfeeble_damage_pct"															"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_bane_fiends_grip_damage_pct"				"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Batrider
-		"DOTA_Tooltip_Ability_batrider_flamebreak_damage_pct"													"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_batrider_firefly_damage_pct"														"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
 		//Bristleback
-		"DOTA_Tooltip_Ability_bristleback_quill_spray_damage_pct"												"%УРОН ОТ СИЛЫ"
 		"DOTA_Tooltip_Ability_special_bonus_unique_bristleback_quill_spray_str_dmg_pct"  						"+{s:bonus_damage_pct}% к урону от Силы для QuillSpray"
 
 
 		//Tidehunter
-		"DOTA_Tooltip_Ability_tidehunter_ravage_damage_pct"														"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_tidehunter_gush_damage_pct"														"%УРОН ОТ СИЛЫ"
 
 		//Clinkz
 		"DOTA_Tooltip_Ability_clinkz_death_pact_skeletons_spawned"												"ЧИСЛО СКЕЛЕТОВ:"
 
 
 		//Cristal Maiden-------------------------------------------------------------------------------------------------------------
-		"DOTA_Tooltip_Ability_crystal_maiden_crystal_nova_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_crystal_maiden_frostbite_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_crystal_maiden_freezing_field_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 		"DOTA_Tooltip_ability_crystal_maiden_brilliance_aura_aa"												"Arcane Aura"
 		"DOTA_Tooltip_ability_crystal_maiden_brilliance_aura_aa_Description"									"Увеличивает восстановление маны и урон заклинаний у всех союзников на карте. Действует в %self_bonus% раза сильнее на владельца способности.<br><br>АКТИВНАЯ - Создаёт вокруг героя щит, восполняющий себя от регенерации маны, и поглащающий все типы урона.<br>Максимальный объём щита равен <b>десятикратной</b> регенерации маны."
@@ -1011,14 +1019,10 @@
 
 
 		//Doom
-		"DOTA_Tooltip_Ability_doom_bringer_scorched_earth_damage_pct"											"%УРОН ОТ СИЛЫ"
 
 
 		//Dragon Knight
-		"DOTA_Tooltip_Ability_dragon_knight_fireball_damage_pct"												"%УРОН ОТ СИЛЫ"
         "DOTA_Tooltip_Ability_special_bonus_unique_dragon_knight"           									"+{s:bonus_base_health_regen} к бонусам Dragon Blood"
-        "DOTA_Tooltip_Ability_dragon_knight_breathe_fire_damage_pct"											"%УРОН ОТ СИЛЫ"
-        "DOTA_Tooltip_Ability_dragon_knight_dragon_tail_damage_pct"												"%УРОН ОТ СИЛЫ"
 
         //Dazzle----------------------------------------------------------------------------------------------------------
         "DOTA_Tooltip_ability_dazzle_bad_juju"                                                                  "Bad Juju"
@@ -1035,20 +1039,228 @@
         "DOTA_Tooltip_ability_dazzle_good_juju_scepter_Description"												"Снижает все перезарядки предметов на %item_cooldown_reduction%%%."
 
 		//Lich
-		"DOTA_Tooltip_Ability_lich_chain_frost_damage_pct"          											"%УРОН ОТ ИНТЕЛЛЕКТА"
-        "DOTA_Tooltip_Ability_lich_frost_nova_damage_pct"                       								"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Lina
-		"DOTA_Tooltip_Ability_lina_dragon_slave_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_lina_light_strike_array_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_lina_laguna_blade_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
+		"DOTA_Tooltip_Ability_hoodwink_acorn_shot_lua_damage_pct"		"%УРОН ОТ ЛОВКОСТИ"
+		"aa_ability_changes_title"	"Механика AANR"
+		"aa_ability_changes_base"	"Базовый урон способности:"
+		"DOTA_Tooltip_Ability_spectre_desolate_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус наносится вместе с уроном способности."
+		"DOTA_Tooltip_Ability_slardar_slithereen_crush_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_gyrocopter_rocket_barrage_aa_changes"	"Урон каждой ракеты получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_wisp_spirits_aa_changes"	"Урон по героям: +%aa_hero_pct%%% от суммы атрибутов.<br>Урон по существам: +%aa_creep_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_wisp_spirits_aa_changes_alt"	"Базовый урон по героям: %hero_damage%<br>Базовый урон по существам: %creep_damage%"
+		"DOTA_Tooltip_Ability_ogre_magi_unrefined_fireblast_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_primal_beast_uproar_aa_changes"	"Урон снарядов (Aghanim's Scepter) получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_omniknight_purification_aa_changes"	"Лечение и урон получают бонус в размере %damage_pct%%% от силы. Бонус уже учтён в способности."
+		"DOTA_Tooltip_Ability_invoker_emp_aa_changes"	"Сжигаемая мана получает бонус в размере %damage_pct%%% от интеллекта, урон растёт вместе с ней. Бонус уже учтён в способности."
+		"DOTA_Tooltip_Ability_invoker_emp_aa_changes_alt"	"Базовая сжигаемая мана: %mana_burned%"
+		"DOTA_Tooltip_Ability_dragon_knight_dragon_tail_aa_changes"	"Получает бонус к урону в размере %aa_stat_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_ability_ursa_earthshock_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_ursa_earthshock_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_ability_tidehunter_ravage_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_tidehunter_ravage_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_ability_kunkka_ghostship_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_kunkka_ghostship_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_ability_necrolyte_death_pulse_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_necrolyte_death_pulse_aa_changes"	"Урон и лечение получают бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в способности."
+		"DOTA_Tooltip_ability_leshrac_split_earth_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_leshrac_split_earth_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_ability_void_spirit_dissimilate_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_void_spirit_dissimilate_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_ability_pangolier_gyroshell_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_pangolier_gyroshell_aa_changes"	"Получает бонус к урону в размере %aa_stat_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_ability_nevermore_requiem_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_nevermore_requiem_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_ability_mirana_arrow_AbilityDamage"	"УРОН:"
+		"DOTA_Tooltip_Ability_mirana_arrow_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_snapfire_scatterblast_aa_changes"	"Получает бонус к урону в размере %damage_pct_stat%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_shadow_demon_shadow_poison_aa_changes"	"Урон от попадания: +%aa_hit_pct%%% от интеллекта.<br>Урон за каждый заряд яда: +%aa_dot_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_shadow_demon_shadow_poison_aa_changes_alt"	"Базовый урон от попадания: %hit_damage%<br>Базовый урон за заряд: %stack_damage%"
+		"DOTA_Tooltip_Ability_silencer_curse_of_the_silent_aa_changes"	"Урон при наложении: +%aa_hit_pct%%% от интеллекта.<br>Периодический урон: +%aa_dot_pct%%% от интеллекта в секунду. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_silencer_curse_of_the_silent_aa_changes_alt"	"Базовый урон при наложении: %application_damage%<br>Базовый периодический урон: %damage%"
+		"DOTA_Tooltip_Ability_skywrath_mage_mystic_flare_aa_changes"	"Суммарный урон получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_invoker_tornado_aa_changes"	"Разовый урон: +%aa_hit_pct%%% от интеллекта.<br>Урон воронки (Aghanim's Scepter): +%aa_dot_pct%%% от интеллекта в секунду. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_invoker_tornado_aa_changes_alt"	"Базовый разовый урон: %base_damage%<br>Базовый урон воронки: %twister_damage%"
+		"DOTA_Tooltip_Ability_queenofpain_shadow_strike_aa_changes"	"Разовый урон: +%aa_hit_pct%%% от интеллекта.<br>Периодический урон и лечение: +%aa_dot_pct%%% от интеллекта за каждый тик.<br>Бонус уже учтён в способности."
+		"DOTA_Tooltip_Ability_queenofpain_shadow_strike_aa_changes_alt"	"Базовый разовый урон: %strike_damage%<br>Базовый периодический урон: %duration_damage%"
+		"DOTA_Tooltip_Ability_ringmaster_wheel_aa_changes"	"Урон взрыва: +%aa_hit_pct%%% от интеллекта.<br>Урон ауры: +%aa_dot_pct%%% от интеллекта в секунду.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_ringmaster_wheel_aa_changes_alt"	"Базовый урон взрыва: %explosion_damage%<br>Базовый урон ауры: %aura_damage%"
+		"DOTA_Tooltip_Ability_disruptor_thunder_strike_aa_changes"	"Урон каждого удара: +%aa_hit_pct%%% от интеллекта.<br>Нарастание за каждый следующий удар: +%aa_dot_pct%%% от интеллекта.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_disruptor_thunder_strike_aa_changes_alt"	"Базовый урон удара: %strike_damage%<br>Базовое нарастание: %strike_damage_bonus%"
+		"DOTA_Tooltip_Ability_abaddon_frostmourne_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_magnataur_shockwave_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_viper_corrosive_skin_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_viper_nethertoxin_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_viper_viper_strike_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_lich_frost_nova_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_silencer_last_word_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_storm_spirit_static_remnant_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_storm_spirit_overload_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_phantom_lancer_spirit_lance_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_bounty_hunter_shuriken_toss_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_enigma_black_hole_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_dark_willow_shadow_realm_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_jakiro_liquid_fire_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_dragon_knight_breathe_fire_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_ogre_magi_fireblast_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_ogre_magi_ignite_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_sandking_epicenter_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_satan_breath_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_undying_decay_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_nyx_assassin_vendetta_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_juggernaut_blade_fury_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_luna_lucent_beam_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_meepo_poof_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_mirana_starfall_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_naga_siren_deluge_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_slark_dark_pact_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_sniper_assassinate_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_vengefulspirit_magic_missile_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_viper_poison_attack_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_void_spirit_resonant_pulse_aa_changes"	"Урон и щит получают бонус в размере %damage_pct%%% от суммы атрибутов (щит - и базовый, и за каждого задетого героя). Бонус уже учтён в способности."
+		"DOTA_Tooltip_Ability_bane_brain_sap_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_bane_enfeeble_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_bane_fiends_grip_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_dark_willow_bramble_maze_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_grimstroke_dark_artistry_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_invoker_cold_snap_aa_changes"	"Урон и лечение каждого срабатывания получают бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в способности."
+		"DOTA_Tooltip_Ability_invoker_sun_strike_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_jakiro_macropyre_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_keeper_of_the_light_illuminate_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_keeper_of_the_light_spirit_form_illuminate_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_oracle_rain_of_destiny_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_queenofpain_sonic_wave_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_ringmaster_tame_the_beasts_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_rubick_fade_bolt_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_shadow_demon_demonic_purge_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_techies_sticky_bomb_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_bristleback_quill_spray_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_doom_bringer_scorched_earth_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_earthshaker_fissure_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_kunkka_torrent_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_sandking_sand_storm_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_tiny_avalanche_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_oracle_purifying_flames_aa_changes"	"Урон получает бонус в размере %damage_pct%%% от интеллекта.<br>Лечение в секунду: +%aa_heal_pct%%% от интеллекта. Бонус уже учтён в способности."
+		"DOTA_Tooltip_Ability_batrider_flamebreak_aa_changes"	"Разовый урон: +%aa_hit_pct%%% от суммы атрибутов.<br>Периодический урон: +%aa_dot_pct%%% от суммы атрибутов в секунду.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_batrider_flamebreak_aa_changes_alt"	"Базовый разовый урон: %damage_impact%<br>Базовый периодический урон: %damage_per_second%"
+		"DOTA_Tooltip_Ability_shredder_chakram_aa_changes"	"Разовый урон: +%aa_hit_pct%%% от суммы атрибутов.<br>Периодический урон: +%aa_dot_pct%%% от суммы атрибутов в секунду.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_shredder_chakram_aa_changes_alt"	"Базовый разовый урон: %pass_damage%<br>Базовый периодический урон: %damage_per_second%"
+		"DOTA_Tooltip_Ability_snapfire_mortimer_kisses_aa_changes"	"Разовый урон: +%aa_hit_pct%%% от суммы атрибутов.<br>Периодический урон: +%aa_dot_pct%%% от суммы атрибутов в секунду.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_snapfire_mortimer_kisses_aa_changes_alt"	"Базовый разовый урон: %damage_per_impact%<br>Базовый периодический урон: %burn_damage%"
+		"DOTA_Tooltip_Ability_grimstroke_ink_creature_aa_changes"	"Разовый урон: +%aa_hit_pct%%% от интеллекта.<br>Периодический урон: +%aa_dot_pct%%% от интеллекта в секунду.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_grimstroke_ink_creature_aa_changes_alt"	"Базовый разовый урон: %pop_damage%<br>Базовый периодический урон: %damage_per_second%"
+		"DOTA_Tooltip_Ability_grimstroke_spirit_walk_aa_changes"	"Разовый урон: +%aa_hit_pct%%% от интеллекта.<br>Периодический урон: +%aa_dot_pct%%% от интеллекта за каждый тик.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_grimstroke_spirit_walk_aa_changes_alt"	"Базовый разовый урон: %max_damage%<br>Базовый периодический урон: %damage_per_tick%"
+		"DOTA_Tooltip_Ability_invoker_chaos_meteor_aa_changes"	"Разовый урон: +%aa_hit_pct%%% от интеллекта.<br>Периодический урон: +%aa_dot_pct%%% от интеллекта в секунду.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_invoker_chaos_meteor_aa_changes_alt"	"Базовый разовый урон: %main_damage%<br>Базовый периодический урон: %burn_dps%"
+		"DOTA_Tooltip_Ability_shredder_flamethrower_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_disruptor_static_storm_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_treant_overgrowth_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_shredder_whirling_death_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_invoker_ice_wall_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_puck_illusory_orb_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_night_stalker_void_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_tusk_ice_shards_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_mars_spear_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_brewmaster_cinder_brew_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_ember_spirit_flame_guard_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_ember_spirit_searing_chains_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_batrider_firefly_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_crystal_maiden_frostbite_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_dark_seer_ion_shell_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_dragon_knight_fireball_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_earth_spirit_magnetize_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_night_stalker_crippling_fear_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_bloodseeker_blood_bath_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_faceless_void_time_lock_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_gyrocopter_call_down_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_hoodwink_bushwhack_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_hoodwink_sharpshooter_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_monkey_king_primal_spring_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_naga_siren_rip_tide_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_nevermore_shadowraze1_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_nevermore_shadowraze2_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_nevermore_shadowraze3_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_razor_eye_of_the_storm_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_razor_plasma_field_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_riki_blink_strike_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_sniper_shrapnel_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_spectre_spectral_dagger_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от ловкости. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_beastmaster_primal_roar_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_brewmaster_thunder_clap_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_death_prophet_carrion_swarm_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_death_prophet_exorcism_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_enigma_malefice_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_furion_sprout_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_furion_wrath_of_nature_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_muerta_dead_shot_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_shredder_timber_chain_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_shredder_twisted_chakram_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_snapfire_firesnap_cookie_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_windrunner_powershot_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от суммы атрибутов. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_crystal_maiden_crystal_nova_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_crystal_maiden_freezing_field_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_dark_willow_bedlam_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_invoker_deafening_blast_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_jakiro_dual_breath_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_leshrac_diabolic_edict_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_leshrac_lightning_storm_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_leshrac_pulse_nova_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_lich_chain_frost_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_lion_finger_of_death_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_lion_impale_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_nyx_assassin_impale_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_oracle_fortunes_end_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_puck_dream_coil_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_puck_waning_rift_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_pugna_nether_blast_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_queenofpain_scream_of_pain_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_shadow_shaman_ether_shock_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_skywrath_mage_concussive_shot_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_zuus_heavenly_jump_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_zuus_lightning_bolt_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_centaur_hoof_stomp_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_earth_spirit_boulder_smash_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_earth_spirit_geomagnetic_grip_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_earth_spirit_petrify_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_earthshaker_aftershock_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_earthshaker_echo_slam_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_legion_commander_overwhelming_odds_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_primal_beast_onslaught_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_primal_beast_pulverize_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_primal_beast_rock_throw_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_pudge_meat_hook_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_rattletrap_battery_assault_aa_changes"	"Урон каждого тика получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_rattletrap_hookshot_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_rattletrap_rocket_flare_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_spirit_breaker_nether_strike_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_tidehunter_gush_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_tiny_toss_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_tusk_snowball_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_item_radiance_3_aa_changes"	"Урон в секунду: %aura_damage%, с учётом %aura_damage_stats_tooltip%%% от суммы атрибутов."
+		"DOTA_Tooltip_Ability_item_radiance_2_aa_changes"	"Урон в секунду: %aura_damage%, с учётом %aura_damage_stats_tooltip%%% от суммы атрибутов."
+		"DOTA_Tooltip_Ability_item_radiance_aa_changes"	"Урон в секунду: %aura_damage%, с учётом %aura_damage_stats_tooltip%%% от суммы атрибутов."
+		"DOTA_Tooltip_Ability_item_bkb_aa_1_aa_changes"	"Под действием Avatar вражеское обезоруживание длится в два раза меньше."
+		"DOTA_Tooltip_Ability_item_bkb_aa_2_aa_changes"	"Под действием Avatar вражеское обезоруживание длится в два раза меньше."
+		"DOTA_Tooltip_Ability_item_bkb_aa_3_aa_changes"	"Под действием Avatar вражеское обезоруживание длится в два раза меньше."
+		"DOTA_Tooltip_Ability_item_mini_bkb_aa_changes"	"Под действием Avatar вражеское обезоруживание длится в два раза меньше."
+		"DOTA_Tooltip_Ability_pudge_rot_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от силы. Бонус уже учтён в уроне способности. Бонус от силы не может убить Pudge."
+		"DOTA_Tooltip_Ability_axe_battle_hunger_aa_changes"	"Урон в секунду получает бонус: +%damage_pct% за каждую единицу брони. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_axe_culling_blade_aa_changes"	"Урон получает бонус: +%damage_pct% за каждую единицу брони. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_axe_counter_helix_aa_changes"	"Урон получает бонус: +%damage_pct% за каждую единицу брони. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_lina_dragon_slave_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_lina_light_strike_array_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_lina_laguna_blade_aa_changes"	"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_venomancer_venomous_gale_aa_changes"	"Урон от попадания: +%strike_int_pct%%% от интеллекта.<br>Периодический урон: +%tick_int_pct%%% от интеллекта за каждый тик.<br>Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_venomancer_venomous_gale_aa_changes_alt"	"Базовый урон от попадания: %strike_damage%<br>Базовый периодический урон: %tick_damage%"
+		"DOTA_Tooltip_Ability_venomancer_poison_sting_aa_changes"	"Урон в секунду получает бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_venomancer_latent_poison_aa_changes"	"Урон в секунду и урон взрыва получают бонус в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
 		"DOTA_Tooltip_Ability_lina_demencia"																	"Burnout"
 		"DOTA_Tooltip_Ability_lina_demencia_Description"														""
 		
 
         //Slark
-        "DOTA_Tooltip_Ability_slark_dark_pact_damage_pct"                                       				"%УРОН ОТ ЛОВКОСТИ"
 
 		"DOTA_Tooltip_ability_slark_essence_shift_aa"								"Essence Shift"
 		"DOTA_Tooltip_ability_slark_essence_shift_aa_Description"					"Герой крадёт атаками жизненную сущность вражеских героев, выкачивая все их атрибуты и превращая их в дополнительную ловкость для себя. Владелец этой способности навсегда получает 1 заряд способности, если рядом умирает враг в радиусе %steal_radius%."		
@@ -1072,7 +1284,6 @@
 		"DOTA_Tooltip_modifier_slark_essence_shift_aa_enemy_Description"	"Теряет %dMODIFIER_PROPERTY_TOOLTIP% ед. каждого атрибута."
 
         //Slardar--------------------------------------------------------------------------------------------------------------
-        "DOTA_Tooltip_Ability_slardar_slithereen_crush_damage_pct"                                  						"%УРОН ОТ СИЛЫ"
 
         "DOTA_Tooltip_Ability_special_bonus_unique_slardar_bashStrDmg"                  						"+{s:bonus_damage_pct}% к урону от силы у Slithereen Crush"
 
@@ -1087,13 +1298,10 @@
 
 
 		//Lion-----------------------------------------------------------------------------------------------------------------------
-		"DOTA_Tooltip_Ability_lion_impale_damage_pct"															"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_lion_finger_of_death_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
         "DOTA_Tooltip_Ability_lion_mana_drain_mana_damage_pct"                                          		"%УРОН ОТ МАНЫ ВЛАДЕЛЬЦА"
 
 
 		//Luna---------------------------------------------------------------------------------------------------------------------
-		"DOTA_Tooltip_Ability_luna_lucent_beam_damage_pct"														"%УРОН ОТ ЛОВКОСТИ"
 		
 		"DOTA_Tooltip_Ability_special_bonus_unique_luna_bounces"                                				"+{s:bonus_bounces} к отскокам Moon Glaves"
 
@@ -1103,91 +1311,62 @@
 		"DOTA_Tooltip_Ability_special_bonus_base_aa_agi_faceless_void1"											"+{s:pct}% к ловкости"
 		"DOTA_Tooltip_Ability_special_bonus_base_aa_agi_faceless_void2"											"+{s:value} к ловкости"
 		"DOTA_Tooltip_Ability_special_bonus_base_aa_agiLevel_faceless_void3"									"+{s:value} к ловкости за уровень"
-        "DOTA_Tooltip_Ability_faceless_void_time_lock_damage_pct"                               				"%УРОН ОТ ЛОВКОСТИ"
 
 
 		//Mirana-------------------------------------------------------------------------------------------------------------------------
-		"DOTA_Tooltip_Ability_mirana_arrow_damage_pct"															"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_mirana_starfall_damage_pct"														"%УРОН ОТ ЛОВКОСТИ"
         "DOTA_Tooltip_Ability_special_bonus_unique_mirana_arrow_cd"         									"-{s:bonus_AbilityCooldown} к перезарядке Sacred Arrow"
 
 
 		//Necrolite
-		"DOTA_Tooltip_Ability_necrolyte_death_pulse_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Nyx
-		"DOTA_Tooltip_Ability_nyx_assassin_impale_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_nyx_assassin_vendetta_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
 		"DOTA_Tooltip_ability_special_bonus_unique_nyx_2"   													"+{s:bonus_impale_damage}% к урону от Impale"
 		"DOTA_Tooltip_ability_special_bonus_unique_nyx_vendetta_damage"                 						"+{s:bonus_bonus_damage}% к урону от Vendetta"
 
 
 		//Ogre Magi
-		"DOTA_Tooltip_Ability_ogre_magi_fireblast_damage_pct"													"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_ogre_magi_unrefined_fireblast_damage_pct"											"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_ogre_magi_ignite_damage_pct"														"%УРОН ОТ СИЛЫ"
 
 
 		//Omniknight
-		"DOTA_Tooltip_Ability_omniknight_purification_damage_pct"												"%УРОН ОТ СИЛЫ"
 
 
 		//Oracle
-		"DOTA_Tooltip_Ability_oracle_fortunes_end_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_oracle_purifying_flames_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_oracle_rain_of_destiny_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Pangolier
 		"DOTA_Tooltip_Ability_pangolier_swashbuckle_damage_pct"													"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_pangolier_gyroshell_damage_pct"													"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 		"DOTA_Tooltip_Ability_special_bonus_unique_pangolier_3" 												"Swashbuckle наносит урон от атак"
 		"DOTA_Tooltip_Ability_special_bonus_unique_pangolier_3" 												"Swashbuckle наносит урон от атак"
 
 
 		//Furion
-		"DOTA_Tooltip_Ability_furion_sprout_damage_pct"															"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_furion_wrath_of_nature_damage_pct"												"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
 		//Phoenix
 
 
 		//Pudge
-		"DOTA_Tooltip_Ability_pudge_meat_hook_damage_pct"														"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_pudge_rot_damage_pct"																"%УРОН ОТ СИЛЫ"
 
 
 		//Pugna
-		"DOTA_Tooltip_Ability_pugna_nether_blast_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_pugna_life_drain_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Queen if Pain
-		"DOTA_Tooltip_Ability_queenofpain_shadow_strike_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_queenofpain_scream_of_pain_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_queenofpain_sonic_wave_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
 		
 
 		//Razor
-		"DOTA_Tooltip_Ability_razor_plasma_field_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
 		"DOTA_Tooltip_Ability_razor_unstable_current_damage_pct"												"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_razor_eye_of_the_storm_damage_pct"												"%УРОН ОТ ЛОВКОСТИ"
         "DOTA_Tooltip_ability_special_bonus_unique_razor_storm_surge_damage_and_slow"                   		"+{s:bonus_strike_move_slow_pct}% к замедлению и урону от Storm Surge"
 		
 
         //Brewmaster
-		"DOTA_Tooltip_Ability_brewmaster_thunder_clap_damage_pct"												"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_brewmaster_cinder_brew_damage_pct"												"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
 		//Sand King------------------------------------------------------------------------------------------------------------
-		"DOTA_Tooltip_Ability_sandking_epicenter_damage_pct"													"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_sandking_sand_storm_damage_pct"													"%УРОН ОТ СИЛЫ"
 
         "DOTA_Tooltip_ability_sandking_sand_storm"                                                              "Sand Storm"
-        "DOTA_Tooltip_ability_sandking_sand_storm_Description"                                                  "Герой вызывает ужасающую песчаную бурю, которая делает его невидимым и наносит урон врагам. Буря следует за владельцем со скоростью в %sand_storm_move_speed%. Эффект заканчивается, когда владелец способности выйдет из области действия."
+        "DOTA_Tooltip_ability_sandking_sand_storm_Description"                                                  "Герой вызывает ужасающую песчаную бурю, которая делает его невидимым и наносит урон врагам. Буря следует за владельцем со скоростью %sand_storm_move_speed_pct%%% от скорости героя. Эффект заканчивается, когда владелец способности выйдет из области действия."
         "DOTA_Tooltip_ability_sandking_sand_storm_scepter_description"                                  		"Каждые %damage_tick_rate% сек. в %scepter_explosions_per_pulse% случайных точках появляются шипы от способности Burrowstrike радиусом %scepter_explosion_radius_pct%%% от текущего радиуса Sand Storm. Шипы оглушают врагов и наносят им урон."
         "DOTA_Tooltip_ability_sandking_sand_storm_Lore"                                                         "Ходит слух, что Криксалис — это всего лишь мираж; его панцирь то появляется, то исчезает среди песчаных бурь Искрящейся пустыни."
         "DOTA_Tooltip_ability_sandking_sand_storm_Note0"                                                        "Позволяет сбить с цели многие направленные в героя снаряды."
@@ -1198,159 +1377,104 @@
 
 
 		//Clockwerk
-		"DOTA_Tooltip_Ability_rattletrap_battery_assault_damage_pct"											"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_rattletrap_rocket_flare_damage_pct"												"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_rattletrap_hookshot_damage_pct"													"%УРОН ОТ СИЛЫ"
 
 
 		//Snapfire
-		"DOTA_Tooltip_Ability_snapfire_scatterblast_damage_pct_stat"											"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_snapfire_mortimer_kisses_damage_pct"												"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_snapfire_firesnap_cookie_damage_pct"												"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
 		//Centaur
-		"DOTA_Tooltip_Ability_centaur_hoof_stomp_damage_pct"													"%УРОН ОТ СИЛЫ"
 
 
 		//Dark Seer
-		"DOTA_Tooltip_Ability_dark_seer_ion_shell_damage_pct"													"%УРОН ОТ СИЛЫ"
 
 
 		//Muerta
-		"DOTA_Tooltip_Ability_muerta_dead_shot_damage_pct"														"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
 		//Undying
-		"DOTA_Tooltip_Ability_undying_decay_damage_pct"															"%УРОН ОТ СИЛЫ"
 
 
 		//Vengeful Spirit
-		"DOTA_Tooltip_Ability_vengefulspirit_magic_missile_damage_pct"											"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
 		//Venomancer
-		"DOTA_Tooltip_Ability_venomancer_venomous_gale_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_venomancer_poison_sting_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_venomancer_latent_poison_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Naga Siren
-		"DOTA_Tooltip_Ability_naga_siren_rip_tide_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_naga_siren_deluge_damage_pct"														"%УРОН ОТ ЛОВКОСТИ"
 
 
 		//Spectre
-		"DOTA_Tooltip_Ability_spectre_desolate_damage_pct"														"%УРОН ОТ ЛОВКОСТИ"
 		"DOTA_Tooltip_ability_spectre_desolate_Description"	"Каждая атака героя и его иллюзий наносит дополнительный чистый урон, если в радиусе %radius% от жертвы нет её союзников.<br><br><font color='#7CFF6B'>Против крипов:</font> срабатывает всегда, даже если рядом есть другие крипы; остальные крипы в радиусе %splash_radius% вокруг жертвы получают %splash_pct%%% этого урона."
 		"DOTA_Tooltip_ability_spectre_desolate_splash_pct"	"%УРОН ПО ОБЛАСТИ:"
 		"DOTA_Tooltip_ability_spectre_desolate_splash_radius"	"РАДИУС ПО ОБЛАСТИ:"
-		"DOTA_Tooltip_Ability_spectre_spectral_dagger_damage_pct"												"%УРОН ОТ ЛОВКОСТИ"
 		"DOTA_Tooltip_Ability_special_bonus_unique_spectre_desolate_agi_dmg_pct"  								"+{s:bonus_damage_pct}% к урону от Ловкости для Desolate"
 		
 		
 		//Earthshaker
-		"DOTA_Tooltip_Ability_earthshaker_fissure_damage_pct"													"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_earthshaker_aftershock_damage_pct"												"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_earthshaker_echo_slam_damage_pct"													"%УРОН ОТ СИЛЫ"
 
 
 		//Bounty Hunter
-		"DOTA_Tooltip_Ability_bounty_hunter_shuriken_toss_damage_pct"											"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 		"DOTA_Tooltip_Ability_special_bonus_unique_bounty_hunter_jinada_no_cooldown"    						"-{s:bonus_AbilityCooldown} сек. перезарядки Jinada"
 
 
 		//Void Spirit
-		"DOTA_Tooltip_Ability_void_spirit_dissimilate_damage_pct"												"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_void_spirit_resonant_pulse_damage_pct"											"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
 		//Spirit Breaker
 		"DOTA_Tooltip_Ability_spirit_breaker_greater_bash_damage_pct"											"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_spirit_breaker_nether_strike_damage_pct"											"%УРОН ОТ СИЛЫ"
 		"DOTA_Tooltip_ability_special_bonus_unique_spirit_breaker_2"    										"–{s:bonus_AbilityCooldown} сек. перезарядки Bulldoze"
 
 
 		//Shadow Demon
-		"DOTA_Tooltip_Ability_shadow_demon_demonic_purge_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_shadow_demon_shadow_poison_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Tiny
-		"DOTA_Tooltip_Ability_tiny_avalanche_damage_pct"														"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_tiny_toss_damage_pct"																"%УРОН ОТ СИЛЫ"
 
 
 		//Techies
-		"DOTA_Tooptip_Ability_techies_sticky_bomb_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Kunkka
-		"DOTA_Tooltip_Ability_kunkka_ghostship_damage_pct"														"%УРОН ОТ СИЛЫ"
 
 
 		//Gyrocopter
-		"DOTA_Tooltip_Ability_gyrocopter_rocket_barrage_damage_pct"												"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_gyrocopter_call_down_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
 		"DOTA_Tooltip_Ability_special_bonus_unique_gyrocopter_barrage_agi_dmg_pct"  							"+{s:bonus_damage_pct}% к урону от Ловкости для Rocket Barrage"
 		
 
 		//Keeper of the Light
-		"DOTA_Tooltip_Ability_keeper_of_the_light_illuminate_damage_pct"										"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_keeper_of_the_light_spirit_form_illuminate_damage_pct"							"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Sniper
-		"DOTA_Tooltip_Ability_sniper_shrapnel_damage_pct"														"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_sniper_assassinate_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
         "DOTA_Tooltip_Ability_special_bonus_unique_sniper_headshot_damage"  									"+{s:bonus_damage}% к урону от Headshot"
 
 
         //Silencer
-        "DOTA_Tooltip_Ability_silencer_last_word_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-        "DOTA_Tooltip_Ability_silencer_curse_of_the_silent_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Tusk
-		"DOTA_Tooltip_Ability_tusk_ice_shards_damage_pct"														"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_tusk_snowball_damage_pct"															"%УРОН ОТ СИЛЫ"
 
 
 		//Puck
-		"DOTA_Tooltip_Ability_puck_illusory_orb_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_puck_waning_rift_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_puck_dream_coil_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
 		"DOTA_Tooltip_Ability_special_bonus_unique_puck_illusory_orb_int_dmg_pct"  								"+{s:bonus_damage_pct}% к урону от Интеллекта для Illusory Orb"
 		"DOTA_Tooltip_Ability_special_bonus_unique_puck_waning_rift_int_dmg_pct"  								"+{s:bonus_damage_pct}% к урону от Интеллекта для Waning Rift"
 		"DOTA_Tooltip_Ability_special_bonus_unique_puck_dream_coil_int_dmg_pct"  								"+{s:bonus_damage_pct}% к урону от Интеллекта для Dream Coil"
 
 
 		//Treant
-		"DOTA_Tooltip_Ability_treant_overgrowth_damage_pct"														"%УРОН ОТ СИЛЫ"
 
 
 		//Invoker
-		"DOTA_Tooltip_Ability_invoker_sun_strike_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_invoker_chaos_meteor_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_invoker_cold_snap_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_invoker_tornado_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_invoker_emp_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_invoker_ice_wall_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_invoker_deafening_blast_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 
 		//Phantom Lancer
-		"DOTA_Tooltip_Ability_phantom_lancer_spirit_lance_damage_pct"											"%УРОН ОТ ЛОВКОСТИ"
 
 
 		//Shadow Shaman
-		"DOTA_Tooltip_Ability_shadow_shaman_ether_shock_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
 		"DOTA_Tooltip_Ability_shadow_shaman_shackles_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Windranger
-		"DOTA_Tooltip_Ability_windrunner_powershot_damage_pct"													"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 		"DOTA_Tooltip_Ability_windrunner_windrun_universal_evasion"												"%УНИВЕРСАЛЬНОЕ УКЛОНЕНИЕ:"
 		"DOTA_Tooltip_modifier_windrunner_windrun_aa"							"Windrun"
 		"DOTA_Tooltip_modifier_windrunner_windrun_aa_Description"				"Увеличенная скорость передвижения, уклонение от всех атак и шанс полностью проигнорировать любой урон."
@@ -1361,10 +1485,7 @@
 
 
 		//Ember Spirit
-		"DOTA_Tooltip_Ability_ember_spirit_searing_chains_damage_pct"											"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_ember_spirit_flame_guard_damage_pct"												"%УРОН ОТ ЛОВКОСТИ"
 
-		"DOTA_Tooltip_Ability_monkey_king_primal_spring_damage_pct"												"%УРОН ОТ ЛОВКОСТИ"
 		
 
 		//Templar Assassin
@@ -1372,24 +1493,16 @@
 
 
         //Mars
-		"DOTA_Tooltip_Ability_mars_spear_damage_pct"															"%УРОН ОТ СИЛЫ"
 
 
         //Legion Commander
-		"DOTA_Tooltip_Ability_legion_commander_overwhelming_odds_damage_pct"									"%УРОН ОТ СИЛЫ"
 
 
         //Primal Beast
-		"DOTA_Tooltip_Ability_primal_beast_uproar_damage_pct"													"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_primal_beast_rock_throw_damage_pct"												"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_primal_beast_pulverize_damage_pct"												"%УРОН ОТ СИЛЫ"
-		"DOTA_Tooltip_Ability_primal_beast_onslaught_damage_pct"												"%УРОН ОТ СИЛЫ"
 
 
         //Zeus
-		"DOTA_Tooltip_Ability_zuus_heavenly_jump_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
         "DOTA_Tooltip_ability_zuus_thundergods_wrath_damage_pct"                        						"%УРОН ОТ МАКС. ЗДОРОВЬЯ:"
-		"DOTA_Tooltip_Ability_zuus_lightning_bolt_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
         //Witch Doctor
@@ -1405,44 +1518,25 @@
 
 
         //Storm Spirit
-		"DOTA_Tooltip_Ability_storm_spirit_overload_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_storm_spirit_static_remnant_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА"
         "DOTA_Tooltip_ability_special_bonus_unique_storm_spirit_5"  											"+{s:bonus_static_remnant_damage}% к урону от Static Remnant"
         "DOTA_Tooltip_Ability_special_bonus_unique_storm_spirit_remnant_dmg_pct" 								"+{s:bonus_damage_pct}% к урону от интеллекта на Static Remnant"
 
 
         //Leshrac
-		"DOTA_Tooltip_Ability_leshrac_split_earth_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_leshrac_diabolic_edict_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_leshrac_lightning_storm_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_leshrac_pulse_nova_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
         //Jakiro
-		"DOTA_Tooltip_Ability_jakiro_liquid_fire_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_jakiro_dual_breath_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_jakiro_macropyre_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
         //Grimstroke
-		"DOTA_Tooltip_Ability_grimstroke_ink_creature_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_grimstroke_spirit_walk_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_grimstroke_dark_artistry_damage_pct"												"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
 		//Shadow Fiend-------------------------------------------------------------------------------------------------------------
-		"DOTA_Tooltip_Ability_nevermore_shadowraze1_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_nevermore_shadowraze2_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_nevermore_shadowraze3_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_nevermore_requiem_damage_pct"														"%УРОН ОТ ЛОВКОСТИ"
 
 		//Rubick-------------------------------------------------------------------------------------------------------------
-		"DOTA_Tooltip_Ability_rubick_fade_bolt_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 		//Ringmaster-------------------------------------------------------------------------------------------------------------
 		"DOTA_Tooltip_Ability_ringmaster_impalement_damage_pct"													"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_ringmaster_tame_the_beasts_damage_pct"											"%УРОН ОТ ИНТЕЛЛЕКТА"
-		"DOTA_Tooltip_Ability_ringmaster_wheel_damage_pct"														"%УРОН ОТ ИНТЕЛЛЕКТА"
 		
 
 
@@ -1455,6 +1549,26 @@
 		"DOTA_Tooltip_ability_shadow_fiend_presence_of_the_dark_lord_presence_armor_reduction_pct"				"%СНИЖЕНИЕ БРОНИ:"
 		"DOTA_Tooltip_ability_shadow_fiend_presence_of_the_dark_lord_presence_radius"							"РАДИУС:"
 		"DOTA_Tooltip_ability_special_bonus_unique_nevermore_presence_of_the_dark_lord"							"+{s:bonus_presence_armor_reduction_pct}% к снижения брони от Presence of the Dark Lord"
+		"DOTA_Tooltip_ability_special_bonus_unique_chen_3"		"{s:bonus_teleport_delay} сек. к задержке телепорта Holy Persuasion"
+		"DOTA_Tooltip_ability_special_bonus_unique_chen_4"		"+{s:bonus_max_units} к лимиту существ Holy Persuasion"
+		"npc_aa_visage_familiar"		"Familiar"
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_familiar_attack_speed"		"СКОРОСТЬ АТАКИ ФАМИЛЬЯРОВ:"
+		"dota_hud_error_ristuls_devotion_2_hero_only"		"Работает только у героя"
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa"		"Summon Familiars"
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_Description"		"Призывает %familiar_count% слепых гаргульи, которые будут сражаться на стороне героя. У гаргулий есть способность Stone Form, которая позволяет им принять каменный облик и приземлиться, чтобы оглушить врагов вокруг, стать неуязвимыми и быстро восстановить здоровье. За убийство гаргулий враг получает значительную награду.\n\nПрименение в альтернативном режиме возвращает уже призванных гаргулий к владельцу спустя %recall_duration% сек. В это время они не могут атаковать или совершать другие действия."
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_Lore"		"Стражи Узкого лабиринта, приспешники Некро'лика, неустанно следят за его владениями."
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_Note0"		"Применение способности заменяет существующих гаргулий новыми."
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_Note1"		"Гаргульи неподалёку от героя получают такую же защиту от способности Gravekeeper's Cloak, как и их владелец."
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_familiar_base_movespeed"		"СКОРОСТЬ ПЕРЕДВИЖЕНИЯ ГАРГУЛЬИ:"
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_familiar_attack_damage"		"УРОН ГАРГУЛЬИ:"
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_familiar_hp"		"ЗДОРОВЬЕ ГАРГУЛЬИ:"
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_familiar_armor"		"БРОНЯ ГАРГУЛЬИ:"
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_familiar_bounty"		"ЗОЛОТО ЗА УБИЙСТВО ГАРГУЛЬИ:"
+		"DOTA_Tooltip_ability_visage_summon_familiars_aa_familiar_attack_range"		"ДАЛЬНОСТЬ АТАКИ ГАРГУЛИЙ:"
+		"DOTA_Tooltip_ability_nevermore_dark_lord_Description"		"Присутствие героя снижает броню и сопротивление магии ближайших врагов. Снижение брони - плоское значение плюс процент от брони цели."
+		"DOTA_Tooltip_ability_nevermore_dark_lord_presence_armor_reduction_pct"		"%СНИЖЕНИЕ БРОНИ ОТ БРОНИ ЦЕЛИ:"
+		"DOTA_Tooltip_modifier_nevermore_dark_lord_aa_debuff"		"Presence of the Dark Lord"
+		"DOTA_Tooltip_modifier_nevermore_dark_lord_aa_debuff_Description"		"Броня и сопротивление магии снижены."
 
 
         //Jaggernaut---------------------------------------------------------------------------------------------------------
@@ -1467,37 +1581,23 @@
 		"dota_tooltip_modifier_juggernaut_blade_dance_lua_mortal" "Mortal Wound"
 		"dota_tooltip_modifier_juggernaut_blade_dance_lua_mortal_description" 									"По окончании эффекта вы получите <b><font color='#ff0000'>%dMODIFIER_PROPERTY_TOOLTIP%</font></b> чистого урона"
 
-		"DOTA_Tooltip_Ability_juggernaut_blade_fury_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
 
 
 		//Bloodseeker
-		"DOTA_Tooltip_Ability_bloodseeker_blood_bath_damage_pct"												"%УРОН ОТ ЛОВКОСТИ"
 
 
         //Viper
-		"DOTA_Tooltip_Ability_viper_poison_attack_damage_pct"													"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_viper_nethertoxin_damage_pct"														"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_viper_corrosive_skin_damage_pct"													"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_viper_viper_strike_damage_pct"													"%УРОН ОТ ВСЕХ АТРИБУТОВ"
 
 
         //Death Prophet
-		"DOTA_Tooltip_Ability_death_prophet_carrion_swarm_damage_pct"											"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-		"DOTA_Tooltip_Ability_death_prophet_exorcism_damage_pct"												"%УРОН ОТ ВСЕХ АТРИБУТОВ"
         "DOTA_Tooltip_Ability_death_prophet_spirit_siphon_damage_pct"          									"%УРОН ОТ МАКС. ЗДОРОВЬЯ ЦЕЛИ"
 
 
         //Timbersaw
-        "DOTA_Tooltip_Ability_shredder_flamethrower_damage_pct"             									"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-        "DOTA_Tooltip_Ability_shredder_whirling_death_damage_pct"           									"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-        "DOTA_Tooltip_Ability_shredder_timber_chain_damage_pct"             									"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-        "DOTA_Tooltip_Ability_shredder_chakram_damage_pct"                  									"%УРОН ОТ ВСЕХ АТРИБУТОВ"
-        "DOTA_Tooltip_Ability_shredder_twisted_chakram_damage_pct"												"%УРОН ОТ ВСЕХ АТРИБУТОВ"
         "DOTA_Tooltip_Ability_shredder_twisted_chakram"															"Twisted Chakram"
 
 
         //Kunkka
-        "DOTA_Tooltip_Ability_kunkka_torrent_damage_pct"                    									"%УРОН ОТ СИЛЫ"
 
 
         //Sven
@@ -1515,13 +1615,9 @@
 
 
         //Disruptor
-        "DOTA_Tooltip_Ability_disruptor_thunder_strike_damage_pct"          									"%УРОН ОТ ИНТЕЛЛЕКТА"
-        "DOTA_Tooltip_Ability_disruptor_static_storm_damage_pct"          										"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
         //Night Stalker
-        "DOTA_Tooltip_Ability_night_stalker_crippling_fear_damage_pct"     										"%УРОН ОТ СИЛЫ"
-        "DOTA_Tooltip_Ability_night_stalker_void_damage_pct"               										"%УРОН ОТ СИЛЫ"
 
 
         //Ancient Apparition
@@ -1531,12 +1627,9 @@
 
 
         //Satan
-        "DOTA_Tooltip_Ability_satan_breath_damage_pct"                      									"%УРОН ОТ СИЛЫ"
 
 
         //Skywrath mage--------------------------------------------------------------------------------------------------------------
-        "DOTA_Tooltip_Ability_skywrath_mage_mystic_flare_damage_pct"        									"%УРОН ОТ ИНТЕЛЛЕКТА"
-        "DOTA_Tooltip_Ability_skywrath_mage_concussive_shot_damage_pct"        									"%УРОН ОТ ИНТЕЛЛЕКТА"
         "DOTA_Tooltip_ability_skywrath_mage_concussive_shot"                            						"Concussive Shot"
         "DOTA_Tooltip_ability_skywrath_mage_concussive_shot_Description"        								"Делает выстрел по ближайшему вражескому герою в большой области. При попадании наносит урон врагам в области действия и замедляет их."
         "DOTA_Tooltip_ability_skywrath_mage_concussive_shot_Lore"                       						"My Cum to Ur FACE!!!"
@@ -1552,6 +1645,20 @@
 
 
         //Enchantress
+		"DOTA_Tooltip_ability_skywrath_mage_arcane_bolt_aa"		"Arcane Bolt"
+		"DOTA_Tooltip_ability_skywrath_mage_arcane_bolt_aa_Description"		"Герой выпускает во врага медленный заряд магической энергии, который наносит урон, зависящий от интеллекта владельца способности.<br><br><font color='#7CFF6B'>Angel Arena:</font> урон от интеллекта не усиливается усилением заклинаний."
+		"DOTA_Tooltip_ability_skywrath_mage_arcane_bolt_aa_shard_description"		"Каждое применение создаёт %total_bolt_count% снаряда, один из которых летит в изначальную цель, а другие — в случайных врагов в радиусе %extra_bolt_search_radius% от неё (в первую очередь в героев)."
+		"DOTA_Tooltip_ability_skywrath_mage_arcane_bolt_aa_Lore"		"Среди бесконечных интриг Жуткого гнезда лишь умный и спокойный может надеяться на выживание."
+		"DOTA_Tooltip_ability_skywrath_mage_arcane_bolt_aa_Note0"		"Снаряд двигается с небольшой скоростью в 500, даёт обзор в 325 единиц и показывает область вокруг цели в течение 3,34 секунды после попадания."
+		"DOTA_Tooltip_ability_skywrath_mage_arcane_bolt_aa_Note1"		"Снаряд этой способности нельзя сбить с цели."
+		"DOTA_Tooltip_ability_skywrath_mage_arcane_bolt_aa_bolt_damage"		"БАЗОВЫЙ УРОН:"
+		"DOTA_Tooltip_ability_skywrath_mage_arcane_bolt_aa_int_multiplier"		"МНОЖИТЕЛЬ ИНТЕЛЛЕКТА:"
+		"DOTA_Tooltip_ability_enchantress_rabblerouser_aa"		"Rabble-Rouser"
+		"DOTA_Tooltip_ability_enchantress_rabblerouser_aa_Description"		"Нейтральные крипы и подконтрольные Enchantress существа наносят вражеским героям больше урона: %damage_amp_per_level%%% за каждый уровень Enchantress.<br><br><font color='#7CFF6B'>Против боссов:</font> %boss_pct%%% от бонуса."
+		"DOTA_Tooltip_ability_enchantress_rabblerouser_aa_damage_amp_per_level"		"%УСИЛЕНИЕ УРОНА ЗА УРОВЕНЬ:"
+		"DOTA_Tooltip_ability_enchantress_rabblerouser_aa_boss_pct"		"%ПРОТИВ БОССОВ:"
+		"DOTA_Tooltip_modifier_enchantress_rabblerouser_aa_debuff"		"Rabble-Rouser"
+		"DOTA_Tooltip_modifier_enchantress_rabblerouser_aa_debuff_Description"		"Получает на %dMODIFIER_PROPERTY_TOOLTIP%%% больше урона от нейтральных крипов и существ Enchantress."
         "DOTA_Tooltip_Ability_enchantress_enchant_damage_pct"                   								"%УРОН ОТ ИНТЕЛЛЕКТА"
 
 
@@ -1601,6 +1708,11 @@
 
 		"DOTA_Tooltip_ability_special_bonus_unique_troll_warlord_fevor_attack_speed"							"+{s:bonus_attack_speed} к скорости атаки за эффект от Fervor"
         "DOTA_Tooltip_ability_special_bonus_unique_troll_warlord_berserkers_rage_bat"           				"Уменьшение задержки перед атакой от Berserkers Rage на {s:bonus_base_attack_time}"
+		"DOTA_Tooltip_ability_troll_warlord_berserkers_rage_Description"		"Сражаясь в ближнем бою, герой получает бонус к скорости передвижения, а также может наложить на цель атаки оцепенение, не давая ей передвигаться или применять способности для перемещения.<br><br>Сражаясь в дальнем бою, герой может травмировать цель атаки, нанеся ей дополнительный урон и замедлив её передвижение и атаку.<br><br><font color='#7CFF6B'>Harpoon:</font> в ближнем бою Harpoon работает как у героя ближнего боя (двойная атака)."
+		"DOTA_Tooltip_ability_terrorblade_metamorphosis_Description"		"Герой и все его иллюзии в радиусе %metamorph_aura_tooltip% превращаются в могущественных демонов, сражающихся в дальнем бою, с увеличенным уроном атаки.<br><br><font color='#7CFF6B'>Harpoon:</font> в облике демона Harpoon работает как у героя ближнего боя (двойная атака)."
+		"DOTA_Tooltip_ability_terrorblade_metamorphosis_bonus_attack_damage_pct"		"%БОНУС К УРОНУ АТАКИ:"
+		"DOTA_Tooltip_ability_special_bonus_unique_troll_warlord"		"+{s:bonus_trance_duration} сек. к длительности Battle Trance"
+		"DOTA_Tooltip_ability_special_bonus_unique_troll_warlord_battle_trance_movespeed"		"Battle Trance: союзники получают скорость атаки, +{s:bonus_movement_speed}% к скорости передвижения, +{s:bonus_trance_duration} сек. к длительности"
 
         "DOTA_Tooltip_ability_fervor_aa_shard_Description"														"Даёт владельцу шанс совершить дополнительную атаку по цели атаки. Шанс дополнительной атаки: %chance%%% + %chance_per_stack%%% за эффект Fervor не может быть выше 50%"
 
@@ -1610,8 +1722,6 @@
 
 
         //Hoodwink
-		"DOTA_Tooltip_Ability_hoodwink_bushwhack_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
-		"DOTA_Tooltip_Ability_hoodwink_sharpshooter_damage_pct"													"%УРОН ОТ ЛОВКОСТИ"
 		
 		"DOTA_Tooltip_ability_special_bonus_unique_hoodwink_acorn_shot_bounces"							"+{s:bonus_bounce_count} к числу отскоков Acorn Shot"
 		"DOTA_Tooltip_ability_special_bonus_unique_hoodwink_acorn_shot_proc"							"{s:bonus_proc_chance}% шанс при атаке выпустить жёлудь Acorn Shot с половиной отскоков"
@@ -1745,7 +1855,7 @@
         "DOTA_Tooltip_Ability_item_sacred_butterfly_bonus_mvspd_pct"	    "%+$move_speed"
 
         "DOTA_Tooltip_Ability_item_burning_butterfly"						"Burning Butterfly"
-		"DOTA_Tooltip_Ability_item_burning_butterfly_Description"			"<h1>Пассивное: Absolute Evasion</h1> С шансом %absorb_chance%%  позволяет проигнорировать любой полученный урон."
+		"DOTA_Tooltip_Ability_item_burning_butterfly_Description"			"<h1>Активное: Flutter</h1>На %flutter_duration% сек. физический урон от атак по вам не наносится, а копится. Затем все накопленные атаки заново проходят по вам равномерно за %replay_duration% сек.; каждая снова проверяет уклонение самой Butterfly (%bonus_evasion%%%, True Strike атакующего не учитывается). Заклинания и прочий урон проходят как обычно. При смерти или телепорте (дуэль) накопленные атаки пропадают.\n\n<h1>Пассивное: Absolute Evasion</h1> С шансом %absorb_chance%%  позволяет проигнорировать любой полученный урон."
         "DOTA_Tooltip_Ability_item_burning_butterfly_Lore"	        		"Никто и никогда не видел Короля Жуков Крайдеса, но все знали, что он существует. Этот артефакт передавался из поколения в поколение его последователями, как то немногое, что осталось от непризнанного гения."
         "DOTA_Tooltip_Ability_item_burning_butterfly_bonus_agi"				"+$agi"
         "DOTA_Tooltip_Ability_item_burning_butterfly_bonus_damage"			"+$damage"
@@ -1754,7 +1864,7 @@
         "DOTA_Tooltip_Ability_item_burning_butterfly_bonus_mvspd_pct"	    "%+$move_speed"
 
         "DOTA_Tooltip_Ability_item_boss_soul"								"Boss Soul"
-        "DOTA_Tooltip_Ability_item_boss_soul_Description"					"Может быть получена только при убийстве любого босса, и не может быть куплена в магазине."
+        "DOTA_Tooltip_Ability_item_boss_soul_Description"					"Может быть получена только при убийстве любого босса, и не может быть куплена в магазине.<br><font color='#ff4a3d'>Боссы отмечены на карте красными черепами Рошана.</font>"
         "DOTA_Tooltip_Ability_item_boss_soul_lore"							"Душа великого существа может являться подспорьем для создания великих артефактов."
         "DOTA_Tooltip_Ability_item_ultimate_scepter_roshan_aa"	"Aghanim's Blessing"
         "DOTA_Tooltip_ability_item_ultimate_scepter_roshan_aa_Description"	"<h1>Использование: поглотить</h1>Поглотите, чтобы получить улучшение Aghanim's Scepter до конца игры. После использования не занимает слот.<br><br>Бесплатно падает с <font color='#ffd76a'>Tormentor перед вашей базой</font>.<br>До использования можно разобрать обратно на Aghanim's Scepter и Boss Soul."
@@ -1762,7 +1872,7 @@
         "DOTA_Tooltip_Ability_item_recipe_ultimate_scepter_roshan_aa"	"Aghanim's Blessing Recipe"
 
         "DOTA_Tooltip_Ability_item_boss_soul_dummy"							"Boss Soul"
-        "DOTA_Tooltip_Ability_item_boss_soul_dummy_Description"				"Может быть получена только при убийстве любого босса, и не может быть куплена в магазине."
+        "DOTA_Tooltip_Ability_item_boss_soul_dummy_Description"				"Может быть получена только при убийстве любого босса, и не может быть куплена в магазине.<br><font color='#ff4a3d'>Боссы отмечены на карте красными черепами Рошана.</font>"
         "DOTA_Tooltip_Ability_item_boss_soul_lore"							"Душа великого существа может являться подспорьем для создания великих артефактов."
 
 
@@ -1773,7 +1883,7 @@
 
 
         "DOTA_Tooltip_Ability_item_manta_2"										"Manta Style 2"
-        "DOTA_Tooltip_ability_item_manta_2_Description"							"<h1>Активное: Mirror Image</h1> Создаёт %images_count% иллюзии вашего героя, которые существуют %illusion_duration% сек.<br><br>Иллюзии получают %tooltip_damage_incoming_total_pct%%% урона и имеют %illusion_effectiveness%%% действенности предметов, а наносимый ими урон зависит от типа атаки: иллюзии ближнего боя наносят %tooltip_damage_outgoing_melee%%% урона, а иллюзии дальнего боя — %tooltip_damage_outgoing_ranged%%%. <br><br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>"
+        "DOTA_Tooltip_ability_item_manta_2_Description"							"<h1>Активное: Mirror Image</h1> Создаёт %images_count% иллюзии вашего героя, которые существуют %illusion_duration% сек.<br><br>Иллюзии получают %tooltip_damage_incoming_total_pct%%% урона и имеют %illusion_effectiveness%%% действенности предметов, а наносимый ими урон зависит от типа атаки: иллюзии ближнего боя наносят %tooltip_damage_outgoing_melee%%% урона, а иллюзии дальнего боя — %tooltip_damage_outgoing_ranged%%%. <br><br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Mirror Bond</h1>Все ваши иллюзии (из любого источника) наносят на %illusion_bonus_damage%%% больше урона и получают на %illusion_damage_reduction%%% меньше. Не суммируется."
 		"DOTA_Tooltip_Ability_item_manta_2_Note0"                                 "Предмет используется %invuln_duration% сек., во время которой его владелец неуязвим."
         "DOTA_Tooltip_Ability_item_manta_2_Note1"                                 "Использование снимает многие эффекты."
         "DOTA_Tooltip_Ability_item_manta_2_Note2"                                 "Бонусы к скорости от нескольких предметов на основе Yasha не складываются."
@@ -1785,7 +1895,46 @@
 		"DOTA_Tooltip_Ability_item_manta_2_Lore"								"Топор великого Оксиминога, чья незавидная участь в виде триполярочки стала его сильнейшим оружием"
 
         "DOTA_Tooltip_Ability_item_manta_3"										"Manta Style 3"
-        "DOTA_Tooltip_ability_item_manta_3_Description"							"<h1>Активное: Mirror Image</h1> Создаёт %images_count% иллюзии вашего героя, которые существуют %illusion_duration% сек.<br><br>Иллюзии получают %tooltip_damage_incoming_total_pct%%% урона и имеют %illusion_effectiveness%%% действенности предметов, а наносимый ими урон зависит от типа атаки: иллюзии ближнего боя наносят %tooltip_damage_outgoing_melee%%% урона, а иллюзии дальнего боя — %tooltip_damage_outgoing_ranged%%%. <br><br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>"
+        "DOTA_Tooltip_ability_item_manta_3_Description"							"<h1>Активное: Mirror Image</h1> Создаёт %images_count% иллюзии вашего героя, которые существуют %illusion_duration% сек.<br><br>Иллюзии получают %tooltip_damage_incoming_total_pct%%% урона и имеют %illusion_effectiveness%%% действенности предметов, а наносимый ими урон зависит от типа атаки: иллюзии ближнего боя наносят %tooltip_damage_outgoing_melee%%% урона, а иллюзии дальнего боя — %tooltip_damage_outgoing_ranged%%%. <br><br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Mirror Bond</h1>Все ваши иллюзии (из любого источника) наносят на %illusion_bonus_damage%%% больше урона и получают на %illusion_damage_reduction%%% меньше. Не суммируется."
+		"DOTA_Tooltip_ability_item_manta_Description"		"<h1>Активное: Mirror Image</h1> Создаёт %images_count% иллюзии вашего героя, которые существуют %illusion_duration% сек.<br><br>Иллюзии получают %tooltip_damage_incoming_total_pct%%% урона и имеют %illusion_effectiveness%%% действенности предметов, а наносимый ими урон зависит от типа атаки: иллюзии ближнего боя наносят %tooltip_damage_outgoing_melee%%% урона, а иллюзии дальнего боя — %tooltip_damage_outgoing_ranged%%%.<br><br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Mirror Bond</h1>Все ваши иллюзии (из любого источника) наносят на %illusion_bonus_damage%%% больше урона и получают на %illusion_damage_reduction%%% меньше. Не суммируется."
+		"DOTA_Tooltip_modifier_item_manta_illusion_aa"		"Mirror Bond"
+		"DOTA_Tooltip_modifier_item_manta_illusion_aa_Description"		"Наносит на %dMODIFIER_PROPERTY_TOOLTIP%%% больше урона и получает на %dMODIFIER_PROPERTY_TOOLTIP2%%% меньше."
+		"DOTA_Tooltip_ability_item_butterfly_Description"		"<h1>Активное: Flutter</h1>На %flutter_duration% сек. физический урон от атак по вам не наносится, а копится. Затем все накопленные атаки заново проходят по вам равномерно за %replay_duration% сек.; каждая снова проверяет уклонение самой Butterfly (%bonus_evasion%%%, True Strike атакующего не учитывается). Заклинания и прочий урон проходят как обычно. При смерти или телепорте (дуэль) накопленные атаки пропадают."
+		"DOTA_Tooltip_ability_item_sacred_butterfly_Description"		"<h1>Активное: Flutter</h1>На %flutter_duration% сек. физический урон от атак по вам не наносится, а копится. Затем все накопленные атаки заново проходят по вам равномерно за %replay_duration% сек.; каждая снова проверяет уклонение самой Butterfly (%bonus_evasion%%%, True Strike атакующего не учитывается). Заклинания и прочий урон проходят как обычно. При смерти или телепорте (дуэль) накопленные атаки пропадают."
+		"DOTA_Tooltip_modifier_item_butterfly_flutter_aa"		"Flutter"
+		"DOTA_Tooltip_modifier_item_butterfly_flutter_aa_Description"		"Физический урон от атак копится, а не наносится. Накоплено атак: %dMODIFIER_PROPERTY_TOOLTIP%."
+		"DOTA_Tooltip_modifier_item_butterfly_replay_aa"		"Flutter: Echo"
+		"DOTA_Tooltip_modifier_item_butterfly_replay_aa_Description"		"Накопленные атаки снова проходят по вам. От каждой можно уклониться."
+		"DOTA_Tooltip_ability_item_nullifier_Description"		"<h1>Активное: Nullify</h1>Подавляет цель: замедляет её, непрерывно развеивает с неё положительные эффекты и снижает дальность отталкиваний, применяемых на неё союзниками. Длительность: %mute_duration% сек. Charon's Scepter и Void Scepter, применённые под Nullifier, действуют вдвое меньше.<br><br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>"
+		"DOTA_Tooltip_ability_item_dagon_Description"		"<h1>Активное: Energy Burst</h1> Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу, и исцеляет вас на %active_heal%%% от нанесённого урона. Предмет можно улучшить.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%"
+		"DOTA_Tooltip_ability_item_dagon_2_Description"		"<h1>Активное: Energy Burst</h1> Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу, и исцеляет вас на %active_heal%%% от нанесённого урона. Предмет можно улучшить.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%"
+		"DOTA_Tooltip_ability_item_dagon_3_Description"		"<h1>Активное: Energy Burst</h1> Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу, и исцеляет вас на %active_heal%%% от нанесённого урона. Предмет можно улучшить.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%"
+		"DOTA_Tooltip_ability_item_dagon_4_Description"		"<h1>Активное: Energy Burst</h1> Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу, и исцеляет вас на %active_heal%%% от нанесённого урона. Предмет можно улучшить.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%"
+		"DOTA_Tooltip_ability_item_dagon_5_Description"		"<h1>Активное: Energy Burst</h1> Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу, и исцеляет вас на %active_heal%%% от нанесённого урона. Предмет можно улучшить.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%"
+		"DOTA_Tooltip_Ability_item_dagon_0"		"Dagon 1"
+		"DOTA_Tooltip_Ability_item_dagon"		"Dagon 2"
+		"DOTA_Tooltip_Ability_item_dagon_2"		"Dagon 3"
+		"DOTA_Tooltip_Ability_item_dagon_3"		"Dagon 4"
+		"DOTA_Tooltip_Ability_item_dagon_4"		"Dagon 5"
+		"DOTA_Tooltip_Ability_item_dagon_5"		"Dagon 6"
+		"DOTA_Tooltip_Ability_item_recipe_dagon_0"		"Dagon 1 Recipe"
+		"DOTA_Tooltip_ability_item_dagon_0_Description"		"<h1>Активное: Energy Burst</h1> Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу, и исцеляет вас на %active_heal%%% от нанесённого урона. Предмет можно улучшить.<br><br>Урон: %damage%<br>Расход маны: %mana_cost_tooltip%"
+		"DOTA_Tooltip_ability_item_dagon_0_active_heal"		"%ЛЕЧЕНИЕ ОТ УРОНА:"
+		"DOTA_Tooltip_Ability_item_recipe_vladmir_2"		"Vladmir's Offering 2 Recipe"
+		"DOTA_Tooltip_Ability_item_ristuls_devotion_2"		"Ristul's Devotion 2"
+		"DOTA_Tooltip_Ability_item_recipe_ristuls_devotion_2"		"Ristul's Devotion 2 Recipe"
+		"DOTA_Tooltip_ability_item_ristuls_devotion_2_Description"		"<h1>Активное: Blood Pact</h1>На %active_duration% сек. ваши суммоны получают на %summon_damage_reduction%%% меньше урона и исцеляют вас на %summon_heal_pct%%% от нанесённого ими урона.\n\n<h1>Пассивное: Ristul's Aura</h1>Даёт союзникам поблизости %lifesteal_aura%%% вампиризма, %damage_aura%%% к базовому урону, %mana_regen_aura% к восстановлению маны и %armor_aura% брони.<br><br>Радиус: %aura_radius%\n\n<h1>Пассивное: Blood Bond</h1>Бонусы Summon Power ваших суммонов умножаются на %summon_power_pct%%%."
+		"DOTA_Tooltip_ability_item_ristuls_devotion_2_armor"		"+$armor"
+		"DOTA_Tooltip_ability_item_ristuls_devotion_2_mana_regen"		"+$mana_regen"
+		"DOTA_Tooltip_modifier_item_ristuls_devotion_2_aura"		"Ristul's Aura"
+		"DOTA_Tooltip_modifier_item_ristuls_devotion_2_aura_Description"		"Даёт %dMODIFIER_PROPERTY_TOOLTIP%%% вампиризма, %dMODIFIER_PROPERTY_BASEDAMAGEOUTGOING_PERCENTAGE%%% урона, %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS% брони и %fMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% восстановления маны."
+		"DOTA_Tooltip_modifier_item_ristuls_devotion_2_pact"		"Blood Pact"
+		"DOTA_Tooltip_modifier_item_ristuls_devotion_2_pact_Description"		"Получает на %dMODIFIER_PROPERTY_TOOLTIP%%% меньше урона и исцеляет хозяина на %dMODIFIER_PROPERTY_TOOLTIP2%%% от нанесённого урона."
+		"DOTA_Tooltip_ability_item_dagon_active_heal"		"%ЛЕЧЕНИЕ ОТ УРОНА:"
+		"DOTA_Tooltip_ability_item_dagon_2_active_heal"		"%ЛЕЧЕНИЕ ОТ УРОНА:"
+		"DOTA_Tooltip_ability_item_dagon_3_active_heal"		"%ЛЕЧЕНИЕ ОТ УРОНА:"
+		"DOTA_Tooltip_ability_item_dagon_4_active_heal"		"%ЛЕЧЕНИЕ ОТ УРОНА:"
+		"DOTA_Tooltip_ability_item_dagon_5_active_heal"		"%ЛЕЧЕНИЕ ОТ УРОНА:"
 		"DOTA_Tooltip_Ability_item_manta_3_Note0"                                 "Предмет используется %invuln_duration% сек., во время которой его владелец неуязвим."
         "DOTA_Tooltip_Ability_item_manta_3_Note1"                                 "Использование снимает многие эффекты."
         "DOTA_Tooltip_Ability_item_manta_3_Note2"                                 "Бонусы к скорости от нескольких предметов на основе Yasha не складываются."
@@ -2134,31 +2283,31 @@
 		"DOTA_Tooltip_modifier_silver_edge_2_debuff_Description"		"Пассивные способности отключены."
 
 
-        "DOTA_Tooltip_ability_item_radiance_Description"                        "<h1>Переключаемое: Burn</h1> Если включена, каждую секунду наносит наносит противникам %aura_damage% магического урона + %aura_damage_stats%%% урона от статов и ослепляет их, вынуждая промахиваться в %blind_pct%%% случаев. На иллюзиях наносит %aura_damage_illusions% магического урона в секунду. Наносит иллюзиям %illusion_multiplier_pct%%% урона.<br><br>Радиус: %aura_radius%"  
+        "DOTA_Tooltip_ability_item_radiance_Description"                        "<h1>Переключаемое: Burn</h1> Если включена, каждую секунду наносит противникам магический урон (см. «Механика AANR») и ослепляет их, вынуждая промахиваться в %blind_pct%%% случаев. На иллюзиях наносит %aura_damage_illusions% магического урона в секунду. Наносит иллюзиям %illusion_multiplier_pct%%% урона.<br><br>Радиус: %aura_radius%"  
         "DOTA_Tooltip_ability_item_radiance_Lore"                               "Божественный меч, окружающий владельца ярким сиянием, которое обращает в пепел всех врагов вокруг."
         "DOTA_Tooltip_ability_item_radiance_bonus_damage"                       "+$damage"        
         "DOTA_Tooltip_ability_item_radiance_evasion"                            "%+$evasion"
 
         "DOTA_Tooltip_modifier_item_radiance_debuff"                "Burn Damage"
-        "DOTA_Tooltip_modifier_item_radiance_debuff_Description"    "Получает 60 урона в секунду и промахивается в %dMODIFIER_PROPERTY_MISS_PERCENTAGE%%% случаев."
+        "DOTA_Tooltip_modifier_item_radiance_debuff_Description"    "Получает урон каждую секунду и промахивается в %dMODIFIER_PROPERTY_MISS_PERCENTAGE%%% случаев."
 
         "DOTA_Tooltip_ability_item_radiance_2"                                  "Radiance 2"
-        "DOTA_Tooltip_ability_item_radiance_2_Description"			"<h1>Переключаемое: Burn</h1> Если включена, каждую секунду наносит наносит противникам %aura_damage% магического урона + %aura_damage_stats%%% урона от статов и ослепляет их, вынуждая промахиваться в %blind_pct%%% случаев. На иллюзиях наносит %aura_damage_illusions% магического урона в секунду. Наносит иллюзиям %illusion_multiplier_pct%%% урона.<br><br>Радиус: %aura_radius%"	
+        "DOTA_Tooltip_ability_item_radiance_2_Description"			"<h1>Переключаемое: Burn</h1> Если включена, каждую секунду наносит противникам магический урон (см. «Механика AANR») и ослепляет их, вынуждая промахиваться в %blind_pct%%% случаев. На иллюзиях наносит %aura_damage_illusions% магического урона в секунду. Наносит иллюзиям %illusion_multiplier_pct%%% урона.<br><br>Радиус: %aura_radius%"	
 		"DOTA_Tooltip_ability_item_radiance_2_Lore"				"Божественный меч, окружающий владельца ярким сиянием, которое обращает в пепел всех врагов вокруг."
 		"DOTA_Tooltip_ability_item_radiance_2_bonus_damage"			"+$damage"			
 		"DOTA_Tooltip_ability_item_radiance_2_evasion"				"%+$evasion"
 
 		"DOTA_Tooltip_modifier_item_radiance_2_debuff"				"Burn Damage"
-		"DOTA_Tooltip_modifier_item_radiance_2_debuff_Description"	        "Получает 60 урона в секунду и промахивается в %dMODIFIER_PROPERTY_MISS_PERCENTAGE%%% случаев."
+		"DOTA_Tooltip_modifier_item_radiance_2_debuff_Description"	        "Получает урон каждую секунду и промахивается в %dMODIFIER_PROPERTY_MISS_PERCENTAGE%%% случаев."
 
         "DOTA_Tooltip_ability_item_radiance_3"                                  "Radiance 3"
-        "DOTA_Tooltip_ability_item_radiance_3_Description"			"<h1>Переключаемое: Burn</h1> Если включена, каждую секунду наносит наносит противникам %aura_damage% магического урона + %aura_damage_stats%%% урона от статов и ослепляет их, вынуждая промахиваться в %blind_pct%%% случаев. На иллюзиях наносит %aura_damage_illusions% магического урона в секунду. Наносит иллюзиям %illusion_multiplier_pct%%% урона.<br><br>Радиус: %aura_radius%"	
+        "DOTA_Tooltip_ability_item_radiance_3_Description"			"<h1>Переключаемое: Burn</h1> Если включена, каждую секунду наносит противникам магический урон (см. «Механика AANR») и ослепляет их, вынуждая промахиваться в %blind_pct%%% случаев. На иллюзиях наносит %aura_damage_illusions% магического урона в секунду. Наносит иллюзиям %illusion_multiplier_pct%%% урона.<br><br>Радиус: %aura_radius%"	
 		"DOTA_Tooltip_ability_item_radiance_3_Lore"				"Божественный меч, окружающий владельца ярким сиянием, которое обращает в пепел всех врагов вокруг."
 		"DOTA_Tooltip_ability_item_radiance_3_bonus_damage"			"+$damage"			
 		"DOTA_Tooltip_ability_item_radiance_3_evasion"				"%+$evasion"
 
 		"DOTA_Tooltip_modifier_item_radiance_3_debuff"				"Burn Damage 3"
-		"DOTA_Tooltip_modifier_item_radiance_3_debuff_Description"	        "Получает 60 урона в секунду и промахивается в %dMODIFIER_PROPERTY_MISS_PERCENTAGE%%% случаев."
+		"DOTA_Tooltip_modifier_item_radiance_3_debuff_Description"	        "Получает урон каждую секунду и промахивается в %dMODIFIER_PROPERTY_MISS_PERCENTAGE%%% случаев."
         
         "DOTA_Tooltip_ability_item_mjollnir_2"                                  "MJOLLNIR 2"
         "DOTA_Tooltip_ability_item_mjollnir_2_Description"			"<h1>Активное: Static Charge</h1> На %static_duration% сек. окружает выбранное существо заряженным щитом, который с вероятностью в %static_chance%%% может нанести %static_damage% магического урона атакующему врагу и %static_strikes% другим.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Chain Lightning</h1> Каждая атака с вероятностью в %chain_chance%%% может создать разряд цепной молнии, которая %chain_strikes% раз перескочит между случайными врагами в радиусе %chain_radius%, нанося каждому по %chain_damage% магического урона. От атаки с цепной молнией нельзя уклониться."
@@ -2393,7 +2542,7 @@
 		"DOTA_Tooltip_modifier_item_crimson_guard_2_nostack_Description""Способность Guard 2 не действует на существ, на которых ее недавно применяли."
 
         "DOTA_Tooltip_ability_item_crimson_guard_3"                     "CRIMSON GUARD 3"
-        "DOTA_Tooltip_ability_item_crimson_guard_3_Description"		"<h1>Активное: Guard</h1> На %duration% сек. даёт героям и постройкам поблизости шанс в %block_chance_active%%% заблокировать урон от каждой атаки в размере %block_damage_active% + %max_hp_pct%%% от максимального здоровья владельца.<br><br>Радиус: %bonus_aoe_radius%\n\n<h1>Пассивное: Damage Block</h1> С вероятностью в %block_chance%%% блокирует %block_damage_melee% урона, если владелец — герой ближнего боя, или %block_damage_ranged% урона, если герой дальнего боя."
+        "DOTA_Tooltip_ability_item_crimson_guard_3_Description"		"<h1>Активное: Guard</h1> На %duration% сек. даёт героям и постройкам поблизости шанс в %block_chance_active%%% заблокировать урон от каждой атаки в размере %block_damage_active% + %max_hp_pct%%% от максимального здоровья владельца. Физический урон за один удар не превышает %physical_cap_pct%%% от максимального здоровья.<br><br>Радиус: %bonus_aoe_radius%\n\n<h1>Пассивное: Damage Block</h1> С вероятностью в %block_chance%%% блокирует %block_damage_melee% урона, если владелец — герой ближнего боя, или %block_damage_ranged% урона, если герой дальнего боя."
 		"DOTA_Tooltip_ability_item_crimson_guard_3_Lore"		"Кираса, изначально выкованная для защиты от ужасающего Годня."
 		"DOTA_Tooltip_ability_item_crimson_guard_3_bonus_health"	"+$health"
 		"DOTA_Tooltip_ability_item_crimson_guard_3_bonus_health_regen"	"+$hp_regen"
@@ -2594,7 +2743,7 @@
         "DOTA_Tooltip_modifier_center_of_peace_active_finish_Description" "Увеличивает восстановление маны на 15 и уменьшает её расход на 15%%."
 
         "DOTA_Tooltip_ability_item_void_stick"				"Void Scepter"
-        "DOTA_Tooltip_ability_item_void_stick_Description"		"<h1>Активное: Void Astral</h1> ПРЕРЫВАЕМАЯ — Скрывает героя из мира на %astral_duration% секунды, даруя регенерацию здоровья и маны в размере %astral_regen%%  от максимума в секунду. При полном прочтении заклинания, владелец получает положительный эффект на %after_cast_bonus_duration%  секунд, увеличивая восстановление маны на  %after_cast_mana_regen% и уменьшая ее расход на %after_cast_reduce_manacost_pct%%.."
+        "DOTA_Tooltip_ability_item_void_stick_Description"		"<h1>Активное: Void Astral</h1> ПРЕРЫВАЕМАЯ — Скрывает героя из мира на %astral_duration% секунды, даруя регенерацию здоровья и маны в размере %astral_regen%%  от максимума в секунду. При полном прочтении заклинания, владелец получает положительный эффект на %after_cast_bonus_duration%  секунд, увеличивая восстановление маны на  %after_cast_mana_regen% и уменьшая ее расход на %after_cast_reduce_manacost_pct%%.. Под Nullifier длительность вдвое меньше."
         "DOTA_Tooltip_Ability_item_void_stick_bonus_int"		"+$int"
         "DOTA_Tooltip_ability_item_void_stick_bonus_hp"			"+$health"
         "DOTA_Tooltip_ability_item_void_stick_bonus_mana"		"+$mana"
@@ -2613,7 +2762,7 @@
 
 
         "DOTA_Tooltip_Ability_item_charon"				"Charon's Scepter"
-        "DOTA_Tooltip_Ability_item_charon_Description"			"<h1>Активное: Disappear</h1> Скрывает героя из мира на %astral_duration% секунды, даруя регенерацию здоровья в размере %hp_regen_pct%%  от максимума в секунду."
+        "DOTA_Tooltip_Ability_item_charon_Description"			"<h1>Активное: Disappear</h1> Скрывает героя из мира на %astral_duration% секунды, даруя регенерацию здоровья в размере %hp_regen_pct%%  от максимума в секунду. Под Nullifier длительность вдвое меньше."
         "DOTA_Tooltip_Ability_item_charon_bonus_speed"			"+$move_speed"
         "DOTA_Tooltip_Ability_item_charon_bonus_int"			"+$int"
         "DOTA_Tooltip_Ability_item_charon_bonus_manaregen"		"+$mana_regen"
@@ -2776,26 +2925,30 @@
 		"DOTA_Tooltip_modifier_bloodthorn_3_debuff"                       "Bloodthorn"
 		"DOTA_Tooltip_modifier_bloodthorn_3_debuff_Description"           "Это существо не может применять способности, а в конце действия ему нанесётся магический урон в размере 60%% от полученного урона.\nВсе атаки по этому существу наносят дополнительный урон и не промахиваются."
 
+		"DOTA_Tooltip_ability_item_diffusal_blade"                        "Diffusal Blade"
+		"DOTA_Tooltip_ability_item_diffusal_blade_Description"            "<h1>Активное: Inhibit</h1> Замедляет вражескую цель на %enemy_effect_duration% сек. и развеивает её. Существа, не являющиеся героями, также обездвиживаются на %purge_root_duration% сек.\n\n<h1>Пассивное: Manabreak</h1> Каждая атака сжигает %mana_burn% маны, затем наносит магический урон, равный %missing_mana_damage_pct%%% от недостающей маны цели."
+		"DOTA_Tooltip_ability_item_diffusal_blade_bonus_agility"          "+$agi"
+		"DOTA_Tooltip_ability_item_diffusal_blade_bonus_intellect"        "+$int"
 		"DOTA_Tooltip_ability_item_disperser_aa_1"                      "DISPERSER"
-        "DOTA_Tooltip_ability_item_disperser_aa_1_Description"			"<h1>Активное: Suppress</h1> Действует на всех существ в радиусе %radius% вокруг цели. Замедляет передвижение врагов на %enemy_effect_duration% сек. <br><br>Ускоряет передвижение союзников, накладывает на них развеивание, и запрещает замедлять их на %ally_effect_duration% сек.<br><br>И замедление, и ускорение равно %phase_movement_speed%%% в момент применения и постепенно снижается до нуля.<br><br>Дальность применения: %abilitycastrange%<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Manabreak</h1> Каждая атака сжигает %mana_burn% маны врага + %mana_burn_pct%%%  от максимальной маны и наносит ему %damage_per_burn% магического урона за единицу сожжённой маны."
+        "DOTA_Tooltip_ability_item_disperser_aa_1_Description"			"<h1>Активное: Suppress</h1> Действует на всех существ в радиусе %radius% вокруг цели. Замедляет передвижение врагов на %enemy_effect_duration% сек. <br><br>Ускоряет передвижение союзников, накладывает на них развеивание, и запрещает замедлять их на %ally_effect_duration% сек.<br><br>И замедление, и ускорение равно %phase_movement_speed%%% в момент применения и постепенно снижается до нуля.<br><br>Дальность применения: %abilitycastrange%<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Manabreak</h1> Каждая атака сжигает %mana_burn% маны врага + %mana_burn_pct%%%  от максимальной маны, затем наносит магический урон, равный %missing_mana_damage_pct%%% от недостающей маны цели."
 		"DOTA_Tooltip_ability_item_disperser_aa_1_bonus_agility"		"+$agi"
 		"DOTA_Tooltip_ability_item_disperser_aa_1_bonus_intellect"		"+$int"
 		"DOTA_Tooltip_ability_item_disperser_aa_1_bonus_damage"			"+$damage"
 
         "DOTA_Tooltip_ability_item_disperser_aa_2"                      "DISPERSER 2"
-        "DOTA_Tooltip_ability_item_disperser_aa_2_Description"			"<h1>Активное: Suppress</h1> Действует на всех существ в радиусе %radius% вокруг цели. Замедляет передвижение врагов на %enemy_effect_duration% сек. <br><br>Ускоряет передвижение союзников, накладывает на них развеивание, и запрещает замедлять их на %ally_effect_duration% сек.<br><br>И замедление, и ускорение равно %phase_movement_speed%%% в момент применения и постепенно снижается до нуля.<br><br>Дальность применения: %abilitycastrange%<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Manabreak</h1> Каждая атака сжигает %mana_burn% маны врага + %mana_burn_pct%%%  от максимальной маны и наносит ему %damage_per_burn% магического урона за единицу сожжённой маны."
+        "DOTA_Tooltip_ability_item_disperser_aa_2_Description"			"<h1>Активное: Suppress</h1> Действует на всех существ в радиусе %radius% вокруг цели. Замедляет передвижение врагов на %enemy_effect_duration% сек. <br><br>Ускоряет передвижение союзников, накладывает на них развеивание, и запрещает замедлять их на %ally_effect_duration% сек.<br><br>И замедление, и ускорение равно %phase_movement_speed%%% в момент применения и постепенно снижается до нуля.<br><br>Дальность применения: %abilitycastrange%<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Manabreak</h1> Каждая атака сжигает %mana_burn% маны врага + %mana_burn_pct%%%  от максимальной маны, затем наносит магический урон, равный %missing_mana_damage_pct%%% от недостающей маны цели."
 		"DOTA_Tooltip_ability_item_disperser_aa_2_bonus_agility"		"+$agi"
 		"DOTA_Tooltip_ability_item_disperser_aa_2_bonus_intellect"		"+$int"
 		"DOTA_Tooltip_ability_item_disperser_aa_2_bonus_damage"			"+$damage"
 
         "DOTA_Tooltip_ability_item_disperser_aa_3"                      "DISPERSER 3"
-        "DOTA_Tooltip_ability_item_disperser_aa_3_Description"			"<h1>Активное: Suppress</h1> Действует на всех существ в радиусе %radius% вокруг цели. Замедляет передвижение врагов на %enemy_effect_duration% сек. <br><br>Ускоряет передвижение союзников, накладывает на них развеивание, и запрещает замедлять их на %ally_effect_duration% сек.<br><br>И замедление, и ускорение равно %phase_movement_speed%%% в момент применения и постепенно снижается до нуля.<br><br>Дальность применения: %abilitycastrange%<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Manabreak</h1> Каждая атака сжигает %mana_burn% маны врага + %mana_burn_pct%%%  от максимальной маны и наносит ему %damage_per_burn% магического урона за единицу сожжённой маны."
+        "DOTA_Tooltip_ability_item_disperser_aa_3_Description"			"<h1>Активное: Suppress</h1> Действует на всех существ в радиусе %radius% вокруг цели. Замедляет передвижение врагов на %enemy_effect_duration% сек. <br><br>Ускоряет передвижение союзников, накладывает на них развеивание, и запрещает замедлять их на %ally_effect_duration% сек.<br><br>И замедление, и ускорение равно %phase_movement_speed%%% в момент применения и постепенно снижается до нуля.<br><br>Дальность применения: %abilitycastrange%<br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>\n\n<h1>Пассивное: Manabreak</h1> Каждая атака сжигает %mana_burn% маны врага + %mana_burn_pct%%%  от максимальной маны, затем наносит магический урон, равный %missing_mana_damage_pct%%% от недостающей маны цели."
 		"DOTA_Tooltip_ability_item_disperser_aa_3_bonus_agility"		"+$agi"
 		"DOTA_Tooltip_ability_item_disperser_aa_3_bonus_intellect"		"+$int"
 		"DOTA_Tooltip_ability_item_disperser_aa_3_bonus_damage"			"+$damage"
 
         "DOTA_Tooltip_ability_item_nullifier_2"                         "NULLIFIER 2"
-        "DOTA_Tooltip_ability_item_nullifier_2_Description"             "<h1>Активное: Nullify</h1>Подавляет цель: замедляет её и непрерывно развеивает с неё положительные эффекты. Длительность: %mute_duration% сек.<br><br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>"		
+        "DOTA_Tooltip_ability_item_nullifier_2_Description"             "<h1>Активное: Nullify</h1>Подавляет цель: замедляет её и непрерывно развеивает с неё положительные эффекты. Длительность: %mute_duration% сек. Charon's Scepter и Void Scepter, применённые под Nullifier, действуют вдвое меньше.<br><br>Тип развеивания: <span class=\"GameplayValues GameplayVariable\">нормальное</span>"		
 		"DOTA_Tooltip_ability_item_nullifier_2_lore"                    "Опасное оружие, выкраденное из обратного измерения."		
 		"DOTA_Tooltip_ability_item_nullifier_2_bonus_damage"		"+$damage"
 		"DOTA_Tooltip_ability_item_nullifier_2_bonus_armor"		"+$armor"
@@ -2994,6 +3147,8 @@
 		"DOTA_Tooltip_Ability_item_trident_aa_bonus_heal_amp_pct"	"%+к здоровью от восстановления и вампиризма"
 		"DOTA_Tooltip_Ability_item_trident_aa_bonus_spell_lifesteal_amp_pct"	"%+к усилению вампиризма от заклинаний"
 		"DOTA_Tooltip_Ability_item_trident_aa_bonus_cast_time"		"%+к скорости применения заклинаний"
+		"DOTA_Tooltip_Ability_item_trident_aa_bonus_slow_resistance"	"%+к сопротивлению замедлению"
+		"DOTA_Tooltip_Ability_item_trident_aa_bonus_manacost_reduction"	"%+к снижению затрат маны"
 		"DOTA_Tooltip_Ability_item_trident_aa_Lore"                          "Одно Меч, чтоб править всеми, Он главнее всех, Он соберёт всех вместе И заключит во Тьме"
 		
 
@@ -3011,6 +3166,8 @@
         "DOTA_Tooltip_Ability_item_trisula_bonus_status_res"		"%+к сопротивлению эффектам"
         "DOTA_Tooltip_Ability_item_trisula_bonus_heal_amp_pct"	"%+к здоровью от восстановления и вампиризма"
 		"DOTA_Tooltip_Ability_item_trisula_bonus_cast_time"		"%+к скорости применения заклинаний"
+		"DOTA_Tooltip_Ability_item_trisula_bonus_slow_resistance"	"%+к сопротивлению замедлению"
+		"DOTA_Tooltip_Ability_item_trisula_bonus_manacost_reduction"	"%+к снижению затрат маны"
         "DOTA_Tooltip_Ability_item_trisula_bonus_spell_lifesteal_amp_pct"	"%+к усилению вампиризма от заклинаний"
 
         "DOTA_Tooltip_modifier_item_wraith_band_custom_speed"		"Wraith Band"
@@ -3058,7 +3215,7 @@
 		"DOTA_Tooltip_ability_item_quelling_blade_aa_Note0"				"Эффекты от нескольких копий этого предмета не сочетаются."
 
         "DOTA_Tooltip_Ability_item_bfury_aa"							"Battle Fury"
-		"DOTA_Tooltip_ability_item_bfury_aa_Description"				"<h1>Активное: Chop Tree</h1> Срубает выбранное дерево.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимися героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%. \n\n<h1>Пассивное: Cleave</h1> Атаки героя прорубают жертву, нанося врагам в радиусе %cleave_range% вокруг неё физический урон (только в ближнем бою).<br><br>• Урон героям: %cleave_damage_hero%%%<br>• Урон крипам: %cleave_damage_creep%%%<br><br><font color='#7CFF6B'>Monkey King:</font> Boundless Strike прорубает в %boundless_strike_cleave_pct%%% силы."
+		"DOTA_Tooltip_ability_item_bfury_aa_Description"				"<h1>Активное: Chop Tree / Iron Talon</h1> Срубает выбранное дерево. По вражескому крипу наносит %talon_damage_pct%%% от его макс. здоровья чистым уроном (перезарядка %talon_cooldown% сек.). Не действует на древних и героев.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимися героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%. \n\n<h1>Пассивное: Cleave</h1> Атаки героя прорубают жертву, нанося врагам в радиусе %cleave_range% вокруг неё физический урон (только в ближнем бою).<br><br>• Урон героям: %cleave_damage_hero%%%<br>• Урон крипам: %cleave_damage_creep%%%<br><br><font color='#7CFF6B'>Monkey King:</font> Boundless Strike прорубает в %boundless_strike_cleave_pct%%% силы."
 		"DOTA_Tooltip_ability_item_bfury_aa_Lore"						"Владелец этого могучего топора может выкашивать врагов целыми рядами."
 		"DOTA_Tooltip_ability_item_bfury_aa_Note0"						"Прорубающий урон проходит сквозь невосприимчивость к магии."
 		"DOTA_Tooltip_ability_item_bfury_aa_Note1"						"Эффекты от нескольких копий этого предмета не сочетаются."
@@ -3069,7 +3226,7 @@
 		"DOTA_Tooltip_ability_item_bfury_aa_bonus_mana_regen"			"+$mana_regen"		
 
         "DOTA_Tooltip_Ability_item_bfury_aa_2"                     		"War Fury"
-        "DOTA_Tooltip_Ability_item_bfury_aa_2_Description"         		"<h1>Активное: Chop Tree</h1> Срубает выбранное дерево.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимися героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%. \n\n<h1>Пассивное: Cleave</h1> Атаки героя прорубают жертву, нанося врагам в радиусе %cleave_range% вокруг неё физический урон (только в ближнем бою).<br><br>• Урон героям: %cleave_damage_hero%%%<br>• Урон крипам: %cleave_damage_creep%%%<br><br><font color='#7CFF6B'>Monkey King:</font> Boundless Strike прорубает в %boundless_strike_cleave_pct%%% силы."
+        "DOTA_Tooltip_Ability_item_bfury_aa_2_Description"         		"<h1>Активное: Chop Tree / Iron Talon</h1> Срубает выбранное дерево. По вражескому крипу наносит %talon_damage_pct%%% от его макс. здоровья чистым уроном (перезарядка %talon_cooldown% сек.). Не действует на древних и героев.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимися героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%. \n\n<h1>Пассивное: Cleave</h1> Атаки героя прорубают жертву, нанося врагам в радиусе %cleave_range% вокруг неё физический урон (только в ближнем бою).<br><br>• Урон героям: %cleave_damage_hero%%%<br>• Урон крипам: %cleave_damage_creep%%%<br><br><font color='#7CFF6B'>Monkey King:</font> Boundless Strike прорубает в %boundless_strike_cleave_pct%%% силы."
         "DOTA_Tooltip_Ability_item_bfury_aa_2_Lore"                		"Убей тысячи."
         "DOTA_Tooltip_ability_item_bfury_aa_2_Note0"						"Прорубающий урон проходит сквозь невосприимчивость к магии."
 		"DOTA_Tooltip_ability_item_bfury_aa_2_Note1"						"Эффекты от нескольких копий этого предмета не сочетаются."
@@ -3080,7 +3237,7 @@
         "DOTA_Tooltip_Ability_item_bfury_aa_2_bonus_mana_regen" 		"+$mana_regen"
 
 		"DOTA_Tooltip_ability_item_ranged_cleave" 						"Specialist's Array"
-		"DOTA_Tooltip_ability_item_ranged_cleave_Description"			"<h1>Активное: Chop Tree</h1> Срубает выбранное дерево.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Splitfire</h1> ТОЛЬКО ДАЛЬНЯЯ АТАКА: атака бьёт ещё до %max_target% целей в радиусе %radius% от основной, урон по ним %split_shot_damage%%%.\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимся героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%."
+		"DOTA_Tooltip_ability_item_ranged_cleave_Description"			"<h1>Активное: Chop Tree / Iron Talon</h1> Срубает выбранное дерево. По вражескому крипу наносит %talon_damage_pct%%% от его макс. здоровья чистым уроном (перезарядка %talon_cooldown% сек.). Не действует на древних и героев.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Splitfire</h1> ТОЛЬКО ДАЛЬНЯЯ АТАКА: атака бьёт ещё до %max_target% целей в радиусе %radius% от основной, урон по ним %split_shot_damage%%%.\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимся героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%."
 		"DOTA_Tooltip_ability_item_ranged_cleave_max_target"			"+ цели"
 		"DOTA_Tooltip_ability_item_ranged_cleave_bonus_range"			"+ к дальности атаки"
 		"DOTA_Tooltip_ability_item_ranged_cleave_split_shot_damage" 	"%Урон дополнительных стрел"  
@@ -3115,20 +3272,20 @@
 		"DOTA_Tooltip_ability_item_ranged_cleave2_bonus_int"		"+$int"
 		"DOTA_Tooltip_ability_item_ranged_cleave_mini_bonus_int"		"+$int"
 		"DOTA_Tooltip_ability_item_bfury_mini"		"Woodsman's Cleaver"
-		"DOTA_Tooltip_ability_item_bfury_mini_Description"		"<h1>Активное: Chop Tree</h1> Срубает выбранное дерево.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимся героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%.\n\n<h1>Пассивное: Cleave</h1> Атаки героя прорубают жертву, нанося врагам в радиусе %cleave_range% вокруг неё физический урон (только в ближнем бою).<br><br>• Урон героям: %cleave_damage_hero%%%<br>• Урон крипам: %cleave_damage_creep%%%<br><br><font color='#7CFF6B'>Monkey King:</font> Boundless Strike прорубает в %boundless_strike_cleave_pct%%% силы."
+		"DOTA_Tooltip_ability_item_bfury_mini_Description"		"<h1>Активное: Chop Tree / Iron Talon</h1> Срубает выбранное дерево. По вражескому крипу наносит %talon_damage_pct%%% от его макс. здоровья чистым уроном (перезарядка %talon_cooldown% сек.). Не действует на древних и героев.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимся героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%.\n\n<h1>Пассивное: Cleave</h1> Атаки героя прорубают жертву, нанося врагам в радиусе %cleave_range% вокруг неё физический урон (только в ближнем бою).<br><br>• Урон героям: %cleave_damage_hero%%%<br>• Урон крипам: %cleave_damage_creep%%%<br><br><font color='#7CFF6B'>Monkey King:</font> Boundless Strike прорубает в %boundless_strike_cleave_pct%%% силы."
 		"DOTA_Tooltip_ability_item_bfury_mini_Lore"		"Топорик, перекованный под настоящую рубку. Ещё не Battle Fury, но уже близко."
 		"DOTA_Tooltip_ability_item_bfury_mini_bonus_damage"		"+$damage"
 		"DOTA_Tooltip_ability_item_bfury_mini_bonus_str"		"+$str"
 		"DOTA_Tooltip_ability_item_bfury_mini_bonus_agi"		"+$agi"
 		"DOTA_Tooltip_ability_item_recipe_bfury_mini"		"Рецепт: Woodsman's Cleaver"
 		"DOTA_Tooltip_ability_item_ranged_cleave_mini"		"Twin Quiver"
-		"DOTA_Tooltip_ability_item_ranged_cleave_mini_Description"		"<h1>Активное: Chop Tree</h1> Срубает выбранное дерево.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Splitfire</h1> ТОЛЬКО ДАЛЬНЯЯ АТАКА: атака бьёт ещё %max_target% цель в радиусе %radius% от основной, урон по ней %split_shot_damage%%%.\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимся героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%."
+		"DOTA_Tooltip_ability_item_ranged_cleave_mini_Description"		"<h1>Активное: Chop Tree / Iron Talon</h1> Срубает выбранное дерево. По вражескому крипу наносит %talon_damage_pct%%% от его макс. здоровья чистым уроном (перезарядка %talon_cooldown% сек.). Не действует на древних и героев.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Splitfire</h1> ТОЛЬКО ДАЛЬНЯЯ АТАКА: атака бьёт ещё %max_target% цель в радиусе %radius% от основной, урон по ней %split_shot_damage%%%.\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимся героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%."
 		"DOTA_Tooltip_ability_item_ranged_cleave_mini_Lore"		"Две тетивы, два выстрела - для тех, кто стреляет издалека."
 		"DOTA_Tooltip_ability_item_ranged_cleave_mini_bonus_str"		"+$str"
 		"DOTA_Tooltip_ability_item_ranged_cleave_mini_bonus_agi"		"+$agi"
 		"DOTA_Tooltip_ability_item_ranged_cleave_mini_bonus_dmg"		"+$damage"
 		"DOTA_Tooltip_ability_item_recipe_ranged_cleave_mini"		"Рецепт: Twin Quiver"
-		"DOTA_Tooltip_ability_item_ranged_cleave2_Description"			"<h1>Активное: Chop Tree</h1> Срубает выбранное дерево.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Splitfire</h1> ТОЛЬКО ДАЛЬНЯЯ АТАКА: атака бьёт ещё до %max_target% целей в радиусе %radius% от основной, урон по ним %split_shot_damage%%%.\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимся героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%."
+		"DOTA_Tooltip_ability_item_ranged_cleave2_Description"			"<h1>Активное: Chop Tree / Iron Talon</h1> Срубает выбранное дерево. По вражескому крипу наносит %talon_damage_pct%%% от его макс. здоровья чистым уроном (перезарядка %talon_cooldown% сек.). Не действует на древних и героев.<br><br>Дальность применения: %abilitycastrange%\n\n<h1>Пассивное: Splitfire</h1> ТОЛЬКО ДАЛЬНЯЯ АТАКА: атака бьёт ещё до %max_target% целей в радиусе %radius% от основной, урон по ним %split_shot_damage%%%.\n\n<h1>Пассивное: Quell</h1> Увеличивает урон от атак по существам, не являющимся героями, на %quelling_bonus% + %quelling_bonus_pct%%%. Для героев дальнего боя бонус слабее на %quelling_bonus_ranged_coef%%%."
 		"DOTA_Tooltip_ability_item_ranged_cleave2_max_target"			"+ цели"
 		"DOTA_Tooltip_ability_item_ranged_cleave2_bonus_range"			"+ к дальности атаки"
 		"DOTA_Tooltip_ability_item_ranged_cleave2_split_shot_damage"	"%Урон дополнительных стрел"  
@@ -3189,7 +3346,7 @@
 		"DOTA_Tooltip_ability_item_chest_of_midas_bonus_armor"					"+$armor"
 		"DOTA_Tooltip_ability_item_chest_of_midas_Lore"							"Этот примечательный нагрудник отлично себя зарекомендовал на закрытых празднествах Высшего Света."
 		
-		"DOTA_Tooltip_ability_item_dagon_custom"									"Dagon"
+		"DOTA_Tooltip_ability_item_dagon_custom"									"Dagon 7"
 		"DOTA_Tooltip_ability_item_dagon_custom_Description"						"<h1>Активное: Energy Burst</h1> Выпускает мощный всплеск энергии, наносящий магический урон выбранному вражескому существу и всем противникам в <b><font color='#53ea48'>радиусе %aoe_radius%</font></b>.  Исцеляет на %active_heal%%% от нанесенного урона основной цели.<br><br>Урон: %damage%<br>Урон от основного атрибута: %stat_primary_damage_pct%%%<br>Дальность применения: %abilitycastrange%<br>Расход маны: %mana_cost_tooltip%"
 		//<h1>Пассивное: Suffocation Protection</h1> Конечный урон от основного атрибута зависит от разницы в уровне владельца и цели.
 		"DOTA_Tooltip_ability_item_dagon_custom_Lore"								"Волшебная палочка, которая со временем становится лишь сильнее, наделяет владельца магией на кончиках пальцев."
@@ -3343,6 +3500,8 @@
 		"DOTA_Tooltip_ability_item_giant_ring_aa_attack_speed"			"+$attack"
         "DOTA_Tooltip_ability_item_giant_ring_aa_Lore"                  "Ты ещё здесь?"
 
+		"DOTA_Tooltip_modifier_aa_disarm_undispellable"				"Disarm"
+		"DOTA_Tooltip_modifier_aa_disarm_undispellable_Description"	"Не может атаковать. Не снимается развеиванием."
 		"DOTA_Tooltip_ability_item_vision"								"THIRD EYE"
 		"DOTA_Tooltip_ability_item_vision_Description"					"<h1>Активное: Third Eye</h1> Вы получаете обзор на случайного вражеского героя на %duration% секунд радиус обзора равен радусу обзора героя<br><br><b><font color='#FF0000'>Если выложить предмет обзор пропадет</font></b><br><br><b><font color='#FF0000'>Если одну цель уже видно то при нажатии действие эффекта на цели обновится </font></b><br><br><b><font color='#FF0000'>Если владелец предмета умрет обзор с цели пропадет </font></b>"
 		"DOTA_Tooltip_ability_item_vision_bonus_str"					"+$str"
@@ -3375,7 +3534,7 @@
 		"DOTA_Tooltip_ability_item_aa_enhancement_quickened"		"Quickened"
 		"DOTA_Tooltip_ability_item_aa_enhancement_quickened_Description"		""
 		"DOTA_Tooltip_ability_item_aa_enhancement_quickened_movement_speed"		"+$move_speed"
-		"DOTA_Tooltip_ability_item_aa_enhancement_quickened_bonus_mana"		"+$mana"
+		"DOTA_Tooltip_ability_item_aa_enhancement_quickened_max_mana_pct"		"%+к максимальному запасу маны"
 		"DOTA_Tooltip_ability_item_aa_enhancement_quickened_evasion"		"%+$evasion"
 		"DOTA_Tooltip_ability_item_aa_enhancement_vital"		"Vital"
 		"DOTA_Tooltip_ability_item_aa_enhancement_vital_Description"		""
@@ -3404,7 +3563,7 @@
 		"DOTA_Tooltip_ability_item_aa_enhancement_greedy"		"Greedy"
 		"DOTA_Tooltip_ability_item_aa_enhancement_greedy_Description"		""
 		"DOTA_Tooltip_ability_item_aa_enhancement_greedy_bonus_gpm"		"+золота в минуту"
-		"DOTA_Tooltip_ability_item_aa_enhancement_greedy_bonus_mana"		"+$mana"
+		"DOTA_Tooltip_ability_item_aa_enhancement_greedy_max_mana_pct"		"%+к максимальному запасу маны"
 		"DOTA_Tooltip_ability_item_aa_enhancement_greedy_bonus_damage"		"-<font color='#e03e2e'>к урону атаки</font>"
 		"DOTA_Tooltip_ability_item_aa_enhancement_crude"		"Crude"
 		"DOTA_Tooltip_ability_item_aa_enhancement_crude_Description"		""
@@ -3430,6 +3589,7 @@
 		"DOTA_Tooltip_ability_item_aa_enhancement_timeless_Description"		""
 		"DOTA_Tooltip_ability_item_aa_enhancement_timeless_debuff_amp"		"%+$debuff_amp"
 		"DOTA_Tooltip_ability_item_aa_enhancement_timeless_spell_amp"		"%+к усилению способностей"
+		"DOTA_Tooltip_ability_item_aa_enhancement_timeless_mana_to_health_pct"		"%+от макс. маны в здоровье"
 		"DOTA_Tooltip_ability_item_aa_enhancement_evolved"		"Evolved"
 		"DOTA_Tooltip_ability_item_aa_enhancement_evolved_Description"		""
 		"DOTA_Tooltip_ability_item_aa_enhancement_evolved_primary_stat"		"+$primary_attribute"
@@ -3671,13 +3831,13 @@
 		"npc_dota_hero_charon_bio"		"Харон правит по чёрной воде дольше, чем у берега есть имя, и давно понял: душа весит ровно столько, сколько в ней осталось силы. Он подтягивает живых поближе, осушает досуха и обращает украденную мощь в тот самый удар, который их же и ломает. Те, кого он оставил, бредут пустыми - слишком выжатыми, чтобы бежать. Его это устраивает. Он терпелив. Река всегда возвращается."
 
 		"DOTA_Tooltip_ability_charon_soul_drain"							"Soul Drain"
-		"DOTA_Tooltip_ability_charon_soul_drain_Description"				"Charon оглушает себя и цель, поглощая ее ману.\nЕсли герой обладает предметом <b><font color='#af72cd'>Charon's Scepter</font></b> или <b><font color='#1a887d'>Void Scepter</font></b>, он будет наносить урон цели от сожженной маны и базовый урон "
+		"DOTA_Tooltip_ability_charon_soul_drain_Description"				"Charon оглушает себя и цель и сжигает её ману. Без скипетра способность только сжигает ману: урона и лечения нет.\n\nС <b><font color='#af72cd'>Charon's Scepter</font></b> или <b><font color='#1a887d'>Void Scepter</font></b>: Charon также наносит урон, равный сожжённой мане, плюс базовый урон (тем больше, чем меньше маны у цели), лечит себя на нанесённый урон и восстанавливает себе сожжённую ману."
 		"DOTA_Tooltip_ability_charon_soul_drain_Note0"						"Максимальный базовый урон достигается в момент когда у жертвы нет маны"
 		"DOTA_Tooltip_ability_charon_soul_drain_range_tooltip"				"ДАЛЬНОСТЬ:"
 		"DOTA_Tooltip_ability_charon_soul_drain_channel_time"			"ДЛИТЕЛЬНОСТЬ:"
 		"DOTA_Tooltip_ability_charon_soul_drain_manaburn_tooltip"			"МАНЫ В СЕКУНДУ:"
 		"DOTA_Tooltip_ability_charon_soul_drain_manaburn_pct_tooltip"	    "%МАНЫ В СЕКУНДУ%:"
-		"DOTA_Tooltip_ability_charon_soul_drain_damage_tooltip"				"ЗДОРОВЬЯ В СЕКУНДУ:"
+		"DOTA_Tooltip_ability_charon_soul_drain_damage_tooltip"				"ЗДОРОВЬЯ В СЕКУНДУ (СО СКИПЕТРОМ):"
 		"DOTA_Tooltip_modifier_charon_soul_drain"	                        "Оглушен"
 
 		"DOTA_Tooltip_ability_charon_last_word"							    "Last Word"
@@ -3728,7 +3888,6 @@
 		"DOTA_Tooltip_ability_satan_breath_Description"							"Дьявол сжигает всех на своему пути, нанося большое количество урона. Крипы получают в разы больше урона."
 		"DOTA_Tooltip_ability_satan_breath_range"								"ДАЛЬНОСТЬ:"
 		"DOTA_Tooltip_ability_satan_breath_damage"								"УРОН:"
-		"DOTA_Tooltip_ability_satan_breath_damage_from_str"						"%УРОН ОТ СИЛЫ:"
 		"DOTA_Tooltip_ability_satan_breath_creep_multipler"						"МНОЖИТЕЛЬ ПО КРИПАМ:"
 		"DOTA_Tooltip_ability_satan_breath_duration"							"ДЛИТЕЛЬНОСТЬ:"
 		"DOTA_Tooltip_ability_satan_breath_tick_count"							"КОЛИЧЕСТВО УДАРОВ:"
@@ -4148,6 +4307,20 @@
         "AA_END_TAB_TABLE"                      "Таблица"
         "AA_END_WAITING"                        "Подсчитываем итоги матча..."
         "AA_END_LEAVE"                          "Выйти"
+        "AA_END_CONTINUE"                       "Продолжить"
+        "DOTA_Tooltip_modifier_possessed_lifesteal"	"Vampirism"
+        "DOTA_Tooltip_modifier_possessed_lifesteal_Description"	"Восстанавливает здоровье на %dMODIFIER_PROPERTY_TOOLTIP%%% от любого нанесённого урона."
+        "AA_END_CLOSE"	"Закрыть"
+        "AA_END_LIVE_TITLE"	"Статистика матча"
+        "AA_END_STATS_BUTTON"	"Статистика матча"
+        "AA_REPICK_CHANGE_TEAM"				"Сменить команду"
+        "aa_change_team_not_now"			"Сменить команду можно только после конца матча"
+        "aa_change_team_no_hero"			"Нет героя"
+        "aa_change_team_team_full"			"Перейти можно только в команду, где игроков меньше"
+        "aa_alert_match_over_free_title"	"Игра окончена"
+        "aa_alert_match_over_free_text"	"Рейтинг и победа уже засчитаны. Можете выходить или играть сколько хотите. В меню смены героя теперь можно сменить команду."
+        "AA_END_RESUME_IN"                      "Нужно подождать: __SEC__. Потом меню закроется и игра продолжится без рейтинга."
+        "AA_END_RESUME_WAIT"                    "Победа засчитана. Игра продолжится без рейтинга."
         "AA_END_NO_WINNER"                      "Матч окончен"
         "AA_END_NO_MVP"                         "MVP не выбран: в игре не осталось игроков"
         "AA_END_RATING_UNAVAILABLE"             "Рейтинг недоступен"
@@ -4223,7 +4396,7 @@
         "AA_END_COL_GPM"                        "GPM"
         "AA_END_COL_XPM"                        "XPM"
         "AA_END_COL_HERO_DAMAGE"                "Урон"
-        "AA_END_COL_DAMAGE_TAKEN"               "Получено урона"
+        "AA_END_COL_DAMAGE_TAKEN"               "Получ."
         "AA_END_COL_HEALING"                    "Хил"
         "AA_END_COL_STUNS"                      "Стан"
         "AA_END_COL_BOSS_KILLS"                 "Боссы"
@@ -4680,7 +4853,7 @@
 		"DOTA_Tooltip_ability_leoric_bone_ring"		"Ring of Bones"
 		"DOTA_Tooltip_ability_leoric_bone_ring_Description"		"Поднимает %count% скелетов кольцом в %radius% от себя. Скелеты идут к Deathless King: дошедший лечит его на %heal_pct%%% макс. здоровья. Скелет, задевший героя, взрывается: %explode_damage_pct%%% от макс. здоровья и замедление на %slow%%% на %slow_duration% с. Скелет ломается от %hits% ударов."
 		"DOTA_Tooltip_ability_leoric_grave_slam"		"Grave Slam"
-		"DOTA_Tooltip_ability_leoric_grave_slam_Description"		"Поднимает меч, под ним загорается круг радиусом %radius%. Через секунду удар: %damage_pct%%% от макс. здоровья и оглушение на %stun% с."
+		"DOTA_Tooltip_ability_leoric_grave_slam_Description"		"Поднимает меч, под ним загорается круг радиусом %radius%. Через секунду удар: %damage_pct%%% от макс. здоровья и оглушение на %stun% с. Снимает с себя дебаффы."
 		"DOTA_Tooltip_ability_leoric_reincarnation"		"Reincarnation"
 		"DOTA_Tooltip_ability_leoric_reincarnation_Description"		"Вместо смерти падает, и вокруг встают %stones% надгробия. Каждое ломается от %stone_hits% ударов. Разбейте все за %window% с, и Deathless King умрёт. Не успели - он встаёт с %revive_pct%%% здоровья. Один раз за жизнь."
 		"DOTA_Tooltip_modifier_leoric_fallen"		"Fallen"
@@ -4688,11 +4861,12 @@
 		"DOTA_Tooltip_modifier_leoric_bone_slow"		"Bone Dust"
 		"DOTA_Tooltip_modifier_leoric_bone_slow_Description"		"Скорость передвижения снижена."
 		"DOTA_Tooltip_ability_chronokeeper_shadow"		"Shadow of the Past"
-		"DOTA_Tooltip_ability_chronokeeper_shadow_Description"		"Оставляет тень, которая запоминает его здоровье. Через %rewind_delay% с возвращается в неё с этим здоровьем и снимает с себя дебафы. Тень ломается от %hits% ударов - тогда отката нет. После первой смерти босса теней две."
+		"DOTA_Tooltip_ability_chronokeeper_shadow_Description"		"Оставляет тень, которая запоминает его здоровье. Через %rewind_delay% с возвращается в неё с этим здоровьем и снимает с себя дебафы. Тень ломается от %hits% атак героев (саммоны, иллюзии, сплеш и скиллы не считаются) - тогда отката нет. Уцелевшая тень бьёт вокруг себя: %strike_damage% + %strike_pct%%% макс. здоровья в радиусе %strike_radius%, иллюзии умирают. После первой смерти босса теней две."
 		"DOTA_Tooltip_ability_chronokeeper_sphere"		"Chronosphere"
 		"DOTA_Tooltip_ability_chronokeeper_sphere_Description"		"Отмечает круг радиусом %radius%. Через %delay% с останавливает время для всех врагов внутри на %duration% с."
 		"DOTA_Tooltip_ability_chronokeeper_walk"		"Time Rush"
-		"DOTA_Tooltip_ability_chronokeeper_walk_Description"		"Призрак показывает точку, затем рывок до %range%. Задетые на линии шириной %width% получают %damage_pct%%% от макс. здоровья и замедлены на %slow_ms%%% и на %slow_as% скорости атаки на %slow_duration% с."
+		"DOTA_Tooltip_ability_chronokeeper_walk_Description"		"Призрак показывает точку, затем рывок до %range%. Задетые на линии шириной %width% получают %damage_pct%%% от макс. здоровья и замедлены на %slow_ms%%% и на %slow_as% скорости атаки на %slow_duration% с. При приземлении бьёт всех в радиусе %land_radius% на %land_damage_pct%%% макс. здоровья и снимает с себя дебафы."
+
 		"DOTA_Tooltip_modifier_chronokeeper_frozen"		"Time Stop"
 		"DOTA_Tooltip_modifier_chronokeeper_frozen_Description"		"Время остановлено."
 		"DOTA_Tooltip_modifier_chronokeeper_slow"		"Thick Time"
@@ -4715,11 +4889,11 @@
 		"DOTA_Tooltip_ability_possessed_charge"		"Hell Charge"
 		"DOTA_Tooltip_ability_possessed_charge_Description"		"Дорожка огня показывает путь, затем рывок на %distance%. Задетые получают %damage_pct%%% от макс. здоровья и отлетают в сторону."
 		"DOTA_Tooltip_ability_possessed_awaken"		"Awakening"
-		"DOTA_Tooltip_ability_possessed_awaken_Description"		"Ниже %hp_pct%%% здоровья вспыхивает до конца жизни: +%attack_speed% к скорости атаки, больше огненных стен, враги в радиусе %aura_radius% не могут колдовать."
+		"DOTA_Tooltip_ability_possessed_awaken_Description"		"Ниже %hp_pct%%% здоровья вспыхивает до конца жизни: +%attack_speed% к скорости атаки, больше огненных стен, враги в радиусе %aura_radius% под настоящим Doom: без скиллов, предметов, пассивок и регена, урон со временем."
 		"DOTA_Tooltip_modifier_possessed_awaken"		"Awakening"
 		"DOTA_Tooltip_modifier_possessed_awaken_Description"		"Атакует быстрее, стен больше."
 		"DOTA_Tooltip_modifier_possessed_awaken_aura"		"Hellish Heat"
-		"DOTA_Tooltip_modifier_possessed_awaken_aura_Description"		"Вплотную к пробуждённому Думу нельзя колдовать."
+		"DOTA_Tooltip_modifier_possessed_awaken_aura_Description"		"Doom: без скиллов, предметов, пассивок и регена."
 		// Боссы-герои: Ликан, Пудж, Урса, Хускар (creeps/boss/<герой>)
 		"npc_aa_lycan_boss"		"Lycan"
 		"npc_aa_lycan_boss_wolf"		"Lycan's Wolf"
@@ -4749,7 +4923,7 @@
 		"DOTA_Tooltip_modifier_pudge_boss_rot_debuff"		"Rot"
 		"DOTA_Tooltip_modifier_pudge_boss_rot_debuff_Description"		"Теряет здоровье каждую секунду, скорость снижена."
 		"DOTA_Tooltip_ability_ursa_boss_earthshock"		"Earthshock"
-		"DOTA_Tooltip_ability_ursa_boss_earthshock_Description"		"Враги в радиусе %radius% получают %damage_pct%%% от макс. здоровья и замедлены на %slow%%% на %slow_duration% с."
+		"DOTA_Tooltip_ability_ursa_boss_earthshock_Description"		"Враги в радиусе %radius% получают %damage_pct%%% от макс. здоровья и замедлены на %slow%%% на %slow_duration% с. Снимает с себя дебаффы."
 		"DOTA_Tooltip_ability_ursa_boss_fury_swipes"		"Fury Swipes"
 		"DOTA_Tooltip_ability_ursa_boss_fury_swipes_Description"		"Каждый удар по тому же герою наносит дополнительно %pct_per_stack%%% его макс. здоровья за каждый прошлый удар. Стаки держатся %stack_duration% с."
 		"DOTA_Tooltip_ability_ursa_boss_enrage"		"Enrage"
@@ -5197,7 +5371,9 @@
 		"DOTA_Tooltip_ability_phantom_assassin_stifling_dagger_Description"		"Герой бросает в выбранного врага кинжал, который замедляет передвижение, наносит физический урон в размере %base_damage% + %attack_factor_tooltip%%% от атаки владельца, а также накладывает эффекты атаки от его предметов и способностей.<br><br><font color='#7CFF6B'>Против крипов:</font> отскакивает в %creep_bounce_count% крипов в радиусе %creep_bounce_radius% и наносит им %creep_bounce_damage_pct%%% урона кинжала."
 		"DOTA_Tooltip_ability_clinkz_searing_arrows_Description"		"Наполняет стрелы героя огнём, увеличивая их урон.<br><br>Скелеты-лучники пускают такие стрелы по тем же целям, что и герой, нанося %skeleton_damage_pct%%% от урона способности.<br><br><font color='#7CFF6B'>Против крипов:</font> урон огненной стрелы получают все крипы в радиусе %creep_splash_radius% вокруг цели."
 		"DOTA_Tooltip_ability_skeleton_king_hellfire_blast_Description"		"Герой опаляет цель призрачным огнём, оглушая её и нанося ей урон. После оглушения цель будет получать периодический урон и замедлится.<br><br><font color='#7CFF6B'>Против крипов:</font> взрывается на крипе: урон и оглушение получают все крипы в радиусе %creep_splash_radius%."
-		"DOTA_Tooltip_ability_antimage_mana_break_Description"		"Каждая атака сжигает ману цели и наносит ей урон, равный доле от сожжённой маны.<br><br><font color='#7CFF6B'>Против крипов:</font> крипы в радиусе %creep_splash_radius% вокруг цели получают урон от сожжённой маны."
+		"DOTA_Tooltip_ability_antimage_mana_break_Description"		"Каждая атака сжигает ману цели, затем наносит физический урон, равный %missing_mana_damage_pct%%% от недостающей маны цели (максимум минус текущая).<br><br><font color='#7CFF6B'>Против крипов:</font> крипы в радиусе %creep_splash_radius% вокруг цели получают такой же урон."
+		"DOTA_Tooltip_ability_antimage_mana_break_missing_mana_damage_pct"		"%УРОН ОТ НЕДОСТАЮЩЕЙ МАНЫ:"
+		"DOTA_Tooltip_ability_special_bonus_unique_antimage_mana_break_damage"		"+{s:bonus_missing_mana_damage_pct}% урона Mana Break от недостающей маны"
 		"DOTA_Tooltip_ability_spirit_breaker_greater_bash_Description"		"Каждая атака может оглушить и оттолкнуть цель. Наносит дополнительный урон, зависящий от скорости передвижения владельца способности.<br><br><font color='#7CFF6B'>Против крипов:</font> баш по крипу бьёт всех крипов в радиусе %creep_splash_radius% и оглушает их на %creep_splash_stun% сек."
 		"DOTA_Tooltip_ability_lone_druid_savage_roar_Description"		"Герой и его медведь издают яростный рёв, заставляя врагов в ужасе бежать к своей базе. Скорость передвижения жертв увеличивается на %bonus_speed%%%.<br><br><font color='#7CFF6B'>Против крипов:</font> наносит крипам в радиусе %creep_damage% магического урона."
 		"DOTA_Tooltip_ability_lone_druid_spirit_bear_Description"		"Призывает могучего духа-медведя, который может использовать предметы.<br><br>Медведь не может атаковать, если владелец слишком далеко. При гибели медведя владелец получает урон в размере %backlash_damage%%% от своего максимального здоровья.\nУ медведя есть способности Demolish, Return, Entangling Claws, Savage Roar и Spirit Link.<br><br><font color='#7CFF6B'>Против крипов:</font> атаки медведя по крипам наносят %creep_cleave_pct%%% урона по площади."
@@ -5218,12 +5394,30 @@
 		"dota_hud_error_aa_druid_spirit_lockout"		"Героя пока нельзя призвать"
 		"DOTA_Tooltip_ability_faceless_void_time_lock_Description"		"Атака может остановить время для вражеского существа, отчего оно получает ещё один удар.<br><br><font color='#7CFF6B'>Против крипов:</font> атаки наносят %creep_cleave_pct%%% урона по площади, срабатывание Time Lock бьёт всех крипов в радиусе %creep_splash_radius%."
 		"DOTA_Tooltip_ability_bounty_hunter_shuriken_toss_Description"		"Герой швыряет во врага смертоносный сюрикен, наносящий урон и замедляющий передвижение. Сюрикен отскакивает к помеченным способностью Track противникам в радиусе %bounce_aoe%.<br><br><font color='#7CFF6B'>Против крипов:</font> отскакивает от крипа в %creep_bounce_count% других крипов в радиусе %creep_bounce_radius% без Track."
-		"DOTA_Tooltip_ability_riki_tricks_of_the_trade_Description"		"ПРЕРЫВАЕМАЯ — герой пропадает из реальности и периодически атакует в спину %interval_targets% случайных врагов в области действия. На это время герой получает дополнительную ловкость.<br><br><font color='#7CFF6B'>Против крипов:</font> каждый удар бьёт всех крипов в зоне, но без эффектов атаки (орбы, Backstab, проки предметов)."
+		"DOTA_Tooltip_ability_riki_tricks_of_the_trade_Description"		"ПРЕРЫВАЕМАЯ — герой пропадает из реальности и периодически атакует в спину %interval_targets% случайных врагов в области действия. На это время герой получает дополнительную ловкость.<br><br><font color='#7CFF6B'>Против крипов:</font> каждый удар бьёт всех крипов в зоне; Backstab работает, остальные эффекты атаки (орбы, проки предметов) - нет."
 		"DOTA_Tooltip_ability_riki_tricks_of_the_trade_agility_pct"		"%ДОП. ЛОВКОСТЬ:"
 		"DOTA_Tooltip_ability_chaos_knight_chaos_strike_Description"		"Герой и его иллюзии имеют шанс совершить критическую атаку случайной силы с дополнительным вампиризмом.<br><br><font color='#7CFF6B'>Против крипов:</font> крит по крипу наносит %creep_splash_pct%%% урона всем крипам в радиусе %creep_splash_radius%."
 		"DOTA_Tooltip_ability_phantom_lancer_spirit_lance_Description"		"Запускает в указанного врага магическое копьё, которое наносит цели урон и замедляет её, а также создаёт атакующую её союзную иллюзию.<br><br><font color='#7CFF6B'>Против крипов:</font> отскакивает от крипа в %creep_bounce_count% других крипов в радиусе %creep_bounce_radius%."
 		"DOTA_Tooltip_ability_terrorblade_reflection_Description"		"Создаёт неуязвимых тёмных двойников всех вражеских героев в указанной области. Каждый двойник атакует свою цель и замедляет её передвижение и атаку.<br><br><font color='#7CFF6B'>Против крипов:</font> на ближайших %creep_max_illusions% крипов выходят отражения самого Terrorblade с тем же уроном."
-		"DOTA_Tooltip_ability_huskar_burning_spear_Description"		"Герой жертвует частью здоровья, чтобы поджечь своё копьё и добавить к обычной атаке складывающийся периодический урон.<br><br><font color='#7CFF6B'>Против крипов:</font> если крип умирает под копьями, горение переходит на ближайшего крипа в радиусе %creep_spread_radius%."
+		"DOTA_Tooltip_ability_huskar_burning_spear_Description"		"Герой жертвует частью здоровья, чтобы поджечь своё копьё и добавить к обычной атаке складывающийся периодический урон. Каждый стак также сжигает %burn_damage_max_pct%%% макс. здоровья цели в секунду (по боссам вдвое меньше).<br><br><font color='#7CFF6B'>Против крипов:</font> если крип умирает под копьями, горение переходит на ближайшего крипа в радиусе %creep_spread_radius%."
+		"DOTA_Tooltip_ability_legion_commander_duel_duel_win_phys_damage_pct"		"%ФИЗ. УРОНА ЗА ПОБЕДУ В ДУЭЛИ:"
+		"DOTA_Tooltip_modifier_aa_duel_wins"		"Duel Victories"
+		"DOTA_Tooltip_modifier_aa_duel_wins_Description"		"Физический урон увеличен на %dMODIFIER_PROPERTY_TOOLTIP%%%."
+		"DOTA_Tooltip_modifier_aa_slardar_haze_pct"		"Corrosive Haze"
+		"DOTA_Tooltip_modifier_aa_slardar_haze_pct_Description"		"Броня снижена на %fMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS% (доля брони цели)."
+		"DOTA_Tooltip_ability_slardar_amplify_damage_armor_reduction_pct"		"%СНИЖЕНИЕ БРОНИ ОТ БРОНИ ЦЕЛИ:"
+		"DOTA_Tooltip_ability_largo_song_good_vibrations_heal_max_hp_pct"		"%ХИЛ ОТ МАКС. ЗДОРОВЬЯ:"
+		"DOTA_Tooltip_ability_largo_song_fight_song_damage_pct"		"%УРОН ОТ СИЛЫ:"
+		"DOTA_Tooltip_ability_clinkz_searing_arrows_agi_damage_pct"		"%ЛОВКОСТИ В УРОН:"
+		"DOTA_Tooltip_ability_phantom_assassin_phantom_strike_bonus_agility_pct"		"%БОНУС К ЛОВКОСТИ:"
+		"DOTA_Tooltip_ability_morphling_adaptive_strike_agi_Description"		"Герой запускает во вражеское существо оглушающий и отталкивающий поток воды, который помимо базового урона также наносит урон, зависящий от ловкости владельца. Множитель ловкости будет максимальным, если ловкость героя на 50% выше его силы.\n\nДальность толчка и длительность оглушения увеличиваются с силой героя и достигают максимума, когда его сила на 50% выше ловкости.<br><br><font color='#7CFF6B'>Против крипов:</font> также бьёт до %creep_extra_targets% крипов рядом с целью на %creep_extra_damage_pct%%% урона."
+		"DOTA_Tooltip_ability_magnataur_empower_attack_potency"		"%ДЕЙСТВЕННОСТЬ АТАКИ:"
+		"DOTA_Tooltip_Ability_bounty_hunter_jinada_aa_changes"	"Получает бонус к урону в размере %attack_damage_pct%%% от урона атаки. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_kunkka_tidebringer_aa_changes"	"Получает бонус к урону в размере %attack_damage_pct%%% от урона атаки. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_slardar_bash_aa_changes"	"Получает бонус к урону в размере %attack_damage_pct%%% от урона атаки. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_sniper_headshot_aa_changes"	"Получает бонус к урону в размере %attack_damage_pct%%% от урона атаки. Бонус уже учтён в уроне способности."
+		"DOTA_Tooltip_Ability_pugna_life_drain_aa_changes"	"Урон и лечение в секунду получают бонус в размере %damage_pct%%% от интеллекта (лечение союзника тоже). Бонус уже учтён в способности."
+		"DOTA_Tooltip_ability_rattletrap_power_cogs_debuff_immune_max_time"		"ИММУНИТЕТ К ДЕБАФФАМ (ТАЛАНТ), СЕК:"
 		"DOTA_Tooltip_ability_monkey_king_jingu_mastery_Description"		"Удары героя пробуждают мощь Цзиньгубана. Совершив несколько атак по одному и тому же вражескому герою, владелец способности получает %charges% усиленные атаки с дополнительным уроном и вампиризмом.<br><br><font color='#7CFF6B'>Против крипов:</font> %creep_required_hits% атаки по крипам дают %creep_charges% заряда на %creep_buff_duration% сек. с %creep_bonus_pct%%% бонусного урона и полным вампиризмом."
 		"DOTA_Tooltip_ability_monkey_king_boundless_strike_Description"		"Герой увеличивает свой посох и бьёт им по земле, оглушая всех задетых врагов. Этим ударом нельзя промахнуться, и он наносит как базовый урон, так и критический урон от атаки.<br><br><font color='#7CFF6B'>Battle Fury:</font> сплэш от удара наносит половину урона."
 		"DOTA_Tooltip_modifier_aa_farm_jingu"		"Jingu Mastery"
@@ -5231,8 +5425,8 @@
 		"DOTA_Tooltip_modifier_aa_farm_jingu_counter"		"Jingu Mastery"
 		"DOTA_Tooltip_modifier_aa_farm_jingu_counter_Description"		"Удары по крипам до зарядов Jingu Mastery."
 		"DOTA_Tooltip_ability_phantom_assassin_coup_de_grace_Description"		"Герой оттачивает свои боевые навыки, с каждой атакой имея шанс войти в состояние смертельного фокуса. В нём следующая атака гарантированно нанесёт критический урон и снимет фокус. Способность Stifling Dagger даёт фокус с повышенной вероятностью."
-		"DOTA_Tooltip_ability_ursa_earthshock_damage_pct"		"%УРОН ОТ ЛОВКОСТИ:"
 		"DOTA_Tooltip_ability_obsidian_destroyer_astral_imprisonment_shard_mana_damage_pct"		"%УРОН ОТ ТЕКУЩЕЙ МАНЫ:"
+		"DOTA_Tooltip_ability_obsidian_destroyer_astral_imprisonment_max_mana_damage_pct"		"%УРОН ОТ МАКС. МАНЫ:"
 		"DOTA_Tooltip_ability_fervor_aa_attack_speed_max"		"МАКС. СКОРОСТЬ АТАКИ:"
 		"DOTA_Tooltip_ability_fervor_aa_damage_max"		"МАКС. УРОН:"
 		"DOTA_Tooltip_ability_fervor_aa_damage_knee"		"УРОН К %knee_level% УРОВНЮ:"
@@ -5292,5 +5486,45 @@
 		"aa_feed_boss_lycan"		"Lycan"
 		"DOTA_Tooltip_ability_special_bonus_unique_abyssal_underlord_atrophy_pct"		"+{s:value}% базового урона за стак Atrophy Aura"
 		"DOTA_Tooltip_ability_broodmother_spawn_spiderlings_Description"		"Герой впрыскивает во врага свои яйца, наносит ему урон и замедляет его на %slow_duration% сек. Если жертва умрёт, находясь под действием этой способности, из её трупа появятся несколько паучков.<br><br>Одновременно может быть не больше 20 паучков: новые заменяют самых старых."
+		"DOTA_Tooltip_modifier_elder_titan_earth_splitter_aa"	"Earth Splitter"
+		"DOTA_Tooltip_modifier_elder_titan_earth_splitter_aa_Description"	"Скорость передвижения снижена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."
+		"DOTA_Tooltip_modifier_doom_bringer_infernal_blade_aa_burn"	"Infernal Blade Burn"
+		"DOTA_Tooltip_modifier_doom_bringer_infernal_blade_aa_burn_Description"	"Получает %dMODIFIER_PROPERTY_TOOLTIP% урона в секунду."
+		"DOTA_Tooltip_modifier_kez_raptor_dance_immune_aa"	"Raptor Dance"
+		"DOTA_Tooltip_modifier_kez_raptor_dance_immune_aa_Description"	"Невосприимчивость к дебаффам и %dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%% сопротивления магии."
+		"DOTA_Tooltip_modifier_phantom_assassin_fan_of_knives_aa"	"Fan of Knives"
+		"DOTA_Tooltip_modifier_phantom_assassin_fan_of_knives_aa_Description"	"Пассивные способности отключены."
+		"DOTA_Tooltip_modifier_bloodseeker_rupture_aa"	"Rupture"
+		"DOTA_Tooltip_modifier_bloodseeker_rupture_aa_Description"	"Получает урон при движении."
+		"DOTA_Tooltip_modifier_bloodseeker_bloodrage_aa"	"Bloodrage"
+		"DOTA_Tooltip_modifier_bloodseeker_bloodrage_aa_Description"	"Повышены скорость атаки и усиление заклинаний, теряет здоровье."
+		"DOTA_Tooltip_modifier_huskar_life_break_aa_slow"	"Life Break"
+		"DOTA_Tooltip_modifier_huskar_life_break_aa_slow_Description"	"Замедлены скорость передвижения и атаки."
+		"DOTA_Tooltip_modifier_huskar_life_break_aa_taunt"	"Life Break"
+		"DOTA_Tooltip_modifier_huskar_life_break_aa_taunt_Description"	"Вынужден атаковать Huskar."
+		"DOTA_Tooltip_modifier_necrolyte_reapers_scythe_aa"	"Reaper's Scythe"
+		"DOTA_Tooltip_modifier_necrolyte_reapers_scythe_aa_Description"	"Оцепенение перед лицом Жнеца."
+		"DOTA_Tooltip_modifier_necrolyte_reapers_scythe_aa_regen"	"Reaper's Scythe"
+		"DOTA_Tooltip_modifier_necrolyte_reapers_scythe_aa_regen_Description"	"Навсегда даёт %dMODIFIER_PROPERTY_HEALTH_REGEN_CONSTANT% к регенерации здоровья и %dMODIFIER_PROPERTY_MANA_REGEN_CONSTANT% к регенерации маны за убийства."
+		"DOTA_Tooltip_modifier_venomancer_noxious_plague_aa"	"Noxious Plague"
+		"DOTA_Tooltip_modifier_venomancer_noxious_plague_aa_Description"	"Скорость передвижения снижена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, цель получает урон со временем. Когда эффект заканчивается, чума и другие эффекты Venomancer переходят на ближайших врагов."
+		"DOTA_Tooltip_modifier_ringmaster_impalement_bleed_aa"	"Impalement Arts"
+		"DOTA_Tooltip_modifier_ringmaster_impalement_bleed_aa_Description"	"Получает периодический урон и кратко замедлён."
+		"DOTA_Tooltip_modifier_winter_wyvern_arctic_burn_flight_aa"	"Arctic Burn Flight"
+		"DOTA_Tooltip_modifier_winter_wyvern_arctic_burn_flight_aa_Description"	"Полёт. Атаки летят дальше и быстрее, замедляют врагов и сжигают процент их текущего здоровья."
+		"DOTA_Tooltip_modifier_winter_wyvern_arctic_burn_slow_aa"	"Arctic Burn Slow"
+		"DOTA_Tooltip_modifier_winter_wyvern_arctic_burn_slow_aa_Description"	"Замедление на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, теряет процент текущего здоровья в секунду."
+		"DOTA_Tooltip_modifier_jakiro_liquid_fire_burn_aa"	"Liquid Fire"
+		"DOTA_Tooltip_modifier_jakiro_liquid_fire_burn_aa_Description"	"Получает урон, скорость атаки снижена Liquid Fire."
+		"DOTA_Tooltip_modifier_jakiro_liquid_ice_debuff_aa"	"Liquid Frost"
+		"DOTA_Tooltip_modifier_jakiro_liquid_ice_debuff_aa_Description"	"Скорость передвижения снижена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, получает +%dMODIFIER_PROPERTY_TOOLTIP% урона от атак и способностей Jakiro."
+		"DOTA_Tooltip_modifier_enigma_midnight_pulse_damage_aa"	"Midnight Pulse"
+		"DOTA_Tooltip_modifier_enigma_midnight_pulse_damage_aa_Description"	"Получает %dMODIFIER_PROPERTY_TOOLTIP% урона в секунду."
+		"DOTA_Tooltip_modifier_enigma_black_hole_pull_aa"	"Black Hole"
+		"DOTA_Tooltip_modifier_enigma_black_hole_pull_aa_Description"	"Получает урон каждую секунду, оглушён, притягивается к горизонту событий."
+		"DOTA_Tooltip_modifier_enigma_black_hole_pull_scepter_aa"	"Black Hole"
+		"DOTA_Tooltip_modifier_enigma_black_hole_pull_scepter_aa_Description"	"Притягивается к горизонту событий."
+		"DOTA_Tooltip_modifier_ringmaster_the_box_buff_aa"	"Escape Act"
+		"DOTA_Tooltip_modifier_ringmaster_the_box_buff_aa_Description"	"Сопротивление замедлениям увеличено на %dMODIFIER_PROPERTY_SLOW_RESISTANCE_STACKING%%%, скорость передвижения увеличена на %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%, сопротивление магии увеличено на %dMODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS%%%."
 	}
 }

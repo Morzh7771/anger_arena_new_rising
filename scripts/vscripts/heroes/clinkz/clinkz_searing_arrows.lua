@@ -40,6 +40,13 @@ function clinkz_searing_arrows:OnSpellStart()
 end
 
 -- бонус огненной стрелы по цели и сплэш по крипам вокруг (attacker - герой или скелет)
+-- урон стрелы: damage_bonus + agi_damage_pct% ловкости Clinkz (1.11f)
+function clinkz_searing_arrows:BonusDamage()
+	local caster = self:GetCaster()
+	local agi = caster and not caster:IsNull() and caster.GetAgility and caster:GetAgility() or 0
+	return self:GetSpecialValueFor("damage_bonus") + agi * self:GetSpecialValueFor("agi_damage_pct") / 100
+end
+
 function clinkz_searing_arrows:Impact(attacker, target, damage)
 	target:EmitSound("Hero_Clinkz.SearingArrows.Impact")
 	if target:GetTeamNumber() ~= DOTA_TEAM_NEUTRALS or target:IsHero() or target.IsAngelArenaBoss then return end
@@ -152,13 +159,13 @@ end
 
 function modifier_clinkz_searing_arrows_aa:GetModifierProcAttack_BonusDamage_Physical(params)
 	if not IsServer() or not self.records[params.record] then return 0 end
-	return self:GetAbility():GetSpecialValueFor("damage_bonus")
+	return self:GetAbility():BonusDamage()
 end
 
 function modifier_clinkz_searing_arrows_aa:OnAttackLanded(params)
 	if not IsServer() or params.attacker ~= self:GetParent() or not self.records[params.record] then return end
 	local ab = self:GetAbility()
-	ab:Impact(self:GetParent(), params.target, ab:GetSpecialValueFor("damage_bonus"))
+	ab:Impact(self:GetParent(), params.target, ab:BonusDamage())
 end
 
 function modifier_clinkz_searing_arrows_aa:OnAttackRecordDestroy(params)
@@ -198,7 +205,7 @@ end
 
 function modifier_clinkz_searing_arrows_aa_skeleton:Damage()
 	local ab = self:GetAbility()
-	return ab:GetSpecialValueFor("damage_bonus") * ab:GetSpecialValueFor("skeleton_damage_pct") / 100
+	return ab:BonusDamage() * ab:GetSpecialValueFor("skeleton_damage_pct") / 100
 end
 
 function modifier_clinkz_searing_arrows_aa_skeleton:GetModifierProjectileName()

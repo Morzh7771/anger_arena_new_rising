@@ -35,6 +35,7 @@ DOTAAbilities
 			"dragon_slave_damage"		
 			{
 				"value"		"80 150 220 290 360 430 500"
+				"CalculateSpellDamageTooltip"	"1"
 			}
 			"dragon_slave_speed"		"1200"
 			"dragon_slave_width_initial"    
@@ -48,6 +49,7 @@ DOTAAbilities
                 "affected_by_aoe_increase"  "1"
             }
 			"dragon_slave_distance"			"1075"
+			"aa_base_damage"		"0"
 			"damage_pct"			"33"
 
 			"AbilityCooldown"				
@@ -100,8 +102,10 @@ DOTAAbilities
 			"light_strike_array_damage"
 			{
 				"value"							"110 160 210 260 310 360 410"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_lina_3"   "+150"
 			}
+            "aa_base_damage"		"0"
             "damage_pct"        "130"
 			"AbilityCastRange"
 			{
@@ -232,7 +236,9 @@ DOTAAbilities
 			"damage"
 			{
                 "value"                         "500 700 900 1100 1300 1500 1700"
+                "CalculateSpellDamageTooltip"	"1"
             }
+            "aa_base_damage"		"0"
             "damage_pct"			"220"
 			"damage_delay"			"0.25"
 			"AbilityCooldown"

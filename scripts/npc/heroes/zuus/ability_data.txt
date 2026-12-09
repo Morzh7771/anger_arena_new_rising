@@ -187,7 +187,11 @@ DOTAAbilities
 				}
 				"creep_damage_bonus_pct"		"100"
 				"damage_pct"				"14 20 26 32 38 44 50"
-			"damage"				"140 220 300 380 460 540 620"
+			"damage"
+			{
+				"value"		"140 220 300 380 460 540 620"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"aoe_radius"
 			{
 				"special_bonus_unique_zeus_5"				"325"
@@ -247,6 +251,10 @@ DOTAAbilities
     }
 	"zuus_static_field"
     {
+        // Lua-версия (% текущего ХП с половинным Spell Amp): vscripts/heroes/zuus/zuus_static_field.lua
+        "BaseClass"                     "ability_lua"
+        "ScriptFile"                    "heroes/zuus/zuus_static_field"
+        "AbilityTextureName"            "zuus_static_field"
         // General
         //-------------------------------------------------------------------------------------------------------------
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI"
@@ -297,7 +305,10 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"zuus_thundergods_wrath"
+		// Lua-версия (% макс. ХП с половинным Spell Amp): vscripts/heroes/zuus/zuus_thundergods_wrath.lua
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/zuus/zuus_thundergods_wrath"
+		"AbilityTextureName"	"zuus_thundergods_wrath"
 		"MaxLevel"		"7"
 		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"

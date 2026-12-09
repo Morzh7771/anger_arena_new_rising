@@ -36,57 +36,47 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"AbilityCooldown"			"3.0"
+			"max_level"					"7"		// перебивает MaxLevel, держать равным
+			"max_level_tooltip"			"7"
+			"AbilityCooldown"			"3"
 			"AbilityCastRange"			"600"
+			"stacks_per_cast"			"1"
 			"damage"
 			{
-				"value"								"7 10 13 16 19 22 25"
-				"special_bonus_unique_batrider_4"	"+5"
+				"value"								"4 5 7 8 10 11 13"
 				"CalculateSpellDamageTooltip"		"1"
 			}
-			"application_damage"		"7 10 13 16 19 22 25"
 			"radius"
 			{
 				"value"								"400"
-				"special_bonus_unique_batrider_7"	"+75"
+				"affected_by_aoe_increase"			"1"
 			}
 			"duration"					"6"
 			"movement_speed_pct"
 			{
-				"value"								"-1.5 -2.25 -3.0 -3.75 -4.5 -5.25 -6.0"
-				"special_bonus_unique_batrider_7"	"-0.75"
+				"value"								"1.5 2.25 3 3.75 4.5 5.25 6"
+				"special_bonus_unique_batrider_7"	"+0.75"
 			}
-			"turn_rate_pct"				"-10 -20 -30 -40 -50 -60 -70"
-			"max_stacks"				"4"
-			"stacks_per_cast"			"2"
+			"turn_rate_pct"				"10 20 30 40 50 60 70"
+			"max_stacks"				"8"
+			"unlimited_stacks"
+			{
+				"value"							"0"
+				"special_bonus_shard"			"1"
+			}
 			"creep_damage_pct"			"30"
+			"application_damage"		"4 5 7 8 10 11 13"
+			"building_damage_pct"
+			{
+				"value"							"0"
+				"special_bonus_shard"			"+20"
+			}
 			"napalm_stacks_on_attack"
 			{
 				"value"								"0"
 				"special_bonus_unique_batrider_6"	"+1"
 			}
 			"napalm_stacks_on_attack_tooltip"	"0"
-			"shard_napalm_on_attack_chance_pct"
-			{
-				"value"							"50"
-				"RequiresShard"					"1"
-			}
-			"unlimited_stacks"
-			{
-				"value"							"0"
-				"special_bonus_shard"			"+1"
-			}
-			"building_damage_pct"
-			{
-				"value"							"0"
-				"special_bonus_shard"			"+20"
-			}
-			"is_passive"							"0"
-			"base_applications_every_attack"		"0"
-			"bonus_applications_every_other_attack"	"0"
-			"attacks_apply_napalm_in_aoe"			"0"
-			"max_level"					"7"		// перебивает MaxLevel, держать равным
-			"max_level_tooltip"			"7"
 		}
 	}
 
@@ -140,19 +130,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			// Заряды с 1 уровня (с базой 0 и зарядами от таланта они не восстанавливаются).
-			// Без таланта 1 заряд = обычный КД; талант: 2 заряда и -6 сек. к восстановлению.
 			"AbilityCooldown"
-			{
-				"value"				"0"
-				"special_bonus_unique_batrider_5"				"-6"
-			}
-			"AbilityCharges"
-			{
-				"value"								"1"
-				"special_bonus_unique_batrider_5"	"+1"
-			}
-			"AbilityChargeRestoreTime"
 			{
 				"value"								"22 20 19 18 16 14 13"
 				"special_bonus_unique_batrider_5"	"-6"
@@ -173,15 +151,24 @@
 				"DamageTypeTooltip"				"DAMAGE_TYPE_NONE"
 				"CalculateSpellDamageTooltip"	"0"
 			}
-			"damage_pct"				"20"		// % от всех атрибутов, lib/percent_damage.lua
-			"explosion_radius"			"550"
-			"collision_radius"			"100"
+			"aa_hit_pct"		"80"
+			"aa_dot_pct"		"15"
+			"explosion_radius"
+			{
+				"value"						"550"
+				"affected_by_aoe_increase"	"1"
+			}
+			"collision_radius"
+			{
+				"value"						"100"
+				"affected_by_aoe_increase"	"1"
+			}
 			"stun_duration"				"0.5"
 			"speed"						"1500"
 			"knockback_distance"
 			{
-				"value"								"250"
-				"special_bonus_unique_batrider_3"	"+50"
+				"value"						"250"
+				"affected_by_aoe_increase"	"1"
 			}
 			"knockback_height"			"100"
 			"knockback_duration"		"0.35"
@@ -229,20 +216,23 @@
 		{
 			"damage_per_second"
 			{
-				"value"								"30 60 90 120 150 180 210"
+				"value"								"15 40 65 90 115 140 165"
 				"CalculateSpellDamageTooltip"		"1"
-				"special_bonus_unique_batrider_4"	"+30"
+				"special_bonus_unique_batrider_4"	"+15"
 			}
-			"damage_pct"				"20"		// % от всех атрибутов, lib/percent_damage.lua
-			"radius"					"225"
-			"duration"
+			"damage_pct"				"20 25 30 35 40 45 50"		// % от всех атрибутов, lib/percent_damage.lua
+			"radius"
 			{
-				"value"								"20"
-				"special_bonus_unique_batrider_1"	"+5"
+				"value"						"225"
+				"affected_by_aoe_increase"	"1"
 			}
+			"duration"					"20"
 			"tick_interval"				"0.5"
-			"tree_radius"				"150"
-			"bonus_slow_resistance"		"0"
+			"tree_radius"
+			{
+				"value"						"150"
+				"affected_by_aoe_increase"	"1"
+			}
 			"movement_speed_pct_total"
 			{
 				"value"								"12 18 24 30 36 42 48"
@@ -287,12 +277,12 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"AbilityCooldown"
+			"AbilityCooldown"			"90"
+			"duration"
 			{
-				"value"								"90"
-				"special_bonus_unique_batrider_6"	"-15"
+				"value"								"2.0 2.25 2.5 2.75 3.0 3.25 3.5"
+				"special_bonus_unique_batrider_1"	"+0.75"
 			}
-			"duration"					"2.0 2.25 2.5 2.75 3.0 3.25 3.5"
 			"damage"
 			{
 				"value"							"100 200 300 400 500 600 700"
@@ -305,6 +295,7 @@
 			{
 				"value"							"0"
 				"special_bonus_scepter"			"+650"
+				"affected_by_aoe_increase"		"1"
 			}
 		}
 	}

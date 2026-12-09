@@ -53,12 +53,9 @@ function reaver_lord_soul_burn:OnSpellStart()
 		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)
 
 	for _, enemy in pairs(enemies) do
-		local damage = per_soul * souls + enemy:GetMaxHealth() * pct
+		local mult = (BossSpawner and BossSpawner.IsBoss and BossSpawner:IsBoss(enemy)) and 0.2 or 1
 
-		if BossSpawner and BossSpawner.IsBoss and BossSpawner:IsBoss(enemy) then
-			damage = damage / 5
-		end
-
-		ApplyDamage({ victim = enemy, attacker = caster, damage = damage, damage_type = DAMAGE_TYPE_PURE, ability = self })
+		Util:Damage({ victim = enemy, attacker = caster, ability = self, type = DAMAGE_TYPE_PURE,
+			flat = per_soul * souls, pct_max_hp = pct * 100, mult = mult })
 	end
 end

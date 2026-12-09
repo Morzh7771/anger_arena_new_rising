@@ -127,7 +127,7 @@ function SummonPower:GetFullValues(hero)
 	local str = hero:GetStrength()
 	local int = hero:GetIntellect(false)
 
-	return {
+	local v = {
 		armor = hero:GetPhysicalArmorValue(false) * Num("armor_pct") / 100,
 		attack_speed = hero:GetIncreasedAttackSpeed(false) * 100 * Num("attack_speed_pct") / 100,
 		move_speed = agi * Num("move_speed_per_agi"),
@@ -137,6 +137,49 @@ function SummonPower:GetFullValues(hero)
 		resist = math.min(str * Num("damage_resist_per_str"), Num("damage_resist_max")),
 		magic_resist = math.min(int * Num("magic_resist_per_int"), Num("magic_resist_max")),
 	}
+
+	-- Vladmir's Pact (1.11f): плоские бонусы x summon_power_pct%; процентные (пробитие брони, резисты)
+	-- тоже растут, но не выше своих пределов - пределы Pact не поднимает
+	local pact = hero:FindModifierByName("modifier_item_ristuls_devotion_2")
+	local item = pact and pact:GetAbility()
+	if item and not item:IsNull() then
+		local mult = item:GetSpecialValueFor("summon_power_pct") / 100
+		if mult > 0 then
+			for key, value in pairs(v) do v[key] = value * mult end
+			v.pierce = math.min(v.pierce, Num("armor_pierce_max"))
+			v.resist = math.min(v.resist, Num("damage_resist_max"))
+			v.magic_resist = math.min(v.magic_resist, Num("magic_resist_max"))
+		end
+	end
+
+	return v
+end
+
+-- процентные бонусы - не делятся между суммонами (1.11f)
+local NOT_SHARED = { pierce = true, resist = true, magic_resist = true }
+
+-- бруёлинги Brewmaster (Primal Split): каждый считается отдельно, без деления
+local function IsSoloMember(mod)
+	if mod.aa_solo == nil then
+		local parent = mod:GetParent()
+		local name = parent and not parent:IsNull() and parent:GetUnitName() or ""
+		mod.aa_solo = string.find(name, "npc_dota_brewmaster_", 1, true) == 1
+	end
+
+	return mod.aa_solo
+end
+
+local MEMBER_MULT = {} -- 1.11f: x1.25 для Plague Ward убран, вместо него подняты базовые статы вардов
+local function MemberMult(mod)
+	if mod.aa_mult == nil then
+		local parent = mod:GetParent()
+		local name = parent and not parent:IsNull() and parent:GetUnitName() or ""
+		mod.aa_mult = 1
+		for prefix, m in pairs(MEMBER_MULT) do
+			if string.find(name, prefix, 1, true) == 1 then mod.aa_mult = m end
+		end
+	end
+	return mod.aa_mult
 end
 
 -- пересчитать доли всех суммонов хозяина; false - живых суммонов нет
@@ -144,29 +187,50 @@ function SummonPower:RecalculateGroup(hero)
 	local group = self.groups[hero]
 	if not group or not hero or hero:IsNull() then return false end
 
-	local count, hp_count = 0, 0
+	local count, hp_count, alive = 0, 0, 0
 
 	for mod, _ in pairs(group.members) do
 		if IsLiveMember(mod) then
-			count = count + 1
-			if not mod.no_health then hp_count = hp_count + 1 end
+			alive = alive + 1
+			-- бруёлинги Brewmaster (1.11f) не делят бафф: каждый получает полный
+			if not IsSoloMember(mod) then
+				count = count + 1
+				if not mod.no_health then hp_count = hp_count + 1 end
+			end
 		else
 			group.members[mod] = nil
 		end
 	end
 
-	if count == 0 then return false end
+	if alive == 0 then return false end
 
 	local full = self:GetFullValues(hero)
-	local share = {}
+	local share, solo = {}, {}
 
-	for key, value in pairs(full) do share[key] = value / count end
+	-- проценты (пробитие брони, резисты) не делятся (1.11f): капы уже применены
+	-- к полному значению, каждый суммон получает его целиком
+	for key, value in pairs(full) do
+		share[key] = (NOT_SHARED[key] or count == 0) and value or value / count
+		solo[key] = value
+	end
 
 	local hp_share = hp_count > 0 and full.health / hp_count or 0
 
 	for mod, _ in pairs(group.members) do
-		share.health = mod.no_health and 0 or hp_share
-		mod:ApplyShare(share)
+		if IsSoloMember(mod) then
+			solo.health = mod.no_health and 0 or full.health
+			mod:ApplyShare(solo)
+		else
+			share.health = mod.no_health and 0 or hp_share
+			local mult = MemberMult(mod)
+			if mult ~= 1 then
+				local scaled = {}
+				for key, value in pairs(share) do scaled[key] = value * mult end
+				mod:ApplyShare(scaled)
+			else
+				mod:ApplyShare(share)
+			end
+		end
 	end
 
 	return true
@@ -218,6 +282,9 @@ if not SummonPower.listening then
 		local unit = event.entindex and EntIndexToHScript(event.entindex)
 
 		if not unit or unit:IsNull() then return end
+		-- нейтральные крипы лагерей хозяина не имеют: раньше на каждый спавн крипа шло до
+		-- 10 попыток по кадру (~1500 вызовов в минуту). Приручённых ловит SweepDominated.
+		if unit:GetTeamNumber() == DOTA_TEAM_NEUTRALS then return end
 		if unit.IsRealHero and unit:IsRealHero()
 			and string.find(unit:GetUnitName() or "", "npc_dota_lone_druid_bear", 1, true) ~= 1 then return end
 		if unit:HasModifier(MODIFIER) then return end

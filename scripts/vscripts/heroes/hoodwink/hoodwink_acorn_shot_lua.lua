@@ -203,12 +203,20 @@ end
 function modifier_hoodwink_acorn_shot_lua:OnCreated( kv )
 	-- references
 	if not IsServer() then return end
-	self.bonus = self:GetAbility():GetSpecialValueFor( "bonus_damage" )
+	self.bonus = self:CalcBonus()
 end
 
 function modifier_hoodwink_acorn_shot_lua:OnRefresh( kv )
 	-- references
-	self.bonus = self:GetAbility():GetSpecialValueFor( "bonus_damage" )	
+	self.bonus = self:CalcBonus()
+end
+
+-- 1.11f: плоский бонус + % ловкости кастера (ключ damage_pct)
+function modifier_hoodwink_acorn_shot_lua:CalcBonus()
+	local ab = self:GetAbility()
+	local caster = self:GetCaster()
+	local agi = (caster and caster.GetAgility) and caster:GetAgility() or 0
+	return ab:GetSpecialValueFor( "bonus_damage" ) + agi * ab:GetSpecialValueFor( "damage_pct" ) / 100
 end
 
 function modifier_hoodwink_acorn_shot_lua:OnRemoved()

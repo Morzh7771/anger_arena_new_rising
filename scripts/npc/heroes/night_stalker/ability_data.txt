@@ -37,6 +37,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"		"120 180 240 300 360 420 480"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_night_stalker_4"	"+180"
 			}
 			"duration_day"			"1.5"
@@ -50,7 +51,7 @@ DOTAAbilities
             "invisible_damage_tickrate" ".1"
 			"damage_pct"
 			{
-				"value"	"77"
+				"value"	"80"
 			}
 			"AbilityCooldown"
 			{
@@ -136,6 +137,7 @@ DOTAAbilities
 			"dps"					
 			{
                 "value"         "25 40 55 70 95 110 125"
+                "CalculateSpellDamageTooltip"	"1"
                 "special_bonus_unique_night_stalker_crippling_fear_damage"  "+20"
             }
 			"tick_rate"				"0.1"
@@ -143,7 +145,7 @@ DOTAAbilities
             {
                 "value"         "0"
             }
-			"damage_pct"			"6.5"
+			"damage_pct"			"65"
 		}
 		
 	}

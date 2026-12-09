@@ -1,4 +1,5 @@
 require("lib/attack_potency")
+require("items.funcs.iron_talon")
 LinkLuaModifier("modifier_item_ranged_cleave", "items/item_ranged_cleave", LUA_MODIFIER_MOTION_NONE)
 
 -- Twin Quiver (mini) -> Specialist's Array -> Hydra's Breath: один класс на все уровни.
@@ -10,8 +11,11 @@ item_ranged_cleave_mini = item_ranged_cleave
 
 -- Рубка дерева, как у топорика, из которого собрана вся цепочка.
 function item_ranged_cleave:OnSpellStart()
-	local target = self:GetCursorTarget()
-	if target then GridNav:DestroyTreesAroundPoint(target:GetAbsOrigin(), 10, true) end
+	IronTalon:OnSpellStart(self)
+end
+
+function item_ranged_cleave:CastFilterResultTarget(target)
+	return IronTalon:CastFilterResultTarget(self, target)
 end
 
 -- Попадание сплит-стрелы: физический урон, без проков и эффектов атаки.

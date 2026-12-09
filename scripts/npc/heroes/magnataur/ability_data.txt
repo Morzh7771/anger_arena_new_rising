@@ -88,6 +88,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"damage_pct"		"80"
 			"shock_speed"
 			{
 				"value"					"1200"
@@ -101,6 +102,7 @@
 			"shock_damage"
 			{
 				"value"			"75 150 225 300 375 450 525"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_magnus"	"+125"
 			}
 			"movement_slow"				"75"
@@ -195,7 +197,7 @@
 
 		// Time
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"8"
+		"AbilityCooldown"				"12"
 
 		// Cost
 		//-------------------------------------------------------------------------------------------------------------
@@ -219,13 +221,14 @@
 			}
 			"empower_duration"
 			{
-				"value"		"30 33 36 39 42 45 48"
-				"special_bonus_unique_magnus_4"	"+10"
+				"value"		"10 12 14 16 18 20 22"
+				"special_bonus_unique_magnus_4"	"+5Z"
 			}
 			"bonus_damage_pct"
 			{
 				"value"							"16 24 32 40 48 56 64"
 			}
+			"attack_potency"				"110 120 130 140 150 160"	// действенность атаки под Empower (lib/attack_potency.lua)
 			"cleave_damage_pct"
 			{
 				"value"							"16 24 32 40 48 56 64"

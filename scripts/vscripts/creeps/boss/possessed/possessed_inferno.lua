@@ -334,4 +334,43 @@ function aa:IsDebuff() return true end
 function aa:GetTexture() return "doom_bringer_doom" end
 function aa:GetEffectName() return "particles/generic_gameplay/generic_silenced.vpcf" end
 function aa:GetEffectAttachType() return PATTACH_OVERHEAD_FOLLOW end
-function aa:CheckState() return { [MODIFIER_STATE_SILENCED] = true } end
+-- 1.11f: под ногами - настоящий Doom (ванильный модификатор doom_bringer_doom
+-- 7-го уровня: урон, без регена, сайленс; талант doom_10 - немота на
+-- предметы). Break, как у Doom с аганимом, - своим состоянием.
+function aa:CheckState()
+	return {
+		[MODIFIER_STATE_SILENCED] = true,
+		[MODIFIER_STATE_MUTED] = true,
+		[MODIFIER_STATE_PASSIVES_DISABLED] = true,
+	}
+end
+
+function aa:OnCreated()
+	if not IsServer() then return end
+	self:OnIntervalThink()
+	self:StartIntervalThink(0.5)
+end
+
+function aa:OnIntervalThink()
+	local boss = self:GetCaster()
+	local p = self:GetParent()
+	if not boss or boss:IsNull() or not boss:IsAlive() then return end
+
+	local doom = boss:FindAbilityByName("doom_bringer_doom")
+	if not doom then
+		doom = boss:AddAbility("doom_bringer_doom")
+		if not doom then return end
+		doom:SetLevel(doom:GetMaxLevel())
+		doom:SetHidden(true)
+		local t = boss:AddAbility("special_bonus_unique_doom_10")
+		if t then t:SetLevel(1) end
+	end
+
+	p:AddNewModifier(boss, doom, "modifier_doom_bringer_doom", { duration = 0.7 })
+end
+
+function aa:OnDestroy()
+	if not IsServer() then return end
+	local p = self:GetParent()
+	if not p:IsNull() then p:RemoveModifierByNameAndCaster("modifier_doom_bringer_doom", self:GetCaster()) end
+end

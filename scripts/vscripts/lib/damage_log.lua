@@ -146,7 +146,11 @@ local function PassMul(victim, dt)
 
 		return 1 - 0.06 * a / (1 + 0.06 * math.abs(a))
 	elseif dt == 2 then
-		return 1 - (victim:GetMagicalArmorValue() or 0)
+		-- в 7.42 GetMagicalArmorValue требует аргументы; без них падал весь маг. урон журнала
+		local ok, r = pcall(victim.GetMagicalArmorValue, victim, false, nil)
+		if not ok or type(r) ~= "number" then ok, r = pcall(victim.GetMagicalArmorValue, victim) end
+
+		return 1 - ((ok and type(r) == "number") and r or 0)
 	end
 
 	return 1
@@ -257,26 +261,37 @@ local function MergeSum(dst, src)
 end
 
 -- Вызывается из MatchTracker:OnDamageApplied для урона, прошедшего фильтр
+-- Отладка: aa_dlog_dump в консоли сервера - сколько ударов дошло и почему отброшены
+D.dbg = D.dbg or { calls = 0, skip = {}, keys = {} }
+
+local function Skip(why)
+	D.dbg.skip[why] = (D.dbg.skip[why] or 0) + 1
+end
+
 function D:OnApplied(ev)
 	local dmg = ev.damage
 
+	D.dbg.calls = D.dbg.calls + 1
 
-	if not dmg or dmg <= 0 or not ev.entindex_victim_const or not ev.entindex_attacker_const then return end
+	if not dmg or dmg <= 0 then return Skip("damage<=0") end
+	if not ev.entindex_victim_const or not ev.entindex_attacker_const then return Skip("no_ents") end
 
 	local victim = EntIndexToHScript(ev.entindex_victim_const)
 	local attacker = EntIndexToHScript(ev.entindex_attacker_const)
 
-	if not victim or not attacker then return end
+	if not victim or not attacker then return Skip("no_handles") end
 
 	local vpid = victim:GetPlayerOwnerID()
 	local apid = attacker:GetPlayerOwnerID()
 	local vp = IsPrem(vpid)
 	local ap = IsPrem(apid)
 
-	if not vp and not ap then return end
+	if not vp and not ap then return Skip("not_premium a=" .. tostring(apid) .. " v=" .. tostring(vpid)) end
 
 	local dt = NormType(ev.damagetype_const)
 	local abil = AbilityKey(ev)
+
+	D.dbg.keys[abil] = (D.dbg.keys[abil] or 0) + 1
 	local now = GameRules:GetGameTime()
 
 	-- урон в фильтре - до брони и резиста; в журнал пишем то, что реально дошло
@@ -461,6 +476,12 @@ function D:OnRequest(data)
 		deaths = st.deaths,
 	})
 end
+
+Convars:RegisterCommand("aa_dlog_dump", function()
+	print("[DamageLog] calls " .. D.dbg.calls)
+	for k, v in pairs(D.dbg.skip) do print("[DamageLog] skip " .. k .. " x" .. v) end
+	for k, v in pairs(D.dbg.keys) do print("[DamageLog] key " .. k .. " x" .. v) end
+end, "damage log debug", 0)
 
 ListenToGameEvent("npc_spawned", function(e)
 	pcall(D.OnSpawned, D, e)

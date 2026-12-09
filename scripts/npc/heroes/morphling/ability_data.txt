@@ -54,7 +54,7 @@ DOTAAbilities
 			}
 			"pct_damage"
             {
-                "value" "50"
+                "value" "80"
                 "special_bonus_unique_morphling_4"          "+75"
             }
             "process_procs"
@@ -107,7 +107,7 @@ DOTAAbilities
                 }
 				"damage_base"								
 				{
-					"value"					"55 65 75 85 95 105 115"
+					"value"					"100 150 200 250 300 350 400"
 					"CalculateSpellDamageTooltip"	"1"
 				}
 				"damage_min"					
@@ -117,9 +117,12 @@ DOTAAbilities
 				}
 				"damage_max"					
 				{
-					"value"				"1.25 1.75 2.25 2.75 3.25 3.75 4.25"
+					"value"				"1.5 2.1 2.7 3.2 3.8 4.4 5"
 					"CalculateSpellDamageTooltip"	"0"
 				}
+				"creep_extra_targets"				"2"		// фарм: доп. цели-крипы рядом с основной
+				"creep_extra_damage_pct"			"50"
+				"creep_extra_radius"				"400"
 				"projectile_speed"					"1150"
 				"shared_cooldown"					"0"
 			"stun_min"				"0.5"

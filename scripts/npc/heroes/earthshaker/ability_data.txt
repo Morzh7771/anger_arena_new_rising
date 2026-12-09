@@ -45,6 +45,7 @@ DOTAAbilities
 			"fissure_damage"
 			{
 				"value"				"110 160 210 260 310 360 410"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_earthshaker_4"        "+90"
 			}
 			"shard_aftershock_stun_duration_pct"
@@ -190,6 +191,7 @@ DOTAAbilities
 			"aftershock_damage"
 			{
 				"value"			"70 100 130 160 190 220 250"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_earthshaker_6"        "+50"
 			}
 			"aftershock_range_increase_per_level_interval"
@@ -255,10 +257,15 @@ DOTAAbilities
 			"echo_slam_echo_damage"
 			{
 				"value"		"85 95 105 115 125 135 145"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_earthshaker_2" "+50"
 			}
-			"echo_slam_initial_damage"		"60 100 140 180 220 260 300"
-			"damage_pct"		"25"
+			"echo_slam_initial_damage"
+			{
+				"value"		"60 100 140 180 220 260 300"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"damage_pct"		"50"
 		}
 	}
 	"earthshaker_spirit_cairn"

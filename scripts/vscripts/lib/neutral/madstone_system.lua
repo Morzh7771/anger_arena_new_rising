@@ -800,10 +800,11 @@ function MadstoneSystem:_AllEnhancements(hero, tier)
 
 	add(groups["global"])
 
-	local attributeGroup = hero and hero.GetPrimaryAttribute and ATTRIBUTE_GROUPS[hero:GetPrimaryAttribute()]
-
-	if attributeGroup then
-		add(groups[attributeGroup])
+	-- 1.11f: чары всех атрибутов доступны любому герою
+	for groupName, list in pairs(groups) do
+		if groupName ~= "global" then
+			add(list)
+		end
 	end
 
 	table.sort(result, function(a, b) return a[1] < b[1] end)
@@ -856,12 +857,13 @@ function MadstoneSystem:_RollEnhancements(hero, tier, count, exclude, allGroups)
 		end
 	end
 
-	local attributeGroup = hero and hero.GetPrimaryAttribute and ATTRIBUTE_GROUPS[hero:GetPrimaryAttribute()]
-
-	if attributeGroup then
-		for _, entry in pairs(groups[attributeGroup] or {}) do
-			if entry[1] ~= exclude then
-				table.insert(pool, entry)
+	-- 1.11f: чары всех атрибутов доступны любому герою
+	for groupName, list in pairs(groups) do
+		if groupName ~= "global" then
+			for _, entry in pairs(list) do
+				if entry[1] ~= exclude then
+					table.insert(pool, entry)
+				end
 			end
 		end
 	end
@@ -1103,8 +1105,29 @@ end
 
 -- кладём предмет в слот нейтралки, старый оттуда убираем - это и есть
 -- дотовский реролл
+-- ищет предмет в инвентаре, рюкзаке, тайнике и нейтральных слотах
+local function FindItemSlot(hero, item)
+	for i = 0, 20 do
+		if hero:GetItemInSlot(i) == item then return i end
+	end
+	return nil
+end
+
 function MadstoneSystem:_EquipNeutral(hero, itemName, level, slot)
 	local old = hero:GetItemInSlot(slot)
+	local otherSlot = (slot == SLOT_ITEM) and SLOT_ENHANCEMENT or SLOT_ITEM
+	local keep = hero:GetItemInSlot(otherSlot)
+
+	-- Копии того же предмета вне своего слота (чару переложили в инвентарь/рюкзак):
+	-- убираем, чтобы не было двух одинаковых и движок не путал слоты.
+	-- Уровень такой копии учитываем - крафт не должен понижать чару.
+	for i = 0, 20 do
+		local copy = hero:GetItemInSlot(i)
+		if slot == SLOT_ENHANCEMENT and copy and copy ~= old and i ~= otherSlot and copy:GetAbilityName() == itemName then
+			if level and copy:GetLevel() > level then level = copy:GetLevel() end
+			hero:RemoveItem(copy)
+		end
+	end
 
 	-- Оставил своё - не пересоздаём: иначе сбрасывались бы кулдаун, заряды и
 	-- усиление от курио. Чару того же имени только поднимаем до уровня разряда.
@@ -1148,13 +1171,17 @@ function MadstoneSystem:_EquipNeutral(hero, itemName, level, slot)
 	hero:AddItem(item)
 
 	-- движок кладёт нейтралку в её слот сам, но если слот был занят или
-	-- предмет уехал в рюкзак - двигаем руками
-	if hero:GetItemInSlot(slot) ~= item then
-		for i = 0, 8 do
-			if hero:GetItemInSlot(i) == item then
-				hero:SwapItems(i, slot)
-				break
-			end
+	-- предмет уехал в рюкзак/соседний нейтральный слот - двигаем руками
+	local at = FindItemSlot(hero, item)
+	if at and at ~= slot then
+		hero:SwapItems(at, slot)
+	end
+
+	-- вторая нейтралка (артефакт при крафте чары и наоборот) должна остаться в своём слоте
+	if keep and not keep:IsNull() and hero:GetItemInSlot(otherSlot) ~= keep then
+		local keepAt = FindItemSlot(hero, keep)
+		if keepAt and keepAt ~= otherSlot then
+			hero:SwapItems(keepAt, otherSlot)
 		end
 	end
 end

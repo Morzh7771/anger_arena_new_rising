@@ -195,6 +195,8 @@ function Timers:_Think()
         end
       else
         self:HandleEventError("Timer", k, nextCall)
+
+        if ErrorReport then ErrorReport.Report("timer:" .. tostring(v._src or "?"), nextCall) end
       end
     end
   end
@@ -227,6 +229,11 @@ function Timers:_Think()
     if profileTime - callbackTime > profileTime * 0.5 then
       print("[Warning.Timers] большая часть кадра ушла НЕ в наши таймеры - искать причину снаружи Lua")
     end
+
+    -- тик >= 100 ms -> событие perf_spike (lib/error_report.lua, там же лимиты)
+    if ErrorReport then
+      ErrorReport.Spike(profileTime, callbackCount, callbackTime, worstFunc and worstFunc._src or "?", worstTime)
+    end
   end
 
   return TIMERS_THINK
@@ -250,6 +257,8 @@ function Timers:Think()
     print("========== TIMERS THINK ERROR ==========")
     print(tostring(res))
     print("========================================")
+
+    if ErrorReport then ErrorReport.Report("timers:Think", res) end
 
     return TIMERS_THINK
   end

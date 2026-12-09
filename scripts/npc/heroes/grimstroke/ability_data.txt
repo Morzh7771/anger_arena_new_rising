@@ -44,6 +44,7 @@ DOTAAbilities
 				"damage"
 				{
 					"value"					"100 160 220 280 340 400 460"
+					"CalculateSpellDamageTooltip"	"1"
                     "special_bonus_unique_grimstroke_2" "+80%"
 				}
 				"bonus_damage_per_target"
@@ -100,7 +101,7 @@ DOTAAbilities
                     "value"                                         "0"
                     "affected_by_aoe_increase"  "1"
                 }
-				"damage_pct"				"100"	
+				"damage_pct"		"100"
 			"reflected_stroke"				"0"
 			"bonus_damage_per_hero"
 			{
@@ -162,6 +163,7 @@ DOTAAbilities
 			"damage_per_second"
 			{
 				"value"				"10 20 30 40 50 60 70"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_grimstroke_8" "+70"
 			}
 			"enemy_vision_time"			"4"
@@ -171,11 +173,16 @@ DOTAAbilities
                 "value"     "1000"
                 "affected_by_aoe_increase"  "1"     
             }
-			"pop_damage"				"120 200 280 360 440 520 600"
+			"pop_damage"
+			{
+				"value"		"120 200 280 360 440 520 600"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"return_projectile_speed"	"1150"
 			"latched_unit_offset"		"130"
 			"latched_unit_offset_short"	"95"
-			"damage_pct"	"30"
+			"aa_hit_pct"		"80"
+			"aa_dot_pct"		"40"
 		}
 	}
 	"grimstroke_dark_portrait"
@@ -350,9 +357,14 @@ DOTAAbilities
 			"max_damage"
 			{
 				"value"			"90 180 270 360 450 540 630"
+				"CalculateSpellDamageTooltip"	"1"
 			}
 			"max_stun"				"1 1.3 1.6 1.9 2.2 2.5 2.8"
-			"damage_per_tick"		"5 8 11 14 17 20 23"
+			"damage_per_tick"
+			{
+				"value"		"5 8 11 14 17 20 23"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"tick_rate"				"0.2"
 			"tick_dps_tooltip"		"25 40 55 70 85 100 115"
 			"max_threshold_duration"		"2.5"
@@ -375,7 +387,8 @@ DOTAAbilities
                 "value"     "0"
                 "special_bonus_shard"			"0.2"
             }
-			"damage_pct"		"20"						
+			"aa_hit_pct"		"100"
+			"aa_dot_pct"		"30"
 			"AbilityCooldown"
 			{
 				"value"				"27 26 24 22 21 20 18"

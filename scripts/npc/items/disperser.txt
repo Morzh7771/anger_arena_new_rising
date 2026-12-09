@@ -76,6 +76,9 @@
 	}
   	"item_diffusal_blade"
   	{
+		"BaseClass"                     "item_lua"
+		"ScriptFile"                    "items/item_disperser_aa"
+		"AbilityTextureName"			"item_diffusal_blade"
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityBehavior"       "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
@@ -110,15 +113,17 @@
     	{
 			"bonus_agility"     "15"
 			"bonus_intellect"   "10"
-			"feedback_mana_burn"
+			"mana_burn"
 			{
 				"value"				"40"
 				"apply_effectiveness"	"1"
 			}
+			"mana_burn_pct"     "0"
+			"radius"            "0"
 			"purge_rate"      "5"
 			"purge_root_duration" "3.0"
-			"purge_slow_duration" "4.0"
-			"damage_per_burn"   "1"
+			"enemy_effect_duration" "4.0"
+			"missing_mana_damage_pct"   "1.75"
     	}
     }
 	"item_disperser_aa_1"
@@ -170,7 +175,7 @@
 			"enemy_effect_duration"					"4.0 4.5 5.0"
 			"ally_effect_duration"					"4.0 4.5 5.0"
 
-            "damage_per_burn"						"1.0 1.5 2"
+            "missing_mana_damage_pct"				"3.5 5.25 7"
             "mana_burn_pct"
             {
             	"value"				"1.0 1.5 2"
@@ -235,7 +240,7 @@
 			"enemy_effect_duration"					"4.0 4.5 5.0"
 			"ally_effect_duration"					"4.0 4.5 5.0"
 
-            "damage_per_burn"						"1.0 1.5 2"
+            "missing_mana_damage_pct"				"3.5 5.25 7"
             "mana_burn_pct"
             {
             	"value"				"1.0 1.5 2"
@@ -301,7 +306,7 @@
 			"enemy_effect_duration"					"4.0 4.5 5.0"
 			"ally_effect_duration"					"4.0 4.5 5.0"
 
-            "damage_per_burn"						"1.0 1.5 2"
+            "missing_mana_damage_pct"				"3.5 5.25 7"
             "mana_burn_pct"
             {
             	"value"				"1.0 1.5 2"

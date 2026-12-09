@@ -81,7 +81,7 @@ DOTAAbilities
 			"duration"						"10"
 			"damage_amp"
 			{
-				"value"				"6"
+				"value"				"4"
 				"special_bonus_unique_beastmaster_9"		"+3"
 			}
 			"AbilityCooldown"				
@@ -374,7 +374,7 @@ DOTAAbilities
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"			"beastmaster_inner_beast"
-		"MaxLevel"		"7"
+		"MaxLevel"		"1"
 		"AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "SpellImmunityType"             "SPELL_IMMUNITY_ALLIES_YES"
@@ -398,8 +398,8 @@ DOTAAbilities
 			}
 			"bonus_attack_speed"
 			{
-				"value"										"10 25 40 55 70 85 90"
-				"hero_levelup"								"0"
+				"value"										"20"
+				"hero_levelup"								"+2.5"	// 1.11f: от уровня героя, ур.100 = 270
 				"special_bonus_unique_beastmaster_4"		"+40"
 			}
 			"attack_speed_per_unit"		
@@ -804,11 +804,11 @@ DOTAAbilities
 		"AbilityCastAnimation"				"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
 		{
-			"thunderhide_base_max_health"				"2200"
-			"thunderhide_base_damage"				"90"
+			"thunderhide_base_max_health"				"3000"
+			"thunderhide_base_damage"				"150"
 			"thunderhide_total_damage_tooltip"
 			{
-				"value"				"90"
+				"value"				"150"
 				"special_bonus_unique_beastmaster_2"				"+30"
 				"CalculateSpellDamageTooltip"				"0"
 			}
@@ -818,8 +818,9 @@ DOTAAbilities
 				"special_bonus_unique_beastmaster_2"				"+30"
 			}
 			"thunderhide_base_xp_bounty"				"124"
-			"thunderhide_base_movespeed"				"355"
+			"thunderhide_base_movespeed"				"420"
 			"thunderhide_slam_spawn_cooldown"				"5"
+			"thunderhide_slam_duration"				"2"
 		}
 	}
 }

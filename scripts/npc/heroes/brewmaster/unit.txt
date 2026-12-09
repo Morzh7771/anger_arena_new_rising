@@ -65,7 +65,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1400"		// Base health.
+		"StatusHealth"				"1750"		// Base health.
 		"StatusHealthRegen"			"2"			// Health regeneration rate.
 		"StatusMana"				"400"		// Base mana.
 		"StatusManaRegen"			"2"			// Mana regeneration rate.
@@ -108,7 +108,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"2300"		// Base health.
+		"StatusHealth"				"2875"		// Base health.
 		"StatusHealthRegen"			"4"		// Health regeneration rate.
 		
 	}
@@ -141,7 +141,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"3200"		// Base health.
+		"StatusHealth"				"4000"		// Base health.
 		"StatusHealthRegen"			"6"		// Health regeneration rate.
 		
 	}
@@ -174,7 +174,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"4100"		// Base health.
+		"StatusHealth"				"5125"		// Base health.
 		"StatusHealthRegen"			"8"		// Health regeneration rate.
 		
 	}
@@ -207,7 +207,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"6000"		// Base health.
+		"StatusHealth"				"7500"		// Base health.
 		"StatusHealthRegen"			"10"		// Health regeneration rate.
 		
 	}
@@ -240,7 +240,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"7200"		// Base health.
+		"StatusHealth"				"9000"		// Base health.
 		"StatusHealthRegen"			"12"		// Health regeneration rate.
 		
 	}
@@ -273,7 +273,42 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"8400"		// Base health.
+		"StatusHealth"				"10500"		// Base health.
+		"StatusHealthRegen"			"14"		// Health regeneration rate.
+		
+	}
+
+	// 8-й уровень: 7-й уровень Primal Split + Aghanim's Scepter (scepter_bonus_levels 1).
+	// Без него панды не появлялись, а Брюмастер оставался спрятанным (Discord 08.12)
+	"npc_dota_brewmaster_earth_8"
+	{		
+		"Ability20"			"summon_power_passive"	// бафф от статов хозяина
+		"include_keys_from" "npc_dota_brewmaster_earth_1"
+	
+		"Level"						"9"
+		"ModelScale"				".95"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"15"			// Physical protection.
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackDamageMin"			"195"		// Damage range min.
+		"AttackDamageMax"			"205"		// Damage range max.	
+
+		// Bounds
+		//----------------------------------------------------------------
+		"HealthBarOffset"			"215"
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementSpeed"				"450"		// Speed.
+
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"10500"		// Base health.
 		"StatusHealthRegen"			"14"		// Health regeneration rate.
 		
 	}
@@ -343,7 +378,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1000"		// Base health.
+		"StatusHealth"				"1250"		// Base health.
 		"StatusHealthRegen"			"2"			// Health regeneration rate.
 		"StatusMana"				"900"		// Base mana.
 		"StatusManaRegen"			"1.5"		// Mana regeneration rate.
@@ -381,7 +416,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1500"		// Base health.
+		"StatusHealth"				"1875"		// Base health.
 		"StatusHealthRegen"			"4"			// Health regeneration rate.
 
 	}
@@ -407,7 +442,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"2000"		// Base health.
+		"StatusHealth"				"2500"		// Base health.
 		"StatusHealthRegen"			"6"			// Health regeneration rate.
 
 		// Vision
@@ -442,7 +477,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"2500"		// Base health.
+		"StatusHealth"				"3125"		// Base health.
 		"StatusHealthRegen"			"8"			// Health regeneration rate.
 
 		// Vision
@@ -477,7 +512,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"4500"		// Base health.
+		"StatusHealth"				"5625"		// Base health.
 		"StatusHealthRegen"			"10"			// Health regeneration rate.
 
 		// Vision
@@ -512,7 +547,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"5400"		// Base health.
+		"StatusHealth"				"6750"		// Base health.
 		"StatusHealthRegen"			"12"			// Health regeneration rate.
 
 		// Vision
@@ -547,7 +582,44 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"6300"		// Base health.
+		"StatusHealth"				"7875"		// Base health.
+		"StatusHealthRegen"			"6"			// Health regeneration rate.
+
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"1800"		// Range of vision during day light.
+		"VisionNighttimeRange"		"800"		// Range of vision at night time.
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_NEUTRALS"							// Team name.
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+	}
+
+	// 8-й уровень: 7-й уровень Primal Split + Aghanim's Scepter (scepter_bonus_levels 1).
+	// Без него панды не появлялись, а Брюмастер оставался спрятанным (Discord 08.12)
+	"npc_dota_brewmaster_storm_8"
+	{		
+		"Ability20"			"summon_power_passive"	// бафф от статов хозяина
+		"include_keys_from" "npc_dota_brewmaster_storm_1"
+
+		// General
+		//----------------------------------------------------------------
+		"Level"						"9"
+		"ModelScale"				".95"
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackDamageMin"			"145"		// Damage range min.
+		"AttackDamageMax"			"155"		// Damage range max.	
+
+		// Bounds
+		//----------------------------------------------------------------
+		"HealthBarOffset"			"175"
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"7875"		// Base health.
 		"StatusHealthRegen"			"6"			// Health regeneration rate.
 
 		// Vision
@@ -626,7 +698,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1300"		// Base health.
+		"StatusHealth"				"1625"		// Base health.
 		"StatusHealthRegen"			"2"		// Health regeneration rate.
 		"StatusMana"				"750"		// Base mana.
 		"StatusManaRegen"			"1.5"		// Mana regeneration rate.
@@ -667,7 +739,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1450"		// Base health.
+		"StatusHealth"				"1813"		// Base health.
 		"StatusHealthRegen"			"4"		// Health regeneration rate.
 	}
 
@@ -696,7 +768,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1600"		// Base health.
+		"StatusHealth"				"2000"		// Base health.
 		"StatusHealthRegen"			"6"		// Health regeneration rate.
 	}
 
@@ -725,7 +797,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1750"		// Base health.
+		"StatusHealth"				"2188"		// Base health.
 		"StatusHealthRegen"			"8"		// Health regeneration rate.
 	}
 
@@ -754,7 +826,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"5000"		// Base health.
+		"StatusHealth"				"6250"		// Base health.
 		"StatusHealthRegen"			"10"		// Health regeneration rate.
 	}
 
@@ -783,7 +855,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"6000"		// Base health.
+		"StatusHealth"				"7500"		// Base health.
 		"StatusHealthRegen"			"12"		// Health regeneration rate.
 	}
 
@@ -812,7 +884,38 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"7000"		// Base health.
+		"StatusHealth"				"8750"		// Base health.
+		"StatusHealthRegen"			"14"		// Health regeneration rate.
+	}
+
+	// 8-й уровень: 7-й уровень Primal Split + Aghanim's Scepter (scepter_bonus_levels 1).
+	// Без него панды не появлялись, а Брюмастер оставался спрятанным (Discord 08.12)
+	"npc_dota_brewmaster_fire_8"
+	{										
+		"Ability20"			"summon_power_passive"	// бафф от статов хозяина
+		// General
+		//----------------------------------------------------------------
+		"include_keys_from" "npc_dota_brewmaster_fire_1"
+		"Level"						"9"
+		"ModelScale"				".95"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"48"			// Physical protection.
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackDamageMin"			"365"		// Damage range min.
+		"AttackDamageMax"			"375"		// Damage range max.	
+
+		// Bounds
+		//----------------------------------------------------------------
+		"HealthBarOffset"			"175"
+
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"8750"		// Base health.
 		"StatusHealthRegen"			"14"		// Health regeneration rate.
 	}
 
@@ -880,7 +983,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1200"		// Base health.
+		"StatusHealth"				"1500"		// Base health.
 		"StatusHealthRegen"			"2"		// Health regeneration rate.
 		"StatusMana"				"750"		// Base mana.
 		"StatusManaRegen"			"1.5"		// Mana regeneration rate.
@@ -923,7 +1026,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1500"		// Base health.
+		"StatusHealth"				"1875"		// Base health.
 		"StatusHealthRegen"			"4"		// Health regeneration rate.
 		
 	}
@@ -956,7 +1059,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"1800"		// Base health.
+		"StatusHealth"				"2250"		// Base health.
 		"StatusHealthRegen"			"6"		// Health regeneration rate.
 	}
 
@@ -988,7 +1091,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"4000"		// Base health.
+		"StatusHealth"				"5000"		// Base health.
 		"StatusHealthRegen"			"40"		// Health regeneration rate.
 	}
 
@@ -1020,7 +1123,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"5000"		// Base health.
+		"StatusHealth"				"6250"		// Base health.
 		"StatusHealthRegen"			"50"		// Health regeneration rate.
 	}
 
@@ -1052,7 +1155,7 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"6000"		// Base health.
+		"StatusHealth"				"7500"		// Base health.
 		"StatusHealthRegen"			"60"		// Health regeneration rate.
 	}
 
@@ -1084,7 +1187,41 @@
 
 		// Status
 		//----------------------------------------------------------------
-		"StatusHealth"				"7000"		// Base health.
+		"StatusHealth"				"8750"		// Base health.
+		"StatusHealthRegen"			"70"		// Health regeneration rate.
+	}
+
+	// 8-й уровень: 7-й уровень Primal Split + Aghanim's Scepter (scepter_bonus_levels 1).
+	// Без него панды не появлялись, а Брюмастер оставался спрятанным (Discord 08.12)
+	"npc_dota_brewmaster_void_8"
+	{			
+		"Ability20"			"summon_power_passive"	// бафф от статов хозяина
+		"include_keys_from" "npc_dota_brewmaster_void_1"
+
+		// General
+		//----------------------------------------------------------------
+		"Level"						"9"
+		"ModelScale"				".95"
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"9"			// Physical protection.
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackDamageMin"			"105"		// Damage range min.
+		"AttackDamageMax"			"115"		// Damage range max.	
+		"AttackRate"				"0.8"		// Speed of attack.
+
+		// Bounds
+		//----------------------------------------------------------------
+		"HealthBarOffset"			"175"
+
+
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"8750"		// Base health.
 		"StatusHealthRegen"			"70"		// Health regeneration rate.
 	}
 

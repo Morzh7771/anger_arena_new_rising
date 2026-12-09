@@ -43,15 +43,64 @@
 		"AbilityValues"
 		{
 			"armor"								"2 4 40"
-			"mana_regen"						"0.75 1.5"
+			"mana_regen"						"0.75 1.5 1.5"
 			"armor_aura"						"4 8 30"
 			"mana_regen_aura"					"2 4 12"
 			"lifesteal_aura"					"20 22 24"
 			"damage_aura"						"18 20 22"
 			"aura_radius"						"1200"
-			"lifesteal_creeps_tooltip"				"12"
+			"summon_power_pct"					"0 0 150"
+			"active_duration"					"0 0 6"
+			"summon_damage_reduction"			"0 0 50"
+			"summon_heal_pct"					"0 0 100"
 		}
 	}
+	// 1.11f: Ristul's Devotion 2 (Ristul's Devotion + Boss Soul) - босс-уровень Ristul's Devotion для суммонов
+	"item_recipe_ristuls_devotion_2"
+	{
+		"Model"							"models/props_gameplay/recipe.vmdl"
+		"BaseClass"						"item_recipe_arcane_boots"
+		"ItemCost"						"0"
+		"ItemShopTags"					""
+		"ItemRecipe"					"1"
+		"ItemResult"					"item_ristuls_devotion_2"
+		"ItemRequirements"
+		{
+			"01"						"item_ristuls_devotion;item_ristuls_devotion;item_boss_soul"
+		}
+	}
+	"item_ristuls_devotion_2"
+	{
+		"BaseClass"						"item_lua"
+		"ScriptFile"					"items/item_ristuls_devotion_2"
+		"AbilityTextureName"			"ristuls_devotion_2"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_AURA"
+		"AbilityCastRange"				"1200"
+		"AbilityCooldown"				"30"
+		"AbilityManaCost"				"0"
+		"ItemCost"						"3800"
+		"ItemShopTags"					"damage;armor;regen_mana;teamfight"
+		"ItemQuality"					"epic"
+		"ItemAliases"					"ristul's devotion;ristuls"
+		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_TO_SPECTATORS"
+		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_ALWAYS"
+		"ItemSellable"					"1"
+		"AbilityValues"
+		{
+			"armor"								"40"
+			"mana_regen"						"1.5"
+			"armor_aura"						"30"
+			"mana_regen_aura"					"12"
+			"lifesteal_aura"					"24"
+			"damage_aura"						"22"
+			"aura_radius"						"1200"
+			"summon_power_pct"					"150"
+			"active_duration"					"6"
+			"summon_damage_reduction"			"50"
+			"summon_heal_pct"					"100"
+		}
+	}
+
 //====================================================================================================================
 
 	"item_recipe_assault"

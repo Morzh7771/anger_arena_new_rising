@@ -190,8 +190,9 @@ DOTAAbilities
 			}
 			"burn_damage_max_pct"                   
             {
-                "value"                                             "0"
+                "value"                                             "0.5 0.75 1 1.25 1.5 1.75 2"
             }
+			"boss_max_pct_mult"				"50"	// % от burn_damage_max_pct по боссам
 			"duration"                      
             {
                 "value"                                             "8"
@@ -267,7 +268,10 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"huskar_life_break"
+		// Lua: % текущего ХП цели с половинным Spell Amp (vscripts/heroes/huskar/huskar_life_break.lua)
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/huskar/huskar_life_break"
+		"AbilityTextureName"	"huskar_life_break"
 		"MaxLevel"		"7"
 		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"		

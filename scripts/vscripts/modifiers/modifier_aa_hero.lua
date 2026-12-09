@@ -30,8 +30,7 @@ LinkLuaModifier("bonus_str_tome", "modifiers/modifier_aa_hero", LUA_MODIFIER_MOT
 LinkLuaModifier("bonus_agi_tome", "modifiers/modifier_aa_hero", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("bonus_int_tome", "modifiers/modifier_aa_hero", LUA_MODIFIER_MOTION_NONE)
 bonus_str_tome = class({
-	IsHidden = function (self) 
-		if self:GetStackCount() > 1 then return false else return true end end,
+	IsHidden = function (self) return true end, -- книги видны в подсказке статов у портрета
 	IsPurgable = function (self) return false end,
 	RemoveOnDeath = function (self) return false end,
 	GetTexture = function (self)
@@ -74,12 +73,14 @@ end
 function modifier_aa_hero:DeclareFunctions()
 	local funcs = {
 		MODIFIER_PROPERTY_MOVESPEED_LIMIT,
+		MODIFIER_PROPERTY_MOVESPEED_MAX,
 		MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE,
 		MODIFIER_PROPERTY_IGNORE_MOVESPEED_LIMIT,
 		MODIFIER_PROPERTY_STATS_STRENGTH_BONUS,
 		MODIFIER_PROPERTY_STATS_AGILITY_BONUS,
 		MODIFIER_PROPERTY_STATS_INTELLECT_BONUS,
 		MODIFIER_EVENT_ON_DEATH,
+		MODIFIER_EVENT_ON_TELEPORTED,
 		MODIFIER_PROPERTY_SPELL_AMPLIFY_PERCENTAGE,
 		MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE,
 		MODIFIER_PROPERTY_AOE_BONUS_CONSTANT,
@@ -133,19 +134,42 @@ function GetPlayerSteamID(heroEntity)
     end
     return nil
 end
+-- ненадёжные статы книг (стаки bonus_*_tome): при смерти сгорает 20%, если их больше 10.
+-- Сколько сгорит - эта же функция считает для подсказки статов (stats_tooltip.js повторяет)
+function AATomeDeathLoss(stacks)
+	if stacks <= 10 then return 0 end
+	return stacks - math.floor(stacks * (1 - 20/100))
+end
+
 function modifier_aa_hero:OnDeath(data)
-	if data.unit == self:GetParent() then
-		if self:GetParent():FindModifierByName('bonus_str_tome'):GetStackCount() > 10 then
-			self:GetParent():FindModifierByName('bonus_str_tome'):SetStackCount(self:GetParent():FindModifierByName('bonus_str_tome'):GetStackCount() * (1 - 20/100))
-		end
-		if self:GetParent():FindModifierByName('bonus_agi_tome'):GetStackCount() > 10 then
-			self:GetParent():FindModifierByName('bonus_agi_tome'):SetStackCount(self:GetParent():FindModifierByName('bonus_agi_tome'):GetStackCount() * (1 - 20/100))
-		end
-		if self:GetParent():FindModifierByName('bonus_int_tome'):GetStackCount() > 10 then
-			self:GetParent():FindModifierByName('bonus_int_tome'):SetStackCount(self:GetParent():FindModifierByName('bonus_int_tome'):GetStackCount() * (1 - 20/100))
+	if not IsServer() or data.unit ~= self:GetParent() then return end
+	local parent = self:GetParent()
+	local before, after = 0, 0
+	for _, name in ipairs({ "bonus_str_tome", "bonus_agi_tome", "bonus_int_tome" }) do
+		local mod = parent:FindModifierByName(name)
+		if mod then
+			local stacks = mod:GetStackCount()
+			local left = stacks - AATomeDeathLoss(stacks)
+			before = before + stacks
+			after = after + left
+			if left ~= stacks then mod:SetStackCount(left) end
 		end
 	end
+	-- нетворс (lib/networth.lua): ненадёжное золото книг сгорает в той же доле
+	if before > 0 and after < before and parent.aa_tome_unrel_gold then
+		parent.aa_tome_unrel_gold = parent.aa_tome_unrel_gold * after / before
+	end
 end
+-- Телепорт (свиток, ботинки и т.п.): вырубаем деревья в точке прилёта, чтобы
+-- герой не застревал в лесу. Идея из Angel Arena Reload
+local TELEPORT_TREE_RADIUS = 250
+function modifier_aa_hero:OnTeleported(data)
+	if not IsServer() or data.unit ~= self:GetParent() then return end
+	local parent = self:GetParent()
+	if not parent:IsRealHero() then return end
+	GridNav:DestroyTreesAroundPoint(parent:GetAbsOrigin(), TELEPORT_TREE_RADIUS, false)
+end
+
 function modifier_aa_hero:GetModifierIgnoreMovespeedLimit()
     return 1
 end
@@ -176,10 +200,18 @@ function modifier_aa_hero:GetModifierMoveSpeed_Limit( params )
 	return self.ms_limit_value
 end
 
+-- Io Tether: ванильная связка держит скорость в 550, поднимаем потолок до общего лимита
+-- (self.ms_tether обновляет CalcMoveSpeedLimit, не чаще раза в 0.1 с)
+function modifier_aa_hero:GetModifierMoveSpeed_Max()
+	if self.ms_tether then return self.ms_limit_value end
+end
+
 function modifier_aa_hero:CalcMoveSpeedLimit()
 	-- FindAllModifiers есть только на сервере; на клиенте модификатор тоже живёт
 	local parent = self:GetParent()
+	self.ms_tether = nil
 	for _, mod in ipairs(parent.FindAllModifiers and parent:FindAllModifiers() or {}) do
+		if string.find(mod:GetName(), "modifier_wisp_tether", 1, true) then self.ms_tether = true end
 		if string.find(string.lower(mod:GetName()), "tailwind", 1, true) then
 			local ability = mod:GetAbility() or self:GetParent():FindAbilityByName("windrunner_tailwind")
 			if ability then return ability:GetSpecialValueFor("max_movespeed") end
@@ -203,6 +235,10 @@ function modifier_aa_hero:CalcMoveSpeedLimit()
 		return 10000
 	elseif self:GetParent():HasModifier("modifier_centaur_horsepower") then
 		return math.max(800, limit)
+	elseif self:GetParent():HasModifier("modifier_lycan_shapeshift_speed") or self:GetParent():HasModifier("modifier_lycan_shapeshift") then
+		-- фиксированная скорость ульта (speed) выше общего лимита 700
+		local ability = self:GetParent():FindAbilityByName("lycan_shapeshift")
+		return math.max(ability and ability:GetSpecialValueFor("speed") or 800, limit)
 	end
 	return limit
 end

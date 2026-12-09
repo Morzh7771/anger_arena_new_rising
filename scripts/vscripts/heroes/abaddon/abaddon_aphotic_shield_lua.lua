@@ -151,7 +151,12 @@ function modifier_abaddon_aphotic_shield_lua:GetModifierIncomingDamageConstant( 
 
 	-- block based on damage
 	local absorbed = math.min(params.damage, self.current_shield)
-	self:ShardDamage(absorbed)
+	-- отражённый урон (Blade Mail) шард не триггерит: щит -> урон -> отражение ->
+	-- щит ... уходил в бесконечную рекурсию урона и валил сервер (1.11f)
+	local flags = params.damage_flags or 0
+	if bit.band(flags, DOTA_DAMAGE_FLAG_REFLECTION) == 0 then
+		self:ShardDamage(absorbed)
+	end
 
 	if params.damage>self.current_shield then
 		self:Destroy()
@@ -176,10 +181,20 @@ function modifier_abaddon_aphotic_shield_lua:ShardDamage(absorbed)
 	if pct <= 0 or radius <= 0 then return end
 	local enemies = FindUnitsInRadius(self.caster:GetTeamNumber(), self.parent:GetOrigin(), nil, radius,
 		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, 0, 0, false)
-	for _, enemy in pairs(enemies) do
-		ApplyDamage({ victim = enemy, attacker = self.caster, damage = absorbed * pct / 100,
-			damage_type = ability:GetAbilityDamageType(), ability = ability })
-	end
+	local caster = self.caster
+	local dtype = ability:GetAbilityDamageType()
+	-- урон наносим вне расчёта входящего урона (следующим тиком): ApplyDamage прямо
+	-- из GetModifierIncomingDamageConstant - урон внутри урона
+	Timers:CreateTimer(0, function()
+		if not caster or caster:IsNull() or ability:IsNull() then return nil end
+		for _, enemy in pairs(enemies) do
+			if enemy and not enemy:IsNull() and enemy:IsAlive() then
+				ApplyDamage({ victim = enemy, attacker = caster, damage = absorbed * pct / 100,
+					damage_type = dtype, ability = ability })
+			end
+		end
+		return nil
+	end)
 end
 
 --------------------------------------------------------------------------------

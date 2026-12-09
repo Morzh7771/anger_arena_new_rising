@@ -27,6 +27,7 @@ local KEY_NAME          = "aa1"
 local FLUSH_INTERVAL    = 5     -- сек между отправками событий
 local HEARTBEAT_TICKS   = 6     -- каждый 6-й тик по 5 с = heartbeat раз в 30 с
 local MAX_TRIES         = 5     -- сколько раз повторяем один и тот же пакет
+local MIN_RATED_TEAM_SIZE = 3  -- рейтинговая игра - от 3 на 3
 local END_TRIES         = 10    -- у /api/match/end попыток больше
 local RETRY_DELAY       = 2     -- сек перед повтором
 local END_RETRY_DELAY   = 3     -- сек перед повтором /api/match/end
@@ -749,7 +750,9 @@ end
 
 -- Пишет "mmr" в aa_rating: rows[pid] = { mmr, games }
 local function PublishMmrRows(rows)
-	local out = {}
+	-- дописываем к тому, что уже есть: ответ /match/start мог прийти без игроков
+	-- (или без сопоставления steam -> pid) и затирал MMR из лобби - медали ранга пропадали
+	local out = CustomNetTables:GetTableValue("aa_rating", "mmr") or {}
 
 	for pid, r in pairs(rows) do
 		out[tostring(pid)] = {
@@ -792,7 +795,10 @@ local bootstrapSent = false
 -- даже если ключ Valve снова не принят. DEV-матчи сервер считает без рейтинга.
 -- Когда Valve-ключ стабильно принят: DEV_KEY_FALLBACK = false и сменить dev-ключ
 -- (admin.py rotate-dev-key) - он лежит в мастерской открыто.
-local DEV_KEY_FALLBACK = true
+-- 2026-12-03: выключено. Valve-ключ принят (за 2 недели все матчи на нём), а dev-ключ лежит
+-- в мастерской открыто. Бэкенд с dev-ключом пускает действия косметики и прогресса только
+-- для Steam-id владельца (main.py dev_owner_only), ключ сменён.
+local DEV_KEY_FALLBACK = false
 
 -- aa_dev_key.lua хранит запасной ключ не строкой, а закодированным (соль + байты): так его не
 -- найти поиском по файлам мастерской. Это не настоящая защита - код ниже его всё равно читает.
@@ -1894,6 +1900,17 @@ function MatchTracker:OnGameEnd(winnerTeam)
 	print("[MatchTracker] game end, winner " .. tostring(winnerTeam))
 
 	FixT0()
+
+	-- игры меньше 3 на 3 (1v1, 2v2, 2v3...) рейтинг не меняют
+	if not st.unrated_reason then
+		pcall(function()
+			local g = PlayerResource:GetPlayerCountForTeam(DOTA_TEAM_GOODGUYS)
+			local b = PlayerResource:GetPlayerCountForTeam(DOTA_TEAM_BADGUYS)
+			if math.min(g, b) < MIN_RATED_TEAM_SIZE then
+				st.unrated_reason = "small_teams_" .. g .. "v" .. b
+			end
+		end)
+	end
 
 	local okBody, body = pcall(function()
 		local reason = "kill_limit"

@@ -75,6 +75,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+				"damage_pct"		"16 20 24 28 32 36 40"
 				"static_remnant_radius"
 				{
 					"value" "235"
@@ -96,6 +97,7 @@
 				"static_remnant_damage"
 				{
 					"value"		"120 180 240 300 360 420 480"
+					"CalculateSpellDamageTooltip"	"1"
 					"special_bonus_unique_storm_spirit_5"	"+25"
 				}
 				"is_point_targeted"
@@ -205,6 +207,7 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"damage_pct"		"3 5 7 9 11 13 15"
 			"overload_aoe"
 			{
 				"value"			"300"
@@ -223,6 +226,7 @@
 			"overload_damage"
 			{
 				"value"			"25 50 75 100"
+				"CalculateSpellDamageTooltip"	"1"
 
 			}
 			"shard_activation_radius"

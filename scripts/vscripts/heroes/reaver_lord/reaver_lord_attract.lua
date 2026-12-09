@@ -49,19 +49,14 @@ function reaver_lord_attract:OnSpellStart()
 
 	local point = caster:GetAbsOrigin() + caster:GetForwardVector() * 200
 	local stun = self:GetSpecialValueFor("stun_duration")
-	local pct = self:GetSpecialValueFor("damage_pct") / 100
+	local pct = self:GetSpecialValueFor("damage_pct")
 
 	for _, unit in pairs(units) do
 		unit:AddNewModifier(caster, self, "modifier_reaver_lord_attract", { duration = stun })
 
 		if not (BossSpawner and BossSpawner.IsBoss and BossSpawner:IsBoss(unit)) then
-			ApplyDamage({
-				victim		= unit,
-				attacker	= caster,
-				damage		= total + unit:GetMaxHealth() * pct,
-				damage_type	= self:GetAbilityDamageType(),
-				ability		= self,
-			})
+			Util:Damage({ victim = unit, attacker = caster, ability = self, type = self:GetAbilityDamageType(),
+				flat = total, pct_max_hp = pct })
 		end
 
 		if unit:IsAlive() then

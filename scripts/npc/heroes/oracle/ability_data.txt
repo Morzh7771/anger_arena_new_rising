@@ -40,6 +40,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"					"100 160 220 280 340 400 460"
+				"CalculateSpellDamageTooltip"	"1"
 			}
 			"bolt_speed"				"1200"
 			"minimum_purge_duration"
@@ -151,12 +152,17 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"damage"				"90 180 270 360 450 540 630"			
+			"damage"
+			{
+				"value"		"90 180 270 360 450 540 630"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"heal_per_second"		"15 25 35 45 55 65 75"
 			"total_heal_tooltip"	"150 250 350 450 550 650 750"
 			"duration"				"10"
 			"tick_rate"				"0.1"
 			"damage_pct"			"80"
+			"aa_heal_pct"		"8"
 			"damage_modifier"
 			{
 				"value"				"1"

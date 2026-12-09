@@ -131,15 +131,8 @@ function modifier_item_vile_phial_poison:OnIntervalThink()
 	if not ability or ability:IsNull() or not parent or parent:IsNull() or not parent:IsAlive() then return end
 
 	local mult = (BossSpawner and BossSpawner:IsBoss(parent)) and BOSS_PCT_MULT or 1
-	local damage = (self.dps + parent:GetMaxHealth() * self.pct / 100 * mult) * POISON_TICK
-
-	ApplyDamage({
-		victim = parent,
-		attacker = self:GetCaster(),
-		damage = damage,
-		damage_type = DAMAGE_TYPE_MAGICAL,
-		ability = ability,
-	})
+	Util:Damage({ victim = parent, attacker = self:GetCaster(), ability = ability, type = DAMAGE_TYPE_MAGICAL,
+		flat = self.dps, pct_max_hp = self.pct * mult, mult = POISON_TICK })
 end
 
 function modifier_item_vile_phial_poison:DeclareFunctions()

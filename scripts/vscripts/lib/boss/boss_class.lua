@@ -1,8 +1,12 @@
 require('lib/dropbox')
+require('modifiers/modifier_boss_slayer_fatigue')
 
 BossClass = BossClass or class({})
 
 local BOUNTY_AOE = 1200
+
+-- множитель ХП и урона боссов (кроме Торменторов) поверх boss_spawners.kv
+BOSS_STAT_MULT = 1.2
 local LOOT_RADIUS = 75
 
 -- Босс кричит на всю карту, когда его бьёт команда, которая уже убила его
@@ -315,8 +319,9 @@ function BossClass:OnDeath(killerTeam,killer)
 	-- усталость: ещё стак -30% урона по боссам на базовое время респавна этого босса
 	local fatigue = self.spawnInterval or 0
 	if fatigue > 0 and (killerTeam == DOTA_TEAM_GOODGUYS or killerTeam == DOTA_TEAM_BADGUYS) then
-		TeamHelper:ApplyForHeroes(killerTeam, function(_, hero)
-			hero:AddNewModifier(hero, nil, "modifier_boss_slayer_fatigue", { duration = fatigue })
+		-- по игрокам, а не по живым героям: мёртвым тоже, переживает смерть и репик
+		TeamHelper:ApplyForPlayers(killerTeam, function(pid)
+			if PlayerResource:IsValidPlayerID(pid) then BossSlayerFatigue:Add(pid, fatigue) end
 		end)
 	end
 
@@ -352,6 +357,12 @@ function BossClass:_SetStats(unit)
 	local hp 	= self.stats["base_health"] + self.stats["health_per_death"] * deathCount
 	local armor = self.stats["base_armor"] + self.stats["armor_per_death"] * deathCount
 	local dmg 	= self.stats["base_damage"] + self.stats["damage_per_death"] * deathCount
+
+	-- 1.11f: всем боссам +20% ХП и урона (у Торментора ХП - прочность щита, не трогаем)
+	if self.unitName ~= "npc_dota_miniboss_aa" then
+		hp  = math.floor(hp * BOSS_STAT_MULT)
+		dmg = math.floor(dmg * BOSS_STAT_MULT)
+	end
 
 	unit:SetBaseMaxHealth(hp)
 	unit:SetMaxHealth(hp)

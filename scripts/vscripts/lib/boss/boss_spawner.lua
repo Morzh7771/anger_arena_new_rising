@@ -60,6 +60,8 @@ function BossSpawner:Init()
 	LinkLuaModifier("modifier_boss_rotation", 'lib/boss/modifier_boss_rotation', LUA_MODIFIER_MOTION_NONE)
 	LinkLuaModifier("modifier_boss_true_sight", 'lib/boss/modifier_boss_true_sight', LUA_MODIFIER_MOTION_NONE)
 	LinkLuaModifier("modifier_boss_leash", 'lib/boss/modifier_boss_leash', LUA_MODIFIER_MOTION_NONE)
+	LinkLuaModifier("modifier_boss_mechanics", 'lib/boss/modifier_boss_mechanics', LUA_MODIFIER_MOTION_NONE)
+	LinkLuaModifier("modifier_boss_cc_resist", 'lib/boss/modifier_boss_mechanics', LUA_MODIFIER_MOTION_NONE)
 
 	-- группы ротации: боссы с одним набором точек
 	self.rotationGroups = {}
@@ -250,6 +252,11 @@ function BossSpawner:SpawnBoss(boss)
 	-- видит невидимых, как с гемом
 	unit:AddNewModifier(unit, nil, "modifier_boss_true_sight", { duration = -1 })
 
+	-- сбитый каст в КД, анти-пермастан, жуки Weaver
+	if not IsTormentor(boss) then
+		unit:AddNewModifier(unit, nil, "modifier_boss_mechanics", { duration = -1 })
+	end
+
 	-- далеко от пита: бежит домой и не получает урона
 	unit:AddNewModifier(unit, nil, "modifier_boss_leash", { duration = -1 })
 
@@ -263,6 +270,18 @@ function BossSpawner:SpawnBoss(boss)
 	
 	self.bossCurrent[unit] = boss
 	self.currentSpawning[boss] = nil
+	self:_PublishTiers()
+end
+
+-- Живые боссы и их респаун (T1 - первый спавн слота, T2 - после одного убийства...)
+-- клиенту: game_info / boss_tiers = { [entindex] = номер }. По Alt панорама
+-- пишет "T<номер>" над боссом (panorama boss_tier_labels.js)
+function BossSpawner:_PublishTiers()
+	local out = {}
+	for unit, _ in pairs(self.bossCurrent) do
+		if unit and not unit:IsNull() then out[tostring(unit:entindex())] = unit.aa_boss_deaths or 1 end
+	end
+	CustomNetTables:SetTableValue("game_info", "boss_tiers", out)
 end
 
 function BossSpawner:IsBoss(unit)
@@ -310,6 +329,7 @@ function BossSpawner:HandleUnitKill(unit, killer)
 	end
 
 	self.bossCurrent[unit] = nil
+	self:_PublishTiers()
 
 	-- телеметрия боя (lib/boss/boss_fight_stats.lua)
 	if BossFightStats then pcall(BossFightStats.OnKilled, BossFightStats, unit, killer) end
@@ -336,6 +356,8 @@ function BossSpawner:OnBossDamaged(unit, attacker)
 			and attacker:GetTeamNumber() ~= unit:GetTeamNumber() then
 			boss.lastDamageTime = GameRules:GetGameTime()
 			self:_CancelRotation(boss)
+			-- первый удар снимает задержку агра (lib/ai/simple_ai.lua)
+			unit.aa_ai_hit = true
 		end
 	end
 end

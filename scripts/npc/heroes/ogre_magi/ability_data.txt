@@ -75,6 +75,7 @@ DOTAAbilities
 			"fireblast_damage"
 			{
 				"value"			"70 130 190 250 310 370 430"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_ogre_magi_2"	"+240"
 			}
 			"required_level"
@@ -176,6 +177,7 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"damage_pct"		"150"
 			"AbilityCooldown"
 			{
 				"value"										"10"
@@ -184,8 +186,12 @@ DOTAAbilities
 			"stun_duration"		"1.2"
 			"multicast_delay"	"0.6"
 			"scepter_mana"		"35"
-			"base_damage"			"150"
-			"str_multiplier"			"1.5"
+			"base_damage"
+			{
+				"value"		"150"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"str_multiplier"		"0"
 			
 		}
 	}
@@ -225,6 +231,7 @@ DOTAAbilities
 			"burn_damage"	
 			{
 				"value"	"20 30 40 50 60 70 80"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_ogre_magi_4" "+20"
 			}		
 			"slow_movement_speed_pct"		"-10 -13 -16 -19 -22 -25 -27"

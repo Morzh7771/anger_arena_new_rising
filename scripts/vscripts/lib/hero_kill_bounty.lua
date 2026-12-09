@@ -76,35 +76,14 @@ local XP_BASE = 200
 local XP_LEVEL_PCT = 70      -- от опыта, нужного жертве на её следующий уровень
 local XP_STREAK_MULT = 1
 
--- ценность съеденного: очко стата из тома ~1000 золота (том 5000 за +5),
--- трактат здоровья 7000
-local GOLD_PER_TOME_STAT = 1000
-local GOLD_PER_MEDICAL_TRACTATE = 7000
-
-local TOME_MODIFIERS = { "bonus_str_tome", "bonus_agi_tome", "bonus_int_tome" }
-
 -- ---------------------------------------------------------------------------
 -- ценность героя и команды
 -- ---------------------------------------------------------------------------
 
-function HeroKillBounty:TomeValue(hero)
-	if not hero or hero:IsNull() then return 0 end
-
-	local points = 0
-
-	for _, name in ipairs(TOME_MODIFIERS) do
-		local mod = hero:FindModifierByName(name)
-
-		if mod then points = points + mod:GetStackCount() end
-	end
-
-	return points * GOLD_PER_TOME_STAT + (hero.medical_tractates or 0) * GOLD_PER_MEDICAL_TRACTATE
-end
-
--- нетворс + запас сверх лимита кошелька (AngelArena:GiveGold) + томы;
+-- нетворс (с запасом сверх лимита кошелька и прочитанными книгами, lib/networth.lua);
 -- hero - если известен (у героев из -createhero playerid чужой)
 function HeroKillBounty:HeroValue(playerid, hero)
-	return AANetWorth:Get(playerid) + self:TomeValue(hero or PlayerResource:GetSelectedHeroEntity(playerid))
+	return AANetWorth:Get(playerid)
 end
 
 -- сумма, число героев и средний уровень команды

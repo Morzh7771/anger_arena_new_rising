@@ -1,4 +1,5 @@
 require('lib/ai/simple_ai')
+require('creeps/boss/boss_kit')
 
 -- Possessed (Дум). Пассивные обратки убраны, всё через скиллы с разметкой:
 -- рывок во врага поодаль, отброс тех, кто вплотную, огненные стены
@@ -21,6 +22,9 @@ end
 
 function Spawn( entityKeyValues )
 	if not IsServer() then return end
+
+	-- вампиризм 50% от любого урона
+	thisEntity:AddNewModifier(thisEntity, nil, "modifier_possessed_lifesteal", {})
 
 	local function PerformCurse(caster, ability, aoiEnemies)
 		local casterPos = caster:GetAbsOrigin()
@@ -90,9 +94,25 @@ function Spawn( entityKeyValues )
 
 	local unit = thisEntity
 
+	-- Не всё с первой секунды: первый скилл через OPEN_DELAY сек боя, дальше
+	-- не чаще раза в CAST_GAP. Каждый каст снимает с Дума дебафы.
+	local OPEN_DELAY, CAST_GAP = 3, 2
+	local function Paced(fn)
+		return function(caster, ability, enemies)
+			local ai = caster.aa_simple_ai
+			if not ai or ai:CombatTime() < OPEN_DELAY then return false end
+			local now = GameRules:GetGameTime()
+			if caster.aa_next_cast and now < caster.aa_next_cast then return false end
+			if not fn(caster, ability, enemies) then return false end
+			caster.aa_next_cast = now + CAST_GAP
+			BossKit:Dispel(caster)
+			return true
+		end
+	end
+
 	local function Act(name, fn)
 		local ab = unit:FindAbilityByName(name)
-		if ab then return SimpleAIActions.Ability:Make(unit, ab, fn) end
+		if ab then return SimpleAIActions.Ability:Make(unit, ab, Paced(fn)) end
 	end
 
 	local actions = { SimpleAIActions.ForceBack:Make(unit) }

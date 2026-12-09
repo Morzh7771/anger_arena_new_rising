@@ -80,13 +80,8 @@ function modifier_joe_black_sleep:OnIntervalThink()
 	local ability = self:GetAbility()
 	if not parent:IsAlive() or not ability then return end
 
-	ApplyDamage({
-		victim		= parent,
-		attacker	= self:GetCaster(),
-		damage		= parent:GetHealth() * self.health_drain_pct + self.health_drain_const,
-		damage_type	= DAMAGE_TYPE_MAGICAL,
-		ability		= ability,
-	})
+	Util:Damage({ victim = parent, attacker = self:GetCaster(), ability = ability, type = DAMAGE_TYPE_MAGICAL,
+		flat = self.health_drain_const, pct_cur_hp = self.health_drain_pct * 100 })
 
 	parent:Script_ReduceMana(parent:GetMana() * self.mana_drain_pct + self.mana_drain_const, ability)
 end

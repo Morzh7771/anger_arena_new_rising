@@ -29,7 +29,11 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{			
-				"damage"				"60 90 120 150 180 210 240"
+				"damage"
+				{
+					"value"		"60 90 120 150 180 210 240"
+					"CalculateSpellDamageTooltip"	"1"
+				}
 				"damage_per_unit"		"14 20 26 32 38 44 50"
 				"damage_per_hero"		
 				{
@@ -264,6 +268,7 @@ DOTAAbilities
 				"value"			"30 50 70 90 110 130 150"
 				"special_bonus_shard"   "+15"
 			}
+			"duel_win_phys_damage_pct"	"5"	// +% физ. урона за победу, без лимита (modifier_aa_duel_wins)
 			"assist_reward_damage"
             {
                 "value"         "0"

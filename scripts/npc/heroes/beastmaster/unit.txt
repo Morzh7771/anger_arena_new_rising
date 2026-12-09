@@ -508,4 +508,84 @@
 		"DrawParticlesWhileHidden"	"1"
 	}
 
+	// Aghanim's Scepter: Summon Ancient Thunderhide. Ванильный юнит 7.42 как есть: в нашем
+	// npc_units.txt (старая копия) его не было, каст никого не призывал.
+	// ХП/урон/скорость задаёт способность (thunderhide_base_*), не этот блок.
+	"npc_dota_beastmaster_thunderhide"
+	{
+		"Ability20"			"summon_power_passive"	// бафф от статов хозяина
+		// General
+		//----------------------------------------------------------------
+		"Model"						"models/creeps/neutral_creeps/n_creep_thunder_lizard/n_creep_thunder_lizard_aghs.vmdl"	// Model.
+		"BaseClass"					"npc_dota_beastmaster_thunderhide"
+		"SoundSet"					"n_creep_Ranged"
+		"Level"						"6"
+		"IsAncient"					"1"
+		"IsSummoned"				"1"
+		"ConsideredHero"			"1"
+		"UnitLabel"					"thunderhide"
+		"ModelScale" 					".80"
+		"UnitToAbilityMap"			"beastmaster_summon_thunderhide"
+
+		// Abilities
+		//----------------------------------------------------------------
+		"Ability1"					"big_thunder_lizard_slam"			// Ability 1
+		"Ability2"					"beastmaster_thunderhide_drum"			// Ability 2
+		"Ability3"					""			// Ability 3
+		"Ability4"					""			// Ability 4
+
+		// Armor
+		//----------------------------------------------------------------
+		"ArmorPhysical"				"7"			// Physical protection.
+		"MagicalResistance"				"30"		// Magical protection.
+
+		// Attack
+		//----------------------------------------------------------------
+		"AttackCapabilities"		"DOTA_UNIT_CAP_RANGED_ATTACK"
+		"AttackDamageMin"			"60"		// Damage range min.
+		"AttackDamageMax"			"65"		// Damage range max.
+		"AttackRate"				"1.25"			// Speed of attack.
+		"BaseAttackSpeed"			"120"		// Speed of attack.
+		"AttackAnimationPoint"		"0.3"		// Normalized time in animation cycle to attack.
+		"AttackAcquisitionRange"	"525"		// Range within a target can be acquired.
+		"AttackRange"				"525"		// Range within a target can be attacked.
+		"ProjectileModel"			"particles/neutral_fx/thunderlizard_aghs_attack.vpcf"	// Particle system model for projectile.
+		"ProjectileSpeed"			"1500"		// Speed of projectile.
+
+		// Bounds
+		//----------------------------------------------------------------
+		"RingRadius"				"90"
+		"HealthBarOffset"			"240"
+
+		// Bounty
+		//----------------------------------------------------------------
+		"BountyXP"					"124"		// Experience earn.
+		"BountyGoldMin"				"175"		// Gold earned min.
+		"BountyGoldMax"				"175"		// Gold earned max.
+
+		// Movement
+		//----------------------------------------------------------------
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"
+		"MovementSpeed"				"270"		// Speed.
+		"MovementTurnRate"			"0.9"		// Turning rate.
+
+		// Status
+		//----------------------------------------------------------------
+		"StatusHealth"				"1700"		// Base health.
+		"StatusHealthRegen"			"0.5"		// Health regeneration rate.
+		"StatusMana"				"400"		// Base mana.
+		"StatusManaRegen"			"1.0"		// Mana regeneration rate.
+
+		// Vision
+		//----------------------------------------------------------------
+		"VisionDaytimeRange"		"1400"		// Range of vision during day light.
+		"VisionNighttimeRange"		"800"		// Range of vision at night time.
+
+		// Team
+		//----------------------------------------------------------------
+		"TeamName"					"DOTA_TEAM_GOODGUYS"							// Team name.
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+		"show_occluded_outline" "1"
+	}
+
 }

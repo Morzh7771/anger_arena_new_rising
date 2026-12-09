@@ -31,7 +31,7 @@ DOTAAbilities
 		"AbilityValues"
 		{
 			"radius"			"350"
-			"damage_pct"			"55"
+			"damage_pct"			"110"
 			"damage"			
 			{
 				"value"			"75"
@@ -150,15 +150,20 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"aa_stat_pct"		"160"
 			"stun_duration"
 			{
 				"value"			"1.6 1.8 2.0 2.2 2.4 2.6 2.8"
 				"special_bonus_unique_dragon_knight_2"      "+0.4"
 			}
-			"damage"					"70 100 130 160 190 220 250"
+			"damage"
+			{
+				"value"		"70 100 130 160 190 220 250"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"dragon_cast_range"			"400"
 			"projectile_speed"			"1600"
-			"damage_pct"				"160"
+			"damage_pct"		"0"
 			"aoe"
 			{
 				"value"				"50"

@@ -34,6 +34,12 @@ local SCEPTER_BEAR_MOD = "modifier_lone_druid_summon_druid_aa_bear"
 local SLOT_ITEM        = DOTA_ITEM_NEUTRAL_ACTIVE_SLOT or 16
 local SLOT_ENHANCEMENT = DOTA_ITEM_NEUTRAL_PASSIVE_SLOT or 17
 
+-- 1.11g: свой крафт медведя выключен - медведь носит копию артефакта друида,
+-- чара друида действует на медведя модификатором (слот чары у медведя не работал,
+-- а движок перетирал его отдельно скрафченный артефакт)
+BEAR_OWN_CRAFT = false
+local ENH_MOD = "modifier_item_aa_enhancement"
+
 -- ключ счётчика Enchanter's Bauble медведя (у героя ключ - playerID)
 local BAUBLE_KEY_OFFSET = 1000
 
@@ -71,11 +77,21 @@ function LoneDruidBear:GetOwnerHero(bear)
 	return nil
 end
 
+-- медведь игрока, запомненный при спавне (npc_spawned): без поиска по карте
+function LoneDruidBear:CachedBear(pid)
+	local bear = self.bears and pid and self.bears[pid]
+	if bear and not bear:IsNull() then return bear end
+	if self.bears and pid then self.bears[pid] = nil end
+	return nil
+end
+
 -- медведи друида, в том числе мёртвые (сущность медведя живёт между призывами)
 function LoneDruidBear:GetBears(hero)
 	local res = {}
 	if not hero or hero:IsNull() then return res end
 	local pid = hero:GetPlayerOwnerID()
+	local cached = self:CachedBear(pid)
+	if cached then return { cached } end
 	for _, bear in ipairs(Entities:FindAllByClassname(BEAR_CLASS)) do
 		if self:IsBear(bear) and not bear:IsIllusion()
 			and (bear:GetPlayerOwnerID() == pid or self:GetOwnerHero(bear) == hero) then
@@ -94,7 +110,14 @@ function LoneDruidBear:GetBears(hero)
 			end
 		end
 	end
+	if res[1] and self.bears and pid and pid >= 0 then self.bears[pid] = res[1] end
 	return res
+end
+
+-- медведь ещё не изучен - искать его по всей карте (запасной поиск в GetBears) незачем
+function LoneDruidBear:BearLearned(hero)
+	local ab = hero:FindAbilityByName("lone_druid_spirit_bear")
+	return not ab or ab:GetLevel() > 0
 end
 
 function LoneDruidBear:GetBearByPlayer(playerID)
@@ -172,7 +195,9 @@ end
 -- зовётся из MadstoneSystem:_Push после данных героя
 function LoneDruidBear:PushBear(playerID)
 	local key = tostring(playerID) .. "_bear"
-	local bear = self:GetBearByPlayer(playerID)
+	-- 1.11g: своего крафта у медведя нет (как в доте - копия нейтралки друида,
+	-- см. SyncNeutral), меню медведя всегда закрыто
+	local bear = BEAR_OWN_CRAFT and self:GetBearByPlayer(playerID) or nil
 
 	if not bear then
 		if self.pushedBear[playerID] then
@@ -229,6 +254,7 @@ end
 
 -- клиент выбрал артефакт и чару для медведя (event.bear == 1)
 function LoneDruidBear:OnBearCraft(event)
+	if not BEAR_OWN_CRAFT then return end
 	local MS = MadstoneSystem
 	local playerID = event.PlayerID
 	local bear = self:GetBearByPlayer(playerID)
@@ -349,6 +375,74 @@ end
 
 --------------------------------------------------------------------------------
 
+-- 1.11f: нейтралка и чара медведя не слетают при его смерти/левелапе.
+-- Раз в SNAPSHOT_INTERVAL с (и в момент смерти медведя) запоминаем, что надето
+-- в нейтральных слотах; новому медведю (возрождение, новый уровень) возвращаем то, чего у него нет.
+-- merge = true: только дописать найденное, пустые слоты не затирают снимок (смерть).
+local SNAPSHOT_INTERVAL = 4
+
+function LoneDruidBear:SnapshotGear(bear, merge)
+	local pid = bear:GetPlayerOwnerID()
+	if not pid or pid < 0 or (not merge and not bear:IsAlive()) then return end
+	self.bearGear = self.bearGear or {}
+	local gear = merge and (self.bearGear[pid] or {}) or {}
+	for _, slot in ipairs({ SLOT_ITEM, SLOT_ENHANCEMENT }) do
+		local item = bear:GetItemInSlot(slot)
+		if item and not item:IsNull() then
+			gear[slot] = { name = item:GetAbilityName(), level = item:GetLevel() }
+		end
+	end
+	self.bearGear[pid] = gear
+end
+
+function LoneDruidBear:RestoreGear(bear)
+	local pid = bear:GetPlayerOwnerID()
+	local gear = self.bearGear and pid and self.bearGear[pid]
+	if not gear or not MadstoneSystem then return end
+	for _, slot in ipairs({ SLOT_ITEM, SLOT_ENHANCEMENT }) do
+		local want = gear[slot]
+		local have = bear:GetItemInSlot(slot)
+		if want and not have then
+			MadstoneSystem:_EquipNeutral(bear, want.name, slot == SLOT_ENHANCEMENT and want.level or nil, slot)
+		end
+	end
+end
+
+-- копия нейтралки друида на медведе: артефакт - предметом в его слот (свой кулдаун),
+-- чара - модификатором с предмета друида (числа берутся с чары друида)
+function LoneDruidBear:SyncNeutral(bear, hero)
+	if not bear or bear:IsNull() or not hero or hero:IsNull() or not MadstoneSystem then return end
+
+	local heroItem = hero:GetItemInSlot(SLOT_ITEM)
+	local bearItem = bear:GetItemInSlot(SLOT_ITEM)
+	if heroItem and not heroItem:IsNull() then
+		local name, level = heroItem:GetAbilityName(), heroItem:GetLevel()
+		if not bearItem or bearItem:GetAbilityName() ~= name then
+			MadstoneSystem:_EquipNeutral(bear, name, level, SLOT_ITEM)
+		elseif bearItem:GetLevel() ~= level then
+			bearItem:SetLevel(level)
+		end
+	elseif bearItem then
+		bear:RemoveItem(bearItem)
+	end
+
+	-- старая чара в слоте медведя (от прежнего своего крафта) - убрать
+	local oldEnh = bear:GetItemInSlot(SLOT_ENHANCEMENT)
+	if oldEnh and not oldEnh:IsNull() then bear:RemoveItem(oldEnh) end
+
+	local enh = hero:GetItemInSlot(SLOT_ENHANCEMENT)
+	if enh and enh:IsNull() then enh = nil end
+	local mod = bear.aa_enh_copy
+	if mod and (mod:IsNull() or mod:GetAbility() ~= enh) then
+		if not mod:IsNull() then mod:Destroy() end
+		mod = nil
+	end
+	if not mod and enh then
+		mod = bear:AddNewModifier(hero, enh, ENH_MOD, {})
+	end
+	bear.aa_enh_copy = mod
+end
+
 function LoneDruidBear:Init()
 	if self.inited then return end
 	self.inited = true
@@ -356,6 +450,7 @@ function LoneDruidBear:Init()
 	self.bearOffers = {}
 	self.bearFree = {}
 	self.pushedBear = {}
+	self.bears = {}
 
 	ListenToGameEvent("npc_spawned", function(event)
 		local unit = EntIndexToHScript(event.entindex)
@@ -364,10 +459,14 @@ function LoneDruidBear:Init()
 			and not (unit.IsTempestDouble and unit:IsTempestDouble()) then
 			self.heroes[unit:entindex()] = unit
 		elseif self:IsBear(unit) and not unit:IsIllusion() then
+			local spawn_pid = unit:GetPlayerOwnerID()
+			if spawn_pid and spawn_pid >= 0 then self.bears[spawn_pid] = unit end
 			Timers:CreateTimer(0.1, function()
 				if unit:IsNull() then return end
 				local ok, err = pcall(function()
 					self:EnsureModifiers(unit)
+					local owner = self:GetOwnerHero(unit)
+					if owner then self:SyncNeutral(unit, owner) end
 					-- медведь появился - в меню крафта появилось и его предложение
 					local pid = unit:GetPlayerOwnerID()
 					if MadstoneSystem and MadstoneSystem.enabled and pid and pid >= 0 then
@@ -384,19 +483,29 @@ function LoneDruidBear:Init()
 		if not ok then print("[LoneDruidBear] " .. tostring(err)) end
 	end, nil)
 
-	-- страховка: модификаторы медведя (могли слететь при смене героя и т.п.)
-	Timers:CreateTimer(1, function()
+	-- смерть медведя: снимок нейтралки в тот же момент (без затирания пустыми слотами)
+	ListenToGameEvent("entity_killed", function(event)
+		local unit = event.entindex_killed and EntIndexToHScript(event.entindex_killed)
+		if not unit or unit:IsNull() or not self:IsBear(unit) or unit:IsIllusion() then return end
+		local ok, err = pcall(self.SnapshotGear, self, unit, true)
+		if not ok then print("[LoneDruidBear] " .. tostring(err)) end
+	end, nil)
+
+	-- страховка: модификаторы медведя (могли слететь при смене героя и т.п.) и снимок
+	-- нейтралки. Медведь берётся из кэша (npc_spawned), по карте не ищется.
+	Timers:CreateTimer(SNAPSHOT_INTERVAL, function()
 		for idx, hero in pairs(self.heroes) do
 			if hero:IsNull() then
 				self.heroes[idx] = nil
-			else
+			elseif self:BearLearned(hero) then
 				for _, bear in ipairs(self:GetBears(hero)) do
 					local ok, err = pcall(self.EnsureModifiers, self, bear)
+					if ok then ok, err = pcall(self.SyncNeutral, self, bear, hero) end
 					if not ok then print("[LoneDruidBear] " .. tostring(err)) end
 				end
 			end
 		end
-		return 1
+		return SNAPSHOT_INTERVAL
 	end)
 end
 

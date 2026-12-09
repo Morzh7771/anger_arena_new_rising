@@ -10,6 +10,43 @@ local function TakeWholeStack(ability)
 	return n
 end
 
+
+-- золото, потраченное на прочитанные книги: съеденная книга пропадает из
+-- инвентаря, и движковый нетворс падал; lib/networth.lua добавляет это обратно.
+-- У книг статов половина цены - надёжная часть, половина - ненадёжная
+-- (aa_tome_unrel_gold), её 20% сгорают при смерти вместе со стаками
+-- (modifiers/modifier_aa_hero.lua, AATomeDeathLoss)
+local function AddTomeGold(hero, ability, n, stats)
+	if not hero or hero:IsNull() or not ability or ability:IsNull() then return end
+	local gold = (ability:GetCost() or 0) * n
+	if stats then
+		hero.aa_tome_gold = (hero.aa_tome_gold or 0) + gold / 2
+		hero.aa_tome_unrel_gold = (hero.aa_tome_unrel_gold or 0) + gold / 2
+	else
+		hero.aa_tome_gold = (hero.aa_tome_gold or 0) + gold
+	end
+end
+
+-- сводка прочитанных книг по видам - клиенту (подсказка статов, stats_tooltip.js)
+local function CountTome(hero, ability, n)
+	if not hero or hero:IsNull() or not ability or ability:IsNull() then return end
+	local counts = hero.aa_tome_count or {}
+	local name = ability:GetAbilityName()
+	counts[name] = (counts[name] or 0) + n
+	hero.aa_tome_count = counts
+	hero:SetNetworkableEntityInfo("aa_tome_count", counts)
+end
+
+-- надёжные статы из книг - клиенту в custom_entity_values героя (подсказка статов)
+local function AddReliableStats(hero, str, agi, int)
+	local rel = hero.aa_tome_rel or { str = 0, agi = 0, int = 0 }
+	rel.str = rel.str + (str or 0)
+	rel.agi = rel.agi + (agi or 0)
+	rel.int = rel.int + (int or 0)
+	hero.aa_tome_rel = rel
+	hero:SetNetworkableEntityInfo("aa_tome_rel", rel)
+end
+
 function UpgradeStats(keys)
 	local caster = keys.caster
 	local cost = keys.ability:GetCost() 
@@ -20,6 +57,8 @@ function UpgradeStats(keys)
 	if not caster or not caster:IsRealHero() then return end
 	if caster:HasModifier("modifier_arc_warden_tempest_double") then return end
 	local n = TakeWholeStack(keys.ability)
+	AddTomeGold(caster, keys.ability, n, true)
+	CountTome(caster, keys.ability, n)
 	if str then str = str * n end
 	if agi then agi = agi * n end
 	if int then int = int * n end
@@ -35,6 +74,7 @@ function UpgradeStats(keys)
 		caster:FindModifierByName('bonus_int_tome'):SetStackCount(caster:FindModifierByName('bonus_int_tome'):GetStackCount() + int/2)
 		caster:ModifyIntellect(int/2)
 	end
+	AddReliableStats(caster, str and str/2, agi and agi/2, int and int/2)
 
 	-- телеметрия: событие "tome" и накопленное в heartbeat (lib/match_telemetry.lua)
 	if MatchTelemetry and MatchTelemetry.OnTome then
@@ -49,6 +89,8 @@ function tome_levelup(keys)
 	if not caster or not caster:IsRealHero() then return end
 	if caster:HasModifier("modifier_arc_warden_tempest_double") then return end
 	local n = TakeWholeStack(keys.ability)
+	AddTomeGold(caster, keys.ability, n)
+	CountTome(caster, keys.ability, n)
 
 	for _ = 1, n do
 		local level = caster:GetLevel()
@@ -73,6 +115,8 @@ function MedicalTractat(keys)
 	local cost = keys.ability:GetCost() 
 
 	local n = TakeWholeStack(keys.ability)
+	AddTomeGold(caster, keys.ability, n)
+	CountTome(caster, keys.ability, n)
 	caster.medical_tractates = caster.medical_tractates + n
 
 	if MatchTelemetry and MatchTelemetry.OnTome then

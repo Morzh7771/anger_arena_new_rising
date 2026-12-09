@@ -64,11 +64,8 @@ function mm:OnCreated()
 	local p = self:GetParent()
 	local radius = self:GetAbility():GetSpecialValueFor("share_radius")
 
+	-- пока идёт задержка - только кольцо; коса падает в момент удара (Strike)
 	self.ring = BossKit:TelegraphFollow(p, radius, self:GetDuration())
-	self.scythe = ParticleManager:CreateParticle(SCYTHE_START_FX, PATTACH_ABSORIGIN_FOLLOW, p)
-	ParticleManager:SetParticleControlEnt(self.scythe, 0, p, PATTACH_ABSORIGIN_FOLLOW, nil, p:GetAbsOrigin(), true)
-	ParticleManager:SetParticleControlEnt(self.scythe, 1, p, PATTACH_ABSORIGIN_FOLLOW, nil, p:GetAbsOrigin(), true)
-	p:EmitSound("Hero_Necrolyte.ReapersScythe.Target")
 
 	-- удар по своему таймеру: проверка остатка времени в OnDestroy на
 	-- естественном истечении срабатывала не всегда, и коса не била
@@ -115,6 +112,13 @@ function mm:Strike()
 			ability = ab,
 		})
 	end
+
+	-- коса и урон в один момент
+	local sfx = ParticleManager:CreateParticle(SCYTHE_START_FX, PATTACH_ABSORIGIN_FOLLOW, p)
+	ParticleManager:SetParticleControlEnt(sfx, 0, p, PATTACH_ABSORIGIN_FOLLOW, nil, p:GetAbsOrigin(), true)
+	ParticleManager:SetParticleControlEnt(sfx, 1, p, PATTACH_ABSORIGIN_FOLLOW, nil, p:GetAbsOrigin(), true)
+	ParticleManager:ReleaseParticleIndex(sfx)
+	p:EmitSound("Hero_Necrolyte.ReapersScythe.Target")
 
 	local fx = ParticleManager:CreateParticle(SCYTHE_FX, PATTACH_ABSORIGIN_FOLLOW, p)
 	ParticleManager:SetParticleControlEnt(fx, 0, caster, PATTACH_POINT_FOLLOW, "attach_attack1", caster:GetAbsOrigin(), true)

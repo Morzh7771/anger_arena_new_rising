@@ -17,7 +17,13 @@ item_disperser_aa_1 = class({
         if self:GetCaster():HasModifier("modifier_spirit_breaker_charge_of_darkness") then 
             ftarget = self:GetCaster()
         end
-        local enemies = FindUnitsInRadius(self:GetCaster():GetTeamNumber(), ftarget:GetAbsOrigin(), nil, self:GetSpecialValueFor("radius"), DOTA_UNIT_TARGET_TEAM_BOTH, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NOT_ATTACK_IMMUNE, FIND_ANY_ORDER, false)
+        local enemies
+        if self:GetSpecialValueFor("radius") <= 0 then
+            -- Diffusal Blade: одиночная цель
+            enemies = { ftarget }
+        else
+            enemies = FindUnitsInRadius(self:GetCaster():GetTeamNumber(), ftarget:GetAbsOrigin(), nil, self:GetSpecialValueFor("radius"), DOTA_UNIT_TARGET_TEAM_BOTH, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NOT_ATTACK_IMMUNE, FIND_ANY_ORDER, false)
+        end
 		for _, target in pairs(enemies) do
             if target:GetTeamNumber() == self:GetCaster():GetTeamNumber() then
                 target:Purge(false, true, false, false, false)
@@ -35,6 +41,7 @@ item_disperser_aa_1 = class({
     end,
 })
 item_disperser_aa_2 = item_disperser_aa_1
+item_diffusal_blade = item_disperser_aa_1
 item_disperser_aa_3 = item_disperser_aa_1
 
 modifier_item_disperser_aa = class({
@@ -61,21 +68,16 @@ function modifier_item_disperser_aa:OnAttackLanded(params)
     	if params.no_attack_cooldown then return end
         -- отладочный print убран: горячий путь (каждый удар/лечение)
     	if self:GetParent():FindModifierByName("modifier_item_disperser_aa") ~= self then return end
-			local damage_per_burn = self:GetAbility():GetSpecialValueFor("damage_per_burn")
-            local mana_burn_pct = params.target:GetMaxMana() * self:GetAbility():GetSpecialValueFor("mana_burn_pct") / 100
+			local target = params.target
+			if target:GetMaxMana() <= 0 or target:IsMagicImmune() then return end
+			local potency = AttackPotency:Get(self:GetParent(), params)
+            local mana_burn_pct = target:GetMaxMana() * self:GetAbility():GetSpecialValueFor("mana_burn_pct") / 100
             -- сжигание маны с действенностью атаки (apply_effectiveness, как feedback_mana_burn).
             -- Иллюзии как в доте: те же цифры x их действенность (Manta 35% и т.п.)
-            local mana_burn = (self:GetAbility():GetSpecialValueFor("mana_burn") + mana_burn_pct) * AttackPotency:Get(self:GetParent(), params)
-			local damageTable = {
-                attacker = self:GetParent(),
-                victim = params.target,
-                ability = self:GetAbility(),
-                damage_type = DAMAGE_TYPE_MAGICAL
-            }
-			if not params.target:IsMagicImmune() then
-				damageTable.damage = math.min(mana_burn, params.target:GetMana()) * damage_per_burn
-				params.target:Script_ReduceMana(mana_burn, self:GetAbility())
-			ApplyDamage(damageTable)
-		end
+            local mana_burn = (self:GetAbility():GetSpecialValueFor("mana_burn") + mana_burn_pct) * potency
+			target:Script_ReduceMana(mana_burn, self:GetAbility())
+			-- 1.11f: мана уже сожжена, урон = % от недостающей маны цели, магический
+			Util:DealFromMissingMana(target, self:GetParent(), self:GetAbility(), DAMAGE_TYPE_MAGICAL,
+				self:GetAbility():GetSpecialValueFor("missing_mana_damage_pct"), { mult = potency })
     end
 end

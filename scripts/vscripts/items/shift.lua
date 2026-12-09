@@ -17,3 +17,19 @@ function ShowUnit( event )
 	ParticleManager:ReleaseParticleIndex(event.caster.pfx)
 	event.caster.pfx = nil
 end
+
+-- Charon's Scepter: астрал. Если на владельце в момент каста висит Nullifier,
+-- длительность x nullifier_duration_pct% (1.11f). Проверка ДО модификатора:
+-- HideUnit снимает дебафы, в том числе сам Nullifier.
+function CharonApplyAstral(event)
+	local caster = event.caster
+	local ability = event.ability
+	if not caster or not ability then return end
+
+	local duration = ability:GetSpecialValueFor("astral_duration")
+	if caster:HasModifier("modifier_item_nullifier_mute") then
+		duration = duration * ability:GetSpecialValueFor("nullifier_duration_pct") / 100
+	end
+
+	ability:ApplyDataDrivenModifier(caster, caster, "modifier_charon", { duration = duration })
+end

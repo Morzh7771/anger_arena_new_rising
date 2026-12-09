@@ -42,7 +42,8 @@ function shadow:OnSpellStart()
 	local castAt = GameRules:GetGameTime()
 
 	for i = 1, count do
-		local pos = origin
+		-- тень всегда рядом с боссом, не под ним: под боссом её не ударить (боссы без коллизии)
+		local pos = origin - caster:GetForwardVector() * self:GetSpecialValueFor("first_offset")
 		if i > 1 then pos = origin + RandomVector(self:GetSpecialValueFor("second_offset")) end
 		pos = GetGroundPosition(pos, nil)
 
@@ -56,7 +57,7 @@ function shadow:OnSpellStart()
 				ParticleManager:SetParticleControl(fx, 0, s:GetAbsOrigin())
 				ParticleManager:ReleaseParticleIndex(fx)
 				s:EmitSound("Hero_FacelessVoid.TimeLockImpact")
-			end)
+			end, true)
 
 			-- часы над тенью: круг сжимается к моменту отката
 			s.aa_clock = BossKit:Telegraph(s:GetAbsOrigin(), 140, delay)
@@ -78,7 +79,11 @@ function shadow:OnSpellStart()
 		for _, s in pairs(shadows) do
 			if s and not s:IsNull() then
 				BossKit:StopParticle(s.aa_clock)
-				if s:IsAlive() then UTIL_Remove(s) end
+				if s:IsAlive() then
+					-- уцелевшая тень бьёт вокруг себя
+					if not caster:IsNull() and caster:IsAlive() then self:_Strike(caster, s:GetAbsOrigin()) end
+					UTIL_Remove(s)
+				end
 			end
 		end
 
@@ -98,6 +103,29 @@ function shadow:OnSpellStart()
 		local fx2 = ParticleManager:CreateParticle(BACK_FX, PATTACH_ABSORIGIN, caster)
 		ParticleManager:ReleaseParticleIndex(fx2)
 	end)
+end
+
+-- Удар тени: strike_damage + strike_pct% макс. ХП врагам в strike_radius,
+-- иллюзии умирают.
+function shadow:_Strike(caster, pos)
+	local radius = self:GetSpecialValueFor("strike_radius")
+	local flat   = self:GetSpecialValueFor("strike_damage")
+	local pct    = self:GetSpecialValueFor("strike_pct")
+
+	local fx = ParticleManager:CreateParticle("particles/units/heroes/hero_faceless_void/faceless_void_time_lock_bash.vpcf", PATTACH_WORLDORIGIN, nil)
+	ParticleManager:SetParticleControl(fx, 0, pos)
+	ParticleManager:SetParticleControl(fx, 1, pos)
+	ParticleManager:ReleaseParticleIndex(fx)
+	EmitSoundOnLocationWithCaster(pos, "Hero_FacelessVoid.TimeLockImpact", caster)
+
+	for _, v in pairs(BossKit:Enemies(caster, pos, radius)) do
+		if v:IsIllusion() then
+			v:Kill(self, caster)
+		else
+			ApplyDamage({ victim = v, attacker = caster, damage = flat, damage_type = DAMAGE_TYPE_PURE, ability = self })
+			BossKit:PctDamage(caster, self, v, pct)
+		end
+	end
 end
 
 modifier_chronokeeper_shadow = modifier_chronokeeper_shadow or class({})
@@ -245,6 +273,18 @@ function walk:OnSpellStart()
 	FindClearSpaceForUnit(caster, to, true)
 	caster:SetForwardVector(Flat(to - from):Normalized())
 	ProjectileManager:ProjectileDodge(caster)
+
+	-- приземление: удар вокруг и диспел себя
+	local landR = self:GetSpecialValueFor("land_radius")
+	local land = caster:GetAbsOrigin()
+	local lfx = ParticleManager:CreateParticle("particles/units/heroes/hero_faceless_void/faceless_void_time_lock_bash.vpcf", PATTACH_WORLDORIGIN, nil)
+	ParticleManager:SetParticleControl(lfx, 0, land)
+	ParticleManager:SetParticleControl(lfx, 1, land)
+	ParticleManager:ReleaseParticleIndex(lfx)
+	for _, v in pairs(BossKit:Enemies(caster, land, landR)) do
+		BossKit:PctDamage(caster, self, v, self:GetSpecialValueFor("land_damage_pct"))
+	end
+	BossKit:Dispel(caster)
 end
 
 modifier_chronokeeper_slow = modifier_chronokeeper_slow or class({})

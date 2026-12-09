@@ -632,6 +632,10 @@ local PREWARM_LEVELUPS_PER_TICK = 4
 
 function modifier_monkey_king_wukongs_command_aa_scepter:PrewarmPool(caster, ability)
 	if ability:IsStolen() then return end
+	-- 1.11f: пул (14+ скрытых героев-клонов, у каждого свой серверный тик героя)
+	-- держим только у MK, который изучил ульт: раньше он висел с появления героя
+	-- у любого MK и грузил сервер всю игру
+	if ability:GetLevel() < 1 then return end
 	-- ждём асинхронный прекеш вещей героя, иначе солдаты с ERROR
 	if GameRules:GetGameTime() < (self.prewarm_after or 0) then return end
 
@@ -679,7 +683,7 @@ function modifier_monkey_king_wukongs_command_aa_scepter:OnIntervalThink()
 	if not ability or ability:IsNull() then return end
 	if not caster:IsRealHero() then return end
 
-	-- пул готовим сразу с появления героя, ещё до изучения ульта
+	-- пул готовим в фоне, как только ульт изучен (PrewarmPool)
 	self:PrewarmPool(caster, ability)
 
 	if ability:GetLevel() < 1 or not caster:HasScepter() then return end

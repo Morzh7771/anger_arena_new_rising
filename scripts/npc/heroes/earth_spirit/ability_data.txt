@@ -48,6 +48,7 @@ DOTAAbilities
 				"rock_damage"			
 				{
 					"value"									"150 200 250 300 350 400 450"
+					"CalculateSpellDamageTooltip"	"1"
 					"special_bonus_unique_earth_spirit_6"	"+250"
 				}	
 				"move_slow"									"50"
@@ -205,6 +206,7 @@ DOTAAbilities
 			"rock_damage"
 			{
 				"value"				"50 100 150 200 250 300 350"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_earth_spirit_5"				"+250"
 			}
 			"duration"									"2.0 2.3 2.6 2.9 3.2 3.5 3.7"
@@ -387,6 +389,7 @@ DOTAAbilities
 			"damage_per_second"	
 			{	
 				"value"										"50 100 150 200 250 300 350"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_earth_spirit_8"		"+25%"
 			}			
 			"damage_duration"	
@@ -424,7 +427,7 @@ DOTAAbilities
             }
 			"damage_pct"
 			{
-				"value"										"20"
+				"value"										"40"
 				"special_bonus_unique_earth_spirit_8"		"+25%"
 			}
 			"magnetize_self"

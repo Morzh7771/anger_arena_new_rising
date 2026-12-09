@@ -149,7 +149,7 @@ function tower_controller:OnAttacked(e)
 
 				-- Награда за захват. Каждый герой отдельно в pcall: если упадёт
 				-- на одном, остальные всё равно получат своё.
-				local towerGold = 300 + (GameRules:GetDOTATime(false, false) / 60) * 100
+				local towerGold = 450 + (GameRules:GetDOTATime(false, false) / 60) * 150
 
 				TeamHelper:ApplyForHeroes(team, function(playerid, hero)
 					local ok2, err2 = pcall(function()

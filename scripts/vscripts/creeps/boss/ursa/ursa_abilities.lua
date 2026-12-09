@@ -30,6 +30,7 @@ function es:OnSpellStart()
 	self.mark = nil
 	local caster = self:GetCaster()
 	local r = self:GetSpecialValueFor("radius")
+	BossKit:Dispel(caster) -- 1.11f: топнул - снял с себя дебаффы
 
 	for _, v in pairs(BossKit:Enemies(caster, caster:GetAbsOrigin(), r)) do
 		BossKit:PctDamage(caster, self, v, self:GetSpecialValueFor("damage_pct"))

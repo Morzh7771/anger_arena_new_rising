@@ -36,7 +36,11 @@ local function TeamStats(team)
 
 	for pid = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
 		if PlayerResource:IsValidPlayerID(pid) and PlayerResource:GetTeam(pid) == team then
-			nw = nw + NetWorth(pid)
+			-- 1.11f: предметы ливнувшего не держат нетворс его команды (его золото и так раздано союзникам).
+			-- Киллы - движковые киллы игроков: убийства, засчитанные врагам за лив (_G.Kills), сюда не входят.
+			if not PlayerResource:IsAbandoned(pid) then
+				nw = nw + NetWorth(pid)
+			end
 			kills = kills + (PlayerResource:GetKills(pid) or 0)
 		end
 	end

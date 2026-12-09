@@ -44,6 +44,8 @@ local ICON_FATIGUE = "s2r://panorama/images/spellicons/roshan_spell_block_png.vt
 local ICON_NEUTRAL = "s2r://panorama/images/hud/neutral_currency_icon_png.vtex"
 local ICON_GOLD    = "s2r://panorama/images/hud/icon_gold_psd.vtex"
 local ICON_ALLY    = "s2r://panorama/images/hud/reborn/icon_disconnect_png.vtex"
+-- наша книга силы (resource/flash3/images/items)
+local ICON_TOME    = "raw://resource/flash3/images/items/tome_str_6.png"
 
 -- Все плашки. Токены: #aa_alert_<id>_title / #aa_alert_<id>_text в addon_*.txt.
 -- test - переменные для тестовой команды (настоящие подставляет вызов).
@@ -63,6 +65,9 @@ local DEFS = {
 	ally_left           = { icon = ICON_ALLY,    style = "Danger", duration = 10, test = function() return { name = "Player" } end },
 	enemy_left          = { icon = ICON_KILLS,   style = "Goal",   duration = 12, test = function() return { name = "Player", kills = 8 } end },
 	ally_afk            = { icon = ICON_ALLY,    style = "Danger", duration = 10, test = function() return { name = "Player" } end },
+	duel_double_kills   = { icon = ICON_DUEL,    style = "Danger", duration = 14, test = function() return { x = 2 } end },
+	rich_tomes          = { icon = ICON_TOME,    style = "Info",   duration = 16, test = function() return { gold = "100 000" } end },
+	match_over_free     = { icon = ICON_DUEL,    style = "Goal",   duration = 25 },
 	aghanim_tormentor   = { icon = "s2r://panorama/images/items/ultimate_scepter_roshan_png.vtex", style = "Info", duration = 12 },
 }
 
@@ -74,19 +79,20 @@ local BLOCKS = { "decisive", "basics", "bosses", "economy", "team" }
 local ALWAYS = { decisive = true }
 
 local BLOCK_OF = {
-	decisive_ours = "decisive", decisive_enemy = "decisive",
+	decisive_ours = "decisive", decisive_enemy = "decisive", duel_double_kills = "decisive",
+	match_over_free = "decisive",
 	goal = "basics", duel_soon = "basics",
 	bosses_spawned = "bosses", enemy_first_boss = "bosses", no_boss_yet = "bosses",
 	boss_fatigue = "bosses", aghanim_tormentor = "bosses",
-	bounty_rune = "economy", wisdom_rune = "economy", neutral_tier = "economy", underdog = "economy",
+	bounty_rune = "economy", wisdom_rune = "economy", neutral_tier = "economy", underdog = "economy", rich_tomes = "economy",
 	ally_left = "team", enemy_left = "team", ally_afk = "team",
 }
 
 -- порядок для -alert all и списка
 local ORDER = {
 	"goal", "duel_soon", "bosses_spawned", "enemy_first_boss", "no_boss_yet", "boss_fatigue",
-	"bounty_rune", "wisdom_rune", "neutral_tier", "aghanim_tormentor", "underdog",
-	"decisive_ours", "decisive_enemy", "ally_left", "enemy_left", "ally_afk",
+	"bounty_rune", "wisdom_rune", "neutral_tier", "aghanim_tormentor", "underdog", "rich_tomes",
+	"duel_double_kills", "decisive_ours", "decisive_enemy", "match_over_free", "ally_left", "enemy_left", "ally_afk",
 }
 
 local SOUND = "ui.npe_objective_given"
@@ -153,15 +159,10 @@ function H:Prefs(pid)
 	return p
 end
 
--- "auto": рейтинг не открыт или первая игра на патче. Бэкенд не ответил - показываем.
+-- "auto" (по умолчанию) теперь = показывать всем всегда: опытные игроки
+-- пропускали новые механики. Не хочешь - "Никогда" или блоки в настройках.
 function H:AutoOn(pid)
-	local info = self.info[pid]
-
-	if not info or info.games == nil then return true end
-	if info.games < CALIBRATION_GAMES then return true end
-	if info.patch_games ~= nil and info.patch_games <= 0 then return true end
-
-	return false
+	return true
 end
 
 function H:Wants(pid, id)
@@ -386,6 +387,11 @@ function H:OnKillLimitReached(team)
 	self:ShowOnce("decisive_enemy_" .. OtherTeam(team), "decisive_enemy", { team = OtherTeam(team) })
 end
 
+-- DuelController:_StartDuel: первая дуэль, где убийства идут в лимит x mult.
+function H:OnDoubleKillDuels(mult)
+	self:ShowOnce("duel_double_kills", "duel_double_kills", nil, { x = mult or 2 })
+end
+
 -- MadstoneSystem:OnDuelEnd: открылся новый разряд нейтралок. На каждый разряд.
 function H:OnNeutralTier(tier)
 	self:ShowOnce("neutral_tier_" .. tostring(tier), "neutral_tier", nil, { tier = tier })
@@ -481,6 +487,9 @@ function H:_CheckNoBoss()
 	end
 end
 
+-- столько золота на руках - плашка про книги атрибутов
+local RICH_GOLD = 100000
+
 function H:_CheckPlayers()
 	if GameRules:State_Get() ~= DOTA_GAMERULES_STATE_GAME_IN_PROGRESS then return end
 
@@ -491,6 +500,11 @@ function H:_CheckPlayers()
 			local team = PlayerResource:GetTeam(pid)
 
 			if IsPlayTeam(team) and PlayerResource:GetSelectedHeroEntity(pid) then
+				-- много золота на руках: подсказать про книги атрибутов
+				if PlayerResource:GetGold(pid) >= RICH_GOLD then
+					self:ShowOnce("rich_tomes_" .. pid, "rich_tomes", { pid = pid }, { gold = "100 000" })
+				end
+
 				if AfkTracker and PlayerResource:GetConnectionState(pid) == DOTA_CONNECTION_STATE_CONNECTED
 					and AfkTracker:IsAfk(pid) then
 					self:ShowOnce("ally_afk_" .. pid, "ally_afk", { team = team }, { name = SafeName(pid) })

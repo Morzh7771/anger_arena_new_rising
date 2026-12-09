@@ -158,6 +158,11 @@ function sw:OnTakeDamage(params)
 
 	self.done = true
 	BossKit:Dispel(p)
+	-- урон, на котором он превратился, часто несёт дебаф (баш, хекс) - он
+	-- вешается после этого события, поэтому снимаем ещё раз кадром позже
+	Timers:CreateTimer(FrameTime(), function()
+		if not p:IsNull() and p:IsAlive() then BossKit:Dispel(p) end
+	end)
 	p:AddNewModifier(p, self:GetAbility(), "modifier_lycan_boss_shapeshift", {})
 
 	local fx = ParticleManager:CreateParticle("particles/units/heroes/hero_lycan/lycan_shapeshift_cast.vpcf", PATTACH_ABSORIGIN_FOLLOW, p)

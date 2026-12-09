@@ -32,13 +32,17 @@ DOTAAbilities
 		
 		// Damage.
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityDamage"					"120 180 240 300 360 420 480"
 		"AbilityDuration"				"1.6"
 		
 		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"AbilityDamage"
+			{
+				"value"		"120 180 240 300 360 420 480"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"delay"				"0.35"
 			"radius"
 			{
@@ -101,8 +105,8 @@ DOTAAbilities
 		{
 			"num_explosions"
 			{
-				"value"		"40"
-				"special_bonus_unique_leshrac_1" "+40"
+				"value"		"30"
+				"special_bonus_unique_leshrac_1" "+20"
 			}
 			"radius"            
             {
@@ -117,6 +121,7 @@ DOTAAbilities
             "damage"
             {
                 "value"     "10 18 26 34 42 50 58"
+                "CalculateSpellDamageTooltip"	"1"
             }
             "targets"
             {
@@ -167,6 +172,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"			"90 140 190 240 290 340 390"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_leshrac_6"	  "+100"
 			}			
 			"jump_count"			"5 6 7 8 9 10 11"	
@@ -277,6 +283,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"			"80 135 180 235 280 335 380"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_leshrac_3" "+30"
 			}
 			"damage_resistance"

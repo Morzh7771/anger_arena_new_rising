@@ -121,11 +121,15 @@ function DiagLog:Summary()
 
 	table.sort(list, function(a, b) return a.ms > b.ms end)
 
+	local entCount = CountEntities()
+	local neutralCount = CountClass("npc_dota_creep_neutral")
+	local dropCount = CountClass("dota_item_drop")
+
 	self:Print("perf", "таймеров %d | сущностей %d (нейтралов %d, предметов на земле %d) | Lua %.1f MB | новых частиц %d",
 		CountTable(Timers.timers),
-		CountEntities(),
-		CountClass("npc_dota_creep_neutral"),
-		CountClass("dota_item_drop"),
+		entCount,
+		neutralCount,
+		dropCount,
 		collectgarbage("count") / 1024,
 		newParticles)
 
@@ -150,6 +154,30 @@ function DiagLog:Summary()
 		local e = list[i]
 
 		self:Print("perf", "  %6.1f ms  x%-5d max %5.1f ms  %s", e.ms, e.n, e.max, e.src)
+	end
+
+	-- компактная сводка на бэкенд (событие server_perf, lib/error_report.lua)
+	if ErrorReport and ErrorReport.PushPerf then
+		local top = {}
+
+		for i = 1, math.min(5, #list) do
+			local e = list[i]
+
+			top[i] = { src = e.src, ms = math.floor(e.ms), n = e.n, max = math.floor(e.max) }
+		end
+
+		ErrorReport.PushPerf({
+			timers = CountTable(Timers.timers),
+			ents = entCount,
+			neutrals = neutralCount,
+			drops = dropCount,
+			lua_mb = math.floor(collectgarbage("count") / 1024 * 10) / 10,
+			particles_new = newParticles,
+			cb_ms = math.floor(total),
+			slow = slowFrames,
+			slow_ms = math.floor(slowMs),
+			top = top,
+		})
 	end
 
 	newParticles = 0

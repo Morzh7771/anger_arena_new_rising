@@ -207,9 +207,17 @@ function modifier_aa_creep_windup:OnCreated(kv)
 		parent:FaceTowards(self.pos)
 	end
 
+	-- Зона заполняется от центра к краю ровно к удару: замах + настоящий каст поинт
+	-- (повторный приказ после замаха проигрывает его заново). Анимацию каста
+	-- играет сам повторный каст; на замахе - только у мгновенных скиллов, иначе
+	-- было две анимации подряд.
+	self.cast_point = math.max(ab.GetCastPoint and ab:GetCastPoint() or 0, 0)
 	self.act = ab.GetCastAnimation and ab:GetCastAnimation() or 0
 	if not self.act or self.act == 0 then self.act = ACT_DOTA_CAST_ABILITY_1 end
-	parent:StartGestureWithPlaybackRate(self.act, 0.6)
+	if self.cast_point < 0.15 then
+		parent:StartGestureWithPlaybackRate(self.act, 0.6)
+		self.gesture = true
+	end
 
 	Mark(parent, self)
 
@@ -222,12 +230,13 @@ function modifier_aa_creep_windup:OnCreated(kv)
 		if self.kind == "point" or radius > 0 then
 			radius = math.max(radius, MIN_RADIUS)
 			local center = self.kind == "point" and self.pos or parent:GetAbsOrigin()
-			local t = self:GetDuration()
+			local t = self:GetDuration() + self.cast_point
 			local fx = ParticleManager:CreateParticle(FX_ZONE, PATTACH_WORLDORIGIN, nil)
 			ParticleManager:SetParticleControl(fx, 0, center)
 			ParticleManager:SetParticleControl(fx, 1, Vector(radius, 0, -radius / t))
 			ParticleManager:SetParticleControl(fx, 2, Vector(t, 0, 0))
-			self:AddParticle(fx, false, false, -1, false, false)
+			-- зона живёт дольше замаха, до удара; при срыве замаха гасим сразу
+			self.zone = fx
 		end
 	end
 
@@ -248,13 +257,36 @@ function modifier_aa_creep_windup:OnDestroy()
 	if not IsServer() then return end
 	local parent = self:GetParent()
 	local ab = self:GetAbility()
-	parent:FadeGesture(self.act or ACT_DOTA_CAST_ABILITY_1)
-	if self.cancelled or not parent:IsAlive() or not ab or ab:IsNull() or not ab:IsFullyCastable() then return end
+	if self.gesture then parent:FadeGesture(self.act or ACT_DOTA_CAST_ABILITY_1) end
+
+	local zone = self.zone
+	local function KillZone()
+		if zone then
+			ParticleManager:DestroyParticle(zone, false)
+			ParticleManager:ReleaseParticleIndex(zone)
+			zone = nil
+		end
+	end
+
+	if self.cancelled or not parent:IsAlive() or not ab or ab:IsNull() or not ab:IsFullyCastable() then
+		KillZone()
+		return
+	end
+	Timers:CreateTimer(self.cast_point + 0.1, KillZone)
 
 	ab.aa_telegraph_ok = true
 	if self.kind == "unit" then
-		if not self.target or self.target:IsNull() or not self.target:IsAlive() then ab.aa_telegraph_ok = nil return end
-		parent:CastAbilityOnTarget(self.target, ab, -1)
+		local tgt = self.target
+		if not tgt or tgt:IsNull() or not tgt:IsAlive() then ab.aa_telegraph_ok = nil return end
+		-- цель ушла из радиуса: не бежим за ней (крип бегал, флаг сгорал, и
+		-- замах начинался заново - бесконечный каст). Скилл ждёт 2 с.
+		local range = ab:GetCastRange(tgt:GetAbsOrigin(), tgt) + parent:GetCastRangeBonus() + 100
+		if range > 100 and (tgt:GetAbsOrigin() - parent:GetAbsOrigin()):Length2D() > range then
+			ab.aa_telegraph_ok = nil
+			ab:StartCooldown(2)
+			return
+		end
+		parent:CastAbilityOnTarget(tgt, ab, -1)
 	elseif self.kind == "point" then
 		parent:CastAbilityOnPosition(self.pos, ab, -1)
 	else

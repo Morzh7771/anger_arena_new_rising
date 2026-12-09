@@ -102,7 +102,7 @@ DOTAAbilities
 			}
 			"damage_pct"			
 			{	
-				"value"				"12"
+				"value"				"60"
 			}
 
 			"blade_fury_damage_per_tick"			
@@ -130,7 +130,11 @@ DOTAAbilities
 				"special_bonus_shard"		"+35"
 			}
 			
-			"blade_fury_damage"				"85 115 145 175 205 235 265"
+			"blade_fury_damage"
+			{
+				"value"		"85 115 145 175 205 235 265"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"blade_fury_damage_tick"
 			{
 				"value"				"0.2"

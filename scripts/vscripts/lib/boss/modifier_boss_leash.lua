@@ -17,6 +17,7 @@ local RESUME_RANGE    = 900  -- запас, чтобы не дёргался н�
 local HOME_RANGE      = 100
 local SPEED_PCT       = 100
 local TICK            = 0.2
+local IDLE_RETURN     = 5    -- сек без действий не на своей точке - идёт домой (1.11f)
 
 function mod:IsHidden()      return true  end
 function mod:IsPurgable()    return false end
@@ -26,6 +27,7 @@ function mod:OnCreated()
 	if not IsServer() then return end
 	self.spawn = self:GetParent():GetAbsOrigin()
 	self.returning = false
+	self.activeAt = GameRules:GetGameTime()
 	self:StartIntervalThink(TICK)
 end
 
@@ -61,6 +63,19 @@ function mod:OnIntervalThink()
 	if not self.returning and dist > LEASH then
 		self:SetReturning(true)
 		parent:Stop()
+	end
+
+	-- без действий (не бьёт, не кастует, не канал) дольше IDLE_RETURN не на своей точке - домой
+	if not self.returning then
+		local now = GameRules:GetGameTime()
+		if dist <= HOME_RANGE or parent:IsAttacking() or parent:GetAttackTarget()
+			or parent:GetCurrentActiveAbility() or parent:IsChanneling() then
+			self.activeAt = now
+		elseif now - (self.activeAt or now) > IDLE_RETURN then
+			self.activeAt = now
+			self:SetReturning(true)
+			parent:Stop()
+		end
 	end
 
 	if self.returning then
@@ -101,16 +116,24 @@ function mod:OnDestroy()
 	self:GetParent().aa_leash_returning = nil
 end
 
+-- 1.11f: боссы всегда проходят сквозь юнитов и деревья (не застревают в препятствиях)
 function mod:CheckState()
 	if self:GetStackCount() == 1 then
 		return {
-			[MODIFIER_STATE_NO_UNIT_COLLISION] = true,
-			[MODIFIER_STATE_SILENCED]          = true,
-			[MODIFIER_STATE_MUTED]             = true,
-			[MODIFIER_STATE_DISARMED]          = true,
+			[MODIFIER_STATE_NO_UNIT_COLLISION]            = true,
+			[MODIFIER_STATE_ALLOW_PATHING_THROUGH_TREES]  = true,
+			[MODIFIER_STATE_FLYING_FOR_PATHING_PURPOSES_ONLY] = true,
+			[MODIFIER_STATE_SILENCED]                     = true,
+			[MODIFIER_STATE_MUTED]                        = true,
+			[MODIFIER_STATE_DISARMED]                     = true,
 		}
 	end
-	return {}
+	return {
+		[MODIFIER_STATE_NO_UNIT_COLLISION]           = true,
+		[MODIFIER_STATE_ALLOW_PATHING_THROUGH_TREES] = true,
+		-- ходит по хайграундам и через обрывы к цели (птица Huntress, сова на дереве)
+		[MODIFIER_STATE_FLYING_FOR_PATHING_PURPOSES_ONLY] = true,
+	}
 end
 
 function mod:DeclareFunctions()

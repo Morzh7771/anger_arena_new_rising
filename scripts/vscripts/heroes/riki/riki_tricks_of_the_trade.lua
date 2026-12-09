@@ -4,7 +4,7 @@
 -- канал атакует в спину врагов в radius (обычная атака + attack_damage, на время канала
 -- +agility_pct% ловкости), Backstab проходит
 -- по всем целям. Героев - до interval_targets за удар, как в доте.
--- Против крипов: каждый удар бьёт ВСЕХ крипов в зоне, но без проков атаки (орбы, Backstab и т.п.).
+-- Против крипов: каждый удар бьёт ВСЕХ крипов в зоне, без проков атаки (орбы и т.п.), кроме Backstab - его урон докидываем сами.
 -- Аганим: можно спрятаться в союзника (зона едет с ним, +scepter_bonus_duration сек,
 -- +scepter_bonus_attacks ударов, союзнику +scepter_movespeed% скорости).
 
@@ -177,6 +177,9 @@ function modifier_riki_tricks_of_the_trade_aa:OnIntervalThink()
 	end
 	for _, c in ipairs(creeps) do table.insert(targets, c) end
 
+	local backstab = parent:FindAbilityByName("riki_innate_backstab")
+	if backstab and (backstab:GetLevel() < 1 or parent:PassivesDisabled()) then backstab = nil end
+
 	for _, target in ipairs(targets) do
 		-- встаём невидимым за спину цели: Backstab срабатывает сам
 		local behind = target:GetAbsOrigin() - target:GetForwardVector() * 50
@@ -185,6 +188,12 @@ function modifier_riki_tricks_of_the_trade_aa:OnIntervalThink()
 		-- по крипам (бьём всех в зоне) - голая атака: без орбов и проков модификаторов атаки
 		local full = not (target:GetTeamNumber() == DOTA_TEAM_NEUTRALS and not target:IsHero() and not target.IsAngelArenaBoss)
 		parent:PerformAttack(target, full, full, true, true, false, false, true)
+		-- по крипам из проков работает только Backstab: голая атака его не даёт, докидываем
+		-- тот же урон (ловкость x damage_multiplier, физический) - мы всегда за спиной цели
+		if not full and backstab and not target:IsNull() and target:IsAlive() then
+			Util:DealPercentDamage(target, parent, DAMAGE_TYPE_PHYSICAL,
+				parent:GetAgility() * backstab:GetSpecialValueFor("damage_multiplier"), 0, backstab)
+		end
 	end
 	parent:SetAbsOrigin(self.center)
 end

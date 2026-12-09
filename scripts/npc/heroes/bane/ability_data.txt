@@ -34,7 +34,7 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"damage_reduction"						"55 55 60 60 65 65 70"
+			"damage_reduction"						"25 25 30 30 35 35 40"
 			"heal_reduction"
 			{
 				"value" 							"20"
@@ -90,6 +90,7 @@ DOTAAbilities
 			"brain_sap_damage"				
 			{
 				"value"									"100 150 200 250 300 350 400"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_bane_2"			"+350"
 			}
 			"AbilityCooldown"
@@ -166,7 +167,7 @@ DOTAAbilities
 				"value"			"70 110 150 190 230 270 310"
 				"CalculateSpellDamageTooltip" "1"
 			}
-			"damage_pct"					"27.5"			// урон от интеллекта, lib/percent_damage.lua
+			"damage_pct"					"110"			// урон от интеллекта, lib/percent_damage.lua
 			"AbilityCooldown"				
 			{
 				"value"	"115 111 107 102 98 94 90"

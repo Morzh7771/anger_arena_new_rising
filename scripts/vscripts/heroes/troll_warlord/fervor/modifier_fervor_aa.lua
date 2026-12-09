@@ -42,6 +42,11 @@ function modifier_fervor_aa:GetModifierProcAttack_Feedback(params)
     if not IsServer() then return end
 	if parent:IsIllusion() then return end
 
+	-- 1.11f: значения читаем на каждом ударе. Интринсик создавался при уровне 0
+	-- врождённой, длительность кешировалась нулём и стаки сразу пропадали
+	self:OnRefresh()
+	if self.duration <= 0 then return end
+
 	parent:AddNewModifier(parent, self:GetAbility(), "modifier_fervor_aa_effect", { duration = self.duration })
 	local stack_count = params.attacker:GetModifierStackCount("modifier_fervor_aa_effect", parent)
 	

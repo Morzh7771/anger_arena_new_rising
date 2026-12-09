@@ -31,6 +31,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"													"100 135 170 205 240 275 310"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_death_prophet_crypt_swarm_damage"	"+50"
 			}
 			"AbilityCooldown"
@@ -241,22 +242,12 @@ DOTAAbilities
 				"value"				"50 75 100 125 150 175 200"
 				"special_bonus_unique_death_prophet_3"	"+100"
 			}
-			"damage_pct"				"1.0 1.5 2.0 2.5 3.0 3.5 4.0"
 			"haunt_duration"				"6"
 			"siphon_buffer"			"250"
 			"AbilityChargeRestoreTime"		
 			{
 				"value"					"25"
 				"special_bonus_unique_death_prophet_5" "-5"
-			}
-			"shard_bonus_charges"
-			{
-			}
-			"shard_fear_duration"
-			{
-			}
-			"shard_consecutive_siphon_duration"
-			{
 			}
 			"bonus_charges"				"+0"
 			"max_health_damage_pct"
@@ -312,14 +303,22 @@ DOTAAbilities
 			}
 			"spirits"				
 			{
-				"value"									"8 12 16 20 24 28 32"
+				"value"									"12 16 20 24 28 32 36"
 				"special_bonus_unique_death_prophet" 	"+8"
 			}
 			"spirit_speed"			"525"
 			"max_distance"			"2000"
 			"give_up_distance"		"1200"
-			"min_damage"			"75"
-			"max_damage"			"80"
+			"min_damage"
+			{
+				"value"		"60 80 100 120 140 160 180"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+			"max_damage"
+			{
+				"value"		"60 80 100 120 140 160 180"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"hero_spirit_min_damage"
 			{
 				"value"										"0"
@@ -328,8 +327,8 @@ DOTAAbilities
 			{
 				"value"										"0"
 			}
-			"heal_percent"			"25"
-			"average_damage"		"77"
+			"heal_percent"			"35"
+			"average_damage"		"60 80 100 120 140 160 180"
 			"ghost_spawn_rate"	"0.25"
 			"scepter_movespeed_slow"
 			{

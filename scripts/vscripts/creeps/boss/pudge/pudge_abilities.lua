@@ -204,12 +204,16 @@ end
 pudge_boss_dismember = pudge_boss_dismember or class({})
 local dis = pudge_boss_dismember
 
+local DODGE_RADIUS = 175
+
 function dis:GetChannelTime() return self:GetSpecialValueFor("duration") end
 
 function dis:OnAbilityPhaseStart()
 	if not IsServer() then return true end
 	local t = self:GetCursorTarget()
-	if t then self.mark = BossKit:TelegraphFollow(t, 150, self:GetCastPoint()) end
+	-- круг стоит на месте цели в начале замаха: вышел из него - увернулся
+	self.spot = t and t:GetAbsOrigin()
+	if t then self.mark = BossKit:Telegraph(self.spot, DODGE_RADIUS, self:GetCastPoint()) end
 	return true
 end
 
@@ -222,7 +226,14 @@ function dis:OnSpellStart()
 	BossKit:StopParticle(self.mark)
 	self.mark = nil
 	local t = self:GetCursorTarget()
-	if not t then return end
+	local caster = self:GetCaster()
+	if not t or (self.spot and (t:GetAbsOrigin() - self.spot):Length2D() > DODGE_RADIUS) then
+		-- увернулся: канал сбиваем, без хила и диспела
+		Timers:CreateTimer(FrameTime(), function()
+			if not caster:IsNull() and caster:IsChanneling() then caster:InterruptChannel() end
+		end)
+		return
+	end
 	self.target = t
 	self.tick = 0
 	t:AddNewModifier(self:GetCaster(), self, "modifier_stunned", { duration = self:GetChannelTime() })

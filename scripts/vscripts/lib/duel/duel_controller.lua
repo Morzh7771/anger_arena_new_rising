@@ -15,6 +15,10 @@ local DUEL_GOLD_PER_MINUTE = 30
 local DUEL_GIVE_VISION_TIME = 30
 -- за сколько секунд до первой дуэли плашка о дуэлях
 local FIRST_DUEL_ALERT_SEC = 15
+-- с этой дуэли (по циклу, пропущенные тоже в счёт) убийство на дуэли идёт
+-- в лимит убийств x2. 6-я дуэль - сразу после открытия 5 тира нейтралок.
+local DUEL_DOUBLE_KILLS_FROM = 6
+local DUEL_KILL_MULTIPLIER   = 2
 
 DuelController = DuelController or class({})
 
@@ -49,6 +53,36 @@ function DuelController:AddLastDuelTeam( val )
 	else
 		self.duelEndTeams[val] = 1
 	end
+end
+
+-- DuelLibrary:DeathListener: герой умер на дуэли. Множитель запоминаем на
+-- герое сразу - последняя смерть закрывает дуэль раньше, чем
+-- AngelArena:OnEntityKilled считает убийство.
+function DuelController:MarkDuelDeath(unit)
+	unit.aaDuelDeathTime = GameRules:GetGameTime()
+	unit.aaDuelDeathMult = self.doubleKillDuel and DUEL_KILL_MULTIPLIER or 1
+end
+
+-- Сколько засчитать в лимит за убийство героя (AngelArena:OnEntityKilled).
+-- x2 только за смерть на самой дуэли, в этом же кадре.
+function DuelController:KillLimitMultiplier(unit)
+	if unit and unit.aaDuelDeathTime == GameRules:GetGameTime() then
+		return unit.aaDuelDeathMult or 1
+	end
+
+	-- наш слушатель смерти сработал раньше дуэльного: герой ещё в бойцах
+	if unit and self.doubleKillDuel and DuelLibrary:IsDuelActive()
+		and DuelLibrary.currentWarriors and DuelLibrary.currentWarriors[unit] then
+		return DUEL_KILL_MULTIPLIER
+	end
+
+	return 1
+end
+
+-- x2 под лимитом убийств (panorama duel.js): game_info.duel_kills.x
+function DuelController:_SetDoubleKills(on)
+	self.doubleKillDuel = on or nil
+	CustomNetTables:SetTableValue("game_info", "duel_kills", { x = on and DUEL_KILL_MULTIPLIER or 1 })
 end
 
 function DuelController:SetTime(val)
@@ -195,7 +229,14 @@ function DuelController:_StartDuel()
 	-- звук дуэли легионки на старт
 	EmitGlobalSound("Hero_LegionCommander.Duel.Cast")
 
-	DuelLibrary:StartDuel(radiantHeroes, direHeroes, nUnits, 
+	-- номер этой дуэли: реальные + пропущенные, плюс сама она
+	local double = self:GetDuelCycle() + 1 >= DUEL_DOUBLE_KILLS_FROM
+
+	self:_SetDoubleKills(double)
+	-- плашка один раз за игру, на первой такой дуэли (lib/hud_alerts.lua)
+	if double and HudAlerts then pcall(HudAlerts.OnDoubleKillDuels, HudAlerts, DUEL_KILL_MULTIPLIER) end
+
+	DuelLibrary:StartDuel(radiantHeroes, direHeroes, nUnits,
 		function(winnerTeam) 
 			self:_OnDuelEnd(winnerTeam)
 		end)
@@ -231,6 +272,8 @@ end
 
 function DuelController:_OnDuelEnd(winnerTeam)
 	local duelCount = DuelLibrary:GetDuelCount()
+
+	self:_SetDoubleKills(false)
 
 	-- открытие следующего тира нейтралок и снятие лимита безумрудов
 	-- завязано именно на конец дуэли

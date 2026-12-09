@@ -109,6 +109,7 @@ local armor_when_spawn_table = {
 	["npc_dota_beastmaster_boar_5"]			= "modifier_summon",
 	["npc_dota_beastmaster_boar_6"]			= "modifier_summon",
 	["npc_dota_beastmaster_boar_7"]			= "modifier_summon",
+	["npc_dota_beastmaster_thunderhide"]	= "modifier_summon", -- аганим, как кабаны: сплэш summon_cleave
 
 	["npc_dota_unit_undying_zombie"]		= "modifier_summon_undying",
 	["npc_dota_unit_undying_zombie_torso"]	= "modifier_summon_undying",
@@ -131,6 +132,8 @@ local armor_when_spawn_table = {
 	["npc_dota_venomancer_plague_ward_6"] = "modifier_summon_plague_ward",
 	["npc_dota_venomancer_plague_ward_7"] = "modifier_summon_plague_ward",
 
+	-- 1.11f: птицы теперь npc_aa_visage_familiar (heroes/visage/unit.txt) - без этой строки терялся summon_cleave
+	["npc_aa_visage_familiar"] 			= "modifier_visage_familiars",
 	["npc_dota_visage_familiar1"] 			= "modifier_visage_familiars",
 	["npc_dota_visage_familiar2"] 			= "modifier_visage_familiars",
 	["npc_dota_visage_familiar3"] 			= "modifier_visage_familiars",

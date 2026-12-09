@@ -319,10 +319,14 @@ DOTAAbilities
 			"illusion_damage_multiplier"				"2"
 		}
 	}
-	"enchantress_rabblerouser"
+	"enchantress_rabblerouser_aa"
     {
         // General
         //-------------------------------------------------------------------------------------------------------------
+        // 1.11f: Lua (heroes/enchantress/enchantress_rabblerouser_aa.lua) - рост под 100 уровней и полсилы по боссам
+        "BaseClass"                     "ability_lua"
+        "ScriptFile"                    "heroes/enchantress/enchantress_rabblerouser_aa"
+        "AbilityTextureName"            "enchantress_rabblerouser"
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_AURA | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
         "SpellImmunityType"             "SPELL_IMMUNITY_ENEMIES_YES"
@@ -332,16 +336,8 @@ DOTAAbilities
         
         "AbilityValues"
         {
-            "base_damage_amp"           "10"
-            "damage_amp_per_level"      "3"
-            "damage_increase_tooltip"
-            {
-                "dynamic_value"         "true"
-            }
-        	"damage_amp"
-        	{
-        		"hero_levelup"				"4"
-        	}
+            "damage_amp_per_level"      "2"     // x уровень героя: 200% на 100-м (Lua)
+            "boss_pct"                  "50"    // по боссам - половина
         }
     }
 

@@ -8,3 +8,8 @@ function fervor_aa:GetIntrinsicModifierName()
     return "modifier_fervor_aa"
 end
 --------------------------------------------------------------------------------
+
+-- 1.11f: врождённая всегда 1 уровня (иначе значения KV нулевые)
+function fervor_aa:Spawn()
+    if IsServer() and self:GetLevel() < 1 then self:SetLevel(1) end
+end

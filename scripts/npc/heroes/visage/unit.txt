@@ -4,7 +4,9 @@
 // ХП/броню/урон/скорость/награду ставит способность из своих AbilityValues.
 "DOTAUnits"
 {
-	"npc_dota_visage_familiar1"
+	// 1.11f: своё имя. Под ванильным npc_dota_visage_familiar1 (класс npc_dota_visage_familiar)
+	// движковые Gravekeeper's Cloak / Silent as the Grave искали птиц своего класса
+	"npc_aa_visage_familiar"
 	{
 		"Ability20"			"summon_power_passive"	// бафф от статов хозяина
 		"BaseClass"					"npc_dota_creature"
@@ -39,8 +41,8 @@
 		"MagicalResistance"			"35"
 
 		"AttackCapabilities"		"DOTA_UNIT_CAP_RANGED_ATTACK"
-		"AttackDamageMin"			"25"
-		"AttackDamageMax"			"25"
+		"AttackDamageMin"			"33"
+		"AttackDamageMax"			"33"
 		"AttackDamageType"			"DAMAGE_TYPE_ArmorPhysical"
 		"AttackRate"				"1.2"
 		"AttackAnimationPoint"		"0.33"

@@ -38,16 +38,8 @@ function item_rattlecage:OnProjectileHit(target, location)
 	local hp_pct = self:GetSpecialValueFor("projectile_max_hp_pct")
 	local mult = (BossSpawner and BossSpawner:IsBoss(target)) and BOSS_PCT_MULT or 1
 
-	local attack_damage = caster:GetAverageTrueAttackDamage(target)
-	local damage = attack_damage * attack_pct / 100 + target:GetMaxHealth() * hp_pct / 100 * mult
-
-	ApplyDamage({
-		victim = target,
-		attacker = caster,
-		damage = damage,
-		damage_type = DAMAGE_TYPE_PHYSICAL,
-		ability = self,
-	})
+	Util:Damage({ victim = target, attacker = caster, ability = self, type = DAMAGE_TYPE_PHYSICAL,
+		from_attack = attack_pct, attack_damage = caster:GetAverageTrueAttackDamage(target), pct_max_hp = hp_pct * mult })
 
 	target:AddNewModifier(caster, self, "modifier_item_rattlecage_slow", { duration = self:GetSpecialValueFor("slow_duration") })
 end

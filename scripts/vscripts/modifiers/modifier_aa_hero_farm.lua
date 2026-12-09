@@ -128,6 +128,21 @@ H.npc_dota_hero_phantom_assassin = {
 	end,
 }
 
+-- Morphling: Adaptive Strike (Agi) по крипу бьёт ещё creep_extra_targets крипов рядом
+H.npc_dota_hero_morphling = {
+	cast = { morphling_adaptive_strike_agi = true },
+	damage = function(self, p, name)
+		if name ~= "morphling_adaptive_strike_agi" or not self:TakeCast(name) then return end
+		local ab = p.inflictor
+		local damage = p.original_damage * ab:GetSpecialValueFor("creep_extra_damage_pct") / 100
+		local list = Creeps(self:GetParent():GetTeamNumber(), p.unit:GetAbsOrigin(), ab:GetSpecialValueFor("creep_extra_radius"), p.unit, FIND_CLOSEST)
+		for i = 1, math.min(ab:GetSpecialValueFor("creep_extra_targets"), #list) do
+			self:Fly(p.unit, list[i], "particles/units/heroes/hero_morphling/morphling_adaptive_strike_agi_proj.vpcf", 1150,
+				function() self:Hit(list[i], damage, p.damage_type, ab) end)
+		end
+	end,
+}
+
 -- Wraith King: Hellfire Blast взрывается на крипе
 H.npc_dota_hero_skeleton_king = {
 	cast = { skeleton_king_hellfire_blast = true },
@@ -146,18 +161,23 @@ H.npc_dota_hero_skeleton_king = {
 	end,
 }
 
--- Anti-Mage: Mana Break бьёт соседей сожжённой маной
+-- Anti-Mage: Mana Break бьёт цель и соседей от недостающей маны цели
 H.npc_dota_hero_antimage = {
+	attack_any = true,
 	attack = function(self, p)
 		local parent = self:GetParent()
 		if parent:PassivesDisabled() then return end
 		local ab = Ability(parent, "antimage_mana_break")
 		local target = p.target
 		if not ab or target:GetMaxMana() <= 0 then return end
-		local burn = ab:GetSpecialValueFor("mana_per_hit") + target:GetMaxMana() * ab:GetSpecialValueFor("mana_per_hit_pct") / 100
-		-- мана уже снята атакой: сожгли не больше, чем было
-		burn = math.min(burn, target:GetMana() + burn)
-		local damage = burn * ab:GetSpecialValueFor("percent_damage_per_burn") / 100
+		-- 1.11f: мана уже сожжена атакой, урон = % от недостающей маны цели
+		local dmg = { victim = target, attacker = parent, ability = ab, type = DAMAGE_TYPE_PHYSICAL,
+			pct_missing_mana = ab:GetSpecialValueFor("missing_mana_damage_pct"),
+			mult = parent:IsIllusion() and ab:GetSpecialValueFor("illusion_percentage") / 100 or 1 }
+		local damage = Util:CalcDamage(dmg)
+		if damage <= 0 then return end
+		Util:Damage(dmg)
+		if parent:IsIllusion() or not IsFarmCreep(target) then return end
 		self:Splash(target, ab:GetSpecialValueFor("creep_splash_radius"), damage, DAMAGE_TYPE_PHYSICAL, ab,
 			"particles/generic_gameplay/generic_manaburn.vpcf")
 	end,
@@ -184,8 +204,9 @@ H.npc_dota_hero_life_stealer = {
 		if parent:PassivesDisabled() then return end
 		local ab = Ability(parent, "life_stealer_feast_aa")
 		if not ab then return end
-		local damage = p.target:GetMaxHealth() * ab:GetSpecialValueFor("hp_damage_percent") / 100
-			* ab:GetSpecialValueFor("creep_splash_pct") / 100
+		-- % от макс. ХП основной цели; Util считает половинный Spell Amp, урон раздаёт Splash
+		local damage = Util:CalcDamage({ victim = p.target, attacker = parent, ability = ab,
+			pct_max_hp = ab:GetSpecialValueFor("hp_damage_percent") * ab:GetSpecialValueFor("creep_splash_pct") / 100 })
 		self:Splash(p.target, ab:GetSpecialValueFor("creep_splash_radius"), damage, DAMAGE_TYPE_PHYSICAL, ab)
 	end,
 }
@@ -274,19 +295,48 @@ H.npc_dota_hero_monkey_king = {
 	end,
 }
 
--- Outworld Destroyer: шард - Astral бьёт ещё % текущей маны OD
+-- Outworld Destroyer: Astral бьёт % макс. маны OD (+ шард: % текущей), база Astral/Sanity Eclipse амплифицируется
 H.npc_dota_hero_obsidian_destroyer = {
 	damage = function(self, p, name)
-		if name ~= "obsidian_destroyer_astral_imprisonment" then return end
-		local pct = p.inflictor:GetSpecialValueFor("shard_mana_damage_pct")
-		if pct <= 0 then return end
+		if name ~= "obsidian_destroyer_astral_imprisonment" and name ~= "obsidian_destroyer_sanity_eclipse" then return end
 		local parent = self:GetParent()
-		-- и по героям: это шард, не фарм
+		local ab = p.inflictor
+		local no_amp = DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION
+		-- 1.11f: плоская база амплифицируется. Если движок нанёс её без Spell Amp - докидываем долю амплификации
+		local base = name == "obsidian_destroyer_astral_imprisonment" and ab:GetSpecialValueFor("damage") or ab:GetSpecialValueFor("base_damage")
+		local extra = 0
+		if bit.band(p.damage_flags or 0, no_amp) ~= 0 then
+			extra = base * parent:GetSpellAmplification(false)
+		end
+		if name == "obsidian_destroyer_astral_imprisonment" then
+			-- % макс. маны OD, без Spell Amp
+			extra = extra + parent:GetMaxMana() * ab:GetSpecialValueFor("max_mana_damage_pct") / 100
+			-- шард: % текущей маны (и по героям: это шард, не фарм)
+			extra = extra + parent:GetMana() * ab:GetSpecialValueFor("shard_mana_damage_pct") / 100
+		end
+		if extra <= 0 then return end
 		self.busy = true
-		ApplyDamage({ victim = p.unit, attacker = parent, damage = parent:GetMana() * pct / 100,
-			damage_type = p.damage_type, ability = p.inflictor })
+		ApplyDamage({ victim = p.unit, attacker = parent, damage = extra,
+			damage_type = p.damage_type, ability = ab, damage_flags = no_amp })
 		self.busy = false
 	end,
+}
+
+-- Chen (1.11f): Holy Persuasion не меняет долю здоровья крипа. Движок поднимает
+-- макс. здоровье до health_min, текущее оставалось прежним - крип выходил с меньшим %.
+H.npc_dota_hero_chen = {
+	start_fn = {
+		chen_holy_persuasion = function(self, ab)
+			local target = ab:GetCursorTarget()
+			if not target or target:IsNull() or target:IsHero() then return end
+			local pct = target:GetHealth() / math.max(1, target:GetMaxHealth())
+			Timers:CreateTimer(ab:GetCastPoint() + 0.1, function()
+				if target:IsNull() or not target:IsAlive() then return end
+				if target:GetPlayerOwnerID() ~= self:GetParent():GetPlayerOwnerID() then return end
+				target:SetHealth(math.max(1, target:GetMaxHealth() * pct))
+			end)
+		end,
+	},
 }
 
 -- Arc Warden (как у Ксена): Flux на крипе цепляет ещё крипов рядом,
@@ -326,14 +376,22 @@ function modifier_aa_hero_farm:DeclareFunctions()
 		MODIFIER_EVENT_ON_ATTACK_LANDED,
 		MODIFIER_EVENT_ON_TAKEDAMAGE,
 		MODIFIER_EVENT_ON_ABILITY_FULLY_CAST,
+		MODIFIER_EVENT_ON_ABILITY_START,
 		MODIFIER_EVENT_ON_DEATH,
 	}
 end
 
 function modifier_aa_hero_farm:OnAttackLanded(p)
 	if not IsServer() or self.busy or not self.cfg or not self.cfg.attack then return end
-	if p.attacker ~= self:GetParent() or not IsFarmCreep(p.target) then return end
-	if self:GetParent():IsIllusion() then return end
+	if p.attacker ~= self:GetParent() then return end
+	if self.cfg.attack_any then
+		-- хук на любые цели (Anti-Mage): сплеш по крипам внутри самого хука
+		local t = p.target
+		if not t or t:IsNull() or t:IsBuilding() or t:GetTeamNumber() == p.attacker:GetTeamNumber() then return end
+	else
+		if not IsFarmCreep(p.target) then return end
+		if self:GetParent():IsIllusion() then return end
+	end
 	self.cfg.attack(self, p)
 end
 
@@ -352,6 +410,12 @@ function modifier_aa_hero_farm:OnAbilityFullyCast(p)
 	local name = p.ability:GetAbilityName()
 	if self.cfg.cast and self.cfg.cast[name] then self:MarkCast(name) end
 	local fn = self.cfg.cast_fn and self.cfg.cast_fn[name]
+	if fn then fn(self, p.ability) end
+end
+
+function modifier_aa_hero_farm:OnAbilityStart(p)
+	if not IsServer() or not self.cfg or not self.cfg.start_fn or p.unit ~= self:GetParent() or not p.ability then return end
+	local fn = self.cfg.start_fn[p.ability:GetAbilityName()]
 	if fn then fn(self, p.ability) end
 end
 

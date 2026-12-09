@@ -93,6 +93,7 @@ DOTAAbilities
 			"torrent_damage"
 			{
 				"value"			"80 160 240 320 400 480 560"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_kunkka_7"		"+25%"
 			}
 			"percent_instant"			"0"
@@ -200,9 +201,10 @@ DOTAAbilities
             }
 			"damage_bonus"				
 			{
-                "value"         "30 60 90 120 150 180 210"
+                "value"         "60 80 100 120 140 160 180"
                 "special_bonus_unique_kunkka_2"     "+90"
             }
+			"attack_damage_pct"			"30 35 40 45 50 55 60"
 			"cleave_damage"				
 			{
 				"value"								"150"
@@ -220,8 +222,8 @@ DOTAAbilities
 			}
 			"AbilityCooldown"				
 			{
-				"value"					"3"
-				"special_bonus_unique_kunkka_5"			"-2"
+				"value"					"9 8 7 6 5 4 3"
+				"special_bonus_unique_kunkka_5"			"-1"
 			}
 			"cooldown_reduction_per_hero_hit"
             {
@@ -343,7 +345,6 @@ DOTAAbilities
 
 		// Damage.
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityDamage"					"500 600 700 800 900 1000 1100"
 	
 		// Cost
 		//-------------------------------------------------------------------------------------------------------------
@@ -354,6 +355,11 @@ DOTAAbilities
 		"HasScepterUpgrade"			"1"
 		"AbilityValues"
 		{
+			"AbilityDamage"
+			{
+				"value"		"500 600 700 800 900 1000 1100"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"tooltip_delay"				"3.1"
 			"ghostship_distance"		"2000"
 			"ghostship_width"           
@@ -383,7 +389,7 @@ DOTAAbilities
 
             "fleet_count"
             {
-                "special_bonus_scepter"     "2"
+                "special_bonus_scepter"     "3"
             }
 
             "fire_cannons"

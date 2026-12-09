@@ -3,7 +3,7 @@
 	дотовских (4-7) не собирал юнитов ("entity class is NULL"), поэтому призыв
 	и все способности птиц повторены здесь по описанию из доты:
 
-	  visage_summon_familiars            - призыв (Alt-каст: отзыв всех птиц)
+	  visage_summon_familiars_aa         - призыв (имя _aa: движковый Event_Killed Визажа по ванильному имени читал Lua-абилку как C++ класс и падал) (Alt-каст: отзыв всех птиц)
 	  visage_stone_form_self_cast        - D: ближайшая к Визажу птица уходит в камень
 	  visage_summon_familiars_stone_form - каменная форма птицы
 	  visage_summon_familiars_recall     - отзыв птицы к Визажу
@@ -17,7 +17,7 @@
 	Модификаторы связаны с клиентом в addon_init.lua.
 ]]
 
-local UNIT_NAME = "npc_dota_visage_familiar1"
+local UNIT_NAME = "npc_aa_visage_familiar" -- 1.11f: не ванильное имя (см. unit.txt)
 local UNIT_BASE_ATTACK_RANGE = 180 -- AttackRange в unit.txt
 
 LinkLuaModifier("modifier_visage_familiar_lua", "heroes/visage/visage_familiars", LUA_MODIFIER_MOTION_NONE)
@@ -50,7 +50,7 @@ end
 
 -- уровни способностей птиц и D-кнопки идут за уровнем ульты
 local function SyncLevels(hero)
-	local ult = hero:FindAbilityByName("visage_summon_familiars")
+	local ult = hero:FindAbilityByName("visage_summon_familiars_aa")
 	if not ult then return end
 
 	local level = ult:GetLevel()
@@ -88,18 +88,18 @@ end
 -- Призыв
 --------------------------------------------------------------------------------
 
-visage_summon_familiars = class({})
+visage_summon_familiars_aa = class({})
 
-function visage_summon_familiars:OnUpgrade()
+function visage_summon_familiars_aa:OnUpgrade()
 	SyncLevels(self:GetCaster())
 end
 
-function visage_summon_familiars:IsAltCast()
+function visage_summon_familiars_aa:IsAltCast()
 	local ok, state = pcall(function() return self:GetAltCastState() end)
 	return ok and state == true
 end
 
-function visage_summon_familiars:OnSpellStart()
+function visage_summon_familiars_aa:OnSpellStart()
 	local hero = self:GetCaster()
 
 	-- Alt-каст: отозвать всех птиц, без отката и маны
@@ -141,14 +141,14 @@ function visage_summon_familiars:OnSpellStart()
 			self:SetupFamiliar(familiar, hero)
 			table.insert(hero.aa_visage_familiars, familiar)
 		else
-			print("[visage_summon_familiars] cannot create " .. UNIT_NAME)
+			print("[visage_summon_familiars_aa] cannot create " .. UNIT_NAME)
 		end
 	end
 
 	SyncLevels(hero)
 end
 
-function visage_summon_familiars:SetupFamiliar(familiar, hero)
+function visage_summon_familiars_aa:SetupFamiliar(familiar, hero)
 	familiar.aa_visage_owner = hero
 	familiar:SetOwner(hero)
 	familiar:SetControllableByPlayer(hero:GetPlayerOwnerID(), true)
@@ -403,6 +403,7 @@ function modifier_visage_familiar_lua:DeclareFunctions()
 		MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE,
 		MODIFIER_PROPERTY_DAMAGEOUTGOING_PERCENTAGE,
 		MODIFIER_PROPERTY_ATTACK_RANGE_BONUS,
+		MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
 		MODIFIER_EVENT_ON_ATTACK_LANDED,
 	}
 end
@@ -413,6 +414,12 @@ end
 
 function modifier_visage_familiar_lua:GetModifierDamageOutgoing_Percentage()
 	return self.grave_damage or 0
+end
+
+-- 1.11f: скорость атаки птиц
+function modifier_visage_familiar_lua:GetModifierAttackSpeedBonus_Constant()
+	local ability = self:GetAbility()
+	return ability and not ability:IsNull() and ability:GetSpecialValueFor("familiar_attack_speed") or 0
 end
 
 function modifier_visage_familiar_lua:GetModifierAttackRangeBonus()

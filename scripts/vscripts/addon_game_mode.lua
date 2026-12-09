@@ -61,6 +61,7 @@ end
 
 -- защита ивентов панорамы - первой: оборачивает RegisterListener, а слушатели,
 -- зарегистрированные раньше неё, остаются без защиты
+safe_require('lib/error_report') -- до всех ListenToGameEvent (lib/error_report.lua)
 safe_require('lib/events_protector')
 
 -- ивент при подключении игрока (OnPlayerConnected) уходит раньше, чем его
@@ -84,6 +85,7 @@ safe_require('lib/stats_tooltip')
 safe_require('lib/duel/duel_controller')
 safe_require('lib/gpm_lib')
 safe_require('lib/percent_damage')
+safe_require('lib/ability_changes')
 safe_require('lib/boss/boss_spawner')
 safe_require('lib/panorama_pings')
 safe_require('lib/spawners/creep_spawner')
@@ -94,6 +96,7 @@ safe_require('lib/reconnect_team_fix')
 safe_require('lib/creep_pickups')
 safe_require('lib/spawners/creep_active_ai')
 safe_require('lib/spawners/camp_sleep')
+safe_require('lib/spawners/camp_smoke_scatter')
 safe_require('lib/neutral/madstone_system')
 safe_require('lib/lone_druid_bear') -- после madstone: оборачивает _EquipNeutral
 safe_require('lib/timers')
@@ -109,6 +112,7 @@ safe_require('lib/minimap_spots')
 safe_require('lib/shift_buy')
 safe_require('lib/dev_neutral_give')
 safe_require('lib/game_ender')
+safe_require('lib/match_over')
 safe_require('lib/repick_menu')
 safe_require('lib/tip_manager')
 safe_require('lib/custom_hero_wearables')
@@ -135,6 +139,7 @@ safe_require('lib/cosmetics/social')
 -- граффити и "Дай пять" (lib/cosmetics/caster.lua)
 safe_require('lib/cosmetics/caster')
 -- косметика на событиях: уровень, фонтан, скин героя, снаряд, мультикиллы, победа в дуэли
+safe_require('lib/bkb_disarm')
 safe_require('lib/cosmetics/events_fx')
 -- прогресс: пасс, осколки, сундуки, задания (бэкенд progression.py)
 safe_require('lib/progression')
@@ -154,6 +159,8 @@ safe_require('lib/hud_alerts')
 safe_require('lib/attack_capability_guard')
 -- Фарм героев: эффекты способностей против крипов (lib/hero_farm.lua)
 safe_require('lib/hero_farm')
+safe_require('lib/attack_pct_bonus') -- доп. урон проков от урона атаки (Jinada, Tidebringer, Bash, Headshot)
+safe_require('lib/cog_immune_limit') -- Clockwerk: иммунитет в когах только первые 3 сек
 -- премиум: точное время респавна боссов по Alt
 safe_require('lib/boss_timers_premium')
 safe_require('lib/boss/boss_fight_stats')
@@ -162,6 +169,7 @@ safe_require('lib/perf_toggle')
 -- тест боссов с механиками: консольные aa_boss / aa_boss_clear (lib/boss_test.lua)
 safe_require('lib/boss_test')
 safe_require('lib/damage_log') -- журнал урона премиум-игрокам (lib/damage_log.lua)
+safe_require('lib/manta_illusions') -- пассивка Manta Style для иллюзий (1.11f)
 
 function CEntityInstance:SetNetworkableEntityInfo(key, value)
     local t = CustomNetTables:GetTableValue("custom_entity_values", tostring(self:GetEntityIndex())) or {}
@@ -610,7 +618,7 @@ GOLD_FOR_COUR = 350
 -- Сколько золота держим в дотовском кошельке. Всё сверх уходит в запас
 -- (SaveGoldForPlayerId), иначе упрёмся в дотовский потолок 99999; игрок
 -- видит кошелёк + запас через нет-таблицу gold.
-local GOLD_WALLET_LIMIT = 50000
+local GOLD_WALLET_LIMIT = 80000 -- 1.11f: 50000 -> 80000, чтобы покупалась Книга богов (+50) за 57500
 
 local teleport_range = 350
 
@@ -640,9 +648,11 @@ function UpdatePlayersCount()
     }
 
     local nPlayersConnected = 0
+    local nPlayersOnline = 0 -- реально в игре сейчас (не disconnected), 1.11f
 
     TeamHelper:ApplyForPlayers(nil, function(playerid)
         if IsAbadonedPlayerID(playerid) then return end
+        if PlayerResource:IsConnected(playerid) then nPlayersOnline = nPlayersOnline + 1 end
 
         local team = PlayerResource:GetTeam(playerid)
         if team == 0 then return end -- invalid
@@ -662,9 +672,27 @@ function UpdatePlayersCount()
     -- Без этой проверки хост, зашедший один, получал конец игры через 30 секунд.
     if not had_players_on_both_teams then return end
 
-    if nPlayersConnected == 0 then
+    -- Все вышли (1.11f): движок долго не помечает отключившихся ливерами, и
+    -- решающая дуэль без участников шла по кругу бесконечно. Никого онлайн
+    -- ALL_LEFT_END_SEC подряд - заканчиваем. Победитель - команда, у которой
+    -- больше убийств (NEUTRALS движок победителем не принимает).
+    if nPlayersOnline == 0 then
+        AA_ALL_LEFT_SINCE = AA_ALL_LEFT_SINCE or GameRules:GetGameTime()
+    else
+        AA_ALL_LEFT_SINCE = nil
+    end
+
+    local allLeft = AA_ALL_LEFT_SINCE and GameRules:GetGameTime() - AA_ALL_LEFT_SINCE >= 60
+
+    if nPlayersConnected == 0 or allLeft then
+        local K = _G.Kills or {}
+        local rk, dk = K[DOTA_TEAM_GOODGUYS] or 0, K[DOTA_TEAM_BADGUYS] or 0
+        local winner = dk > rk and DOTA_TEAM_BADGUYS or DOTA_TEAM_GOODGUYS
         DuelController:SetFreezeTimer(true)
-        GameEnder:StartGameEnd(DOTA_TEAM_NEUTRALS)
+        if DuelLibrary and DuelLibrary.IsDuelActive and DuelLibrary:IsDuelActive() then
+            pcall(DuelController._CancelDuels, DuelController)
+        end
+        GameEnder:StartGameEnd(winner)
         is_game_end = true
         return
     end
@@ -731,6 +759,9 @@ function AngelArena:InitGameMode()
 	CreepSpawner:RegisterOnDeathCallback(function(arg) CreepLeveling:OnDeathCallback(arg); end)
 	-- хилки/манахилки с крипов
 	CreepSpawner:RegisterOnDeathCallback(function(arg) CreepPickups:OnCreepDeath(arg); end)
+	-- трупы крипов убираются через 3 с (lib/corpse_cleanup.lua)
+	safe_require('lib/corpse_cleanup')
+	if CorpseCleanup then CreepSpawner:RegisterOnDeathCallback(function(arg) CorpseCleanup:OnCreepDeath(arg); end) end
 	-- прокачка способностей крипов по времени игры (MaxLevel > 1) и ИИ кастомных активок
 	CreepSpawner:RegisterOnSpawnCallback(function(arg) CreepAbilityLevel:ApplyOnSpawn(arg.creep); end)
 	CreepSpawner:RegisterOnSpawnCallback(function(arg) CreepActiveAI:OnSpawn(arg); end)
@@ -819,7 +850,7 @@ function AngelArena:InitGameMode()
 	ListenToGameEvent('dota_item_purchased', Safe_Wrap(AngelArena, 'OnPlayerBuyItem'), self)
 	ListenToGameEvent( "dota_player_learned_ability", Dynamic_Wrap( Special_bonus_base_aa, "OnAbilityLearned" ), self )
 
-	GameRules:GetGameModeEntity():SetExecuteOrderFilter( Dynamic_Wrap( AngelArena, "ExecuteOrderFilterCustom" ), self )
+	GameRules:GetGameModeEntity():SetExecuteOrderFilter( ErrorReport and ErrorReport.Guard("filter:ExecuteOrderFilterCustom", Dynamic_Wrap( AngelArena, "ExecuteOrderFilterCustom" )) or Dynamic_Wrap( AngelArena, "ExecuteOrderFilterCustom" ), self )
 	PlayerResource:ClearOnAbandonedCallbacks()
 	PlayerResource:RegisterOnAbandonedCallback(function(arg) AngelArena:OnAbandoned(arg) end)
 	LinkLuaModifier("modifier_godmode", 'modifiers/modifier_godmode', LUA_MODIFIER_MOTION_NONE)
@@ -844,7 +875,7 @@ function AngelArena:InitGameMode()
 	GameMode:SetModifyGoldFilter(Safe_Wrap(AngelArena, "GoldFilter"), self)
 	GameMode:SetModifyExperienceFilter(Safe_Wrap(AngelArena, "ExperienceFilter"), self)
 	-- без Safe_Wrap: при ошибке он вернёт nil, и предмет не попадёт в инвентарь
-	GameMode:SetItemAddedToInventoryFilter(Dynamic_Wrap(AngelArena, "ItemAddedFilter"), self)
+	GameMode:SetItemAddedToInventoryFilter(ErrorReport and ErrorReport.Guard("filter:ItemAddedFilter", Dynamic_Wrap(AngelArena, "ItemAddedFilter")) or Dynamic_Wrap(AngelArena, "ItemAddedFilter"), self)
 	-- AttributeDerivedStats
 	--GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_MAGIC_RESISTANCE_PERCENT, 0)
 	--GameMode:SetCustomAttributeDerivedStatValue(DOTA_ATTRIBUTE_STRENGTH_STATUS_RESISTANCE_PERCENT, 0)
@@ -1590,6 +1621,24 @@ function AngelArena:OnNPCSpawned(keys)
 	local npc = EntIndexToHScript(keys.entindex)
 	local spawnedUnit = EntIndexToHScript(keys.entindex)
 	if not npc then return end
+	-- Руна иллюзий (1.11f): иллюзии суммонов-героев (медведь Lone Druid и т.п.)
+	-- не создаём - каждая тянула героическую инициализацию, лаги и краш сервера.
+	-- Иллюзии от руны получает только сам герой (npc_dota_hero_*).
+	if npc.IsIllusion and npc:IsIllusion() and npc.GetUnitName
+		and string.find(npc:GetUnitName() or "", "npc_dota_hero_", 1, true) ~= 1 then
+		local ill = npc
+		Timers:CreateTimer(0, function()
+			if ill:IsNull() then return nil end
+			-- от руны: свой модификатор руны или modifier_illusion без способности-создателя
+			-- (у Manta и т.п. способность есть - такие иллюзии не трогаем)
+			local mod = ill:FindModifierByName("modifier_illusion")
+			local ab = mod and mod:GetAbility()
+			if ill:HasModifier("modifier_rune_illusion") or (mod and (not ab or ab:IsNull())) then
+				ill:RemoveSelf()
+			end
+			return nil
+		end)
+	end
 	-- Змейки Расты - и из ульты, и шардовые от Shackles (их создаёт ванильная
 	-- способность): сплэш суммонов и бафф от статов хозяина. Хозяин
 	-- ставится кадром позже - ждём, как у медведя.
@@ -1635,6 +1684,8 @@ function AngelArena:OnNPCSpawned(keys)
 		end
 		if npc:IsRealHero()then
 			npc:AddNewModifier(npc, nil, "modifier_aa_hero", {duration = -1})
+			npc:AddNewModifier(npc, nil, "modifier_aa_mana_display", {duration = -1})
+			npc:AddNewModifier(npc, nil, "modifier_aa_stat_scaling", {duration = -1})
 			npc:AddAbility("divine_intervention")
 			if npc:HasAbility("twin_gate_portal_warp") == true then
                 npc:RemoveAbility("twin_gate_portal_warp");
@@ -1796,6 +1847,9 @@ function AngelArena:OnNPCSpawned(keys)
 							spawnedUnit:SetBaseAgility(att)
 							att = real_hero:GetBaseIntellect()
 							spawnedUnit:SetBaseIntellect(att)
+							-- 1.11f: и стаки книг (половина статов книг лежит в bonus_*_tome)
+							AACopyIllusionTomes(spawnedUnit, real_hero)
+							spawnedUnit:CalculateStatBonus(true)
 
 							local owner_team = real_hero:GetTeamNumber()
 
@@ -1890,7 +1944,9 @@ function AngelArena:OnEntityKilled(event)
 	end
 
 	if killedUnit:IsRealHero() and not killedUnit:IsReincarnating() and heroTeam and heroTeam ~= killedTeam and _G.Kills[heroTeam] then
-		_G.Kills[heroTeam] = _G.Kills[heroTeam] + 1
+		-- с 6-й дуэли убийство на дуэли идёт в лимит x2 (lib/duel/duel_controller.lua)
+		local add = DuelController and DuelController.KillLimitMultiplier and DuelController:KillLimitMultiplier(killedUnit) or 1
+		_G.Kills[heroTeam] = _G.Kills[heroTeam] + add
 	end
 
 	if (killedUnit:HasAbility("skeleton_king_reincarnation") or killedUnit:HasAbility("angel_arena_reincarnation")) then
@@ -2007,6 +2063,39 @@ function AngelArena:DamageFilter(event)
 		end
 	end
 
+	-- Rot по самому Пуджу: бонус от силы (modifier_aa_stat_scaling) не убивает.
+	-- Если тик смертелен, но без бонуса от силы не убил бы - оставляем 1 HP.
+	if attacker and victim and attacker == victim and skill_name == "pudge_rot" and damage > 0 then
+		local hp = victim:GetHealth()
+		if damage >= hp then
+			local ability = EntIndexToHScript(entindex_inflictor_const)
+			local lvl = ability:GetLevel() - 1
+			local base = ability:GetLevelSpecialValueNoOverride("rot_damage", lvl)
+			local total = ability:GetSpecialValueFor("rot_damage")
+			local base_part = total > 0 and damage * math.min(1, base / total) or damage
+			if base_part < hp then
+				event.damage = math.max(0, hp - 1)
+				damage = event.damage
+				if damage <= 0 then return false end
+			end
+		end
+	end
+
+	-- Purifying Flames по союзнику: бонус от интеллекта (modifier_aa_stat_scaling) не проходит,
+	-- союзник получает только базовый урон скилла.
+	if attacker and victim and skill_name == "oracle_purifying_flames" and damage > 0
+		and attacker ~= victim and attacker:GetTeamNumber() == victim:GetTeamNumber() then
+		local ability = EntIndexToHScript(entindex_inflictor_const)
+		if ability then
+			local base = ability:GetLevelSpecialValueNoOverride("damage", ability:GetLevel() - 1)
+			local total = ability:GetSpecialValueFor("damage")
+			if total > base and total > 0 then
+				event.damage = damage * base / total
+				damage = event.damage
+			end
+		end
+	end
+
 	-- Инвиз Трента (Nature's Guise) в ванили уроном не сбивается - у нас
 	-- сбивается любым уроном от врага
 	if attacker and victim and damage > 0 and victim:HasModifier("modifier_treant_natures_guise_invis")
@@ -2071,6 +2160,19 @@ function AngelArena:DamageFilter(event)
 			end
 
 			_G.AA_DMG_ORIGIN = prevOrigin
+		end
+	end
+
+	-- Crimson Guard 3: в активке физический урон за раз не выше physical_cap_pct% макс. ХП
+	if victim and damagetype_const == DAMAGE_TYPE_PHYSICAL and event.damage > 0 then
+		local crimson = victim:FindModifierByName("modifier_item_crimson_guard_extra")
+		local crimson_item = crimson and crimson:GetAbility()
+		if crimson_item and not crimson_item:IsNull() then
+			local cap_pct = crimson_item:GetSpecialValueFor("physical_cap_pct")
+			if cap_pct > 0 then
+				local cap = victim:GetMaxHealth() * cap_pct / 100
+				if event.damage > cap then event.damage = cap end
+			end
 		end
 	end
 

@@ -29,7 +29,17 @@ function item_repick_hero:OnSpellStart()
     end
     CustomGameEventManager:Send_ServerToPlayer(self:GetCaster():GetPlayerOwner(),"repick_hero_data",self.herodata)
     CustomGameEventManager:Send_ServerToPlayer(self:GetCaster():GetPlayerOwner(), "aa_repick_hero_menu_open", {} )
-    CustomGameEventManager:RegisterListener("aa_repick_menu_hero_start_repick", Dynamic_Wrap(self, '_repickHero'))
+
+    -- что этому игроку можно выбрать после этого каста (проверка в _repickHero)
+    local pid = self:GetCaster():GetPlayerOwnerID()
+    ITEM_REPICK_ALLOWED = ITEM_REPICK_ALLOWED or {}
+    ITEM_REPICK_ALLOWED[pid] = {}
+    for name in pairs(self.herodata) do ITEM_REPICK_ALLOWED[pid][name] = true end
+
+    -- слушатель один на всю игру (раньше регистрировался заново на каждый каст)
+    if not ITEM_REPICK_LISTENER then
+        ITEM_REPICK_LISTENER = CustomGameEventManager:RegisterListener("aa_repick_menu_hero_start_repick", Dynamic_Wrap(item_repick_hero, '_repickHero'))
+    end
 end
 function item_repick_hero:getHeroByName(name)
     local hero_data = PreloadCache:GetHeroData()
@@ -157,7 +167,18 @@ function item_repick_hero:_repickHero(data)
 
 	if not player then return end
 
-	local hero_name = data['hero_name']
+	local hero_name = tostring(data['hero_name'] or "")
+
+	-- клиенту не верим: герой должен быть из пары, предложенной кастом, и предмет
+	-- ещё у героя. Без этого любой мог запросом сменить героя на любого и бесплатно
+	local allowed = ITEM_REPICK_ALLOWED and ITEM_REPICK_ALLOWED[player_id]
+	if not allowed or not allowed[hero_name] then return end
+
+	local hero = player:GetAssignedHero()
+	if not hero or hero:IsNull() or not hero:FindItemInInventory("item_repick_hero") then return end
+	if hero:GetUnitName() == hero_name then return end
+
+	ITEM_REPICK_ALLOWED[player_id] = nil
 
 	item_repick_hero:PickHero( player, hero_name )
 end

@@ -26,11 +26,11 @@ local BOSS_PCT_MULT = 0.25
 local FX_METEOR = "particles/items4_fx/meteor_hammer_spell.vpcf" -- CP0 небо, CP1 земля, CP2 время падения
 local FX_BURN = "particles/items4_fx/meteor_hammer_spell_debuff.vpcf"
 
--- процент макс. HP цели с учётом боссов
-local function MaxHpPart(target, pct)
+-- процент макс. HP цели с учётом боссов (для Util:Damage pct_max_hp)
+local function MaxHpPct(target, pct)
 	if not target or target:IsNull() or pct == 0 then return 0 end
 	local mult = (BossSpawner and BossSpawner.IsBoss and BossSpawner:IsBoss(target)) and BOSS_PCT_MULT or 1
-	return target:GetMaxHealth() * pct / 100 * mult
+	return pct * mult
 end
 
 function item_fallen_sky:Precache(context)
@@ -105,13 +105,8 @@ function item_fallen_sky:Land(point)
 			enemy:AddNewModifier(caster, self, "modifier_item_fallen_sky_stun", { duration = stun })
 
 			if enemy:IsAlive() then
-				ApplyDamage({
-					victim = enemy,
-					attacker = caster,
-					damage = impact_flat_units + MaxHpPart(enemy, impact_pct),
-					damage_type = DAMAGE_TYPE_MAGICAL,
-					ability = self,
-				})
+				Util:Damage({ victim = enemy, attacker = caster, ability = self, type = DAMAGE_TYPE_MAGICAL,
+					flat = impact_flat_units, pct_max_hp = MaxHpPct(enemy, impact_pct) })
 			end
 		end
 	end
@@ -304,13 +299,6 @@ function modifier_item_fallen_sky_burn:OnIntervalThink()
 	local parent = self:GetParent()
 	if not ability or ability:IsNull() or not parent or parent:IsNull() or not parent:IsAlive() then return end
 
-	local damage = self.dps * self.interval + MaxHpPart(parent, self.pct) * self.interval
-
-	ApplyDamage({
-		victim = parent,
-		attacker = self:GetCaster(),
-		damage = damage,
-		damage_type = DAMAGE_TYPE_MAGICAL,
-		ability = ability,
-	})
+	Util:Damage({ victim = parent, attacker = self:GetCaster(), ability = ability, type = DAMAGE_TYPE_MAGICAL,
+		flat = self.dps, pct_max_hp = MaxHpPct(parent, self.pct), mult = self.interval })
 end

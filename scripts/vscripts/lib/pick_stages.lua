@@ -333,6 +333,7 @@ function P:OnSelect(data)
 	if not self.enabled[hero] then return Error(pid, "bad_hero") end
 	if self:IsTaken(hero) or self:HeroTakenInEngine(hero, pid) then return Error(pid, "taken") end
 	-- версии героев AA (lib/alt_heroes.lua): взят партнёр по паре - этот тоже недоступен
+	if AltHeroes and AltHeroes:IsBanned(hero) then return Error(pid, "taken") end
 	local partner = AltHeroes and AltHeroes:Partner(hero)
 	if partner and (self:IsTaken(partner) or self:HeroTakenInEngine(partner, pid)) then return Error(pid, "taken") end
 

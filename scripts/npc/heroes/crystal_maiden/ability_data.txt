@@ -67,6 +67,7 @@ DOTAAbilities
 			"nova_damage"
 			{
 				"value"										"100 175 250 325 400 475 550"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_crystal_maiden_2"		"+350"
 			}
 			"physical_barrier_amount"				"0"
@@ -99,7 +100,7 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"damage_pct"					"15"
+			"damage_pct"					"75"
 			"AbilityCastRange"				
 			{
 				"value"								"600"
@@ -234,6 +235,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"										"105 170 250 330 410 490 570"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_crystal_maiden_3"		"+130"
 			}
 			"frostbite_delay" // negative means don't apply.

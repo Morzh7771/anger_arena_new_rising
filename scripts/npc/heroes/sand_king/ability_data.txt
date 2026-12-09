@@ -130,12 +130,13 @@ DOTAAbilities
             }
 			"sand_storm_radius"
 			{
-				"value"		"400 450 500 550 600 650 700"
+				"value"		"600 625 650 675 700 725 750"
 				"affected_by_aoe_increase"  "1"
 			}
 			"sand_storm_damage"
 			{
 				"value"		"25 45 65 85 105 125 145"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_sand_king_2"	"25"
 			}
 			"fade_delay"
@@ -148,7 +149,7 @@ DOTAAbilities
             }
             "sand_storm_max_distance_from_caster"				"0"
             "sand_storm_move_speed_bonus_when_outside_radius"				"0"
-			"damage_pct"			"25"
+			"damage_pct"			"100"
 			"blind_pct"
 			{
 				"special_bonus_unique_sand_king_4"				"35"

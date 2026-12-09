@@ -62,6 +62,14 @@ end
 local CUSTOM = {}
 for _, n in ipairs(ABILITIES) do CUSTOM[n] = true end
 
+-- бафф этой способности уже висит на юните
+local function HasOwnBuff(unit, ability)
+	for _, m in ipairs(unit:FindAllModifiers()) do
+		if m:GetAbility() == ability then return true end
+	end
+	return false
+end
+
 -- ванильная активка: смотрим поведение и команду цели
 local function GenericCast(unit, ability, aggro)
 	if CUSTOM[ability:GetAbilityName()] then return false end
@@ -78,6 +86,8 @@ local function GenericCast(unit, ability, aggro)
 		end
 	elseif bit.band(b, DOTA_ABILITY_BEHAVIOR_UNIT_TARGET) ~= 0 then
 		local target = friendly and unit or aggro
+		-- бафф на себя (Frost Armor огра) - только когда его нет, а не каждый тик
+		if friendly and HasOwnBuff(unit, ability) then return false end
 		if friendly or InRange(ability, unit, aggro) then
 			unit:CastAbilityOnTarget(target, ability, -1)
 			return true

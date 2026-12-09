@@ -178,8 +178,10 @@ function modifier_bat:Recalc()
 
 	local gap = math.max(0, constant - SOFT_FLOOR)
 	local delta = gap * (1 - factor)
-	-- чара Crude/Manic: -bat_reduce % к итогу
-	local bat = (constant - delta) * (1 - EnhancementBatPct(parent) / 100)
+	-- чара Crude/Manic: -bat_reduce % от промежутка над MIN_BAT (а не от всего BAT):
+	-- на уже низком BAT (Gun Joe 0.7) почти не даёт, раньше было -35% от 0.7
+	local bat = constant - delta
+	bat = bat - math.max(0, bat - MIN_BAT) * EnhancementBatPct(parent) / 100
 	local stacks = math.floor(math.max(MIN_BAT, bat) * 100 + 0.5)
 
 	if stacks ~= self:GetStackCount() then

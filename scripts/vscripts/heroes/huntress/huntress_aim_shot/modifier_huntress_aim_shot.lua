@@ -276,11 +276,24 @@ function modifier_huntress_aim_shot:PikeDoubleShot(target)
     local ability = self:GetAbility()
     Timers:CreateTimer(PIKE_DELAY, function()
         if parent:IsNull() or not parent:IsAlive() or not ability or ability:IsNull() then return end
-        if not parent:HasModifier("modifier_huntress_aim_shot") then return end
+        local mod = parent:FindModifierByName("modifier_huntress_aim_shot")
+        if not mod or mod:IsDisarmedByOthers() then return end
         if not target or target:IsNull() or not target:IsAlive() then return end
         parent:EmitSound("Hero_Mirana.Attack")
         ability:FireArrow(target)
     end)
+end
+
+-- обезоружена чем-то кроме своего busy (Ghost Scepter, Heaven's Halberd и т.п.):
+-- busy сам даёт DISARMED, поэтому на миг снимаем его и спрашиваем движок
+function modifier_huntress_aim_shot:IsDisarmedByOthers()
+    local parent = self:GetParent()
+    local busy = parent:FindModifierByName("modifier_huntress_aim_shot_busy")
+    if not busy then return parent:IsDisarmed() end
+    busy:Destroy()
+    local disarmed = parent:IsDisarmed()
+    parent:AddNewModifier(parent, self:GetAbility(), "modifier_huntress_aim_shot_busy", {})
+    return disarmed
 end
 
 function modifier_huntress_aim_shot:AttackRange()
@@ -309,6 +322,11 @@ function modifier_huntress_aim_shot:OnIntervalThink()
             self:CancelWindup()
         elseif now >= self.windupEnd then
             self.windupEnd = nil
+            -- обезоружили во время замаха - выстрела нет
+            if self:IsDisarmedByOthers() then
+                parent:FadeGesture(ACT_DOTA_ATTACK)
+                return
+            end
             parent:EmitSound("Hero_Mirana.Attack")
             ability:FireArrow(self.target)
             self:PikeDoubleShot(self.target)
@@ -396,6 +414,9 @@ function modifier_huntress_aim_shot:OnIntervalThink()
     end
 
     if now < self.nextAttack then return end
+
+    -- Ghost / Halberd / любой дизарм: стоит и смотрит на цель, но не стреляет
+    if self:IsDisarmedByOthers() then return end
 
     -- замах: анимация атаки ускоряется скоростью атаки, как у обычной
     local speed = math.max(0.1, parent:GetAttackSpeed(false))

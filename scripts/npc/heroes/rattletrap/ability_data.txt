@@ -147,6 +147,7 @@ DOTAAbilities
 			"damage"
 			{	
 				"value"									"20 45 70 95 120 145 170"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_clockwerk_3"		"+30"
 			}
 			"creep_damage_multiplier"					"2"
@@ -234,7 +235,7 @@ DOTAAbilities
 			}
 			"AbilityCooldown"				
 			{
-				"value"			"15"
+				"value"			"20"
 				"special_bonus_unique_clockwerk_9"		"-3"
 			}
 			"projectile_distance"                       "1000"
@@ -244,6 +245,7 @@ DOTAAbilities
 			{
 				"special_bonus_unique_clockwerk_6"				"1"
 			}
+			"debuff_immune_max_time"		"3"	// талант clockwerk_6 действует первые N сек (lib/cog_immune_limit.lua)
 			"push_duration_overclock"				"0.6"
 			"cogs_radius_overclock"				"330"
 			"trigger_distance_overclock"				"115"
@@ -375,6 +377,7 @@ DOTAAbilities
 			"damage"			
 			{
 				"value"			"75 175 275 375 475 575 675"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_clockwerk_hookshot_damage"        "+150"
 			}
 			"damage_pct"			"200"

@@ -36,10 +36,16 @@ DOTAAbilities
 			"strike_damage"			
 			{
 				"value"								"30 60 90 120 150 180 210"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_scepter"				"+90"
 			}
-			"damage_pct"			"35"
-			"duration_damage"		"20 40 60 80 100 120 140"
+			"aa_hit_pct"		"100"
+			"aa_dot_pct"		"35"
+			"duration_damage"
+			{
+				"value"		"20 40 60 80 100 120 140"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"movement_slow"			"-20 -25 -30 -35 -40 -45 -50"
 			"projectile_speed"		"900"
 			"damage_interval"		
@@ -158,6 +164,7 @@ DOTAAbilities
 			"damage"										
 			{
 				"value"											"75 150 225 300 375 450 525"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_queen_of_pain_2" 			"+125"
 			}
 
@@ -209,6 +216,7 @@ DOTAAbilities
 			"damage"			
 			{
 				"value"											"310 430 550 670 890 1010 1130"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_queen_of_pain_7"			"+270"
 			}
 			"tick_rate" "0.1"

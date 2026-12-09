@@ -72,7 +72,6 @@ DOTAAbilities
 
 		// Damage.
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityDamage"					"100 160 220 280 340 400 460"
 
 		// Cost
 		//-------------------------------------------------------------------------------------------------------------
@@ -82,6 +81,11 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"AbilityDamage"
+			{
+				"value"		"100 160 220 280 340 400 460"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"area_of_effect"        
             {
                 "value"     "500"
@@ -271,7 +275,10 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"necrolyte_reapers_scythe"
+		// Lua-версия (урон от недостающего ХП с половинным Spell Amp): vscripts/heroes/necrolyte/necrolyte_reapers_scythe.lua
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/necrolyte/necrolyte_reapers_scythe"
+		"AbilityTextureName"	"necrolyte_reapers_scythe"
 		"MaxLevel"		"7"
 		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"		
@@ -304,7 +311,11 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"damage_per_health"			"0.6 0.65 0.7 0.75 0.8 0.85 0.9"
+			"damage_per_health"
+			{
+				"value"			"0.6 0.65 0.7 0.75 0.8 0.85 0.9"
+				"special_bonus_unique_necrophos_reaper_scythe_damage_per_health"	"+0.3"
+			}
 			"stun_duration"				"1.5"
 			"hp_per_kill"				"2 4 6 8 10 12 14"
 			"mana_per_kill"				"1 2 3 4 5 6 7"
@@ -395,6 +406,17 @@ DOTAAbilities
     // Ability: Special Bonus
     //=================================================================================================================
     "special_bonus_unique_necrophos_heartstopper_regen_duration"
+    {
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityType"                   "ABILITY_TYPE_ATTRIBUTES"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
+        "BaseClass"                     "special_bonus_base"
+    }
+    //=================================================================================================================
+    // Ability: Special Bonus
+    //=================================================================================================================
+    "special_bonus_unique_necrophos_reaper_scythe_damage_per_health"
     {
         // General
         //-------------------------------------------------------------------------------------------------------------

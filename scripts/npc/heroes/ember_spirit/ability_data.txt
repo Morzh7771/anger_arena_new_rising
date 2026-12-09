@@ -43,6 +43,7 @@ DOTAAbilities
 			"damage_per_second"             
             {
                 "value"             "50 70 90 110 130 150 170"
+                "CalculateSpellDamageTooltip"	"1"
                 "special_bonus_unique_ember_spirit_chains_dps"          "+60"
             }
 			"tick_interval"					"0.5"
@@ -55,7 +56,7 @@ DOTAAbilities
             
                 "value"                     "0"
             }
-			"damage_pct"				"20"
+			"damage_pct"				"60"
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
 	}
@@ -91,7 +92,7 @@ DOTAAbilities
             }
 			"bonus_hero_damage"
 			{
-				"value"							"50 100 150 200 250 300 350"
+				"value"							"75 140 200 265 325 390 450"
 				"special_bonus_unique_ember_spirit_6"           	   "+50"
 				"CalculateSpellDamageTooltip"	"0"
 			}
@@ -103,7 +104,7 @@ DOTAAbilities
             }
 			"AbilityCharges"
             {
-                "value"     "0"
+                "value"     "2"
                 "special_bonus_unique_ember_spirit_4"   "=2"
             }
 			"AbilityCooldown"
@@ -170,16 +171,17 @@ DOTAAbilities
             }
 			"absorb_amount"					
 			{
-				"value"					"100 150 200 250 300 350 400"
+				"value"					"150 225 300 375 450 525 600"
 				"special_bonus_unique_ember_spirit_1"           "+165"
 			}				
 			"tick_interval"					"0.2"
 			"damage_per_second"				
 			{
 				"value"			"25 35 50 70 85 115 150"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_ember_spirit_3"           "+100%"
 			}
-			"damage_pct"			"20"
+			"damage_pct"			"150"
 			"blind_pct"				"50"
 			"shield_pct_absorb"		"70"
 			"linger_duration"				"0.5"
@@ -265,7 +267,7 @@ DOTAAbilities
 			}
 			"damage"
 			{
-				"value"			"100 200 300 400 500 600 700"
+				"value"			"150 265 385 500 615 735 850"
 				"CalculateSpellDamageTooltip" "1"
 			}
 			"radius"                
@@ -336,7 +338,7 @@ DOTAAbilities
 			"speed_multiplier"				"250"
 			"max_charges"				"3"
 			"charge_restore_time"			"35.0"
-			"damage"				"100 200 300 400 500 600 700"
+			"damage"				"150 265 385 500 615 735 850"
 			"radius"                
             {
                 "value"     "450"

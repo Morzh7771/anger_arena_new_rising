@@ -465,6 +465,21 @@ function EndGameStats:Finalize(winnerTeam)
 	self.finalized = true
 end
 
+-- Статистика по запросу (кнопка у звезды): та же таблица, что в конце игры,
+-- только winner = 0 и live = 1. После настоящего финала не трогаем - там итог.
+-- Не чаще раза в SNAPSHOT_COOLDOWN сек на весь сервер: расчёт MVP не бесплатный.
+local SNAPSHOT_COOLDOWN = 3
+
+function EndGameStats:Snapshot()
+	if self.finalized then return end
+	local now = GameRules:GetGameTime()
+	if self.lastSnapshot and now - self.lastSnapshot < SNAPSHOT_COOLDOWN then return end
+	self.lastSnapshot = now
+
+	local ok, err = pcall(self._Finalize, self, 0, true)
+	if not ok then print("[AA] end_game_stats Snapshot: " .. tostring(err)) end
+end
+
 function EndGameStats:_FillEngineStats(id, s, now)
 	s.kills     = Engine("GetKills", id)
 	s.deaths    = Engine("GetDeaths", id)
@@ -674,7 +689,7 @@ function EndGameStats:_Serialize(s)
 	return out
 end
 
-function EndGameStats:_Finalize(winnerTeam)
+function EndGameStats:_Finalize(winnerTeam, live)
 	local now = GameRules:GetGameTime()
 	local rows = {}
 
@@ -707,7 +722,8 @@ function EndGameStats:_Finalize(winnerTeam)
 		s.kill_participation = tk > 0 and math.min(1, (s.kills + s.assists) / tk) or 0
 		s.runes = s.runes_bounty + s.runes_wisdom
 
-		self:_TeamAdd("runes", s.team, s.runes_bounty + s.runes_wisdom)
+		-- командные руны добавляются один раз - в настоящем финале
+		if not live then self:_TeamAdd("runes", s.team, s.runes_bounty + s.runes_wisdom) end
 	end
 
 	local places = self:_CalcMVP(rows, winnerTeam)
@@ -737,7 +753,10 @@ function EndGameStats:_Finalize(winnerTeam)
 		leaders     = leaders,
 		first_blood = self.first_blood or -1,
 		teams       = teams,
+		live        = live and 1 or 0,
 	})
+
+	if live then return end
 
 	print("[AA] end_game_stats: матч закрыт, победитель " .. tostring(winnerTeam) .. ", MVP " .. table.concat(places, ", "))
 

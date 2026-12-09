@@ -144,6 +144,7 @@ DOTAAbilities
 			"damage_per_second"		
 			{
 				"value"			"20 35 50 65 80 95 105"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_doom_11"				"=66"
 			}
 			"bonus_health_regen"				
@@ -178,7 +179,8 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"doom_bringer_infernal_blade"
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"heroes/doom_bringer/doom_bringer_infernal_blade"
 		"MaxLevel"		"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST | DOTA_ABILITY_BEHAVIOR_ATTACK"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"	
@@ -211,21 +213,6 @@ DOTAAbilities
 			{
 				"value"				"0.5"
 				"special_bonus_unique_doom_4"				"+0.2"
-			}
-			"shard_ministun_duration"
-			{
-				"value"		"1.0"
-				"RequiresShard"					"1"
-			}
-			"shard_bonus_stun_duration"
-			{
-				"value"		"1.45"
-				"RequiresShard"					"1"
-			}
-			"shard_bonus_damage"
-			{
-				"value"			"125"
-				"RequiresShard"					"1"
 			}
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_3"

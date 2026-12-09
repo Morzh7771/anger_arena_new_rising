@@ -277,15 +277,12 @@ function modifier_item_meteor_hammer_oaa_thinker:OnIntervalThink()
       enemy:AddNewModifier(caster, ability, "modifier_item_meteor_hammer_oaa_stun", {duration = stun_duration})
 
       -- Is the enemy a boss?
-      if BossSpawner:IsBoss(enemy) then
-        damage_table.damage = self.impact_damage_bosses + (self.damage_to_the_boss * enemy:GetMaxHealth() * ability:GetSpecialValueFor("max_hp_impact_damage") * 0.01)
-      else
-        damage_table.damage = self.impact_damage + (enemy:GetMaxHealth() * ability:GetSpecialValueFor("max_hp_impact_damage") * 0.01)
-      end
+      local boss = BossSpawner:IsBoss(enemy)
+      local pct = ability:GetSpecialValueFor("max_hp_impact_damage") * (boss and self.damage_to_the_boss or 1)
 
       if enemy:IsAlive() then
-        damage_table.victim = enemy
-        ApplyDamage(damage_table)
+        Util:Damage({ victim = enemy, attacker = caster, ability = ability, type = DAMAGE_TYPE_MAGICAL,
+          flat = boss and self.impact_damage_bosses or self.impact_damage, pct_max_hp = pct })
       end
     end
   end
@@ -373,19 +370,17 @@ function modifier_item_meteor_hammer_oaa_dot:OnIntervalThink()
     local ability = self:GetAbility()
     self.damage_to_the_boss = ability:GetSpecialValueFor("damage_to_the_boss") * 0.01
 
-    local damage_table = {
-      victim = enemy,
-      attacker = caster,
-      damage = self.burn_dps * self.burn_interval + (enemy:GetHealth() * ability:GetSpecialValueFor("max_hp_burn_damage") * 0.01),
-      damage_type = DAMAGE_TYPE_MAGICAL,
-      ability = ability,
-    }
+    -- % от ТЕКУЩЕГО ХП (ключ исторически называется max_hp_burn_damage)
+    local pct = ability:GetSpecialValueFor("max_hp_burn_damage")
+    local flat = self.burn_dps * self.burn_interval
 
     if BossSpawner:IsBoss(enemy) then
-      damage_table.damage = self.burn_dps_boss * self.damage_to_the_boss * self.burn_interval + (self.damage_to_the_boss * enemy:GetHealth() *  ability:GetSpecialValueFor("max_hp_burn_damage") * 0.01)
+      flat = self.burn_dps_boss * self.damage_to_the_boss * self.burn_interval
+      pct = pct * self.damage_to_the_boss
     end
 
-    ApplyDamage(damage_table)
+    Util:Damage({ victim = enemy, attacker = caster, ability = ability, type = DAMAGE_TYPE_MAGICAL,
+      flat = flat, pct_cur_hp = pct })
   end
 end
 

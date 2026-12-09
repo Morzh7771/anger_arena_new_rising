@@ -54,11 +54,16 @@ DOTAAbilities
 			}
 
 			"strike_interval"				"1.0"
-			"strike_damage"					"25 55 85 115 145 175 205"
+			"strike_damage"
+			{
+				"value"		"25 55 85 115 145 175 205"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 
 			"strike_damage_bonus"
 			{
 				"value"						"0"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_disruptor_consecutive_strike_damage"			"+20"
 			}
 			"slow_duration"
@@ -69,7 +74,8 @@ DOTAAbilities
 
 			"slow_amount"					"100"
 			"shard_ground_delay"			"5"
-			"damage_pct"					"75"
+			"aa_hit_pct"		"75"
+			"aa_dot_pct"		"10"
 			"hits_units_inside_kinetic"
 			{
 				"value"										"0"
@@ -337,6 +343,7 @@ DOTAAbilities
 			"damage_max"
 			{
 				"value"				"200 275 350 425 500 575 650"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_disruptor"				"+60"
 			}
 			"duration"

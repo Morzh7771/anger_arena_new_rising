@@ -619,6 +619,11 @@ function RepickMenu:PickHero(player, newHeroName)
 		return false 
 	end
 
+	-- клиенту не верим: только герой из списка и только при открытом сервером меню
+	-- (игрок в зоне репика или админ-панель). Раньше репик шёл запросом из любой точки
+	if type(newHeroName) ~= "string" or not self.gods_data[newHeroName] then return false end
+	if not (self.menu_open and self.menu_open[player:GetPlayerID()]) then return false end
+
 	-- if hero already picked, ignore second pick
 	if self.gods_data[newHeroName]['picked'] ~= 0 then
 		return true
@@ -632,6 +637,7 @@ function RepickMenu:PickHero(player, newHeroName)
 
 	-- версии героев AA (lib/alt_heroes.lua): пару может держать только один игрок.
 	-- Своего же партнёра (Sniper -> Gun Joe) взять можно - старый герой освободится.
+	if AltHeroes and AltHeroes:IsBanned(newHeroName) then return true end
 	local partner = AltHeroes and AltHeroes:Partner(newHeroName)
 	if partner and partner ~= hero:GetUnitName() and self.gods_data[partner] and self.gods_data[partner]['picked'] ~= 0 then
 		return true
@@ -714,11 +720,14 @@ function RepickMenu:GetData()
 end
 
 function RepickMenu:Open(player, bypass)
+	self.menu_open = self.menu_open or {}
+	self.menu_open[player:GetPlayerID()] = true
 	CustomGameEventManager:Send_ServerToPlayer(player, "aa_repick_menu_open", { bypass = bypass and 1 or 0 } )
 	print('aa_repick_menu_open')
 end
 
 function RepickMenu:Close(player)
+	if self.menu_open then self.menu_open[player:GetPlayerID()] = nil end
 
 	CustomGameEventManager:Send_ServerToPlayer(player, "aa_repick_menu_close", {} )
 	print('aa_repick_menu_close')

@@ -1,22 +1,15 @@
 function DealDamageOfMaxHealth(event)
 	local target = event.target
-	local damage_pct = event.damage_pct / 100
 	local caster = event.caster
-	if not target or not damage_pct or not caster then return end
+	if not target or not event.damage_pct or not caster then return end
 
-	local damage_total = target:GetMaxHealth()*damage_pct 
-	--print('damage = ', damage_total)
-	ApplyDamage({ ability = event.ability, victim = target, attacker = caster, damage = damage_total,	damage_type = DAMAGE_TYPE_MAGICAL }) 
+	Util:DealPercentMaxHp(target, caster, event.ability, DAMAGE_TYPE_MAGICAL, event.damage_pct)
 end
 
 function DealDamageOfCurrentHealth(event)
 	local target = event.target
-	local damage_pct = event.damage_pct / 100
 	local caster = event.caster
-	if not target or not damage_pct or not caster then return end
+	if not target or not event.damage_pct or not caster then return end
 
-	local damage_total = target:GetHealth()*damage_pct 
-	--print('damage = ', damage_total)
-	ApplyDamage({ ability = event.ability, victim = target, attacker = caster, damage = damage_total,	damage_type = DAMAGE_TYPE_MAGICAL }) 
+	Util:DealPercentCurrentHp(target, caster, event.ability, DAMAGE_TYPE_MAGICAL, event.damage_pct)
 end
-

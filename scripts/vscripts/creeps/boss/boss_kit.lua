@@ -172,9 +172,11 @@ end
 
 -- Ставит юнит-«ломалку»: hits ударов любого героя - и он разрушен.
 -- onBroken(attacker) зовётся один раз.
-function BossKit:MakePips(unit, owner, ability, hits, onBroken)
+-- heroOnly: ломают только обычные атаки настоящих героев (не самоны, не
+-- иллюзии, не мгновенные атаки от скиллов).
+function BossKit:MakePips(unit, owner, ability, hits, onBroken, heroOnly)
 	unit.aa_pips_broken = onBroken
-	unit:AddNewModifier(owner, ability, "modifier_boss_kit_pips", { hits = hits })
+	unit:AddNewModifier(owner, ability, "modifier_boss_kit_pips", { hits = hits, hero_only = heroOnly and 1 or 0 })
 end
 
 --------------------------------------------------------------------------------
@@ -189,6 +191,7 @@ function pips:OnCreated(kv)
 	self.hits = kv.hits or 3
 	if not IsServer() then return end
 	self.left = self.hits
+	self.heroOnly = kv.hero_only == 1
 	self:SetStackCount(self.hits)
 end
 
@@ -217,6 +220,7 @@ function pips:OnAttackLanded(params)
 	if not attacker or attacker:IsNull() then return end
 	if attacker:GetTeamNumber() == parent:GetTeamNumber() then return end
 	if self.left <= 0 then return end
+	if self.heroOnly and (not attacker:IsRealHero() or params.no_attack_cooldown) then return end
 
 	self.left = self.left - 1
 	self:SetStackCount(self.left)

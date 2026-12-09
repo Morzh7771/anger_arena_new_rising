@@ -36,6 +36,7 @@ DOTAAbilities
 				"rocket_damage"				
 				{
 					"value"				"10 15 20 25 30 35 40"
+					"CalculateSpellDamageTooltip"	"1"
 					"special_bonus_unique_gyrocopter_3"     "+20"
 				}
 				"damage_pct"			
@@ -162,7 +163,7 @@ DOTAAbilities
 		{
 			"AbilityCooldown"
             {
-                "value"                                 "15"
+                "value"                                 "20 19 18 17 16 15 14"
                 "special_bonus_unique_gyrocopter_1"     "-5"
             }
 			"radius"                        
@@ -236,6 +237,7 @@ DOTAAbilities
 				"damage"                    
                 {
                     "value"                 "250 400 550 700 850 1000 1150"
+                    "CalculateSpellDamageTooltip"	"1"
                     "special_bonus_scepter"     "+0"
                 }
 				"radius"					

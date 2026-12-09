@@ -353,6 +353,7 @@ end
 
 function slam:OnSpellStart()
 	local caster = self:GetCaster()
+	BossKit:Dispel(caster) -- 1.11f: топнул - снял с себя дебаффы
 	local center = self.center or self:_Center()
 	local radius = self:GetSpecialValueFor("radius")
 	self.mark = nil

@@ -531,6 +531,9 @@ function DuelLibrary:DeathListener( event )
 		-- фраг, посчитанный позже, уже не попал бы в дуэльные
 		if EndGameStats then EndGameStats:OnDuelKill(killedUnit, hero) end
 
+		-- множитель лимита убийств - тоже до закрытия дуэли (DuelController:KillLimitMultiplier)
+		if DuelController and DuelController.MarkDuelDeath then DuelController:MarkDuelDeath(killedUnit) end
+
 	   self:_OnHeroDeathOnDuel( killedUnit )
 	end
 end
@@ -619,6 +622,17 @@ function DuelLibrary:_MoveSummonsToDuel(hero, checkfunc)
 		end
 	end
 
+	-- 1.11f: живой Tempest Double Arc Warden едет на дуэль вместе с героем
+	if hero:GetUnitName() == "npc_dota_hero_arc_warden" and not hero:IsTempestDouble() then
+		local pid = hero:GetPlayerOwnerID()
+		for _, unit in pairs(HeroList:GetAllHeroes()) do
+			if unit ~= hero and not unit:IsNull() and unit:IsAlive() and unit:IsTempestDouble()
+				and unit:GetPlayerOwnerID() == pid then
+				table.insert(summons, unit)
+			end
+		end
+	end
+
 	for _, summon in ipairs(summons) do
 		self:_RecordPos(summon)
 
@@ -628,6 +642,12 @@ function DuelLibrary:_MoveSummonsToDuel(hero, checkfunc)
 		local offset = RandomVector(RandomFloat(100, 200))
 
 		TeleportUnitToVector(summon, center + offset, true, false)
+
+		-- 1.11f: медведь Lone Druid (и Tempest Double) выходят на дуэль с полным ХП и маной
+		if summon:IsHero() or (LoneDruidBear and LoneDruidBear:IsBear(summon)) then
+			summon:SetHealth(summon:GetMaxHealth())
+			summon:SetMana(summon:GetMaxMana())
+		end
 
 		local limiter = MakeMoveLimiter(summon, checkfunc, 20, 100, GetPointPositionByName("DUEL_ARENA_CENTER"))
 

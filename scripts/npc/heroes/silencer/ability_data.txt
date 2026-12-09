@@ -35,12 +35,14 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+			"aa_dot_pct"		"20"
+			"aa_hit_pct"		"80"
 			"damage"
 			{
 				"value"							"16 24 32 40 48 56 64"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_silencer"		"+36"
 			}
-            "damage_pct"                        "25"
 			"AbilityCooldown"
 			{
                 "value"                     "22 21 20 19 18 17 16"
@@ -50,7 +52,11 @@ DOTAAbilities
                 "value"                                                 "0"
                 "special_bonus_unique_silencer_arcane_curse_charges"  	"3"
             }  
-			"application_damage"				"30 60 90 120 150 180 210"
+			"application_damage"
+			{
+				"value"		"30 60 90 120 150 180 210"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"radius"            
             {
                 "value"     "350"
@@ -180,6 +186,7 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
         {
+                "damage_pct"		"15"
                 "radius"
                 {
                     "value" "0"
@@ -187,7 +194,11 @@ DOTAAbilities
                     "special_bonus_unique_silencer_4"				"+250"
                 }
 
-        	"damage"				"120 160 200 240 280 320 360"
+        	"damage"
+        	{
+        		"value"		"120 160 200 240 280 320 360"
+        		"CalculateSpellDamageTooltip"	"1"
+        	}
         	"int_multiplier"				"1 1.5 2 2.5 3 3.5 4"
         	"debuff_duration"				"4"
         	"duration"				"3 4 5 6 7 8 9"

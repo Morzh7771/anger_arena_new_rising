@@ -17,6 +17,14 @@ local FREE_FIRST_LEVEL = {
 function HeroFarm:OnSpawned(unit)
 	if not unit or unit:IsNull() or not unit.GetUnitName then return end
 	local name = unit:GetUnitName()
+	-- Terrorblade и его иллюзии: +% урона атаки в Metamorphosis (1.11f)
+	if name == "npc_dota_hero_terrorblade" and not unit:HasModifier("modifier_aa_terrorblade_meta_damage") then
+		unit:AddNewModifier(unit, nil, "modifier_aa_terrorblade_meta_damage", {})
+	end
+	-- Ursa: Fury Swipes x0.5 по боссам (1.11f)
+	if name == "npc_dota_hero_ursa" and not unit:HasModifier("modifier_aa_ursa_boss_swipes") then
+		unit:AddNewModifier(unit, nil, "modifier_aa_ursa_boss_swipes", {})
+	end
 	local is_bear = string.find(name, "npc_dota_lone_druid_bear", 1, true) ~= nil
 	if not is_bear and not (unit.IsRealHero and (unit:IsRealHero() or unit:IsTempestDouble())) then return end
 	if unit:IsIllusion() then return end

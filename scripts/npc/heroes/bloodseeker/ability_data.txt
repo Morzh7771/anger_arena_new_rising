@@ -4,7 +4,10 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"bloodseeker_bloodrage"
+		// Lua: vscripts/heroes/bloodseeker/bloodseeker_bloodrage.lua
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/bloodseeker/bloodseeker_bloodrage"
+		"AbilityTextureName"	"bloodseeker_bloodrage"
 		"MaxLevel"		"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
@@ -120,6 +123,7 @@ DOTAAbilities
             "damage"                    
             {
                 "value"         "110 190 270 350 440 530 620"
+                "CalculateSpellDamageTooltip"	"1"
                 "special_bonus_unique_bloodseeker_2"    "+180"
             }
 			"damage_pct"                    
@@ -190,7 +194,10 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"bloodseeker_rupture"
+		// Lua: vscripts/heroes/bloodseeker/bloodseeker_rupture.lua
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/bloodseeker/bloodseeker_rupture"
+		"AbilityTextureName"	"bloodseeker_rupture"
 		"MaxLevel"		"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
@@ -256,19 +263,23 @@ DOTAAbilities
 				"value"			"800"
 				"special_bonus_unique_bloodseeker_3"		"+425"				
 			}
+			// как в 7.42: без аганима обычный КД, аганим - 2 заряда, каждый восстанавливается по AbilityCooldown
 			"AbilityCharges"
 			{
-				"value"				"1"
-				"special_bonus_scepter"			"+1"
+				"value"				"0"
+				"special_bonus_scepter"			"+2"
 			}
-			// с 1 зарядом движок режим зарядов не включает и берёт AbilityCooldown:
-			// без аганима это обычный кулдаун ульты, с аганимом (2 заряда) - пауза между зарядами
+			// аганим: 2 заряда, заряд восстанавливается 40 сек., между зарядами 0.25 сек.
 			"AbilityCooldown"
 			{
 				"value"							"60"
-				"special_bonus_scepter"			"-59.75"
+				"special_bonus_scepter"			"=0.25"
 			}
-			"AbilityChargeRestoreTime"		"60"
+			"AbilityChargeRestoreTime"
+			{
+				"value"							"0"
+				"special_bonus_scepter"			"=40"
+			}
 		}
 	}
 	"bloodseeker_blood_mist"

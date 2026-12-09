@@ -47,6 +47,7 @@ DOTAAbilities
 			"damage"
 			{
 				"value"								"70 100 130 160 190 210 240"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_enigma_5"		"+60"
 			}
 			"stun_instances"
@@ -122,7 +123,9 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"enigma_midnight_pulse"
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/enigma/enigma_midnight_pulse"
+		"AbilityTextureName"	"enigma_midnight_pulse"
 		"MaxLevel"		"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"	
@@ -168,7 +171,9 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"enigma_black_hole"
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/enigma/enigma_black_hole"
+		"AbilityTextureName"	"enigma_black_hole"
 		"MaxLevel"		"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_CHANNELLED"
 		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
@@ -201,6 +206,7 @@ DOTAAbilities
 			"damage"			
 			{
 				"value"		"100 150 200 250 300 350 400"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_enigma_6"	"+100"
 			}
 			"radius"            
@@ -239,7 +245,7 @@ DOTAAbilities
 				"value"					"0"
 				"special_bonus_scepter"			"0.1"
 			}
-			"damage_pct"		"2.5"
+			"damage_pct"		"25"
 		}
 	}
 	"special_bonus_unique_enigma"

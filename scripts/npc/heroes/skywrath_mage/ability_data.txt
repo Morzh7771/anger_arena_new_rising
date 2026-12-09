@@ -1,10 +1,12 @@
 DOTAAbilities
 {
-	"skywrath_mage_arcane_bolt"
+	"skywrath_mage_arcane_bolt_aa"
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"skywrath_mage_arcane_bolt"
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/skywrath_mage/skywrath_mage_arcane_bolt_aa"
+		"AbilityTextureName"	"skywrath_mage_arcane_bolt"
 		"MaxLevel"		"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
@@ -109,7 +111,11 @@ DOTAAbilities
 				"affected_by_aoe_increase"  "1"
 			}	
 			"speed"							"800"
-			"damage"						"120 180 240 300 360 420 480"
+			"damage"
+			{
+				"value"		"120 180 240 300 360 420 480"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"slow_duration"					"4.0"
 			"movement_speed_pct"    
             {
@@ -233,6 +239,7 @@ DOTAAbilities
 			"damage"				
 			{
 				"value"			"800 1200 1600 2000 2400 2800 3200"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_skywrath_5" "+800"
 			}
 			"damage_interval"		"0.1"
@@ -242,7 +249,7 @@ DOTAAbilities
                 "affected_by_aoe_increase"  "1"
                 "special_bonus_scepter"			"700"
             }
-			"damage_pct"		"8 9.6 11.2 12.8 14.4 16 17.6"
+			"damage_pct"		"160 192 224 256 288 320 352"
 		}
 	}
 	"skywrath_mage_shield_of_the_scion"

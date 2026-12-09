@@ -244,7 +244,6 @@ DOTAAbilities
 
 		// Damage.
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityDamage"					"180 260 340 420 500 580 660"
 
         "precache"
 		{
@@ -256,7 +255,13 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------		
 		"AbilityValues"
         {
-            "damage_pct"                "100"
+			"aa_stat_pct"		"100"
+			"AbilityDamage"
+			{
+				"value"		"180 260 340 420 500 580 660"
+				"CalculateSpellDamageTooltip"	"1"
+			}
+            "damage_pct"		"80"
             "AbilityCooldown"               
             {   
                 "value"         "60"

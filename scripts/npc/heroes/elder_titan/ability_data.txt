@@ -294,7 +294,8 @@ DOTAAbilities
 	{
 		// General
 		//-------------------------------------------------------------------------------------------------------------
-		"BaseClass"			"elder_titan_earth_splitter"
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"heroes/elder_titan/elder_titan_earth_splitter"
 		"MaxLevel"		"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
@@ -345,7 +346,6 @@ DOTAAbilities
 			"vision_duration"			"4.0"
 			"vision_step"				"200"
 			"total_steps"				"12"
-			"slow_duration_scepter"		"3.0 3.5 4.0 4.5 5.0 5.5 6.0"
 		}
 	}
 	"elder_titan_momentum"

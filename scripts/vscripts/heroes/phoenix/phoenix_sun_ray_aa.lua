@@ -60,6 +60,18 @@ function phoenix_sun_ray_toggle_move:Spawn()
 	end
 end
 
+-- 1.11f: передвижение даётся вместе с Sun Ray. Если игрок всё же вложил в него
+-- очко (HUD давал кнопку изучения) - возвращаем очко
+if IsServer() and not _G.AA_PHOENIX_TOGGLE_MOVE_REFUND then
+	_G.AA_PHOENIX_TOGGLE_MOVE_REFUND = true
+	ListenToGameEvent("dota_player_learned_ability", function(event)
+		if event.abilityname ~= "phoenix_sun_ray_toggle_move" then return end
+		local hero = PlayerResource:GetSelectedHeroEntity(event.PlayerID)
+		if not hero or hero:IsNull() then return end
+		hero:SetAbilityPoints(hero:GetAbilityPoints() + 1)
+	end, nil)
+end
+
 function phoenix_sun_ray_toggle_move:OnSpellStart()
 	local mod = self:GetCaster():FindModifierByName("modifier_phoenix_sun_ray_aa")
 	if mod then mod.moving = not mod.moving end
@@ -201,8 +213,8 @@ function modifier_phoenix_sun_ray_aa:Tick(endpos)
 	parent:SetHealth(math.max(1, parent:GetHealth() - cost))
 
 	local base_damage = ability:GetSpecialValueFor("base_damage")
-	local pct_damage = ability:GetSpecialValueFor("hp_perc_damage") / 100
-	local own_damage = parent:GetMaxHealth() * ability:GetSpecialValueFor("max_health_damage_pct") / 100
+	local pct_damage = ability:GetSpecialValueFor("hp_perc_damage")
+	local own_pct = ability:GetSpecialValueFor("max_health_damage_pct")
 	local base_heal = ability:GetSpecialValueFor("base_heal")
 	local pct_heal = ability:GetSpecialValueFor("hp_perc_heal") / 100
 
@@ -217,13 +229,8 @@ function modifier_phoenix_sun_ray_aa:Tick(endpos)
 	for _, unit in pairs(FindUnitsInLine(team, origin + self.dir * 32, endpos, nil, self.radius,
 		DOTA_UNIT_TARGET_TEAM_BOTH, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE)) do
 		if unit:GetTeamNumber() ~= team then
-			ApplyDamage({
-				victim = unit,
-				attacker = parent,
-				damage = (base_damage + unit:GetMaxHealth() * pct_damage + own_damage) * iv,
-				damage_type = DAMAGE_TYPE_MAGICAL,
-				ability = ability,
-			})
+			Util:Damage({ victim = unit, attacker = parent, ability = ability, type = DAMAGE_TYPE_MAGICAL,
+				flat = base_damage, pct_max_hp = pct_damage, self_pct_max_hp = own_pct, mult = iv })
 			local pfx = ParticleManager:CreateParticle("particles/units/heroes/hero_phoenix/phoenix_sunray_debuff.vpcf", PATTACH_ABSORIGIN, unit)
 			ParticleManager:SetParticleControlEnt(pfx, 1, unit, PATTACH_POINT_FOLLOW, "attach_hitloc", unit:GetAbsOrigin(), true)
 			ParticleManager:ReleaseParticleIndex(pfx)

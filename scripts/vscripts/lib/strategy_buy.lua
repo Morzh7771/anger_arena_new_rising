@@ -33,11 +33,25 @@ local function Give(hero, item)
 	end
 end
 
+-- клиенту не верим: покупать можно только то, что продаётся в магазине
+-- (ItemPurchasable не 0, не нейтралка, не рецепт)
+local function IsShopItem(item)
+	local kv = GetAbilityKeyValuesByName(item)
+
+	if type(kv) ~= "table" then return false end
+	if tostring(kv.ItemPurchasable or "1") == "0" then return false end
+	if tostring(kv.ItemIsNeutralDrop or "0") == "1" or tostring(kv.ItemIsNeutralActiveDrop or "0") == "1" or tostring(kv.ItemIsNeutralPassiveDrop or "0") == "1" then return false end
+	if tostring(kv.ItemRecipe or "0") == "1" or item:find("^item_recipe_") then return false end
+
+	return true
+end
+
 function S:OnBuy(data)
 	local pid = tonumber(data.PlayerID)
 	local item = tostring(data.item or "")
 
 	if pid == nil or item:sub(1, 5) ~= "item_" or not CanBuyNow() then return Fail(pid) end
+	if not IsShopItem(item) then return Fail(pid) end
 
 	local cost = GetItemCost(item)
 
@@ -65,9 +79,19 @@ function S:OnCosts(data)
 	if not player then return end
 
 	local out = {}
+	local list = tostring(data.items or "")
 
-	for name in string.gmatch(tostring(data.items or ""), "[^,]+") do
-		out[name] = GetItemCost(name) or 0
+	-- клиенту не верим: огромный список или мусорные имена - не считаем
+	if #list > 2000 then return end
+
+	local n = 0
+
+	for name in string.gmatch(list, "[^,]+") do
+		n = n + 1
+		if n > 40 then break end
+		if name:match("^item_[%w_]+$") and #name <= 64 then
+			out[name] = GetItemCost(name) or 0
+		end
 	end
 
 	CustomGameEventManager:Send_ServerToPlayer(player, "aa_strategy_costs", out)

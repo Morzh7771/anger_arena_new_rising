@@ -122,7 +122,7 @@ function ChangeHero(player, oldHero, newHeroName, successCallback, failedCallbac
 		end
 
 		if oldHero:GetUnitName() == "npc_dota_hero_visage" then
-			_DeleteAllControlUnits(player, "npc_dota_visage_familiar")
+			_DeleteAllControlUnits(player, "npc_aa_visage_familiar") -- 1.11f: имя птиц (heroes/visage/unit.txt)
 		end
 
 		if oldHero:GetUnitName() == "npc_dota_hero_batrider" then

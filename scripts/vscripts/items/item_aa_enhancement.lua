@@ -10,7 +10,7 @@ require("lib/attack_potency")
 --   movement_speed / movespeed_unique (не стакается с сапогами) / movespeed_pct
 --   movespeed_limit_bonus - лимит скорости, считает modifier_aa_hero
 --   bonus_mana, max_mana_pct, mana_regen, manacost_reduction
---   health_bonus, health_regen, max_health_pct, health_restoration
+--   health_bonus, mana_to_health_pct (% макс. маны в HP), health_regen, max_health_pct, health_restoration
 --   bonus_damage, max_health_to_damage_pct (% макс. HP к урону атаки), base_attack_damage
 --   bonus_attack_speed, attack_speed_pct, bat_reduce (% BAT, считает modifier_bat), bonus_attack_range(_melee)
 --   armor, evasion, magic_res, status_resistance, slow_resist, knockback_resist, incoming_damage
@@ -119,7 +119,15 @@ function M:GetModifierConstantManaRegen() return self:V("mana_regen") end
 function M:GetModifierPercentageManacostStacking() return self:V("manacost_reduction") end
 
 -- здоровье
-function M:GetModifierHealthBonus() return self:V("health_bonus") end
+function M:GetModifierHealthBonus()
+	local bonus = self:V("health_bonus")
+	-- mana_to_health_pct: % макс. маны в здоровье (Timeless)
+	local pct = self:V("mana_to_health_pct")
+	if pct ~= 0 then
+		bonus = bonus + self:GetParent():GetMaxMana() * pct / 100
+	end
+	return bonus
+end
 function M:GetModifierConstantHealthRegen() return self:V("health_regen") end
 function M:GetModifierHealthRegenPercentage() return self:V("max_health_regen_pct") end
 function M:GetModifierExtraHealthPercentage() return self:V("max_health_pct") end
@@ -176,6 +184,8 @@ function M:PrimaryBonus(attr, base)
 	local pct = self:V("primary_stat_pct")
 	if flat == 0 and pct == 0 then return 0 end
 
+	-- медведь LD (копия чары друида) атрибутов не имеет
+	if not self:GetParent():IsHero() then return 0 end
 	local primary = self:GetParent():GetPrimaryAttribute()
 	if primary == DOTA_ATTRIBUTE_ALL then
 		return (flat + base * pct / 100) / 3

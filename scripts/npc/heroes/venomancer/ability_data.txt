@@ -68,7 +68,9 @@ DOTAAbilities
 		"HasShardUpgrade"			"1"
 		"AbilityValues"
 		{
-			"damage_pct"				"30"
+			"aa_base_damage"		"0"
+			"strike_int_pct"		"100"
+			"tick_int_pct"		"25"
 			"duration"				"9.0"
 			"strike_damage"			
 			{
@@ -149,16 +151,24 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"duration"				"6 7.5 9 10.5 12 13.5 15"
+			// от уровня героя (как в 7.42), ур.100 = прежний 7-й уровень
+			"duration"
+			{
+				"value"					"6"
+				"hero_levelup"			"+0.09"
+			}
+			"aa_base_damage"		"0"
 			"damage_pct"				"15"
 			"damage"
 			{
-				"value"					"8 16 24 32 40 48 56"
+				"value"					"8"
+				"hero_levelup"			"+0.48"
 				"CalculateSpellDamageTooltip"	"1"
 			}
 			"movement_speed"
 			{
-				"value"			"-8 -9 -10 -11 -12 -13 -14"
+				"value"			"-8"
+				"hero_levelup"	"-0.06"
 				"special_bonus_unique_venomancer_2"		"-8"
 			}
 			"hp_regen_reduction"
@@ -234,12 +244,12 @@ DOTAAbilities
             }
             "ward_hp_tooltip"
             {
-                "value"                         "120 230 340 450 560 670 780"
+                "value"                         "180 345 510 675 840 1005 1170"
                 "special_bonus_unique_venomancer" "x2.5"
             }
             "ward_damage_tooltip"
             {
-                "value"                         "13 22 31 40 49 58 67"
+                "value"                         "20 33 47 60 74 87 101"
                 "special_bonus_unique_venomancer" "x2.5"
             }
             "threshold"                         
@@ -274,8 +284,12 @@ DOTAAbilities
 	"venomancer_noxious_plague"
 	{
 		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
-		"BaseClass"			"venomancer_noxious_plague"
+		// Lua-версия (% макс. ХП с половинным Spell Amp): vscripts/heroes/venomancer/venomancer_noxious_plague.lua
+		"BaseClass"			"ability_lua"
+		"ScriptFile"		"heroes/venomancer/venomancer_noxious_plague"
+		"AbilityTextureName"	"venomancer_noxious_plague"
 		"MaxLevel"		"7"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
@@ -303,22 +317,11 @@ DOTAAbilities
 		{
 			"debuff_duration"			"5"
 			"impact_damage"				"225 300 375 450 525 600 675"
-			"health_damage"
-			{
-				"value"							"4 4.5 5 5.5 6 6.5 7"
-				"special_bonus_unique_venomancer_4" "+1.5"
-			}
 			"debuff_radius"             
             {
                 "value"     "800"
                 "affected_by_aoe_increase"  "1"
             }
-			"movement_slow_max"			"50"
-			"attack_slow"
-			{
-				"value"					"0"
-				"special_bonus_unique_venomancer_5"	"+200"
-			}
 
 			"spread_count"
             {
@@ -421,6 +424,7 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
+				"aa_base_damage"		"0"
 				"damage_pct"			"35"
 				"duration_damage"				
 				{
@@ -431,7 +435,11 @@ DOTAAbilities
 				"projectile_speed"		"1800"
 				"damage_interval"		"1.0"
 				"duration"				"7"
-				"explosion_damage"		"500"
+				"explosion_damage"
+				{
+					"value"		"500"
+					"CalculateSpellDamageTooltip"	"1"
+				}
 				"explosion_stun_duration"	"1.6"
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_6"

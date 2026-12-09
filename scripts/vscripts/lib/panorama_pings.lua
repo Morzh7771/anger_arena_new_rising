@@ -18,8 +18,11 @@ function PanoramaPingManager:OnKillimitGet(data)
 	end
 
 	local kl = _G.KILL_LIMIT
-	local myteamkills = PlayerResource:GetTeamKills(team)
-	local enemykills = PlayerResource:GetTeamKills(enemy_team)
+	-- счёт команды ведёт _G.Kills (в нём и убийства, засчитанные за ливера, 1.11f);
+	-- движковый GetTeamKills видит только настоящие убийства героев
+	local K = _G.Kills or {}
+	local myteamkills = K[team] or PlayerResource:GetTeamKills(team)
+	local enemykills = K[enemy_team] or PlayerResource:GetTeamKills(enemy_team)
 	
 	local need_myteam = max(kl - myteamkills, 0)
 	local need_enemyteam = max(kl - enemykills, 0)
@@ -156,7 +159,41 @@ function PanoramaPingManager:OnRuneTimerClick(data)
 	end
 end
 
-CustomGameEventManager:RegisterListener("on_kill_limit_click", Dynamic_Wrap(PanoramaPingManager, 'OnKillimitGet'))
-CustomGameEventManager:RegisterListener("on_duel_timer_click", Dynamic_Wrap(PanoramaPingManager, 'OnDuelGet'))
+-- клиенту не верим: без кулдауна запросами спамили чат команды, партиклы и звуки пинга.
+-- Текст от клиента - только строка разумной длины без % (в OnKillimitGet он идёт в format)
+local PING_COOLDOWN = 1.0
+local PING_MAX_TEXT = 200
+local lastPing = {}
 
-CustomGameEventManager:RegisterListener("on_rune_timer_click", Dynamic_Wrap(PanoramaPingManager, 'OnRuneTimerClick'))
+local function Guard(method)
+	return function(_, data)
+		local pid = data and tonumber(data.PlayerID)
+		if pid == nil then return end
+
+		local now = Time()
+		if lastPing[pid] and now - lastPing[pid] < PING_COOLDOWN then return end
+
+		local s = data['s']
+		if s ~= nil then
+			s = tostring(s)
+			if #s > PING_MAX_TEXT then return end
+			if method == "OnKillimitGet" then
+				-- разрешаем только два %d от нашего клиента
+				if select(2, s:gsub("%%", "")) ~= select(2, s:gsub("%%d", "")) then return end
+			elseif s:find("%%") then
+				s = s:gsub("%%", "")
+			end
+			data['s'] = s
+		end
+
+		lastPing[pid] = now
+
+		local ok, err = pcall(PanoramaPingManager[method], PanoramaPingManager, data)
+		if not ok then print("[PanoramaPings] " .. method .. ": " .. tostring(err)) end
+	end
+end
+
+CustomGameEventManager:RegisterListener("on_kill_limit_click", Guard('OnKillimitGet'))
+CustomGameEventManager:RegisterListener("on_duel_timer_click", Guard('OnDuelGet'))
+
+CustomGameEventManager:RegisterListener("on_rune_timer_click", Guard('OnRuneTimerClick'))

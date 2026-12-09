@@ -26,7 +26,6 @@ DOTAAbilities
 
 		// Damage.
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityDamage"					"60 150 240 330 420 510 600"
 		
 
 		// Cost
@@ -36,7 +35,12 @@ DOTAAbilities
 		// Special
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
-		{	
+		{
+			"AbilityDamage"
+			{
+				"value"		"60 150 240 330 420 510 600"
+				"CalculateSpellDamageTooltip"	"1"
+			}	
 			"AbilityCooldown"
 			{
 				"value"			"15"
@@ -272,6 +276,7 @@ DOTAAbilities
 			"damage"	 
 			{
 				"value"			"75 150 225 300 375 450 525"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_mirana_7"	"+275"						
 			}
 			"damage_pct"			"105"

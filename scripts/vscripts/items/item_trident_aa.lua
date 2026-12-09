@@ -49,6 +49,8 @@ function modifier_item_trident_aa:DeclareFunctions()
 		MODIFIER_PROPERTY_MP_REGEN_AMPLIFY_PERCENTAGE,
 		MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE,
 		MODIFIER_PROPERTY_CASTTIME_PERCENTAGE,
+		MODIFIER_PROPERTY_SLOW_RESISTANCE_STACKING,
+		MODIFIER_PROPERTY_MANACOST_PERCENTAGE_STACKING,
 	}
 end
 function modifier_item_trident_aa:GetModifierPercentageCasttime()
@@ -83,4 +85,11 @@ function modifier_item_trident_aa:GetModifierMPRegenAmplify_Percentage()
 end
 function modifier_item_trident_aa:GetModifierMoveSpeedBonus_Percentage()
 	return self.bonus_ms
+end
+
+function modifier_item_trident_aa:GetModifierSlowResistance_Stacking()
+	return self:GetAbility() and self:GetAbility():GetSpecialValueFor("bonus_slow_resistance") or 0
+end
+function modifier_item_trident_aa:GetModifierPercentageManacostStacking()
+	return self:GetAbility() and self:GetAbility():GetSpecialValueFor("bonus_manacost_reduction") or 0
 end

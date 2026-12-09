@@ -31,6 +31,8 @@ AltHeroes = {
 	},
 	BASE = {},
 	blacklisted = {},
+	banned = {},    -- забаненные версии AA (бан отдельно от базового героя)
+	banUsed = {},   -- pid -> уже забанил версию AA
 }
 
 local A = AltHeroes
@@ -93,6 +95,34 @@ function A:Publish()
 	CustomNetTables:SetTableValue("aa_alt", "pairs", self.PAIRS)
 	CustomNetTables:SetTableValue("aa_alt", "info", info)
 	CustomNetTables:SetTableValue("aa_alt", "taken", {})
+	CustomNetTables:SetTableValue("aa_alt", "banned", {})
+end
+
+local function Error(pid, msg)
+	local player = PlayerResource:GetPlayer(pid)
+	if player then CustomGameEventManager:Send_ServerToPlayer(player, "aa_alt_error", { msg = msg }) end
+end
+
+function A:IsBanned(hero)
+	return self.banned[hero] == true
+end
+
+-- Бан версии AA (клиент: тумблер на версии AA в стадии банов). Базовый герой
+-- банится ванильно и версию не трогает, версия - только здесь. Один бан версии на игрока.
+function A:OnBan(data)
+	local pid = data and tonumber(data.PlayerID)
+	local hero = data and tostring(data.hero or "")
+
+	if pid == nil then return end
+	if not (GameRules.IsInBanPhase and GameRules:IsInBanPhase()) then return Error(pid, "not_now") end
+	if not self:IsAlt(hero) then return Error(pid, "bad_hero") end
+	if self.banUsed[pid] then return Error(pid, "ban_used") end
+	if self.banned[hero] then return end
+
+	self.banned[hero] = true
+	self.banUsed[pid] = true
+	print(string.format("[AltHeroes] pid %d banned %s", pid, hero))
+	CustomNetTables:SetTableValue("aa_alt", "banned", self.banned)
 end
 
 -- герой выбран кем-то (в движке или бронью премиум-пика)
@@ -117,11 +147,6 @@ end
 function A:IsPairTaken(hero, except)
 	local partner = self:Partner(hero)
 	return self:IsHeroTaken(hero, except) or (partner ~= nil and self:IsHeroTaken(partner, except))
-end
-
-local function Error(pid, msg)
-	local player = PlayerResource:GetPlayer(pid)
-	if player then CustomGameEventManager:Send_ServerToPlayer(player, "aa_alt_error", { msg = msg }) end
 end
 
 -- Во время пика: публикуем занятых и закрываем партнёров в движке (ванильная сетка и рандом).
@@ -161,6 +186,7 @@ function A:OnPick(data)
 	if not self:IsAlt(hero) then return Error(pid, "bad_hero") end
 	if PlayerResource:HasSelectedHero(pid) then return Error(pid, "already") end
 	if self:IsPairTaken(hero, pid) then return Error(pid, "taken") end
+	if self:IsBanned(hero) then return Error(pid, "banned") end
 
 	local player = PlayerResource:GetPlayer(pid)
 	if not player then return end
@@ -172,6 +198,11 @@ end
 CustomGameEventManager:RegisterListener("aa_alt_pick", function(_, data)
 	local ok, err = pcall(A.OnPick, A, data)
 	if not ok then print("[AltHeroes] pick: " .. tostring(err)) end
+end)
+
+CustomGameEventManager:RegisterListener("aa_alt_ban", function(_, data)
+	local ok, err = pcall(A.OnBan, A, data)
+	if not ok then print("[AltHeroes] ban: " .. tostring(err)) end
 end)
 
 ListenToGameEvent("game_rules_state_change", function()

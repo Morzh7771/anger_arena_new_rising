@@ -1,5 +1,7 @@
 require("lib/attack_potency")
+require("lib/attack_proc_bonus")
 require("items.funcs.cleave")
+require("items.funcs.iron_talon")
 DOTA_DAMAGE_FLAG_TRISULA = 524288
 
 local forbidden_modifiers = {
@@ -17,20 +19,20 @@ item_bfury_mini = item_bfury_aa
 
 function item_bfury_aa:Precache(context)
 	PrecacheResource("particle", "particles/units/heroes/hero_magnataur/magnataur_empower_cleave_effect.vpcf", context)
+	PrecacheResource("particle", "particles/items3_fx/iron_talon_active.vpcf", context)
+end
+
+function item_bfury_aa:CastFilterResultTarget(target)
+	return IronTalon:CastFilterResultTarget(self, target)
 end
 
 function item_bfury_aa:GetIntrinsicModifierName()
 	return "modifier_item_bfury_aa"
 end
 
+-- дерево - срубает, вражеский крип - Iron Talon (items/funcs/iron_talon.lua)
 function item_bfury_aa:OnSpellStart()
-local target = self:GetCursorTarget()
-
---if target.CutDown then
-	--target:CutDown(self:GetCaster():GetTeamNumber())
-GridNav:DestroyTreesAroundPoint(target:GetAbsOrigin(), 10, true)
---end 
-
+	IronTalon:OnSpellStart(self)
 end
 
 modifier_item_bfury_aa	= class({})
@@ -57,11 +59,7 @@ function modifier_item_bfury_aa:OnCreated()
 
 	self.quelling_bonus_const					= self:GetAbility():GetSpecialValueFor("quelling_bonus")
 	self.quelling_bonus_ranged_coef				= self:GetAbility():GetSpecialValueFor("quelling_bonus_ranged_coef") / 100
-	-- GetAverageTrueAttackDamage есть только на сервере (как в item_quelling_blade_aa.lua)
-	local caster = self:GetCaster()
-	local avg = (IsServer() and caster and caster.GetAverageTrueAttackDamage) and caster:GetAverageTrueAttackDamage(self:GetParent()) or 0
-	self.quelling_bonus_pct						= avg * self:GetAbility():GetSpecialValueFor("quelling_bonus_pct") / 100
-	self.quelling_bonus_summ					= self.quelling_bonus_const + self.quelling_bonus_pct
+	self.quelling_bonus_pct_value				= self:GetAbility():GetSpecialValueFor("quelling_bonus_pct")
 
 	if IsServer() then
 	end
@@ -97,12 +95,17 @@ end
 
 function modifier_item_bfury_aa:GetModifierProcAttack_BonusDamage_Physical( keys )
 	if not IsServer() then return end
-	if keys.target and not keys.target:IsHero() and not keys.target:IsOther() and not keys.target:IsBuilding() and keys.target:GetTeamNumber() ~= self:GetParent():GetTeamNumber() then
-		
-		if self:GetParent():IsRangedAttacker() then 
-			return self.quelling_bonus_summ * self.quelling_bonus_ranged_coef
-		else 
-			return self.quelling_bonus_summ
+	local target = keys.target
+	-- по боссам бонуса по крипам нет
+	if target and not target:IsHero() and not BossSpawner:IsBoss(target) and not target:IsOther() and not target:IsBuilding() and target:GetTeamNumber() ~= self:GetParent():GetTeamNumber() then
+		-- % от среднего урона считаем на каждом ударе, а не при надевании
+		local parent = self:GetParent()
+		local avg = parent.GetAverageTrueAttackDamage and parent:GetAverageTrueAttackDamage(parent) or 0
+		local bonus = self.quelling_bonus_const + avg * self.quelling_bonus_pct_value / 100
+		if parent:IsRangedAttacker() then
+			return bonus * self.quelling_bonus_ranged_coef
+		else
+			return bonus
 		end
 	end
 end
@@ -145,6 +148,8 @@ function modifier_item_bfury_aa:OnAttackLanded( params )
 
 	local potency = AttackPotency:Get(caster, params)
 	if potency <= 0 then return end
+	-- original_damage без проков ProcAttack (Fury Swipes) - добавляем их, см. lib/attack_proc_bonus.lua
+	local base_damage = params.original_damage + AttackProcBonus:Take(caster, target)
 	-- Boundless Strike Monkey King: удары по линии клевят в половину силы
 	if caster:HasModifier("modifier_monkey_king_boundless_strike_crit") then
 		potency = potency * self:GetAbility():GetSpecialValueFor("boundless_strike_cleave_pct") / 100
@@ -174,7 +179,7 @@ function modifier_item_bfury_aa:OnAttackLanded( params )
 		    local dmg = 0
 		    local cleave_physical_pierce = self:GetAbility():GetSpecialValueFor("cleave_physical_pierce")
 		    local result_armor = x:GetPhysicalArmorValue(false) / 100 * (100 - cleave_physical_pierce)
-		    local dmg_ref = params.original_damage * Util:ArmorDamageReductionByNumber(result_armor) * potency
+		    local dmg_ref = base_damage * Util:ArmorDamageReductionByNumber(result_armor) * potency
 
 			if x:IsCreep() then
 				dmg = dmg_ref / 100 * self.cleave_damage_creep

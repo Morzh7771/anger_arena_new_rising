@@ -86,15 +86,8 @@ function modifier_reaver_lord_soul_devour:OnIntervalThink()
 	end
 
 	-- В KV урон в секунду, тик раз в 0.5 с
-	local damage = (ability:GetSpecialValueFor("damage") + parent:GetMaxHealth() * ability:GetSpecialValueFor("damage_pct") / 100) * self.interval
-
-	local dealt = ApplyDamage({
-		victim		= parent,
-		attacker	= caster,
-		damage		= damage,
-		damage_type	= ability:GetAbilityDamageType(),
-		ability		= ability,
-	})
+	local _, dealt = Util:Damage({ victim = parent, attacker = caster, ability = ability, type = ability:GetAbilityDamageType(),
+		flat = ability:GetSpecialValueFor("damage"), pct_max_hp = ability:GetSpecialValueFor("damage_pct"), mult = self.interval })
 
 	caster:Heal(dealt, ability)
 end

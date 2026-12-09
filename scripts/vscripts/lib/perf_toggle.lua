@@ -51,6 +51,11 @@ if not AA_PERF_LISTENER then
 	AA_PERF_LISTENER = CustomGameEventManager:RegisterListener("aa_client_perf", function(_, data)
 		local pid = data and data.PlayerID
 		if pid == nil or not MatchTracker or not MatchTracker.Push then return end
+		-- не чаще раза в 20 с на игрока: иначе подделанными сводками заливали бэкенд
+		AA_PERF_LAST = AA_PERF_LAST or {}
+		local now = Time()
+		if AA_PERF_LAST[pid] and now - AA_PERF_LAST[pid] < 20 then return end
+		AA_PERF_LAST[pid] = now
 		local d = {}
 		for _, k in ipairs({ "span", "frames", "fps", "h33", "h50", "h100", "worst" }) do
 			d[k] = tonumber(data[k])

@@ -24,6 +24,11 @@ end
 function MouseCursor:__CursorPositionReport(event)
 	local player_id = event.PlayerID
 	local event_id = event.event_id
+	-- ответ принимаем только от того, кого спрашивали, и только с числами
+	if type(event_id) ~= "string" or not self.pending_requests[event_id] then return end
+	if self.request_owner and self.request_owner[event_id] ~= player_id then return end
+	if type(event.cursorPosition) ~= "table" or not tonumber(event.cursorPosition["0"]) or not tonumber(event.cursorPosition["1"]) or not tonumber(event.cursorPosition["2"]) then return end
+	if self.request_owner then self.request_owner[event_id] = nil end
 	local vec = Vector( 
 		tonumber(event.cursorPosition["0"]), 
 		tonumber(event.cursorPosition["1"]), 
@@ -37,6 +42,8 @@ end
 function MouseCursor:OnCursorPosition(playerid, callback) 
 	local event_id = DoUniqueString("cursor_call")
 	self.pending_requests[event_id] = callback
+	self.request_owner = self.request_owner or {}
+	self.request_owner[event_id] = playerid
 	CustomGameEventManager:Send_ServerToPlayer(PlayerResource:GetPlayer(playerid), "MouseCursor:RequestCursorPosition", {
 		event_id = event_id
 	})
@@ -47,6 +54,7 @@ function MouseCursor:OnCursorPosition(playerid, callback)
             if self.pending_requests[event_id] then
                 self.pending_requests[event_id] = nil
             end
+            if self.request_owner then self.request_owner[event_id] = nil end
         end
     })
 end
