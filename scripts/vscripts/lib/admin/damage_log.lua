@@ -484,15 +484,28 @@ Convars:RegisterCommand("aa_dlog_dump", function()
 	for k, v in pairs(D.dbg.keys) do print("[DamageLog] key " .. k .. " x" .. v) end
 end, "damage log debug", 0)
 
--- тинкер слушателя урона создаём при первом спавне (карта уже загружена)
+-- Тинкер слушателя урона - один на игру. Создаём НЕ из npc_spawned: тинкер сам юнит,
+-- его спавн снова звал создание - бесконечная рекурсия и краш игры при запуске (2026-12-09).
+-- Флаг ставим до создания, само создание - таймером, вне обработчиков событий.
 local function EnsureListener()
-	if D.listener and not D.listener:IsNull() then return end
+	if D.listenerAsked then return end
 
-	D.listener = CreateModifierThinker(nil, nil, "modifier_aa_damage_log", {}, Vector(0, 0, 0), DOTA_TEAM_NEUTRALS, false)
+	D.listenerAsked = true
+
+	Timers:CreateTimer(0, function()
+		if D.listener and not D.listener:IsNull() then return nil end
+
+		D.listener = CreateModifierThinker(nil, nil, "modifier_aa_damage_log", {}, Vector(0, 0, 0), DOTA_TEAM_NEUTRALS, false)
+
+		return nil
+	end)
 end
 
+ListenToGameEvent("game_rules_state_change", function()
+	if GameRules:State_Get() >= DOTA_GAMERULES_STATE_PRE_GAME then pcall(EnsureListener) end
+end, nil)
+
 ListenToGameEvent("npc_spawned", function(e)
-	if not D.listener then pcall(EnsureListener) end
 	pcall(D.OnSpawned, D, e)
 end, nil)
 
