@@ -9,7 +9,10 @@
 --                                            dmg_min, dmg_max, armor, bat, ms, range, ranged, hp, mana,
 --                                            hp_regen, mana_regen } }
 --               aa_alt["taken"]  = { hero = 1 } - выбранные (любой версии) герои пар
+--               aa_alt["banned"] = { alt = true } - забаненные версии AA
+--               aa_alt["ban_used"] = { pid = true } - игрок потратил свой бан на версию AA
 --   клиент -> сервер  aa_alt_pick { hero }  - взять версию AA в ванильном пике
+--   клиент -> сервер  aa_alt_ban { hero }   - забанить версию AA (единственный бан игрока)
 --   сервер -> клиент  aa_alt_error { msg }
 
 if not IsServer() then return end
@@ -96,6 +99,7 @@ function A:Publish()
 	CustomNetTables:SetTableValue("aa_alt", "info", info)
 	CustomNetTables:SetTableValue("aa_alt", "taken", {})
 	CustomNetTables:SetTableValue("aa_alt", "banned", {})
+	CustomNetTables:SetTableValue("aa_alt", "ban_used", self.banUsed)
 end
 
 local function Error(pid, msg)
@@ -107,7 +111,10 @@ function A:IsBanned(hero)
 	return self.banned[hero] == true
 end
 
--- НЕ ИСПОЛЬЗУЕТСЯ: бан один на пару (Think банит версию вместе с базовым героем).
+-- Бан версии AA (клиент: кнопка "Запретить" на карточке версии AA в стадии банов).
+-- Это единственный бан игрока: забанил версию - ванильная кнопка бана у него пропадает
+-- (alt_heroes.js по aa_alt["ban_used"]); уже забанил ванильно - кнопку версии клиент не даёт.
+-- Базовый герой банится ванильно и версию не трогает, версия - только здесь.
 function A:OnBan(data)
 	local pid = data and tonumber(data.PlayerID)
 	local hero = data and tostring(data.hero or "")
@@ -122,6 +129,7 @@ function A:OnBan(data)
 	self.banUsed[pid] = true
 	print(string.format("[AltHeroes] pid %d banned %s", pid, hero))
 	CustomNetTables:SetTableValue("aa_alt", "banned", self.banned)
+	CustomNetTables:SetTableValue("aa_alt", "ban_used", self.banUsed)
 end
 
 -- герой выбран кем-то (в движке или бронью премиум-пика)
@@ -171,28 +179,6 @@ function A:Think()
 
 	CustomNetTables:SetTableValue("aa_alt", "taken", taken)
 
-	-- Бан один на пару: базовый герой забанен в движке - версия AA забанена тоже.
-	-- Кнопка бана на карточке версии AA банит базового героя ванильно (alt_heroes.js),
-	-- то есть это тот же единственный бан игрока.
-	local ok, list = pcall(function() return GameRules:GetBannedHeroes() end)
-	if ok and type(list) == "table" then
-		local changed = false
-		for _, name in pairs(list) do
-			local full = tostring(name)
-			if full:sub(1, 14) ~= "npc_dota_hero_" then full = "npc_dota_hero_" .. full end
-			local alt = self.baseToAlt and self.baseToAlt[full]
-			if not alt then
-				for a, b in pairs(self.PAIRS) do if b == full then alt = a break end end
-			end
-			if alt and not self.banned[alt] then
-				self.banned[alt] = true
-				changed = true
-				print(string.format("[AltHeroes] %s banned with its base %s", alt, full))
-			end
-		end
-		if changed then CustomNetTables:SetTableValue("aa_alt", "banned", self.banned) end
-	end
-
 	return 0.25
 end
 
@@ -221,8 +207,10 @@ CustomGameEventManager:RegisterListener("aa_alt_pick", function(_, data)
 	if not ok then print("[AltHeroes] pick: " .. tostring(err)) end
 end)
 
--- Отдельного бана версии AA нет: бан один на пару, через ванильный бан базового
--- героя (см. Think). A:OnBan оставлен, но не слушается - второй бан у игрока не появится.
+CustomGameEventManager:RegisterListener("aa_alt_ban", function(_, data)
+	local ok, err = pcall(A.OnBan, A, data)
+	if not ok then print("[AltHeroes] ban: " .. tostring(err)) end
+end)
 
 ListenToGameEvent("game_rules_state_change", function()
 	local st = GameRules:State_Get()
