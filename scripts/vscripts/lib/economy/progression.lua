@@ -20,7 +20,7 @@ AAProgression = { data = {}, busy = {} }
 
 local P = AAProgression
 
-local ACTIONS = { profile = true, claim_levels = true, open_chest = true, claim_quest = true, reroll_quest = true, buy_item = true, sell_item = true, buy_token = true, use_token = true, leaderboard = true }
+local ACTIONS = { profile = true, claim_levels = true, open_chest = true, claim_quest = true, reroll_quest = true, buy_item = true, sell_item = true, buy_token = true, use_token = true, leaderboard = true, redeem_promo = true }
 local BUSY_TIMEOUT = 10
 
 function P:Set(pid, prog)
@@ -54,7 +54,8 @@ function P:OnAction(data)
 
 	local action = tostring(data.action or "")
 
-	if not ACTIONS[action] then return end
+	-- неизвестное действие - отвечаем ошибкой, а не молчим (клиент иначе ждёт ответа вечно)
+	if not ACTIONS[action] then return Reply(pid, { ok = 0, action = action, error = "bad_action" }) end
 
 	-- одно действие за раз на игрока: двойной клик по "Открыть" не откроет два сундука
 	local now = GameRules:GetGameTime()
