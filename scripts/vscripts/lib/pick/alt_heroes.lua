@@ -107,8 +107,7 @@ function A:IsBanned(hero)
 	return self.banned[hero] == true
 end
 
--- Бан версии AA (клиент: тумблер на версии AA в стадии банов). Базовый герой
--- банится ванильно и версию не трогает, версия - только здесь. Один бан версии на игрока.
+-- НЕ ИСПОЛЬЗУЕТСЯ: бан один на пару (Think банит версию вместе с базовым героем).
 function A:OnBan(data)
 	local pid = data and tonumber(data.PlayerID)
 	local hero = data and tostring(data.hero or "")
@@ -172,6 +171,28 @@ function A:Think()
 
 	CustomNetTables:SetTableValue("aa_alt", "taken", taken)
 
+	-- Бан один на пару: базовый герой забанен в движке - версия AA забанена тоже.
+	-- Кнопка бана на карточке версии AA банит базового героя ванильно (alt_heroes.js),
+	-- то есть это тот же единственный бан игрока.
+	local ok, list = pcall(function() return GameRules:GetBannedHeroes() end)
+	if ok and type(list) == "table" then
+		local changed = false
+		for _, name in pairs(list) do
+			local full = tostring(name)
+			if full:sub(1, 14) ~= "npc_dota_hero_" then full = "npc_dota_hero_" .. full end
+			local alt = self.baseToAlt and self.baseToAlt[full]
+			if not alt then
+				for a, b in pairs(self.PAIRS) do if b == full then alt = a break end end
+			end
+			if alt and not self.banned[alt] then
+				self.banned[alt] = true
+				changed = true
+				print(string.format("[AltHeroes] %s banned with its base %s", alt, full))
+			end
+		end
+		if changed then CustomNetTables:SetTableValue("aa_alt", "banned", self.banned) end
+	end
+
 	return 0.25
 end
 
@@ -200,10 +221,8 @@ CustomGameEventManager:RegisterListener("aa_alt_pick", function(_, data)
 	if not ok then print("[AltHeroes] pick: " .. tostring(err)) end
 end)
 
-CustomGameEventManager:RegisterListener("aa_alt_ban", function(_, data)
-	local ok, err = pcall(A.OnBan, A, data)
-	if not ok then print("[AltHeroes] ban: " .. tostring(err)) end
-end)
+-- Отдельного бана версии AA нет: бан один на пару, через ванильный бан базового
+-- героя (см. Think). A:OnBan оставлен, но не слушается - второй бан у игрока не появится.
 
 ListenToGameEvent("game_rules_state_change", function()
 	local st = GameRules:State_Get()
