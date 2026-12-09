@@ -1,3 +1,4 @@
+local target = nil
 itemBaseClass = class ({})
 item_vision = itemBaseClass
 
@@ -34,9 +35,7 @@ function itemBaseClass:OnSpellStart()
     for _,enemy in pairs(enemies) do
         if enemy:IsRealHero() then
             enemy:AddNewModifier(self.caster, self, "modifier_item_vision", {duration = self:GetSpecialValueFor("duration")})
-            -- цель своя у каждого владельца (раньше одна переменная на всех);
-            -- на владельце, а не на предмете: проданный предмет удаляется раньше модификатора
-            self.caster.aa_vision_target = enemy
+            target = enemy
             break
         end
     end
@@ -78,13 +77,7 @@ modifier_item_vision_caster = class({
         MODIFIER_PROPERTY_STATS_STRENGTH_BONUS,
         MODIFIER_PROPERTY_STATS_INTELLECT_BONUS,
     }end,
-    OnDestroy = function(self)
-        if not IsServer() then return end
-        local target = self:GetParent().aa_vision_target
-        if target and not target:IsNull() then
-            target:RemoveModifierByNameAndCaster("modifier_item_vision", self:GetParent())
-        end
-    end,
+    OnDestroy = function(self) if target ~= nil then target:RemoveModifierByNameAndCaster("modifier_item_vision",self:GetParent()) end end,
     GetBonusDayVision = function(self) return self:GetAbility():GetSpecialValueFor("day_vision") end,
     GetBonusNightVision = function(self) return self:GetAbility():GetSpecialValueFor("night_vision")  end,
     GetModifierBonusStats_Strength = function(self) return self:GetAbility():GetSpecialValueFor("bonus_str") end,
