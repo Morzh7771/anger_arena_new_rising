@@ -4,8 +4,8 @@ if not IsServer() then return end
 -- Что получил и чем нанёс: по источникам, способностям и типам урона;
 -- смерти с разбором урона за последние RING_SECONDS секунд.
 --
--- Только наблюдение: MatchTracker:OnDamageApplied зовёт DamageLog:OnApplied
--- для урона, который прошёл DamageFilter. Непремиум-игроки отсекаются первой
+-- Только наблюдение: OnTakeDamage модификатора modifier_aa_damage_log на одном
+-- тинкере зовёт DamageLog:OnApplied с реально дошедшим уроном. Непремиум-игроки отсекаются первой
 -- проверкой, для них ничего не считается.
 -- Данные уходят только тому, кто открыл панель: клиент сам опрашивает раз в 2 с
 -- (aa_dlog_req), ответ aa_dlog_data адресный. Нет-таблиц и рассылки нет.
@@ -294,8 +294,9 @@ function D:OnApplied(ev)
 	D.dbg.keys[abil] = (D.dbg.keys[abil] or 0) + 1
 	local now = GameRules:GetGameTime()
 
-	-- урон в фильтре - до брони и резиста; в журнал пишем то, что реально дошло
-	local post = dmg * PassMul(victim, dt)
+	-- ev.post - реально дошедший урон из OnTakeDamage (modifiers/match/modifier_aa_damage_log.lua),
+	-- ev.damage - урон до снижений; PassMul - запасная оценка, если post нет
+	local post = ev.post or dmg * PassMul(victim, dt)
 
 	if post < 0 then post = 0 end
 
@@ -483,7 +484,15 @@ Convars:RegisterCommand("aa_dlog_dump", function()
 	for k, v in pairs(D.dbg.keys) do print("[DamageLog] key " .. k .. " x" .. v) end
 end, "damage log debug", 0)
 
+-- тинкер слушателя урона создаём при первом спавне (карта уже загружена)
+local function EnsureListener()
+	if D.listener and not D.listener:IsNull() then return end
+
+	D.listener = CreateModifierThinker(nil, nil, "modifier_aa_damage_log", {}, Vector(0, 0, 0), DOTA_TEAM_NEUTRALS, false)
+end
+
 ListenToGameEvent("npc_spawned", function(e)
+	if not D.listener then pcall(EnsureListener) end
 	pcall(D.OnSpawned, D, e)
 end, nil)
 

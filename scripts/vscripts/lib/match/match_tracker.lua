@@ -2017,8 +2017,7 @@ function MatchTracker:OnDamageApplied(ev)
 	-- доп. урон от divine_intervention -> "<настоящий источник>#bonus" (addon_game_mode.lua)
 	if AA_DamageKey then skill = AA_DamageKey(skill, ev) end
 
-	-- журнал урона премиум-игрокам (lib/admin/damage_log.lua), только наблюдение
-	if DamageLog then pcall(DamageLog.OnApplied, DamageLog, ev) end
+	-- журнал урона премиум-игрокам пишется из OnTakeDamage (modifiers/match/modifier_aa_damage_log.lua)
 
 	self:OnDamage(attacker, victim, ev.damage, skill)
 end

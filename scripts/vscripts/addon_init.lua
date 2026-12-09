@@ -46,6 +46,7 @@ safe_require('lib/special_bonus_base_aa/Special_bonus_base_aa')
 -- тултипы предметов показывают старые числа.
 LinkLuaModifier("modifier_boss_slayer_fatigue", "modifiers/modifier_boss_slayer_fatigue", LUA_MODIFIER_MOTION_NONE)
 -- анти-пермастан боссов, видимый бафф (lib/boss/modifier_boss_mechanics.lua)
+LinkLuaModifier("modifier_aa_damage_log", "modifiers/match/modifier_aa_damage_log", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_boss_mechanics", "lib/boss/modifier_boss_mechanics", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_boss_cc_resist", "lib/boss/modifier_boss_mechanics", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_disarm_undispellable", "heroes/invoker/modifier_aa_disarm_undispellable", LUA_MODIFIER_MOTION_NONE)
