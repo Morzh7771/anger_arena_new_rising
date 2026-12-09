@@ -1,36 +1,30 @@
--- Конец матча без выхода из игры.
+-- Конец матча без выхода из игры (как пауза в доте).
 --
--- Победа (GameEnder:_OnEnd) больше не закрывает игру сразу:
+-- Победа (GameEnder:_OnEnd) не закрывает игру:
 --   1. итог и рейтинг уходят на сервер (MatchTracker), статистика - в нет-таблицу
---      end_game_stats, победа засчитана;
---   2. все юниты на карте замирают (modifier_aa_match_freeze), у каждого игрока
---      открывается экран итогов с кнопками "Продолжить" и "Выйти"
---      (panorama end_screen.js в режиме HUD);
---   3. меню открыто у всех RESUME_DELAY сек (полторы минуты). Нажавшим
---      "Продолжить" клиент показывает отсчёт; по его концу заморозка снимается,
---      у нажавших меню закрывается, остальные остаются в нём. Игра идёт дальше
---      без рейтинга (MatchTracker уже закрыт), всем - плашка "Игра окончена",
---      команду можно сменить в меню смены героя (MatchOver:ChangeTeam);
---   4. "Выйти" - клиент уходит в главное меню, выход безопасный (SetSafeToLeave);
---   5. никого из людей нет в игре EMPTY_TIMEOUT сек подряд - сервер сам
---      завершает игру (SetGameWinner) победой той же команды.
+--      end_game_stats;
+--   2. все юниты замирают (modifier_aa_match_freeze) - это пауза, которую игроки
+--      не снимут (F9 не работает); у всех открывается экран статистики с кнопками
+--      "Продолжить" и "Выйти" (panorama end_screen.js в режиме HUD);
+--   3. "Продолжить" закрывает экран у нажавшего; первое нажатие снимает заморозку,
+--      игра идёт дальше без рейтинга, дуэли обычные, можно менять команду
+--      (MatchOver:ChangeTeam);
+--   4. "Выйти" - в главное меню, выход безопасный (SetSafeToLeave);
+--   5. никого из людей нет EMPTY_TIMEOUT сек - сервер завершает игру победой той же команды.
 --
--- нет-таблица aa_match_over, ключ "state":
---   { winner, decided = 1, resume_at = <Time() или -1>, free = 0/1 }
+-- нет-таблица aa_match_over, ключ "state": { winner, decided = 1, free = 0/1 }
 
 if MatchOver ~= nil then return MatchOver end
 
 MatchOver = {
 	winner = nil,
-	resumeAt = nil,
 	free = false,
 	finished = false,
 }
 
-local RESUME_DELAY  = 90
+local FREEZE_MOD    = "modifier_aa_match_freeze"
 local EMPTY_TIMEOUT = 300
 local CHECK_TICK    = 5
-local FREEZE_MOD    = "modifier_aa_match_freeze"
 
 local M = MatchOver
 
@@ -46,7 +40,6 @@ function M:Publish()
 	CustomNetTables:SetTableValue("aa_match_over", "state", {
 		winner = self.winner or -1,
 		decided = self.winner and 1 or 0,
-		resume_at = self.resumeAt or -1,
 		free = self.free and 1 or 0,
 	})
 end
@@ -88,39 +81,39 @@ function M:Decide(team)
 	-- выход после победы не считается ливом
 	pcall(function() GameRules:SetSafeToLeave(true) end)
 
-	if DuelController and DuelController.SetFreezeTimer then
-		pcall(DuelController.SetFreezeTimer, DuelController, true)
-	end
 	if DuelLibrary and DuelLibrary.IsDuelActive and DuelLibrary:IsDuelActive() and DuelController then
 		pcall(DuelController._CancelDuels, DuelController)
 	end
 
-	self:FreezeAll()
-	self.resumeAt = GameRules:GetGameTime() + RESUME_DELAY  -- клиент считает по Game.Time()
 	self:Publish()
 	self:StartEmptyWatch()
 
-	Timers:CreateTimer({
-		endTime = RESUME_DELAY,
-		useGameTime = false,
-		callback = function()
-			if self.finished then return end
-			self.free = true
-			self:UnfreezeAll()
-			self:StartDisconnectSweep()
-			if DuelController and DuelController.ResetAfterMatch then
-				pcall(DuelController.ResetAfterMatch, DuelController)
-			end
-			self:Publish()
-			if HudAlerts then pcall(HudAlerts.Show, HudAlerts, "match_over_free", nil, nil, true) end
-		end,
-	})
+	-- Заморозка вместо паузы доты: паузу снимают F9, заморозку игроки снять не могут.
+	-- Снимает её только "Продолжить" (MatchOver:Resume). Таймер дуэлей стоит.
+	if DuelController and DuelController.SetFreezeTimer then
+		pcall(DuelController.SetFreezeTimer, DuelController, true)
+	end
+	self:FreezeAll()
 	return true
 end
 
--- клиент: "Продолжить" - только меню на клиенте, сервер ждёт RESUME_DELAY в любом случае
+-- Игра продолжается: снять паузу, обычные дуэли, следить за отключившимися
+function M:Resume()
+	if self.free or self.finished then return end
+	self.free = true
+	self:UnfreezeAll()
+	if DuelController and DuelController.ResetAfterMatch then
+		pcall(DuelController.ResetAfterMatch, DuelController)
+	end
+	self:StartDisconnectSweep()
+	self:Publish()
+	if HudAlerts then pcall(HudAlerts.Show, HudAlerts, "match_over_free", nil, nil, true) end
+end
+
+-- клиент: "Продолжить" - закрывает экран у нажавшего; первое нажатие снимает заморозку
 function M:OnContinue(pid)
 	print(string.format("[MatchOver] pid %d pressed continue", pid or -1))
+	if self.winner then self:Resume() end
 end
 
 -- никого нет EMPTY_TIMEOUT сек - сервер закрывает игру победой той же команды
