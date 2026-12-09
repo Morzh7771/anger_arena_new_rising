@@ -12,7 +12,7 @@ end
 
 
 -- золото, потраченное на прочитанные книги: съеденная книга пропадает из
--- инвентаря, и движковый нетворс падал; lib/networth.lua добавляет это обратно.
+-- инвентаря, и движковый нетворс падал; lib/economy/networth.lua добавляет это обратно.
 -- У книг статов половина цены - надёжная часть, половина - ненадёжная
 -- (aa_tome_unrel_gold), её 20% сгорают при смерти вместе со стаками
 -- (modifiers/modifier_aa_hero.lua, AATomeDeathLoss)
@@ -76,7 +76,7 @@ function UpgradeStats(keys)
 	end
 	AddReliableStats(caster, str and str/2, agi and agi/2, int and int/2)
 
-	-- телеметрия: событие "tome" и накопленное в heartbeat (lib/match_telemetry.lua)
+	-- телеметрия: событие "tome" и накопленное в heartbeat (lib/match/match_telemetry.lua)
 	if MatchTelemetry and MatchTelemetry.OnTome then
 		local ok, err = pcall(MatchTelemetry.OnTome, caster, keys.ability:GetAbilityName(), { str = str, agi = agi, int = int })
 		if not ok then print("[tome] telemetry: " .. tostring(err)) end

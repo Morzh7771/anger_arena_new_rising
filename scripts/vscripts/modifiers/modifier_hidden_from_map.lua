@@ -5,7 +5,7 @@ modifier_hidden_from_map = modifier_hidden_from_map or class({})
 -- Режим задаётся стаком (он синхронизируется с клиентом, а CheckState там
 -- считается свой, так что флаги только через стак):
 --   0 - обычная иконка (боссы, порталы)
---   1 - погашенный оригинал: его иконку заменили копии команд (lib/minimap_spots.lua)
+--   1 - погашенный оригинал: его иконку заменили копии команд (lib/ui/minimap_spots.lua)
 --   2 - копия команды, иконка горит (видит только своя команда)
 --   3 - копия команды, иконка погашена: команда видела спот пустым
 MINIMAP_ICON_NORMAL = 0
@@ -61,7 +61,7 @@ end
 -- миникарте здания в conquest. Отдельным модификатором, чтобы движок не
 -- дёргал Lua ради копий команд и погашенных оригиналов: вешается только на
 -- обычные иконки (addon_game_mode.lua), с замещённых кемпов его снимает
--- lib/minimap_spots.lua.
+-- lib/ui/minimap_spots.lua.
 modifier_minimap_icon_fow = modifier_minimap_icon_fow or class({})
 
 function modifier_minimap_icon_fow:IsHidden() return true end

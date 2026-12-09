@@ -10,10 +10,10 @@
 	               restoration_reduction_enemy %% срезания лечения/регена/вампиризма;
 	  - заряд за смерть вражеского героя в радиусе soul_radius: получает только
 	    ближайшая к трупу урна команды, пустая урна получает soul_initial_charge,
-	    иначе soul_additional_charges (lib/urn_charges.lua).
-	Наше сверху (lib/urn_charges.lua):
+	    иначе soul_additional_charges (lib/combat/urn_charges.lua).
+	Наше сверху (lib/combat/urn_charges.lua):
 	  - +1 заряд раз в 120 сек.;
-	  - стаки Soul Keeper как в 1х6 (modifiers/modifier_urn_soul_stacks.lua):
+	  - стаки Soul Keeper как в 1х6 (items/modifiers/modifier_urn_soul_stacks.lua):
 	    +6%% к урону и лечению урны за каждого вражеского героя, умершего рядом
 	    с владельцем или убитого им, до 15 стаков, навсегда.
 ]]

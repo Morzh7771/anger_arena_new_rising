@@ -4,11 +4,11 @@ LinkLuaModifier("modifier_item_unknown_amulet_disarmor", "items/item_unknown_amu
 for m = 1, 4 do
     LinkLuaModifier("modifier_item_unknown_amulet_mode_" .. m, "items/item_unknown_amulet.lua", LUA_MODIFIER_MOTION_NONE)
 end
-LinkLuaModifier("modifier_item_unknown_amulet_charges", "modifiers/modifier_item_unknown_amulet_charges", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_item_unknown_amulet_charges", "items/modifiers/modifier_item_unknown_amulet_charges", LUA_MODIFIER_MOTION_NONE)
 
--- функции зарядов (UnknownAmulet*) - в lib/unknown_amulet_charges.lua: require грузит в _G,
+-- функции зарядов (UnknownAmulet*) - в lib/combat/unknown_amulet_charges.lua: require грузит в _G,
 -- а глобалы, объявленные прямо в ScriptFile предмета, из addon_game_mode не видны
-require("lib/unknown_amulet_charges")
+require("lib/combat/unknown_amulet_charges")
 
 item_unknown_amulet = class({
 	GetIntrinsicModifierName = function (self) return "modifier_item_unknown_amulet_stats" end,

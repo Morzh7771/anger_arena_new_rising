@@ -1,4 +1,4 @@
-require('lib/dropbox')
+require('lib/economy/dropbox')
 require('modifiers/modifier_boss_slayer_fatigue')
 
 BossClass = BossClass or class({})
@@ -211,7 +211,7 @@ function BossClass:Spawn()
 	self.unit = unit
 	self.lastAttackAlert = nil
 
-	-- первый настоящий босс за игру - плашка "боссы появились" (lib/hud_alerts.lua)
+	-- первый настоящий босс за игру - плашка "боссы появились" (lib/match/hud_alerts.lua)
 	if HudAlerts then pcall(HudAlerts.OnBossSpawned, HudAlerts, self.kind) end
 
 	return unit
@@ -272,7 +272,7 @@ function BossClass:OnDeath(killerTeam,killer)
 
 	local pos = unit:GetAbsOrigin()
 
-	-- кто убил босса - в своём килфиде (lib/kill_feed.lua), не в чате
+	-- кто убил босса - в своём килфиде (lib/match/kill_feed.lua), не в чате
 
 	local deathCount = self:GetDeathCount()
 
@@ -325,7 +325,7 @@ function BossClass:OnDeath(killerTeam,killer)
 		end)
 	end
 
-	-- плашки: "враги убили первого босса", "на вас усталость" (lib/hud_alerts.lua)
+	-- плашки: "враги убили первого босса", "на вас усталость" (lib/match/hud_alerts.lua)
 	if HudAlerts then
 		pcall(HudAlerts.OnBossKilled, HudAlerts, killerTeam, self.kind, fatigue, BOSS_SLAYER_FATIGUE_PCT or 30)
 	end

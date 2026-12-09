@@ -1,4 +1,4 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 
 BaseClass = class({})
 shadowsong_shadow_echo = BaseClass

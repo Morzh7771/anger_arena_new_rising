@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 -- Desolator 2 (нейтральный, 5 разряд). Valve его удалила, возвращён как наш item_lua.
 -- Логика взята из старого item_stygian_aa (git 1145b423): процент от брони цели,
 -- стаки, ForceRefresh, учёт modifier_rebels_sword_disarmor. Добавлено базовое

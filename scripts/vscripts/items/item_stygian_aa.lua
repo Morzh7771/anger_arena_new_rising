@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 item_stygian_aa = class({})
 LinkLuaModifier("modifier_item_stygian_aa", "items/item_stygian_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_stygian_aa_disarmor", "items/item_stygian_aa", LUA_MODIFIER_MOTION_NONE)

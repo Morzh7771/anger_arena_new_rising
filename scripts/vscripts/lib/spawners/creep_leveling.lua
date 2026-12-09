@@ -1,12 +1,12 @@
 if not IsServer() then return end
 
-require('lib/dropbox')
+require('lib/economy/dropbox')
 require('lib/base_lua_helpers')
 local Constants = require('consts') -- XP TABLE
 require('lib/random/generators')
 require('lib/random/weighted_list')
-require('lib/connection_helpers')
-require('lib/afk_tracker')
+require('lib/match/connection_helpers')
+require('lib/match/afk_tracker')
 
 -- Configurables
 local CONFIG_PATH = "scripts/npc/creep_stats.kv"
@@ -106,7 +106,7 @@ function CreepLeveling:OnSpawnCallback( event )
 
 	local spawner_type 	= spawner_info.spawner_type 
 
-	-- тип кемпа для телеметрии золота по кемпам (lib/match_telemetry.lua, camp_gold)
+	-- тип кемпа для телеметрии золота по кемпам (lib/match/match_telemetry.lua, camp_gold)
 	creep._aa_camp = spawner_type
 
 	local seek_spawn_info = nil

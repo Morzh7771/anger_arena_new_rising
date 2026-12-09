@@ -10,7 +10,7 @@
 -- Отличие мода: % текущего ХП получает от Spell Amp только половину (Util:Damage, pct_cur_hp).
 -- Клиентская ссылка модификатора - в addon_init.lua.
 
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 
 zuus_static_field = class({})
 

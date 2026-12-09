@@ -2,7 +2,7 @@ item_piercing_blade = class({})
 item_piercing_blade2 = class({})
 item_piercing_blade3 = class({})
 require('lib/common_abilities/damage_to_exp')
-require('lib/summon_utils')
+require('lib/combat/summon_utils')
 LinkLuaModifier("modifier_item_piercing_blade", "items/item_piercing_blade", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_piercing_blade_debuf", "items/item_piercing_blade", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_piercing_blade_cd", "items/item_piercing_blade", LUA_MODIFIER_MOTION_NONE)
@@ -86,7 +86,7 @@ function mod:GiveCopy(summon)
     if copy then table.insert(self.summonCopies, copy) end
 end
 
--- новые суммоны получают Pierce в момент спавна (lib/summon_power.lua)
+-- новые суммоны получают Pierce в момент спавна (lib/combat/summon_power.lua)
 if IsServer() then
     SummonUtils:OnSummonSpawned("piercing_blade", function(summon, hero)
         for _, m in ipairs(hero:FindAllModifiersByName("modifier_item_piercing_blade")) do

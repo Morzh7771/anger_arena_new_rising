@@ -1,4 +1,4 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 
 BaseClass = class({})
 huntress_hunter_instinct = BaseClass

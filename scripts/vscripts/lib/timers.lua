@@ -165,7 +165,7 @@ function Timers:_Think()
       callbackTime = callbackTime + elapsed
       callbackCount = callbackCount + 1
 
-      -- копим по месту создания, сводку раз в минуту печатает lib/diag_log
+      -- копим по месту создания, сводку раз в минуту печатает lib/admin/diag_log
       local src = v._src or "?"
       local st = stats[src]
 
@@ -230,7 +230,7 @@ function Timers:_Think()
       print("[Warning.Timers] большая часть кадра ушла НЕ в наши таймеры - искать причину снаружи Lua")
     end
 
-    -- тик >= 100 ms -> событие perf_spike (lib/error_report.lua, там же лимиты)
+    -- тик >= 100 ms -> событие perf_spike (lib/admin/error_report.lua, там же лимиты)
     if ErrorReport then
       ErrorReport.Spike(profileTime, callbackCount, callbackTime, worstFunc and worstFunc._src or "?", worstTime)
     end

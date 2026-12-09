@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 LinkLuaModifier("modifier_item_disperser_aa", "items/item_disperser_aa", LUA_MODIFIER_MOTION_NONE)
 
 item_disperser_aa_1 = class({

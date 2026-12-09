@@ -1,6 +1,6 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 require('items.funcs.cleave')
-require("lib/attack_proc_bonus")
+require("lib/combat/attack_proc_bonus")
 DOTA_DAMAGE_FLAG_TRISULA = 524288
 
 local forbidden_modifiers = {
@@ -95,7 +95,7 @@ function modifier_item_trisula:OnAttackLanded(params)
 
 	local potency = AttackPotency:Get(caster, params)
 	if potency <= 0 then return end
-	-- original_damage без проков ProcAttack (Fury Swipes) - добавляем их, см. lib/attack_proc_bonus.lua
+	-- original_damage без проков ProcAttack (Fury Swipes) - добавляем их, см. lib/combat/attack_proc_bonus.lua
 	local base_damage = params.original_damage + AttackProcBonus:Take(caster, target)
 	local team = caster:GetTeamNumber()
 	local position = target:GetAbsOrigin()

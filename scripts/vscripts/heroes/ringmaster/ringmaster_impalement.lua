@@ -10,7 +10,7 @@
 --  * таланты (через AbilityValues): _dagger_impact_damage, _dagger_bleed_and_slow_duration,
 --    _dagger_charge, _dagger_penetrates (dagger_pass_through - кинжал проходит сквозь N целей);
 --  * очищается (SpellDispellableType YES).
--- Колбэк урона от интеллекта (lib/percent_damage.lua) срабатывает на каждый инстанс
+-- Колбэк урона от интеллекта (lib/combat/percent_damage.lua) срабатывает на каждый инстанс
 -- с inflictor = эта способность: удар + каждый тик (bleed_duration / tick_interval).
 
 ringmaster_impalement = class({})

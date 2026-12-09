@@ -3,7 +3,7 @@ LinkLuaModifier("modifier_item_harpoon_custom_pull", "items/item_harpoon_aa",LUA
 LinkLuaModifier("modifier_item_harpoon_custom_speed", "items/item_harpoon_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_harpoon_custom_cd", "items/item_harpoon_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_harpoon_custom_slow", "items/item_harpoon_aa", LUA_MODIFIER_MOTION_NONE)
-require('lib/second_attacks')
+require('lib/combat/second_attacks')
 
 MeleeSecondAttack:RegisterSecondAttack("modifier_item_harpoon_custom_cd")
 

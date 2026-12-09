@@ -1,4 +1,4 @@
--- Осколки рун с нейтральных крипов (lib/creep_pickups.lua): короткие баффы.
+-- Осколки рун с нейтральных крипов (lib/economy/creep_pickups.lua): короткие баффы.
 
 local function Base(texture)
 	local m = class({})

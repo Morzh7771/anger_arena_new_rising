@@ -1,6 +1,6 @@
 -- Vladmir's Pact (1.11f): Vladmir's Offering 2 + Boss Soul.
 -- Пассивно: аура Vladmir's Offering (числа 3-го уровня) и Summon Power владельца
--- x summon_power_pct% (lib/summon_power.lua смотрит modifier_item_ristuls_devotion_2).
+-- x summon_power_pct% (lib/combat/summon_power.lua смотрит modifier_item_ristuls_devotion_2).
 -- Активно: active_duration сек суммоны владельца получают на
 -- summon_damage_reduction% меньше урона и лечат владельца на summon_heal_pct%
 -- нанесённого ими урона.
@@ -9,7 +9,7 @@ LinkLuaModifier("modifier_item_ristuls_devotion_2", "items/item_ristuls_devotion
 LinkLuaModifier("modifier_item_ristuls_devotion_2_aura", "items/item_ristuls_devotion_2", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_ristuls_devotion_2_pact", "items/item_ristuls_devotion_2", LUA_MODIFIER_MOTION_NONE)
 
-if IsServer() then require('lib/summon_utils') end
+if IsServer() then require('lib/combat/summon_utils') end
 
 item_ristuls_devotion_2 = class({
 	GetIntrinsicModifierName = function(self) return "modifier_item_ristuls_devotion_2" end,
@@ -22,7 +22,7 @@ function item_ristuls_devotion_2:Precache(context)
 end
 
 -- на медведе LD (и любом не-герое) своих суммонов нет: активка не работает.
--- Summon Power x1.5 и так смотрит только предмет на самом герое (lib/summon_power.lua)
+-- Summon Power x1.5 и так смотрит только предмет на самом герое (lib/combat/summon_power.lua)
 function item_ristuls_devotion_2:CastFilterResult()
 	local caster = self:GetCaster()
 	if caster and not caster:IsRealHero() then return UF_FAIL_CUSTOM end

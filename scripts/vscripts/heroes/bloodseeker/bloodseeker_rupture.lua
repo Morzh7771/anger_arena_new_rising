@@ -14,9 +14,9 @@ local FX = "particles/units/heroes/hero_bloodseeker/bloodseeker_rupture.vpcf"
 local STATUS_FX = "particles/status_fx/status_effect_rupture.vpcf"
 local TICK = 0.1
 
-LinkLuaModifier("modifier_scepter_charges_aa", "lib/modifier_scepter_charges_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_scepter_charges_aa", "modifiers/modifier_scepter_charges_aa", LUA_MODIFIER_MOTION_NONE)
 
--- аганим: при покупке сразу 1 заряд (lib/modifier_scepter_charges_aa.lua)
+-- аганим: при покупке сразу 1 заряд (modifiers/modifier_scepter_charges_aa.lua)
 function bloodseeker_rupture:GetIntrinsicModifierName() return "modifier_scepter_charges_aa" end
 
 function bloodseeker_rupture:Precache(context)

@@ -429,7 +429,7 @@
 	{
 		// General
 		
-		"BaseClass"					"npc_dota_creature"		// НЕ twin gate: предположительно класс twin gate несёт командную проверку движка (после патча клик отвечает "ворота другой команды"), не проверено. Портал работает через свой order filter (addon_game_mode.lua) и abilities/mid_teleport.lua, движковый класс ему не нужен	
+		"BaseClass"					"npc_dota_creature"		// НЕ twin gate: предположительно класс twin gate несёт командную проверку движка (после патча клик отвечает "ворота другой команды"), не проверено. Портал работает через свой order filter (addon_game_mode.lua) и abilities/match/mid_teleport.lua, движковый класс ему не нужен	
 		"Model"						"models/props_gameplay/team_portal/team_portal.vmdl"
 		"SoundSet"                   "Creep_Good_Melee"                    
         "MinimapIcon"                "minimap_miscbuilding"
@@ -2677,7 +2677,7 @@
 		"HasInventory"				"1"
 	}
 
-	// Иконки рун на миникарте (lib/minimap_spots.lua). Невидимые юниты команд:
+	// Иконки рун на миникарте (lib/ui/minimap_spots.lua). Невидимые юниты команд:
 	// у каждой команды свои, гаснут, когда команда видит спот пустым. Иконки -
 	// ванильные из атласа миникарты, схема подсмотрена у 1x6 (npc_bounty_thinker).
 	"npc_aa_minimap_rune_bounty"
@@ -2736,7 +2736,7 @@
 		"VisionNighttimeRange"		"0"
 	}
 
-	// Иконки кемпов для команд (lib/minimap_spots.lua). Те же значки, что у
+	// Иконки кемпов для команд (lib/ui/minimap_spots.lua). Те же значки, что у
 	// npc_aa_minimap_* с карты, но на npc_dota_creature: у зданий флаг
 	// NOT_ON_MINIMAP не гасит значок, и иконка кемпа не пропадала после фарма.
 	"npc_aa_minimap_icon_camp"
@@ -2827,7 +2827,7 @@
 		"VisionDaytimeRange"		"0"
 		"VisionNighttimeRange"		"0"
 	}
-	// Иконка босса для команд (lib/minimap_spots.lua): горит, только если
+	// Иконка босса для команд (lib/ui/minimap_spots.lua): горит, только если
 	// команда видела босса живым или вышло максимальное время его респавна.
 	"npc_aa_minimap_icon_boss"
 	{

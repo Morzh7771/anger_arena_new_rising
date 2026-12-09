@@ -1,7 +1,7 @@
 -- Премиум-косметика: кто премиум, что надето, применение на герое, сохранение в бэкенд.
 --
 -- Эффекты - lib/cosmetics/effects.lua, каталог и названия слотов - catalog.lua,
--- пет-юнит - scripts/npc/npc_units_custom.txt + modifiers/modifier_aa_cosmetic_pet.lua.
+-- пет-юнит - scripts/npc/npc_units_custom.txt + modifiers/cosmetics/modifier_aa_cosmetic_pet.lua.
 --
 -- Премиум:
 --   - из ответов бэкенда на поиск в лобби / старт матча (MatchTracker вызывает
@@ -48,7 +48,7 @@ C.sig = C.sig or {}          -- pid -> строка последнего опу�
 
 -- ------------------------------------------------------------------ steam id
 
--- Как SteamIdOf в lib/match_tracker.lua: 64-битный id склеиваем строкой
+-- Как SteamIdOf в lib/match/match_tracker.lua: 64-битный id склеиваем строкой
 local function SteamIdString(acc)
 	local x = 960265728 + acc
 	local q = math.floor(x / 1000000000)
@@ -219,7 +219,7 @@ function C:OnPlayersInfo(rows)
 				-- спавне: асинхронная загрузка посреди боя даёт фриз у всех клиентов
 				if self:IsPremium(pid) then pcall(self.PrefetchHero, self, pid) end
 
-				-- подсказки-плашки: настройка игрока и число игр для режима "авто" (lib/hud_alerts.lua)
+				-- подсказки-плашки: настройка игрока и число игр для режима "авто" (lib/match/hud_alerts.lua)
 				if HudAlerts and HudAlerts.OnPlayerInfo then pcall(HudAlerts.OnPlayerInfo, HudAlerts, pid, row) end
 
 				-- прогресс (пасс, осколки, сундуки, задания) приходит в том же ответе (progression.py)

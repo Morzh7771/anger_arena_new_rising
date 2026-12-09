@@ -1,4 +1,4 @@
-require('lib/admins')
+require('lib/admin/admins')
 
 KeyExec = KeyExec or class({})
 

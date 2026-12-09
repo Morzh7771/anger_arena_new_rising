@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 LinkLuaModifier("modifier_item_corrosion_custom", "items/item_corrosion_custom", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_corrosion_custom_active_slow", "items/item_corrosion_custom", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_corrosion_custom_passive_slow", "items/item_corrosion_custom", LUA_MODIFIER_MOTION_NONE)

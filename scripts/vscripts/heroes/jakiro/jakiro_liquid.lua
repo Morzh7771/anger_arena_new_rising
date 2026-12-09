@@ -10,7 +10,7 @@
 --    каждый урон по цели от атак и способностей Jakiro (кроме предметов) - доп. инстанс
 --    bonus_instance_damage_from_other_abilities (Dual Breath, Ice Path, Macropyre, Liquid Fire...).
 --  Общая перезарядка (shares_cooldown), шард: без маны и без общей перезарядки (через AbilityValues).
--- Колбэк урона от интеллекта для jakiro_liquid_fire (lib/percent_damage.lua) срабатывает на каждый
+-- Колбэк урона от интеллекта для jakiro_liquid_fire (lib/combat/percent_damage.lua) срабатывает на каждый
 -- инстанс: один Util:Damage на тик, как и раньше (AbilityDuration / tick_rate тиков на цель).
 
 jakiro_liquid_fire = class({})
@@ -255,7 +255,7 @@ function modifier_jakiro_liquid_ice_debuff_aa:OnTakeDamage(params)
 	local inf = params.inflictor
 	if inf and not inf:IsNull() then
 		if inf == ab or inf:IsItem() then return end
-		-- доп. урон колбэков lib/percent_damage.lua - часть того же инстанса
+		-- доп. урон колбэков lib/combat/percent_damage.lua - часть того же инстанса
 		if inf:GetAbilityName() == "divine_intervention" then return end
 	end
 	if params.damage_flags and Util:testflag(params.damage_flags, DOTA_DAMAGE_FLAG_REFLECTION) then return end

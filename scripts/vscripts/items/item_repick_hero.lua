@@ -1,6 +1,6 @@
 item_repick_hero = class({})
 LinkLuaModifier("modifier_item_repick", "items/item_repick_hero", LUA_MODIFIER_MOTION_NONE)
-if IsServer() then require('lib/brood_webs') end
+if IsServer() then require('lib/combat/brood_webs') end
 local attribute_table = {
 	["DOTA_ATTRIBUTE_STRENGTH"] = DOTA_ATTRIBUTE_STRENGTH,
 	["DOTA_ATTRIBUTE_AGILITY"] = DOTA_ATTRIBUTE_AGILITY,

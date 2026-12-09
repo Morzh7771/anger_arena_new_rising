@@ -1,9 +1,9 @@
 require('lib/timers')
-require('lib/teleport')
+require('lib/combat/teleport')
 require('lib/base_lua_helpers')
 require('lib/duel/doors')
-require('lib/connection_helpers')
-require('lib/summon_utils')
+require('lib/match/connection_helpers')
+require('lib/combat/summon_utils')
 
 DuelLibrary = DuelLibrary or class({})
 
@@ -597,7 +597,7 @@ end
 DuelLibrary:_Init()
 --~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 -- Суммоны едут на дуэль вместе с героем и возвращаются на свои места после неё.
--- Кто считается суммоном - lib/summon_utils.lua (варды, мины, тотемы, иллюзии
+-- Кто считается суммоном - lib/combat/summon_utils.lua (варды, мины, тотемы, иллюзии
 -- и прочее неподвижное или "вредное" не едут).
 --~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -610,7 +610,7 @@ function DuelLibrary:_MoveSummonsToDuel(hero, checkfunc)
 
 	local summons = SummonUtils:FindSummons(hero)
 
-	-- Медведь друида: ищем по playerID (lib/lone_druid_bear.lua). Через
+	-- Медведь друида: ищем по playerID (lib/combat/lone_druid_bear.lua). Через
 	-- FindSummons он не находился - владелец медведя по GetOwner ненадёжен.
 	if LoneDruidBear and LoneDruidBear.GetBears then
 		local seen = {}

@@ -34,15 +34,15 @@ function modifier_summon_power:RemoveOnDeath() return true end
 function modifier_summon_power:GetTexture() return "beastmaster_inner_beast" end
 
 if IsServer() then
-	require('lib/summon_utils')
-	-- SummonPower (lib/summon_power.lua) грузит addon_game_mode.lua: тут не require,
+	require('lib/combat/summon_utils')
+	-- SummonPower (lib/combat/summon_power.lua) грузит addon_game_mode.lua: тут не require,
 	-- чтобы при раннем создании модификатора не тянуть Timers до их загрузки
 end
 
 -- Модификатор выдаётся двумя путями:
 --   1) постоянный модификатор способности summon_power_passive, прописанной
 --      юнитам героев (heroes/*/unit.txt) - caster тут сам юнит;
---   2) lib/summon_power.lua при появлении прочих суммонов - caster тут герой.
+--   2) lib/combat/summon_power.lua при появлении прочих суммонов - caster тут герой.
 -- Хозяина ищем сами, пока не найдём; пока он не найден или юнит не суммон -
 -- бафф пустой.
 function modifier_summon_power:OnCreated()
@@ -86,7 +86,7 @@ function modifier_summon_power:OnCreated()
 	-- суммон раз в секунду сам опрашивал статы героя и при любом их колебании
 	-- пересчитывал себе бонусы и слал клиенту пакет - 20 пауков = 20 опросов героя
 	-- и до 20 CalculateGenericBonuses в секунду (и столько же на каждом клиенте).
-	-- Теперь статы героя считает один общий таймер на хозяина (lib/summon_power.lua)
+	-- Теперь статы героя считает один общий таймер на хозяина (lib/combat/summon_power.lua)
 	-- и раздаёт суммонам доли через ApplyShare.
 	self:StartIntervalThink(FrameTime())
 end
@@ -162,7 +162,7 @@ local EPS = {
 	damage = 1, health = 5, resist = 0.1, magic_resist = 0.1,
 }
 
--- values - доля этого суммона, посчитанная группой хозяина (lib/summon_power.lua)
+-- values - доля этого суммона, посчитанная группой хозяина (lib/combat/summon_power.lua)
 function modifier_summon_power:ApplyShare(values)
 	local changed = false
 

@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 require("items.funcs.iron_talon")
 LinkLuaModifier("modifier_item_ranged_cleave", "items/item_ranged_cleave", LUA_MODIFIER_MOTION_NONE)
 

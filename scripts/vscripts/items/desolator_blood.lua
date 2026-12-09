@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 LinkLuaModifier( "modifier_curruption_armor_debuff_1", "items/desolator_blood.lua", LUA_MODIFIER_MOTION_NONE )
 LinkLuaModifier( "modifier_curruption_armor_debuff_2", "items/desolator_blood.lua", LUA_MODIFIER_MOTION_NONE )
 LinkLuaModifier( "modifier_curruption_armor_debuff_3", "items/desolator_blood.lua", LUA_MODIFIER_MOTION_NONE )

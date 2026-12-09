@@ -1,4 +1,4 @@
-require('lib/admins')
+require('lib/admin/admins')
 
 OutputRedirection = OutputRedirection or class({})
 OutputRedirection._data = OutputRedirection._data or {}

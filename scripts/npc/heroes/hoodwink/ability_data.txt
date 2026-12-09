@@ -166,7 +166,7 @@
 				"CalculateSpellDamageTooltip"					"1"
 				"special_bonus_unique_hoodwink_bushwhack_damage"	"+60"
 			}
-			"damage_pct"				"10"						// % от атрибутов, lib/percent_damage.lua
+			"damage_pct"				"10"						// % от атрибутов, lib/combat/percent_damage.lua
 			"animation_rate"			"0.3"
 			"visual_height"				"50"
 		}
@@ -278,7 +278,7 @@
 				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_hoodwink_sharpshooter_damage"	"+500"
 			}
-			"damage_pct"				"300"						// % от атрибутов, lib/percent_damage.lua
+			"damage_pct"				"300"						// % от атрибутов, lib/combat/percent_damage.lua
 			"max_charge_time"
 			{
 				"value"							"3.0"

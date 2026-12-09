@@ -1,8 +1,8 @@
 require('lib/duel/duel_lib')
-require('lib/attentions')
-require('lib/team_helper')
-require('lib/message_formatters')
-LinkLuaModifier("modifier_duel_vision", 'modifiers/modifier_duel_vision', LUA_MODIFIER_MOTION_NONE)
+require('lib/match/attentions')
+require('lib/match/team_helper')
+require('lib/ui/message_formatters')
+LinkLuaModifier("modifier_duel_vision", 'modifiers/match/modifier_duel_vision', LUA_MODIFIER_MOTION_NONE)
 local DUEL_INTERVAL = 360
 local DUEL_INTERVAL_AFTER = 240
 local DUEL_NOBODY_WINS = 150
@@ -45,7 +45,7 @@ function DuelController:IsLastDuelTeam( val )
 end
 
 function DuelController:AddLastDuelTeam( val )
-	-- плашки "выиграйте дуэль - победа" / "враги набрали лимит" (lib/hud_alerts.lua)
+	-- плашки "выиграйте дуэль - победа" / "враги набрали лимит" (lib/match/hud_alerts.lua)
 	if HudAlerts then pcall(HudAlerts.OnKillLimitReached, HudAlerts, val) end
 
 	if DuelLibrary:IsDuelActive() then
@@ -233,7 +233,7 @@ function DuelController:_StartDuel()
 	local double = self:GetDuelCycle() + 1 >= DUEL_DOUBLE_KILLS_FROM
 
 	self:_SetDoubleKills(double)
-	-- плашка один раз за игру, на первой такой дуэли (lib/hud_alerts.lua)
+	-- плашка один раз за игру, на первой такой дуэли (lib/match/hud_alerts.lua)
 	if double and HudAlerts then pcall(HudAlerts.OnDoubleKillDuels, HudAlerts, DUEL_KILL_MULTIPLIER) end
 
 	DuelLibrary:StartDuel(radiantHeroes, direHeroes, nUnits,
@@ -400,7 +400,7 @@ function DuelController:_OnTick( isEnd )
 			VisionHero(direHeroes)
 		end
 	end
-	-- перед первой дуэлью - плашка, как устроены дуэли (lib/hud_alerts.lua)
+	-- перед первой дуэлью - плашка, как устроены дуэли (lib/match/hud_alerts.lua)
 	if nCountdown == FIRST_DUEL_ALERT_SEC and not self.freeze and not isEnd
 		and not DuelLibrary:IsDuelActive() and self:GetDuelCycle() == 0 and HudAlerts then
 		pcall(HudAlerts.OnFirstDuelSoon, HudAlerts, FIRST_DUEL_ALERT_SEC)

@@ -232,7 +232,7 @@ Timers:CreateTimer(1, function()
 		local ok, err = pcall(OnModifierGained, keys)
 
 		if not ok and ErrorReport then ErrorReport.Report("filter:ModifierGained", err) end
-		-- Disarm в BKB вдвое короче (lib/bkb_disarm.lua)
+		-- Disarm в BKB вдвое короче (lib/combat/bkb_disarm.lua)
 		if AABkbDisarmOnModifierGained then pcall(AABkbDisarmOnModifierGained, keys) end
 
 		return true

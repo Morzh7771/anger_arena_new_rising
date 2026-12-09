@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 -- Чары Angel Arena (item_aa_enhancement_*, нейтральный пассивный слот).
 -- Свои предметы вместо ванильных item_enhancement_*: никаких механик, только статы.
 -- Все чары - один класс и один модификатор, который читает ключи AbilityValues

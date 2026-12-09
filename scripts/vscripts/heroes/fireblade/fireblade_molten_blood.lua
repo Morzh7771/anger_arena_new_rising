@@ -1,4 +1,4 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 
 BaseClass = class({})
 fireblade_molten_blood = BaseClass

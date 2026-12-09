@@ -142,7 +142,7 @@ function BossSpawner:CheckSpawn(boss, firstTime)
 	-- встаёт там, где умер (круг под ним), а на свою точку по сетке его потом
 	-- перевезёт обычная ротация (_RotationTick, канал после тишины).
 
-	-- премиум: точное время респавна (lib/boss_timers_premium.lua)
+	-- премиум: точное время респавна (lib/boss/boss_timers_premium.lua)
 	if AABossTimers then pcall(AABossTimers.Scheduled, AABossTimers, boss.name, boss.point, spawnDelay) end
 
 	-- После смерти на точке встаёт серый круг. Время респавна у босса
@@ -183,7 +183,7 @@ end
 
 -- К максимальному времени респавна босс стоит точно: иконка на миникарте
 -- загорается всем. До этого её видит только команда, которая сама видела
--- босса живым (lib/minimap_spots.lua).
+-- босса живым (lib/ui/minimap_spots.lua).
 function BossSpawner:_ScheduleGuaranteed(boss, delay)
 	self.guaranteeTimers = self.guaranteeTimers or {}
 

@@ -57,7 +57,7 @@ DOTAAbilities
 				"value"					"0"
 			}
 			"damage_tick_rate"				"1.0"
-			"damage_pct"				"110"			// урон от интеллекта, lib/percent_damage.lua
+			"damage_pct"				"110"			// урон от интеллекта, lib/combat/percent_damage.lua
 		}
 	}
 	"bane_brain_sap"
@@ -167,7 +167,7 @@ DOTAAbilities
 				"value"			"70 110 150 190 230 270 310"
 				"CalculateSpellDamageTooltip" "1"
 			}
-			"damage_pct"					"110"			// урон от интеллекта, lib/percent_damage.lua
+			"damage_pct"					"110"			// урон от интеллекта, lib/combat/percent_damage.lua
 			"AbilityCooldown"				
 			{
 				"value"	"115 111 107 102 98 94 90"

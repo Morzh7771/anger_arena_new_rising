@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 -- One-file, strict "new format":
 -- - ВСЕ методы/поля внутри class({ ... }) где это возможно
 -- - OnCreated/OnDestroy и т.д. тоже внутри таблицы (как в твоём примере)

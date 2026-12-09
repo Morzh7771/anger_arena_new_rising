@@ -247,7 +247,7 @@ SOCIAL_CATALOG.emote_set = {
 
 -- Картинки похвалы из 1x6 (panorama/images/custom_game/tips/tip_N.png).
 -- tip_0 (палец вверх) - у всех по умолчанию, остальные выбирают премиум-игроки в хабе.
--- Сервер (lib/tip_manager.lua) кладёт картинку отправителя в тост player_tipped.
+-- Сервер (lib/match/tip_manager.lua) кладёт картинку отправителя в тост player_tipped.
 
 SOCIAL_CATALOG.tip = {
 	{ id = "tip_0", name_ru = "Лайк", rarity = "common", premium = true, image = "tip_0", icon = "file://{images}/custom_game/tips/tip_0.png" },

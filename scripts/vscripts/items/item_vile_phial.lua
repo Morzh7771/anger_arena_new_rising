@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 -- Vile Phial (нейтральный, 5 разряд). Полностью на Lua, вместо движкового item_vile_phial.
 --
 -- Как в доте:

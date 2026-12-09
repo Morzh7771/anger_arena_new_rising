@@ -42,7 +42,7 @@ function mod:GetModifierPhysicalArmorBonus()
 	return self:GetStackCount()
 end
 
-if IsServer() then require('lib/summon_utils') end
+if IsServer() then require('lib/combat/summon_utils') end
 
 -- Самоны (юниты с modifier_summon_power) бьют боссов вполовину.
 local SUMMON_BOSS_DAMAGE_MULT = 0.5

@@ -1,4 +1,4 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 -- Forgotten Hero: Echo Strike (врождённая). Каждая attacks_needed-я атака бьёт дважды:
 -- сразу следом идёт эхо-удар с бонусом (bonus_damage_pct, hero_levelup в KV)% урона.
 

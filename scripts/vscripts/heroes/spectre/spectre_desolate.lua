@@ -1,9 +1,9 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 
 -- Spectre: Desolate на Lua (ванильное имя, BaseClass ability_lua). Кит 7.42:
 --   Spectre и её иллюзии (все, у кого есть способность) бьют доп. чистым уроном
 --   (bonus_damage, скейл hero_levelup) цель, рядом с которой (radius) нет её союзников;
---   урон от ловкости (damage_pct) добавляет lib/percent_damage.lua по имени способности;
+--   урон от ловкости (damage_pct) добавляет lib/combat/percent_damage.lua по имени способности;
 --   талант spectre_4 - +% всего урона иллюзий (illusion_damage_outgoing). Break выключает.
 -- Отличия (только крипы: нейтралы, не боссы):
 --   * срабатывает всегда, без условия одиночества;

@@ -499,7 +499,7 @@ local function KillSpray(pid)
 	ParticleManager:ReleaseParticleIndex(p)
 end
 
--- Граффити. Зовётся из способности aa_cos_spray на юните-кастере (abilities/aa_cos_spray.lua):
+-- Граффити. Зовётся из способности aa_cos_spray на юните-кастере (abilities/cosmetics/aa_cos_spray.lua):
 -- прицел, дальность и кулдаун движковые. Возвращает true, если спрей поставлен.
 function S:DoSpray(pid, pos)
 	if pid == nil or pid < 0 or not HasOwnItem(pid, "spray") then
@@ -594,7 +594,7 @@ local function ConnectHighFive(a, b, set)
 end
 
 -- "Дай пять". Зовётся из способности aa_cos_high_five на юните-кастере
--- (abilities/aa_cos_high_five.lua), кулдаун движковый. true - рука поднята или сошлись.
+-- (abilities/cosmetics/aa_cos_high_five.lua), кулдаун движковый. true - рука поднята или сошлись.
 function S:DoHighFive(pid)
 	local ok = S:HighFive(pid)
 

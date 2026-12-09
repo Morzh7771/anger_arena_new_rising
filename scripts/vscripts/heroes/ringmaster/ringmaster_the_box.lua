@@ -29,9 +29,9 @@ local FX_TARGET = "particles/units/heroes/hero_ringmaster/ringmaster_escape_act_
 local FX_AOE = "particles/units/heroes/hero_ringmaster/ringmaster_escape_act_aoe.vpcf"
 local FX_DUST = "particles/units/heroes/hero_ringmaster/ringmaster_box_dust_kickup.vpcf"
 
-LinkLuaModifier("modifier_scepter_charges_aa", "lib/modifier_scepter_charges_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_scepter_charges_aa", "modifiers/modifier_scepter_charges_aa", LUA_MODIFIER_MOTION_NONE)
 
--- аганим: при покупке сразу 1 заряд (lib/modifier_scepter_charges_aa.lua)
+-- аганим: при покупке сразу 1 заряд (modifiers/modifier_scepter_charges_aa.lua)
 function ringmaster_the_box:GetIntrinsicModifierName() return "modifier_scepter_charges_aa" end
 
 function ringmaster_the_box:Precache(context)

@@ -26,7 +26,7 @@
 if not IsServer() then return end
 
 require('lib/timers')
-require('lib/attentions')
+require('lib/match/attentions')
 require('lib/spawners/creep_spawner')
 
 local CONFIG_PATH = "scripts/npc/neutral_madstone.kv"
@@ -382,7 +382,7 @@ function MadstoneSystem:IsReroll(playerID, tier)
 end
 
 -- Бесплатный крафт: у Лон Друида один оплаченный крафт - это выбор и себе,
--- и медведю (lib/lone_druid_bear.lua). Скрафтил медведю - герою следующий
+-- и медведю (lib/combat/lone_druid_bear.lua). Скрафтил медведю - герою следующий
 -- крафт этого разряда даром, и наоборот.
 function MadstoneSystem:IsFreeCraft(playerID, tier)
 	return self.freeCrafts ~= nil and self.freeCrafts[playerID] == tier
@@ -415,7 +415,7 @@ function MadstoneSystem:OnDuelEnd(duelCount)
 
 	if newTier > oldTier then
 		if KillFeed then KillFeed:NeutralTier(newTier) end
-		-- плашка "открыт тир, как крафтить" (lib/hud_alerts.lua)
+		-- плашка "открыт тир, как крафтить" (lib/match/hud_alerts.lua)
 		if HudAlerts then pcall(HudAlerts.OnNeutralTier, HudAlerts, newTier) end
 
 		-- разряд сменился: старые предложения больше не годятся
@@ -916,7 +916,7 @@ function MadstoneSystem:OnCraftRequest(event)
 
 	if not playerID or playerID < 0 then return end
 
-	-- выбор для медведя Лон Друида - своё предложение, lib/lone_druid_bear.lua
+	-- выбор для медведя Лон Друида - своё предложение, lib/combat/lone_druid_bear.lua
 	if tonumber(event.bear) == 1 then
 		if LoneDruidBear and LoneDruidBear.OnBearCraft then
 			LoneDruidBear:OnBearCraft(event)

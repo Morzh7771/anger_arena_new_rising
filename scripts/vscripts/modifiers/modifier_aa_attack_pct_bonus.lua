@@ -2,7 +2,7 @@
 -- Ванильные проки (Jinada, Tidebringer, Bash of the Deep, Headshot) не переписаны:
 -- ловим момент прока и добавляем отдельный физический урон
 -- attack_damage_pct% от урона атаки героя (ключ в AbilityValues способности).
--- Вешает lib/attack_pct_bonus.lua на героев из списка PROCS.
+-- Вешает lib/combat/attack_pct_bonus.lua на героев из списка PROCS.
 
 modifier_aa_attack_pct_bonus = class({})
 

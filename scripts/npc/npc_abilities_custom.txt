@@ -258,7 +258,7 @@
 		"ID"					"15147"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED"	
 		"BaseClass"             		"ability_lua"
-		"ScriptFile"					"abilities/mid_teleport"
+		"ScriptFile"					"abilities/match/mid_teleport"
 		"AbilityTextureName"			"filler_ability"
 		"MaxLevel" 						"1"
 		"IsOnCastBar"					"0"
@@ -1281,7 +1281,7 @@
 
 	// Бафф суммонов от характеристик хозяина (modifiers/modifier_summon_power.lua).
 	// Прописана всем юнитам героев в heroes/*/unit.txt (Ability20), прочим суммонам
-	// её выдаёт lib/summon_power.lua. Видимая: в тултипе коэффициенты.
+	// её выдаёт lib/combat/summon_power.lua. Видимая: в тултипе коэффициенты.
 	// AbilityValues только для тултипа, считает бафф по scripts/npc/summon_power.kv -
 	// числа держать одинаковыми.
 	"summon_power_passive"

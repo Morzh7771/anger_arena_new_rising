@@ -44,7 +44,7 @@ end
 --------------------------------------------------------------------------------
 -- способность
 
--- модификатор медведя вешает lib/lone_druid_bear.lua (EnsureModifiers): у
+-- модификатор медведя вешает lib/combat/lone_druid_bear.lua (EnsureModifiers): у
 -- неизученной способности (нет аганима) intrinsic не появляется
 
 function lone_druid_spirit_bear_summon_druid_aa:CastFilterResult()

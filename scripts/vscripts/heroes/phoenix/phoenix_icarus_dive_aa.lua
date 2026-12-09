@@ -1,7 +1,7 @@
 --[[
 	Icarus Dive Феникса на Lua - как в доте, но урон ожога включает
 	max_health_damage_pct % макс. здоровья Феникса в секунду (раньше
-	lib/percent_damage.lua добавлял % на каждый тик отдельно).
+	lib/combat/percent_damage.lua добавлял % на каждый тик отдельно).
 
 	Полёт - эллипс dash_length x dash_width за dive_duration, обратно к месту каста.
 	Враги в hit_radius получают ожог: урон раз в burn_tick_interval + замедление.

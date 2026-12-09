@@ -1,7 +1,7 @@
 item_repick = class({})
 LinkLuaModifier("modifier_item_repick", "items/item_repick", LUA_MODIFIER_MOTION_NONE)
-local hero_table = require('lib/hero_table')
-if IsServer() then require('lib/brood_webs') end
+local hero_table = require('lib/pick/hero_table')
+if IsServer() then require('lib/combat/brood_webs') end
 function item_repick:GetIntrinsicModifierName()
     return "modifier_item_repick"
 end

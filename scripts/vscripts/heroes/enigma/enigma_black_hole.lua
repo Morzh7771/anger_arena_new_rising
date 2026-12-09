@@ -7,7 +7,7 @@
 	(pull_speed, pull_rotate_speed). Новые враги, вошедшие в зону во время канала, тоже ловятся.
 	Урон: чистый, damage в секунду (+special_bonus_unique_enigma_6), тики tick_rate (0.1 -
 	как у ванили, 10 инстансов в секунду). Урон от суммы атрибутов добавляет колбэк
-	DamageFromAll в lib/percent_damage.lua на каждый инстанс с inflictor = Black Hole.
+	DamageFromAll в lib/combat/percent_damage.lua на каждый инстанс с inflictor = Black Hole.
 	Обзор vision_radius в точке на время канала.
 	Аганим: + scepter_pct_damage % макс. ХП в секунду пойманным (тем же вызовом урона на тик),
 	враги в scepter_radius вне зоны без прерывания тянутся к центру со скоростью scepter_drag_speed.

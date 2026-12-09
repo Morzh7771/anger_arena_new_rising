@@ -12,7 +12,7 @@ if not IsServer() then return end
 	дальше работает тот же AngelArena:OnRuneActivate, что и с лежащей руной.
 	Поэтому цифры богатства и мудрости не меняются.
 
-	Где и когда круги появляются, решает lib/bounty.lua - расписание прежнее.
+	Где и когда круги появляются, решает lib/ui/bounty.lua - расписание прежнее.
 ]]
 
 require('lib/timers')

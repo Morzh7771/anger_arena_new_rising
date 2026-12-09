@@ -1,4 +1,4 @@
-require('lib/team_helper')
+require('lib/match/team_helper')
 require('lib/output_redirect')
 
 --[[

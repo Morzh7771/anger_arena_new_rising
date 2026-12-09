@@ -1,5 +1,5 @@
-require("lib/attack_potency")
-require("lib/attack_proc_bonus")
+require("lib/combat/attack_potency")
+require("lib/combat/attack_proc_bonus")
 require("items.funcs.cleave")
 require("items.funcs.iron_talon")
 DOTA_DAMAGE_FLAG_TRISULA = 524288
@@ -148,7 +148,7 @@ function modifier_item_bfury_aa:OnAttackLanded( params )
 
 	local potency = AttackPotency:Get(caster, params)
 	if potency <= 0 then return end
-	-- original_damage без проков ProcAttack (Fury Swipes) - добавляем их, см. lib/attack_proc_bonus.lua
+	-- original_damage без проков ProcAttack (Fury Swipes) - добавляем их, см. lib/combat/attack_proc_bonus.lua
 	local base_damage = params.original_damage + AttackProcBonus:Take(caster, target)
 	-- Boundless Strike Monkey King: удары по линии клевят в половину силы
 	if caster:HasModifier("modifier_monkey_king_boundless_strike_crit") then

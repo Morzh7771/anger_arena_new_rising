@@ -49,7 +49,7 @@ function item_meteor_hammer:OnSpellStart()
 
   self.meteor_target = target_location
 
-  -- полоска канала как ванильная: у item_lua ванильная не появляется (lib/channel_bar.lua)
+  -- полоска канала как ванильная: у item_lua ванильная не появляется (lib/ui/channel_bar.lua)
   if ChannelBar then ChannelBar:Start(caster, self, self:GetChannelTime()) end
 
   self.channel_particle_caster = ParticleManager:CreateParticle("particles/items4_fx/meteor_hammer_cast.vpcf", PATTACH_ABSORIGIN_FOLLOW, caster)

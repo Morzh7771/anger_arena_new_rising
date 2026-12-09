@@ -70,7 +70,7 @@ function BearSpawner:ReSpawnBear()
 	BearSpawner:TagForTelemetry(creep)
 end
 
--- "Не-Медведи" на миде в телеметрии лагерей (lib/match_telemetry.lua: camp_gold, creep_kill) идут как кемп "bear" (юнит npc_aa_creep_centaur_big, в игре "It's not a Bear");
+-- "Не-Медведи" на миде в телеметрии лагерей (lib/match/match_telemetry.lua: camp_gold, creep_kill) идут как кемп "bear" (юнит npc_aa_creep_centaur_big, в игре "It's not a Bear");
 -- уровень кемпа - счётчик death, от него растут баунти и статы
 function BearSpawner:TagForTelemetry(creep)
 	creep._aa_camp = 'bear'

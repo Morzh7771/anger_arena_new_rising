@@ -24,11 +24,11 @@ do
     local okSkip, skip = pcall(require, "aa_safe_mode")
     if okSkip and skip then
         AA_SKIP = (skip == true) and {
-            ["lib/match_tracker"] = true, ["lib/match_telemetry"] = true,
-            ["lib/lobby_leader"] = true, ["lib/admin_panel"] = true,
+            ["lib/match/match_tracker"] = true, ["lib/match/match_telemetry"] = true,
+            ["lib/match/lobby_leader"] = true, ["lib/admin/admin_panel"] = true,
             ["lib/cosmetics/core"] = true, ["lib/cosmetics/social"] = true,
-            ["lib/cosmetics/caster"] = true, ["lib/damage_log"] = true,
-            ["lib/perf_toggle"] = true, ["precache_cosmetics"] = true,
+            ["lib/cosmetics/caster"] = true, ["lib/admin/damage_log"] = true,
+            ["lib/admin/perf_toggle"] = true, ["precache_cosmetics"] = true,
         } or skip
         print("[AA] SAFE MODE: новые модули отключены")
     end
@@ -61,7 +61,7 @@ end
 
 -- защита ивентов панорамы - первой: оборачивает RegisterListener, а слушатели,
 -- зарегистрированные раньше неё, остаются без защиты
-safe_require('lib/error_report') -- до всех ListenToGameEvent (lib/error_report.lua)
+safe_require('lib/admin/error_report') -- до всех ListenToGameEvent (lib/admin/error_report.lua)
 safe_require('lib/events_protector')
 
 -- ивент при подключении игрока (OnPlayerConnected) уходит раньше, чем его
@@ -75,62 +75,62 @@ end
 safe_require('tp_s')
 safe_require('lib/utils')
 -- статистика для финального экрана; хуки ниже по файлу и в системах мода
-safe_require('lib/end_game_stats')
-safe_require('lib/teleport')
+safe_require('lib/match/end_game_stats')
+safe_require('lib/combat/teleport')
 -- бесплатный свиток телепортации на смерть, как в доте
-safe_require('lib/stick_self_charge')
-safe_require('lib/summon_power')
-safe_require('lib/urn_charges')
-safe_require('lib/stats_tooltip')
+safe_require('lib/combat/stick_self_charge')
+safe_require('lib/combat/summon_power')
+safe_require('lib/combat/urn_charges')
+safe_require('lib/ui/stats_tooltip')
 safe_require('lib/duel/duel_controller')
-safe_require('lib/gpm_lib')
-safe_require('lib/percent_damage')
-safe_require('lib/ability_changes')
+safe_require('lib/economy/gpm_lib')
+safe_require('lib/combat/percent_damage')
+safe_require('lib/combat/ability_changes')
 safe_require('lib/boss/boss_spawner')
-safe_require('lib/panorama_pings')
+safe_require('lib/ui/panorama_pings')
 safe_require('lib/spawners/creep_spawner')
 safe_require('lib/spawners/creep_leveling')
 safe_require('lib/spawners/creep_ability_level')
-safe_require('lib/afk_tracker')
-safe_require('lib/reconnect_team_fix')
-safe_require('lib/creep_pickups')
+safe_require('lib/match/afk_tracker')
+safe_require('lib/match/reconnect_team_fix')
+safe_require('lib/economy/creep_pickups')
 safe_require('lib/spawners/creep_active_ai')
 safe_require('lib/spawners/camp_sleep')
 safe_require('lib/spawners/camp_smoke_scatter')
 safe_require('lib/neutral/madstone_system')
-safe_require('lib/lone_druid_bear') -- после madstone: оборачивает _EquipNeutral
+safe_require('lib/combat/lone_druid_bear') -- после madstone: оборачивает _EquipNeutral
 safe_require('lib/timers')
-safe_require('lib/attentions')
-safe_require('lib/team_helper')
-safe_require('lib/chat_listener')
-safe_require('lib/comeback_system')
-safe_require('lib/move_limiter')
+safe_require('lib/match/attentions')
+safe_require('lib/match/team_helper')
+safe_require('lib/ui/chat_listener')
+safe_require('lib/economy/comeback_system')
+safe_require('lib/combat/move_limiter')
 safe_require('lib/spawners/bear_spawner')
-safe_require('lib/bounty')
+safe_require('lib/ui/bounty')
 safe_require('lib/capture_points/capture_points')
-safe_require('lib/minimap_spots')
-safe_require('lib/shift_buy')
-safe_require('lib/dev_neutral_give')
-safe_require('lib/game_ender')
-safe_require('lib/match_over')
-safe_require('lib/repick_menu')
-safe_require('lib/tip_manager')
-safe_require('lib/custom_hero_wearables')
-safe_require('lib/alt_heroes')
+safe_require('lib/ui/minimap_spots')
+safe_require('lib/economy/shift_buy')
+safe_require('lib/admin/dev_neutral_give')
+safe_require('lib/match/game_ender')
+safe_require('lib/match/match_over')
+safe_require('lib/pick/repick_menu')
+safe_require('lib/match/tip_manager')
+safe_require('lib/cosmetics/custom_hero_wearables')
+safe_require('lib/pick/alt_heroes')
 safe_require('lib/special_bonus_base_aa/Special_bonus_base_aa')
-safe_require('lib/diag_log')
-safe_require('lib/item_precache')
-safe_require('lib/networth') -- нетворс без солдат MK/клонов (lib/networth.lua)
-safe_require('lib/team_gold_share')
-safe_require('lib/hero_kill_bounty')
-safe_require('lib/kill_feed')
-safe_require('lib/ping_modifiers') -- alt-клик по баффу -> чат команды (lib/ping_modifiers.lua)
-safe_require('lib/channel_bar')
-safe_require('lib/match_tracker') -- телеметрия матча, только наблюдение (lib/match_tracker.lua)
-safe_require('lib/match_telemetry') -- события сверх трекера: дуэль, нейтралки, золото по источникам (lib/match_telemetry.lua)
--- лидер лобби на выборе команд, когда хоста нет (lib/lobby_leader.lua)
-safe_require('lib/lobby_leader')
-safe_require('lib/admin_panel')
+safe_require('lib/admin/diag_log')
+safe_require('lib/precache/item_precache')
+safe_require('lib/economy/networth') -- нетворс без солдат MK/клонов (lib/economy/networth.lua)
+safe_require('lib/economy/team_gold_share')
+safe_require('lib/economy/hero_kill_bounty')
+safe_require('lib/match/kill_feed')
+safe_require('lib/ui/ping_modifiers') -- alt-клик по баффу -> чат команды (lib/ui/ping_modifiers.lua)
+safe_require('lib/ui/channel_bar')
+safe_require('lib/match/match_tracker') -- телеметрия матча, только наблюдение (lib/match/match_tracker.lua)
+safe_require('lib/match/match_telemetry') -- события сверх трекера: дуэль, нейтралки, золото по источникам (lib/match/match_telemetry.lua)
+-- лидер лобби на выборе команд, когда хоста нет (lib/match/lobby_leader.lua)
+safe_require('lib/match/lobby_leader')
+safe_require('lib/admin/admin_panel')
 -- премиум-косметика: состояние, экипировка, эффекты (lib/cosmetics/core.lua)
 safe_require('lib/cosmetics/core')
 -- социальная косметика: колесо фраз, смайлики, спреи, хай-файвы (SOCIAL_CATALOG в lib/cosmetics/social_catalog.lua)
@@ -139,37 +139,37 @@ safe_require('lib/cosmetics/social')
 -- граффити и "Дай пять" (lib/cosmetics/caster.lua)
 safe_require('lib/cosmetics/caster')
 -- косметика на событиях: уровень, фонтан, скин героя, снаряд, мультикиллы, победа в дуэли
-safe_require('lib/bkb_disarm')
+safe_require('lib/combat/bkb_disarm')
 safe_require('lib/cosmetics/events_fx')
 -- прогресс: пасс, осколки, сундуки, задания (бэкенд progression.py)
-safe_require('lib/progression')
+safe_require('lib/economy/progression')
 -- таблица рейтинга для меню (бэкенд leaderboard_api.py)
-safe_require('lib/leaderboard')
+safe_require('lib/match/leaderboard')
 -- свой выбор героя: премиум-пик -> баны -> общий пик
-safe_require('lib/pick_stages')
--- бронь зон фарма на стадии стратегии (lib/farm_claims.lua, panorama strategy_farm.js)
-safe_require('lib/farm_claims')
--- покупка из блока "Рекомендуем" на стадии стратегии (lib/strategy_buy.lua)
-safe_require('lib/strategy_buy')
--- "Отстающая команда": бафф отстающей по нетворсу команде до 30-й минуты (lib/underdog.lua)
-safe_require('lib/underdog')
--- плашки-алерты справа: боссы, дуэли, руны, тиры нейтралок, союзники (lib/hud_alerts.lua)
-safe_require('lib/hud_alerts')
+safe_require('lib/pick/pick_stages')
+-- бронь зон фарма на стадии стратегии (lib/pick/farm_claims.lua, panorama strategy_farm.js)
+safe_require('lib/pick/farm_claims')
+-- покупка из блока "Рекомендуем" на стадии стратегии (lib/pick/strategy_buy.lua)
+safe_require('lib/pick/strategy_buy')
+-- "Отстающая команда": бафф отстающей по нетворсу команде до 30-й минуты (lib/economy/underdog.lua)
+safe_require('lib/economy/underdog')
+-- плашки-алерты справа: боссы, дуэли, руны, тиры нейтралок, союзники (lib/match/hud_alerts.lua)
+safe_require('lib/match/hud_alerts')
 -- тип атаки героя не застревает после чужих форм (Wolf Bite через Morphling и т.п.)
-safe_require('lib/attack_capability_guard')
--- Фарм героев: эффекты способностей против крипов (lib/hero_farm.lua)
-safe_require('lib/hero_farm')
-safe_require('lib/attack_pct_bonus') -- доп. урон проков от урона атаки (Jinada, Tidebringer, Bash, Headshot)
-safe_require('lib/cog_immune_limit') -- Clockwerk: иммунитет в когах только первые 3 сек
+safe_require('lib/combat/attack_capability_guard')
+-- Фарм героев: эффекты способностей против крипов (lib/economy/hero_farm.lua)
+safe_require('lib/economy/hero_farm')
+safe_require('lib/combat/attack_pct_bonus') -- доп. урон проков от урона атаки (Jinada, Tidebringer, Bash, Headshot)
+safe_require('lib/combat/cog_immune_limit') -- Clockwerk: иммунитет в когах только первые 3 сек
 -- премиум: точное время респавна боссов по Alt
-safe_require('lib/boss_timers_premium')
+safe_require('lib/boss/boss_timers_premium')
 safe_require('lib/boss/boss_fight_stats')
--- замер FPS: консольная команда aa_perf (lib/perf_toggle.lua)
-safe_require('lib/perf_toggle')
--- тест боссов с механиками: консольные aa_boss / aa_boss_clear (lib/boss_test.lua)
-safe_require('lib/boss_test')
-safe_require('lib/damage_log') -- журнал урона премиум-игрокам (lib/damage_log.lua)
-safe_require('lib/manta_illusions') -- пассивка Manta Style для иллюзий (1.11f)
+-- замер FPS: консольная команда aa_perf (lib/admin/perf_toggle.lua)
+safe_require('lib/admin/perf_toggle')
+-- тест боссов с механиками: консольные aa_boss / aa_boss_clear (lib/boss/boss_test.lua)
+safe_require('lib/boss/boss_test')
+safe_require('lib/admin/damage_log') -- журнал урона премиум-игрокам (lib/admin/damage_log.lua)
+safe_require('lib/combat/manta_illusions') -- пассивка Manta Style для иллюзий (1.11f)
 
 function CEntityInstance:SetNetworkableEntityInfo(key, value)
     local t = CustomNetTables:GetTableValue("custom_entity_values", tostring(self:GetEntityIndex())) or {}
@@ -208,7 +208,7 @@ function Precache(context)
         return
     end
 
-    -- Сеты на своих героях с ванильной моделью (lib/custom_hero_wearables.lua)
+    -- Сеты на своих героях с ванильной моделью (lib/cosmetics/custom_hero_wearables.lua)
     if CustomHeroWearables then CustomHeroWearables.Precache(context) end
 
     -- Партиклы.
@@ -251,7 +251,7 @@ function Precache(context)
     -- mid_teleport иначе было "invalid particle definition".
     PrecacheResource("particle", "particles/portal_ring.vpcf", context)
 
-    -- склянки здоровья/маны с крипов (lib/creep_pickups.lua)
+    -- склянки здоровья/маны с крипов (lib/economy/creep_pickups.lua)
     if CreepPickups then CreepPickups:Precache(context) end
 
     -- Свиток телепортации. Предмет движковый, но папка particles/items2_fx в
@@ -269,7 +269,7 @@ function Precache(context)
     -- Ничего из этого движок сам не грузит - без прекеша получаются error-модели
     -- (например башня у ульты guardian_of_the_ancients) и пропавшие эффекты.
     -- не через safe_require: он кидает error, а падать в Precache нельзя
-    local ok, precacheList = pcall(require, 'lib/precache_list')
+    local ok, precacheList = pcall(require, 'lib/precache/precache_list')
 
     if not ok then
         print("[AA] precache_list not loaded:", tostring(precacheList))
@@ -324,7 +324,7 @@ function Precache(context)
         npc_aa_minimap_boss = true,
         npc_aa_minimap_cobold = true,
         npc_aa_minimap_neutral_stack = true,
-        -- иконки рун, их создаёт lib/minimap_spots.lua
+        -- иконки рун, их создаёт lib/ui/minimap_spots.lua
         npc_aa_minimap_rune_bounty = true,
         npc_aa_minimap_rune_xp = true,
         npc_aa_minimap_rune_unknown = true,
@@ -409,7 +409,7 @@ function Precache(context)
 	-- PrecacheResource("model", "models/tomes/tome_medical.vmdl", context)
 		
 end
-local hero_table = safe_require('lib/hero_table')
+local hero_table = safe_require('lib/pick/hero_table')
 local postsafe_requireList = {
 	'lib/base/player',
 	'lib/base/base_npc'
@@ -759,8 +759,8 @@ function AngelArena:InitGameMode()
 	CreepSpawner:RegisterOnDeathCallback(function(arg) CreepLeveling:OnDeathCallback(arg); end)
 	-- хилки/манахилки с крипов
 	CreepSpawner:RegisterOnDeathCallback(function(arg) CreepPickups:OnCreepDeath(arg); end)
-	-- трупы крипов убираются через 3 с (lib/corpse_cleanup.lua)
-	safe_require('lib/corpse_cleanup')
+	-- трупы крипов убираются через 3 с (lib/match/corpse_cleanup.lua)
+	safe_require('lib/match/corpse_cleanup')
 	if CorpseCleanup then CreepSpawner:RegisterOnDeathCallback(function(arg) CorpseCleanup:OnCreepDeath(arg); end) end
 	-- прокачка способностей крипов по времени игры (MaxLevel > 1) и ИИ кастомных активок
 	CreepSpawner:RegisterOnSpawnCallback(function(arg) CreepAbilityLevel:ApplyOnSpawn(arg.creep); end)
@@ -786,7 +786,7 @@ function AngelArena:InitGameMode()
 	ShiftBuy:Init()
 
 	-- кулдауны предметов в тайнике идут, кроме Refresher и Midas (как в доте)
-	local stash_cd = safe_require('lib/stash_cooldown')
+	local stash_cd = safe_require('lib/economy/stash_cooldown')
 	if StashCooldown then StashCooldown:Init() end
 	if GameRules:IsCheatMode()then
 		cheat = true
@@ -804,7 +804,7 @@ function AngelArena:InitGameMode()
 	GameMode:SetLoseGoldOnDeath(true)
 	GameRules:GetGameModeEntity():SetFriendlyBuildingMoveToEnabled(true);
 	-- 2026-11-12: выбор героя ванильный (баны -> общий пик). Премиум-стадия перед банами -
-	-- lib/pick_stages.lua: если в лобби есть премиум, она удлиняет стадию банов (P:PlanBanTime).
+	-- lib/pick/pick_stages.lua: если в лобби есть премиум, она удлиняет стадию банов (P:PlanBanTime).
 	GameRules:SetCustomGameBansPerTeam( 5 )
 	GameRules:SetHeroSelectionTime(90)
 	GameRules:SetPreGameTime(60)
@@ -859,15 +859,15 @@ function AngelArena:InitGameMode()
 	LinkLuaModifier("bonus_agi_tome", "modifiers/modifier_aa_hero", LUA_MODIFIER_MOTION_NONE)
 	LinkLuaModifier("bonus_int_tome", "modifiers/modifier_aa_hero", LUA_MODIFIER_MOTION_NONE)
 	LinkLuaModifier("modifier_full_disable_stun", 'modifiers/modifier_full_disable_stun', LUA_MODIFIER_MOTION_NONE)
-	LinkLuaModifier("modifier_mid_teleport", "modifiers/modifier_mid_teleport", LUA_MODIFIER_MOTION_NONE)
-	LinkLuaModifier("modifier_medical_tractate", 'modifiers/modifier_medical_tractate', LUA_MODIFIER_MOTION_NONE)
-	LinkLuaModifier("modifier_medical_tractate_2", 'modifiers/modifier_medical_tractate', LUA_MODIFIER_MOTION_NONE)
-	LinkLuaModifier("modifier_duel_vision", 'modifiers/modifier_duel_vision', LUA_MODIFIER_MOTION_NONE)
-	LinkLuaModifier("modifier_repick", 'modifiers/modifier_repick', LUA_MODIFIER_MOTION_NONE)
+	LinkLuaModifier("modifier_mid_teleport", "modifiers/match/modifier_mid_teleport", LUA_MODIFIER_MOTION_NONE)
+	LinkLuaModifier("modifier_medical_tractate", 'items/modifiers/modifier_medical_tractate', LUA_MODIFIER_MOTION_NONE)
+	LinkLuaModifier("modifier_medical_tractate_2", 'items/modifiers/modifier_medical_tractate', LUA_MODIFIER_MOTION_NONE)
+	LinkLuaModifier("modifier_duel_vision", 'modifiers/match/modifier_duel_vision', LUA_MODIFIER_MOTION_NONE)
+	LinkLuaModifier("modifier_repick", 'modifiers/match/modifier_repick', LUA_MODIFIER_MOTION_NONE)
 	LinkLuaModifier('modifier_bat', 'modifiers/modifier_bat', LUA_MODIFIER_MOTION_NONE)
 	LinkLuaModifier("modifier_dissapear", 'modifiers/modifier_dissapear', LUA_MODIFIER_MOTION_NONE)
 
-	-- телеметрия: обёртки фильтров золота и урона ставим до регистрации (lib/match_tracker.lua)
+	-- телеметрия: обёртки фильтров золота и урона ставим до регистрации (lib/match/match_tracker.lua)
 	if MatchTracker then pcall(MatchTracker.WrapFilters, MatchTracker, AngelArena) end
 
 	GameMode:SetDamageFilter(Safe_Wrap(AngelArena, "DamageFilter"), self)
@@ -917,14 +917,14 @@ function AngelArena:ModifierRuneSpawn(keys)
 
 	-- Фильтр срабатывает на каждом спавне руны усиления. Запоминаем, когда
 	-- будет следующая: интервал задан через GameRules:SetRuneSpawnTime(120).
-	-- Отсюда это читает lib/bounty.lua и кладёт в нет-таблицу rune_timers,
+	-- Отсюда это читает lib/ui/bounty.lua и кладёт в нет-таблицу rune_timers,
 	-- по которой панорама рисует кружки под таймером.
 	_G.NEXT_POWER_RUNE_TIME = Dotatime + 120
 	-- сразу в нет-таблицу: раньше кружок ждал следующей публикации баунти и показывал старое время
 	if Bounty and Bounty.PublishTimers then pcall(Bounty.PublishTimers, Bounty) end
 
 	-- Заодно запоминаем сам спавнер: по нему alt-клик по кружку руны усиления
-	-- ставит пинги (lib/bounty.lua -> lib/panorama_pings.lua). До первой руны
+	-- ставит пинги (lib/ui/bounty.lua -> lib/ui/panorama_pings.lua). До первой руны
 	-- точки ищутся по классу энтити, дальше берутся отсюда.
 	if Bounty then
 		Bounty:RememberPowerSpawner(keys.spawner_entindex_const)
@@ -992,7 +992,7 @@ function AngelArena:OnRuneActivate(event)
 
 		-- в фиде, как в доте, только база "+N всем героям", без бонусов мидаса и алхимика
 		if KillFeed then KillFeed:Rune("bounty", playerid, team, gold_without_mods) end
-		-- первая баунти команды - плашка про Hand of Midas (lib/hud_alerts.lua)
+		-- первая баунти команды - плашка про Hand of Midas (lib/match/hud_alerts.lua)
 		if HudAlerts then pcall(HudAlerts.OnRune, HudAlerts, "bounty", team) end
 	end
 	if runeid == DOTA_RUNE_XP then
@@ -1031,7 +1031,7 @@ function AngelArena:OnRuneActivate(event)
 		end)
 
 		if KillFeed then KillFeed:Rune("wisdom", playerid, team, xp_without_mods) end
-		-- первая мудрость команды - плашка про расписание и Talisman of Mastery (lib/hud_alerts.lua)
+		-- первая мудрость команды - плашка про расписание и Talisman of Mastery (lib/match/hud_alerts.lua)
 		if HudAlerts then pcall(HudAlerts.OnRune, HudAlerts, "wisdom", team) end
 	end
 	-- Unknown Amulet: заряды на герое (modifier_item_unknown_amulet_charges), предмет их зеркалит
@@ -1039,7 +1039,7 @@ function AngelArena:OnRuneActivate(event)
 	for i = 0, 5 do
 		item = hero:GetItemInSlot(i)
 		if item and item:GetName() == "item_unknown_amulet" then
-			require("lib/unknown_amulet_charges")
+			require("lib/combat/unknown_amulet_charges")
 			UnknownAmuletAddCharges(hero, item:GetCurrentCharges() < 4 and 2 or 1)
 			return
 		end
@@ -1067,7 +1067,7 @@ function AngelArena:OnAbandoned(arg)
 		return
 	end
 
-	-- плашка союзникам ушедшего: его золото делится между ними (lib/hud_alerts.lua)
+	-- плашка союзникам ушедшего: его золото делится между ними (lib/match/hud_alerts.lua)
 	if HudAlerts then pcall(HudAlerts.OnAllyLeft, HudAlerts, playerid, abaddonTeam) end
 
 	local kills = _G.Kills[heroTeam] or 0
@@ -1092,7 +1092,7 @@ function AngelArena:OnAbandoned(arg)
 
 	_G.Kills[heroTeam] = kills
 
-	-- плашка врагам ушедшего: сколько убийств им засчитано (lib/hud_alerts.lua)
+	-- плашка врагам ушедшего: сколько убийств им засчитано (lib/match/hud_alerts.lua)
 	if HudAlerts then pcall(HudAlerts.OnEnemyLeft, HudAlerts, playerid, heroTeam, added) end
 
 	local GameMode = GameRules:GetGameModeEntity()
@@ -1188,7 +1188,7 @@ function AngelArena:GoldFilter(event)
 		return true
 	end
 
-	-- Золото за убийство героя платит только lib/hero_kill_bounty.lua по своим
+	-- Золото за убийство героя платит только lib/economy/hero_kill_bounty.lua по своим
 	-- формулам. Движковое (база героя, копейки ассистам, первая кровь)
 	-- выбрасываем; наши выплаты и камбэк идут под флагами.
 	if event.reason_const == DOTA_ModifyGold_HeroKill
@@ -1199,7 +1199,7 @@ function AngelArena:GoldFilter(event)
 		return false
 	end
 
-	-- "Отстающая команда" (lib/underdog.lua): +N% к доходу. Внутренние переносы (делёжка,
+	-- "Отстающая команда" (lib/economy/underdog.lua): +N% к доходу. Внутренние переносы (делёжка,
 	-- запас, камбэк - под TeamGoldShare._bypass) не трогаем, только настоящий доход.
 	if Underdog and event.gold > 0 and not (TeamGoldShare and TeamGoldShare._bypass) then
 		local mult = Underdog:GoldMult(event.player_id_const)
@@ -1207,7 +1207,7 @@ function AngelArena:GoldFilter(event)
 		if mult > 1 then event.gold = math.floor(event.gold * mult) end
 	end
 
-	-- золото за убийство героя для своего килфида (lib/kill_feed.lua), до
+	-- золото за убийство героя для своего килфида (lib/match/kill_feed.lua), до
 	-- командной делёжки: в фиде - сколько герой заработал убийством
 	if KillFeed then
 		KillFeed:OnGold(event.player_id_const, event.gold, event.reason_const, TeamGoldShare and TeamGoldShare._bypass)
@@ -1215,7 +1215,7 @@ function AngelArena:GoldFilter(event)
 
 	ComebackSystem:OnGiveGold( event.player_id_const, event.gold, event.reliable, event.reason_const )
 
-	-- командная делёжка (lib/team_gold_share.lua); камбек и внутренние
+	-- командная делёжка (lib/economy/team_gold_share.lua); камбек и внутренние
 	-- переносы мода идут под TeamGoldShare._bypass и не делятся
 	if TeamGoldShare and not TeamGoldShare._bypass then
 		event.gold = TeamGoldShare:OnGold(event.player_id_const, event.gold, event.reason_const)
@@ -1226,10 +1226,10 @@ function AngelArena:GoldFilter(event)
 	return true
 end
 function AngelArena:ExperienceFilter(event)
-	-- опыт движковой руны мудрости для своего килфида (lib/kill_feed.lua)
+	-- опыт движковой руны мудрости для своего килфида (lib/match/kill_feed.lua)
 	if KillFeed then KillFeed:OnXp(event.player_id_const, event.experience, event.reason_const) end
 
-	-- опыт за убийство героя тоже только наш (lib/hero_kill_bounty.lua)
+	-- опыт за убийство героя тоже только наш (lib/economy/hero_kill_bounty.lua)
 	if event.reason_const == DOTA_ModifyXP_HeroKill and not (HeroKillBounty and HeroKillBounty.ourPayout) then
 		return false
 	end
@@ -1242,7 +1242,7 @@ function AngelArena:ExperienceFilter(event)
 		return false
 	end
 
-	-- телеметрия: опыт по источникам, только реально выданный (lib/match_telemetry.lua, xp_src)
+	-- телеметрия: опыт по источникам, только реально выданный (lib/match/match_telemetry.lua, xp_src)
 	if MatchTelemetry and MatchTelemetry.OnXp then
 		pcall(MatchTelemetry.OnXp, pid, event.experience, event.reason_const)
 	end
@@ -1490,7 +1490,7 @@ function AngelArena:OnGameStateChange()
 					unit:AddNewModifier(unit, nil, "modifier_hidden_from_map", {})
 				end
 
-				-- видно сквозь туман; кемпы, которые перерисует lib/minimap_spots.lua,
+				-- видно сквозь туман; кемпы, которые перерисует lib/ui/minimap_spots.lua,
 				-- его потом снимут
 				if not unit:HasModifier("modifier_minimap_icon_fow") then
 					unit:AddNewModifier(unit, nil, "modifier_minimap_icon_fow", {})
@@ -1978,7 +1978,7 @@ function AngelArena:OnEntityKilled(event)
 	for _, teamNumber in pairs(allowedTeams) do
 		if _G.Kills[teamNumber] >= KILL_LIMIT and not DuelController:IsLastDuelTeam(teamNumber) then
 			DuelController:AddLastDuelTeam( teamNumber )
-			-- вместо красной надписи - плашка "решающая дуэль" (AddLastDuelTeam -> lib/hud_alerts.lua)
+			-- вместо красной надписи - плашка "решающая дуэль" (AddLastDuelTeam -> lib/match/hud_alerts.lua)
 			if not HudAlerts then Attentions:SendAttentionText("#aa_last_duel_coming", 10, 3) end
 			if KillFeed then KillFeed:LastDuel() end
 		end
@@ -2296,7 +2296,7 @@ function AngelArena:ExecuteOrderFilterCustom( ord )
 	local player_id = ord.issuer_player_id_const
 	local unit
 
-	-- любой приказ = игрок не АФК (lib/afk_tracker.lua)
+	-- любой приказ = игрок не АФК (lib/match/afk_tracker.lua)
 	if AfkTracker then AfkTracker:Touch(player_id) end
 
 	if ord.units and ord.units["0"] then
@@ -2320,7 +2320,7 @@ function AngelArena:ExecuteOrderFilterCustom( ord )
 		if consumed and total == 1 then return false end
 	end
 
-	-- Подборы с крипов (lib/creep_pickups.lua) кликом не поднимаются:
+	-- Подборы с крипов (lib/economy/creep_pickups.lua) кликом не поднимаются:
 	-- клик = просто идти к ним, срабатывают, только когда герой подошёл в упор.
 	if ord.order_type == DOTA_UNIT_ORDER_PICKUP_ITEM and target and target.GetContainedItem then
 		local item = target:GetContainedItem()

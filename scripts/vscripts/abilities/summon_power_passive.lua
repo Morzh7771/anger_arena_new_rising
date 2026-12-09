@@ -1,6 +1,6 @@
 -- Пассивка суммонов "Summon Power": вешает бафф от характеристик хозяина
 -- (modifiers/modifier_summon_power.lua), в тултипе - коэффициенты.
--- Прописана в heroes/*/unit.txt; прочим суммонам её выдаёт lib/summon_power.lua
+-- Прописана в heroes/*/unit.txt; прочим суммонам её выдаёт lib/combat/summon_power.lua
 -- уже после баффа - тогда второй бафф не нужен.
 
 summon_power_passive = class({})

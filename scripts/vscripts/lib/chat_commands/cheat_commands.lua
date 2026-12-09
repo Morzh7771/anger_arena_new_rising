@@ -17,7 +17,7 @@ Cheat lobby commands
  -kl [r|d] 50            -- поставить команде счёт убийств (без r/d - своей команде)
  -aa_boss pudge [2]      -- тестовый босс перед героем (2 = как после 2 смертей), -aa_boss_clear, -aa_boss_list
  -bf                     -- снять с себя (и своих самонов) усталость после убийства боссов
- -alert <id>|all         -- показать себе плашку-алерт (lib/hud_alerts.lua), без id - список
+ -alert <id>|all         -- показать себе плашку-алерт (lib/match/hud_alerts.lua), без id - список
 ]]
 
 Commands = Commands or class({})
@@ -32,9 +32,9 @@ if not GameRules:IsCheatMode() then
 	return 
 end 
 
-require('lib/attentions')
+require('lib/match/attentions')
 require('lib/utils')
-require('lib/brood_webs')
+require('lib/combat/brood_webs')
 require('lib/duel/duel_controller')
 require("lib/spawners/creep_spawner")
 require("lib/spawners/camp_sleep")
@@ -128,9 +128,9 @@ end
 
 Commands.sb = Commands.spawn_bosses
 
--- тест боссов с механиками (lib/boss_test.lua):
+-- тест боссов с механиками (lib/boss/boss_test.lua):
 --   -aa_boss pudge [смертей], -aa_boss_clear, -aa_boss_list
-require('lib/boss_test')
+require('lib/boss/boss_test')
 
 function Commands:aa_boss(player, arg)
 	local name = arg and arg[1]
@@ -312,7 +312,7 @@ end
 
 -- ReplaceHeroWith без прекеша даёт error-модель и способности без партиклов:
 -- ресурсы нового героя на этот момент ещё не загружены. Ждём PrecacheUnitByNameAsync,
--- как это уже сделано в lib/hero_change.lua
+-- как это уже сделано в lib/pick/hero_change.lua
 local function _SwitchHeroPrecached(player, heroName)
 	if not player then return end
 
@@ -387,13 +387,13 @@ function Commands:kl(player, arg)
 
 	if count >= (_G.KILL_LIMIT or KILL_LIMIT) and not DuelController:IsLastDuelTeam(team) then
 		DuelController:AddLastDuelTeam(team)
-		-- вместо красной надписи - плашка "решающая дуэль" (lib/hud_alerts.lua)
+		-- вместо красной надписи - плашка "решающая дуэль" (lib/match/hud_alerts.lua)
 		if not HudAlerts then Attentions:SendAttentionText("#aa_last_duel_coming", 10, 2) end
 		if KillFeed then KillFeed:LastDuel() end
 	end
 end
 
--- -alert goal / -alert all / -alert: плашки справа (lib/hud_alerts.lua) себе,
+-- -alert goal / -alert all / -alert: плашки справа (lib/match/hud_alerts.lua) себе,
 -- без проверки "один раз", с тестовыми числами
 function Commands:alert(player, arg)
 	if not HudAlerts or not player then return end

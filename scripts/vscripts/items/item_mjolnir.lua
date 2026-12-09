@@ -1,4 +1,4 @@
-require("lib/attack_potency")
+require("lib/combat/attack_potency")
 LinkLuaModifier('item_mjolnir_modifier', 'items/item_mjolnir', LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier('item_mjolnir_modifier_tinkerer', 'items/item_mjolnir', LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier('modifier_item_mjolnir_shield', 'items/item_mjolnir', LUA_MODIFIER_MOTION_NONE)

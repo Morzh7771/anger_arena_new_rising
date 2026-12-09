@@ -1,4 +1,4 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 -- Joe Black: Reaper's Toll (врождённая). Заклинания Джо наносят больше урона врагам ниже
 -- health_threshold% здоровья: +bonus_damage_pct% (hero_levelup в KV).
 

@@ -10,7 +10,7 @@ modifier_aa_stat_scaling = modifier_aa_stat_scaling or class({})
 
 local BASE_KEY = "aa_base_damage"
 
-require('lib/stat_scaling_config')
+require('lib/combat/stat_scaling_config')
 local SCALING = AA_STAT_SCALING
 
 

@@ -988,7 +988,7 @@ function creep_spawner_on_start_touch(trigger, data)
 	local activator = data.activator
 	if not activator then return end
 
-	-- невидимые юниты-иконки миникарты (lib/minimap_spots.lua) стоят прямо в
+	-- невидимые юниты-иконки миникарты (lib/ui/minimap_spots.lua) стоят прямо в
 	-- кемпе: без этого кемп считался занятым посторонним и не спавнился
 	-- (по имени тоже: касание может прийти раньше, чем навесится модификатор)
 	if activator.HasModifier and activator:HasModifier("modifier_hidden_from_map") then return end
@@ -1011,7 +1011,7 @@ function creep_spawner_on_end_touch(trigger, data)
 	local activator = data.activator
 	if not activator then return end
 
-	-- невидимые юниты-иконки миникарты (lib/minimap_spots.lua) стоят прямо в
+	-- невидимые юниты-иконки миникарты (lib/ui/minimap_spots.lua) стоят прямо в
 	-- кемпе: без этого кемп считался занятым посторонним и не спавнился
 	-- (по имени тоже: касание может прийти раньше, чем навесится модификатор)
 	if activator.HasModifier and activator:HasModifier("modifier_hidden_from_map") then return end

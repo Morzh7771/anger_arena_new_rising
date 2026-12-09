@@ -31,13 +31,13 @@ local function safe_require(name)
     return res
 end
 
-safe_require('lib/talent_support')
+safe_require('lib/combat/talent_support')
 safe_require('lib/base_lua_helpers')
 -- ошибки Lua и лаги -> события матча, оборачивает ListenToGameEvent (только сервер)
-safe_require('lib/error_report')
+safe_require('lib/admin/error_report')
 -- действенность атаки (Item Potency) для наших проков, нужна и клиенту (тултипы дебафов)
-safe_require('lib/attack_potency')
-safe_require('lib/innate_scale')
+safe_require('lib/combat/attack_potency')
+safe_require('lib/combat/innate_scale')
 safe_require('lib/special_bonus_base_aa/Special_bonus_base_aa')
 
 -- Усиления нейтралок от Dormant Curio и Enchanter's Bauble (их вешает
@@ -48,37 +48,37 @@ LinkLuaModifier("modifier_boss_slayer_fatigue", "modifiers/modifier_boss_slayer_
 -- анти-пермастан боссов, видимый бафф (lib/boss/modifier_boss_mechanics.lua)
 LinkLuaModifier("modifier_boss_mechanics", "lib/boss/modifier_boss_mechanics", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_boss_cc_resist", "lib/boss/modifier_boss_mechanics", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_aa_disarm_undispellable", "modifiers/modifier_aa_disarm_undispellable", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_aa_match_freeze", "modifiers/modifier_aa_match_freeze", LUA_MODIFIER_MOTION_NONE)
--- "Отстающая команда" - механика камбэка (lib/underdog.lua)
+LinkLuaModifier("modifier_aa_disarm_undispellable", "heroes/invoker/modifier_aa_disarm_undispellable", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_match_freeze", "modifiers/match/modifier_aa_match_freeze", LUA_MODIFIER_MOTION_NONE)
+-- "Отстающая команда" - механика камбэка (lib/economy/underdog.lua)
 LinkLuaModifier("modifier_aa_underdog", "modifiers/modifier_aa_underdog", LUA_MODIFIER_MOTION_NONE)
 -- мана выше 65 535: видимый бафф с настоящими числами (1.11f)
 LinkLuaModifier("modifier_aa_mana_display", "modifiers/modifier_aa_mana_display", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_stat_scaling", "modifiers/modifier_aa_stat_scaling", LUA_MODIFIER_MOTION_NONE)
--- Фарм героев: эффекты способностей против крипов (lib/hero_farm.lua)
+-- Фарм героев: эффекты способностей против крипов (lib/economy/hero_farm.lua)
 LinkLuaModifier("modifier_aa_hero_farm", "modifiers/modifier_aa_hero_farm", LUA_MODIFIER_MOTION_NONE)
--- Terrorblade: +% урона атаки в Metamorphosis (lib/hero_farm.lua, 1.11f)
-LinkLuaModifier("modifier_aa_terrorblade_meta_damage", "modifiers/modifier_aa_terrorblade_meta_damage", LUA_MODIFIER_MOTION_NONE)
--- Ursa: Fury Swipes x0.5 по боссам (lib/hero_farm.lua, 1.11f)
-LinkLuaModifier("modifier_aa_ursa_boss_swipes", "modifiers/modifier_aa_ursa_boss_swipes", LUA_MODIFIER_MOTION_NONE)
--- доп. урон проков от урона атаки (lib/attack_pct_bonus.lua)
+-- Terrorblade: +% урона атаки в Metamorphosis (lib/economy/hero_farm.lua, 1.11f)
+LinkLuaModifier("modifier_aa_terrorblade_meta_damage", "heroes/terrorblade/modifier_aa_terrorblade_meta_damage", LUA_MODIFIER_MOTION_NONE)
+-- Ursa: Fury Swipes x0.5 по боссам (lib/economy/hero_farm.lua, 1.11f)
+LinkLuaModifier("modifier_aa_ursa_boss_swipes", "heroes/ursa/modifier_aa_ursa_boss_swipes", LUA_MODIFIER_MOTION_NONE)
+-- доп. урон проков от урона атаки (lib/combat/attack_pct_bonus.lua)
 LinkLuaModifier("modifier_aa_attack_pct_bonus", "modifiers/modifier_aa_attack_pct_bonus", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_aa_lich_ice_spire", "modifiers/modifier_aa_lich_ice_spire", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_aa_phantom_strike_agi", "modifiers/modifier_aa_phantom_strike_agi", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_aa_duel_wins", "modifiers/modifier_aa_duel_wins", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_aa_slardar_haze_pct", "modifiers/modifier_aa_slardar_haze_pct", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_lich_ice_spire", "heroes/lich/modifier_aa_lich_ice_spire", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_phantom_strike_agi", "heroes/phantom_assassin/modifier_aa_phantom_strike_agi", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_duel_wins", "modifiers/match/modifier_aa_duel_wins", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_slardar_haze_pct", "heroes/slardar/modifier_aa_slardar_haze_pct", LUA_MODIFIER_MOTION_NONE)
 -- аганим медведя Лон Друида (Summon Lone Druid)
 LinkLuaModifier("modifier_lone_druid_summon_druid_aa_bear", "heroes/lone_druid/lone_druid_spirit_bear_summon_druid_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_lone_druid_summon_druid_aa_guard", "heroes/lone_druid/lone_druid_spirit_bear_summon_druid_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_lone_druid_summon_druid_aa_stored", "heroes/lone_druid/lone_druid_spirit_bear_summon_druid_aa", LUA_MODIFIER_MOTION_NONE)
 -- заряды Unknown Amulet на герое (items/item_unknown_amulet.lua)
-LinkLuaModifier("modifier_item_unknown_amulet_charges", "modifiers/modifier_item_unknown_amulet_charges", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_item_unknown_amulet_charges", "items/modifiers/modifier_item_unknown_amulet_charges", LUA_MODIFIER_MOTION_NONE)
 -- замах крипов перед скиллом (2026-11-22)
 -- Vladmir's Pact: аура и активка на суммонах (items/item_ristuls_devotion_2.lua)
 LinkLuaModifier("modifier_item_ristuls_devotion_2_aura", "items/item_ristuls_devotion_2", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_ristuls_devotion_2_pact", "items/item_ristuls_devotion_2", LUA_MODIFIER_MOTION_NONE)
--- пассивка Manta Style на иллюзиях (lib/manta_illusions.lua)
-LinkLuaModifier("modifier_item_manta_illusion_aa", "modifiers/modifier_item_manta_illusion_aa", LUA_MODIFIER_MOTION_NONE)
+-- пассивка Manta Style на иллюзиях (lib/combat/manta_illusions.lua)
+LinkLuaModifier("modifier_item_manta_illusion_aa", "items/modifiers/modifier_item_manta_illusion_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_creep_telegraph", "modifiers/modifier_aa_creep_telegraph", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_creep_windup", "modifiers/modifier_aa_creep_telegraph", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_creep_telegraph_hub", "modifiers/modifier_aa_creep_telegraph", LUA_MODIFIER_MOTION_NONE)
@@ -145,7 +145,7 @@ for _, name in ipairs({
 	"modifier_visage_familiars", "modifier_summon_plague_ward", "modifier_summon_eidolon",
 	"modifier_lycan_wolfes",
 }) do
-	LinkLuaModifier(name, "modifiers/heroes/" .. name, LUA_MODIFIER_MOTION_NONE)
+	LinkLuaModifier(name, "modifiers/summons/" .. name, LUA_MODIFIER_MOTION_NONE)
 end
 
 -- Фамильяры Визажа на Lua (heroes/visage/visage_familiars)
@@ -159,19 +159,19 @@ for _, name in ipairs({
 	LinkLuaModifier(name, "heroes/visage/visage_familiars", LUA_MODIFIER_MOTION_NONE)
 end
 
--- Баффы портала (abilities/mid_teleport). Способность выдаётся и снимается
+-- Баффы портала (abilities/match/mid_teleport). Способность выдаётся и снимается
 -- на лету, так что клиент может не успеть загрузить её скрипт - без линка
 -- тут у иконок баффов не было ни названия, ни описания.
-LinkLuaModifier("modifier_mid_teleport_cd", "abilities/mid_teleport", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_mid_teleport_speed", "abilities/mid_teleport", LUA_MODIFIER_MOTION_NONE)
--- усиление суммонов от хозяина (lib/summon_power)
+LinkLuaModifier("modifier_mid_teleport_cd", "abilities/match/mid_teleport", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_mid_teleport_speed", "abilities/match/mid_teleport", LUA_MODIFIER_MOTION_NONE)
+-- усиление суммонов от хозяина (lib/combat/summon_power)
 -- бонусы героя от статов: клиенту нужен для панели статов и тултипов
 LinkLuaModifier("modifier_aa_hero", "modifiers/modifier_aa_hero", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_summon_power", "modifiers/modifier_summon_power", LUA_MODIFIER_MOTION_NONE)
--- потолок скорости паучков Broodmother в паутине (lib/brood_spider_limit)
-LinkLuaModifier("modifier_brood_spider_speed_cap", "modifiers/modifier_brood_spider_speed_cap", LUA_MODIFIER_MOTION_NONE)
--- урна/вессел на Lua (items/item_urn_aa) и их стаки за убийства (lib/urn_charges)
-LinkLuaModifier("modifier_urn_soul_stacks", "modifiers/modifier_urn_soul_stacks", LUA_MODIFIER_MOTION_NONE)
+-- потолок скорости паучков Broodmother в паутине (lib/combat/brood_spider_limit)
+LinkLuaModifier("modifier_brood_spider_speed_cap", "heroes/broodmother/modifier_brood_spider_speed_cap", LUA_MODIFIER_MOTION_NONE)
+-- урна/вессел на Lua (items/item_urn_aa) и их стаки за убийства (lib/combat/urn_charges)
+LinkLuaModifier("modifier_urn_soul_stacks", "items/modifiers/modifier_urn_soul_stacks", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_urn_aa_passive", "items/item_urn_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_urn_aa_heal", "items/item_urn_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_item_urn_aa_damage", "items/item_urn_aa", LUA_MODIFIER_MOTION_NONE)
@@ -183,11 +183,11 @@ LinkLuaModifier("modifier_slark_essence_shift_creeps_permanent", "heroes/slark/s
 -- Witch Doctor: Voodoo Restoration на Lua
 LinkLuaModifier("modifier_witch_doctor_voodoo_restoration_lua", "heroes/witch_doctor/witch_doctor_voodoo_restoration", LUA_MODIFIER_MOTION_NONE)
 -- пет премиум-косметики (lib/cosmetics/core.lua): клиент видит состояние пета
-LinkLuaModifier("modifier_aa_cosmetic_pet", "modifiers/modifier_aa_cosmetic_pet", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_aa_cos_body", "modifiers/modifier_aa_cos_body", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_aa_cos_hex_model", "modifiers/modifier_aa_cos_hex_model", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_cosmetic_pet", "modifiers/cosmetics/modifier_aa_cosmetic_pet", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_cos_body", "modifiers/cosmetics/modifier_aa_cos_body", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_cos_hex_model", "modifiers/cosmetics/modifier_aa_cos_hex_model", LUA_MODIFIER_MOTION_NONE)
 -- невидимый юнит-кастер косметических умений (lib/cosmetics/caster.lua)
-LinkLuaModifier("modifier_aa_cosmetic_caster", "modifiers/modifier_aa_cosmetic_caster", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_cosmetic_caster", "modifiers/cosmetics/modifier_aa_cosmetic_caster", LUA_MODIFIER_MOTION_NONE)
 
 function CEntityInstance:GetNetworkableEntityInfo(key)
     local t = CustomNetTables:GetTableValue("custom_entity_values", tostring(self:GetEntityIndex())) or {}
@@ -242,5 +242,5 @@ LinkLuaModifier("modifier_enigma_black_hole_pull_aa", "heroes/enigma/enigma_blac
 LinkLuaModifier("modifier_enigma_black_hole_pull_scepter_aa", "heroes/enigma/enigma_black_hole", LUA_MODIFIER_MOTION_HORIZONTAL)
 
 LinkLuaModifier("modifier_ringmaster_the_box_buff_aa", "heroes/ringmaster/ringmaster_the_box", LUA_MODIFIER_MOTION_NONE)
-LinkLuaModifier("modifier_scepter_charges_aa", "lib/modifier_scepter_charges_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_scepter_charges_aa", "modifiers/modifier_scepter_charges_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_possessed_lifesteal", "creeps/boss/possessed/modifiers/modifier_possessed_lifesteal", LUA_MODIFIER_MOTION_NONE)

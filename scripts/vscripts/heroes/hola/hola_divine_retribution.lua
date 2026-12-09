@@ -1,4 +1,4 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 -- Hola: Divine Retribution (врождённая). Когда Хола лечит союзника, ближайший к нему враг
 -- (в радиусе radius) получает чистый урон: damage_pct% (hero_levelup в KV) от лечения.
 -- Зовётся из hola_grace.lua и hola_stomp.lua через HolaRetribution(caster, target, heal).

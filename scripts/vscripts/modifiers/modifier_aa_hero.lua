@@ -10,7 +10,7 @@
 	  к STR_RESIST_LIMIT только стремится и никогда его не достигает (и тем более 100%)
 	  1000 -> 8.6%   2500 -> 15%   5000 -> 20%   10000 -> 24%
 ]]
-require("lib/damage_reduction_stack")
+require("lib/combat/damage_reduction_stack")
 
 AA_HERO_INT_SPELL_AMP_PER_POINT = 0.04 -- было 0.02, усилено в 2 раза
 AA_HERO_STR_RESIST_LIMIT = 30
@@ -155,7 +155,7 @@ function modifier_aa_hero:OnDeath(data)
 			if left ~= stacks then mod:SetStackCount(left) end
 		end
 	end
-	-- нетворс (lib/networth.lua): ненадёжное золото книг сгорает в той же доле
+	-- нетворс (lib/economy/networth.lua): ненадёжное золото книг сгорает в той же доле
 	if before > 0 and after < before and parent.aa_tome_unrel_gold then
 		parent.aa_tome_unrel_gold = parent.aa_tome_unrel_gold * after / before
 	end
@@ -282,7 +282,7 @@ end
 
 -- сила -> снижение входящего урона (формула в начале файла)
 -- + поправка: все снижения урона на герое стакаются перемножением, а не суммой
--- (lib/damage_reduction_stack.lua)
+-- (lib/combat/damage_reduction_stack.lua)
 function modifier_aa_hero:GetModifierIncomingDamage_Percentage(params)
 	local own = AAHeroStatDamageReduction(self:GetParent():GetStrength())
 	return -own + AADamageReductionStack:Correction(self:GetParent(), params, own, self)

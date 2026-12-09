@@ -1,4 +1,4 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 -- Guardian of the Ancients: Ancient Roots (врождённая). Постоял на месте root_delay сек. - получает
 -- damage_reduction% (hero_levelup в KV) снижения входящего урона, пока не сдвинется.
 -- Работает в паре с Command Height (там герой и так стоит на месте).

@@ -1,4 +1,4 @@
-require("lib/innate_scale")
+require("lib/combat/innate_scale")
 -- Spike: Thorn Armor (врождённая). +bonus_armor (hero_levelup в KV) брони.
 -- Враг, ударивший Спайка в ближнем бою, получает физический урон = броня Спайка × armor_damage_mult.
 
