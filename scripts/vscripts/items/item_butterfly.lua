@@ -67,8 +67,10 @@ modifier_base_butterfly = class({
 
 
 --------------------------------------------------------------------------------
--- Flutter (1.11f): N сек физический урон атак по владельцу не проходит, а
--- копится. Потом все атаки проигрываются по владельцу за replay_duration сек
+-- Flutter (1.11f): N сек атаки по владельцу - промахи (100% уклонение, как у
+-- Butterfly: эффекты при попадании - молнии Mjollnir, баши и т.п. - не срабатывают),
+-- а их урон копится. Атака с True Strike уклонение пробивает: её урон тоже не
+-- проходит и копится, но эффекты при попадании у неё сработают. Потом все атаки проигрываются по владельцу за replay_duration сек
 -- равномерно, каждая заново проверяет уклонение (True Strike атакующего не
 -- учитывается). Смерть или телепорт (дуэль, TP) - список сгорает.
 --------------------------------------------------------------------------------
@@ -89,9 +91,32 @@ modifier_item_butterfly_flutter_aa = class({
 	GetTexture = function(self) return self:GetAbility() and self:GetAbility():GetAbilityTextureName() or "item_butterfly" end,
 	GetEffectName = function(self) return "particles/items2_fx/butterfly_active.vpcf" end,
 	GetEffectAttachType = function(self) return PATTACH_ABSORIGIN_FOLLOW end,
-	DeclareFunctions = function(self) return { MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE, MODIFIER_PROPERTY_TOOLTIP } end,
+	DeclareFunctions = function(self) return {
+		MODIFIER_PROPERTY_EVASION_CONSTANT,
+		MODIFIER_EVENT_ON_ATTACK_FAIL,
+		MODIFIER_PROPERTY_INCOMING_DAMAGE_PERCENTAGE,
+		MODIFIER_PROPERTY_TOOLTIP,
+	} end,
+	GetModifierEvasion_Constant = function(self) return 100 end,
 	OnTooltip = function(self) return self.hits and #self.hits or 0 end,
 })
+
+-- промах по владельцу (уклонение Flutter): урон атаки - в список на проигрыш
+function modifier_item_butterfly_flutter_aa:OnAttackFail(params)
+	if not IsServer() or not self.hits then return end
+	local parent = self:GetParent()
+	if params.target ~= parent then return end
+	local attacker = params.attacker
+	if not attacker or attacker:IsNull() or attacker == parent then return end
+	if attacker:GetTeamNumber() == parent:GetTeamNumber() then return end
+
+	local dmg = params.original_damage or params.damage
+	if not dmg or dmg <= 0 then dmg = attacker:GetAverageTrueAttackDamage(parent) end
+	if not dmg or dmg <= 0 then return end
+
+	table.insert(self.hits, { attacker = attacker, damage = dmg })
+	self:SetStackCount(#self.hits)
+end
 
 function modifier_item_butterfly_flutter_aa:OnCreated()
 	if not IsServer() then return end
