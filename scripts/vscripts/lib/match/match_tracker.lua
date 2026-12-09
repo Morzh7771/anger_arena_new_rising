@@ -1545,6 +1545,13 @@ local function LobbySend(path, body, onDone)
 
 			lobby.inflight = false
 
+			-- отказ бэкенда (4xx, тело {ok=false, error=код}) - причину отдаём наверх,
+			-- иначе меню пишет "сервер не ответил" вместо "уже активирован" и т.п.
+			if not ok and code >= 400 and code < 500 and res and res.Body then
+				local okj, body = pcall(JsonDecode, res.Body)
+				if okj and type(body) == "table" and body.error then data = { error = tostring(body.error) } end
+			end
+
 			if onDone then pcall(onDone, ok, data) end
 		end)
 	end
