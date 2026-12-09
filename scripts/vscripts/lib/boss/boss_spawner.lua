@@ -135,7 +135,6 @@ function BossSpawner:CheckSpawn(boss, firstTime)
 	end
 
 	print("[BossSpawner] Boss", boss.name, "spawning after", spawnDelay, "seconds")
-	print(spawnDelay)
 
 	-- ротация: раньше точку респавна сразу брали по сетке на момент maxDelay, и круг
 	-- вставал на другой стороне карты от места смерти (2026-11-29). Теперь босс

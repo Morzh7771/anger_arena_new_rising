@@ -48,15 +48,20 @@ modifier_item_vision = class({
     RemoveOnDeath = function(self) return true end,
 })
 
+-- вьюер раз в 0.1 с, а не каждый кадр: живёт чуть дольше тика (без мигания),
+-- радиус - обзор героя (~1800), сдвиг цели за 0.1 с на его фоне не виден
+local VISION_TICK = 0.1
+
 function modifier_item_vision:OnCreated()
     if IsServer() then
-		self:StartIntervalThink(FrameTime())
+		self:StartIntervalThink(VISION_TICK)
+		self:OnIntervalThink()
 	end
 end
 function modifier_item_vision:OnIntervalThink()
 	if not IsServer() then return end
     local hero = self:GetParent()
-    AddFOWViewer(hero:GetOpposingTeamNumber(), hero:GetAbsOrigin(), hero:GetCurrentVisionRange(), FrameTime(), false)
+    AddFOWViewer(hero:GetOpposingTeamNumber(), hero:GetAbsOrigin(), hero:GetCurrentVisionRange(), VISION_TICK + FrameTime(), false)
 end
 function modifier_item_vision:OnDestroy()
     self:StartIntervalThink(-1)

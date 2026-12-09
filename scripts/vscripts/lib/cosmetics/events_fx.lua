@@ -234,6 +234,8 @@ Timers:CreateTimer(1, function()
 		if not ok and ErrorReport then ErrorReport.Report("filter:ModifierGained", err) end
 		-- Disarm в BKB вдвое короче (lib/combat/bkb_disarm.lua)
 		if AABkbDisarmOnModifierGained then pcall(AABkbDisarmOnModifierGained, keys) end
+		-- профайлер модификаторов: только при aa_prof 1 (lib/admin/perf_toggle.lua)
+		if AAProf and AAProf.on then pcall(AAProf.OnModifierGained, AAProf, keys) end
 
 		return true
 	end, X)

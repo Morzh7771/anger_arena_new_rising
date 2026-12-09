@@ -148,14 +148,65 @@ function AAProf:WrapModifiers()
 	return count
 end
 
+
+-- Модификаторы из своих файлов (класс не в _G): берём класс у живого экземпляра.
+-- Зовётся из SetModifierGainedFilter (lib/cosmetics/events_fx.lua) только при aa_prof 1.
+-- Класс оборачивается один раз за включение; при выключении методы возвращаются.
+local function WrapClass(self, gname, cls)
+	-- один класс может стоять за несколькими именами - не оборачивать дважды
+	self.wrappedCls = self.wrappedCls or setmetatable({}, { __mode = "k" })
+	if self.wrappedMods[gname] or type(cls) ~= "table" or self.wrappedCls[cls] then return end
+	self.wrappedCls[cls] = true
+	local saved = {}
+	for _, m in ipairs(PROF_MOD_METHODS) do
+		local f = rawget(cls, m)
+		if type(f) == "function" then
+			saved[m] = f
+			local label = "mod " .. gname .. ":" .. m
+			cls[m] = function(...)
+				local t0 = ProfNow()
+				local r1, r2, r3 = f(...)
+				AAProf:Add(label, ProfNow() - t0)
+				return r1, r2, r3
+			end
+		end
+	end
+	self.wrappedMods[gname] = { cls = cls, saved = saved }
+end
+
+function AAProf:OnModifierGained(keys)
+	local name = keys and keys.name_const
+	if type(name) ~= "string" or self.wrappedMods[name] or (self.pending and self.pending[name]) then return end
+	local parent = keys.entindex_parent_const and EntIndexToHScript(keys.entindex_parent_const)
+	if not parent or parent:IsNull() then return end
+	self.pending = self.pending or {}
+	self.pending[name] = true
+	-- экземпляр появляется после фильтра - берём на следующем кадре
+	Timers:CreateTimer(0, function()
+		self.pending[name] = nil
+		if not self.on or parent:IsNull() then return end
+		local mod = parent:FindModifierByName(name)
+		if not mod then return end
+		-- у Lua-модификатора методы класса лежат в цепочке __index экземпляра
+		local mt = getmetatable(mod)
+		local cls = mt and mt.__index
+		if type(cls) == "table" and (rawget(cls, "DeclareFunctions") or rawget(cls, "OnCreated")) then
+			WrapClass(self, name, cls)
+		end
+	end)
+end
+
 function AAProf:UnwrapModifiers()
-	for gname, saved in pairs(self.wrappedMods) do
-		local cls = _G[gname]
+	for gname, entry in pairs(self.wrappedMods) do
+		-- классы из _G хранятся как saved, из экземпляров - { cls, saved }
+		local cls, saved = _G[gname], entry
+		if entry.cls then cls, saved = entry.cls, entry.saved end
 		if type(cls) == "table" then
 			for m, f in pairs(saved) do cls[m] = f end
 		end
 	end
 	self.wrappedMods = {}
+	self.wrappedCls = nil
 end
 
 function AAProf:Report()
