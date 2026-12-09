@@ -7,13 +7,18 @@
 --      (SetPauseEnabled false) - снять её F9 нельзя, как на стадии пика. Если паузу
 --      всё же что-то сняло - ставим снова. У всех открывается экран статистики с
 --      кнопками "Продолжить" и "Выйти" (panorama end_screen.js в режиме HUD);
---   3. первое "Продолжить" снимает паузу и закрывает экран у всех; игра идёт дальше
---      без рейтинга, дуэли обычные, можно менять команду (MatchOver:ChangeTeam);
+--   3. первое "Продолжить" запускает отсчёт RESUME_DELAY сек (реальные секунды,
+--      остаток сервер шлёт в нет-таблицу) - время рассмотреть статистику. Отсчёт
+--      кончился - пауза снимается; у нажавших "Продолжить" меню закрывается, кто
+--      ничего не нажал - сидит в меню дальше. Все люди в игре нажали "Продолжить"
+--      или "Выйти" - пауза снимается сразу. Дальше игра без рейтинга, дуэли
+--      обычные, можно менять команду (MatchOver:ChangeTeam);
 --   4. "Выйти" - открывает меню доты, там "Отключиться" / "Покинуть игру";
 --      ливом это не считается (SetSafeToLeave);
 --   5. никого из людей нет EMPTY_TIMEOUT сек - сервер завершает игру победой той же команды.
 --
--- нет-таблица aa_match_over, ключ "state": { winner, decided = 1, free = 0/1 }
+-- нет-таблица aa_match_over, ключ "state":
+--   { winner, decided = 1, free = 0/1, left = <сек до снятия паузы>, pressed = { [pid] = 1 } }
 
 if MatchOver ~= nil then return MatchOver end
 
@@ -23,6 +28,7 @@ MatchOver = {
 	finished = false,
 }
 
+local RESUME_DELAY  = 90
 local EMPTY_TIMEOUT = 300
 local CHECK_TICK    = 5
 
@@ -40,6 +46,8 @@ function M:Publish()
 	CustomNetTables:SetTableValue("aa_match_over", "state", {
 		winner = self.winner or -1,
 		decided = self.winner and 1 or 0,
+		left = self.left or -1,
+		pressed = self.pressed or {},
 		free = self.free and 1 or 0,
 	})
 end
@@ -67,8 +75,12 @@ function M:Decide(team)
 		pcall(DuelController.ClearLastDuel, DuelController)
 	end
 
+	self.pressed = {}
+	self.left = nil
+	self:Publish()
+
 	-- Пауза движка, которую игроки не снимут. Ставим со следующего кадра (смерть и
-	-- конец дуэли доигрывают свои колбэки) и держим, пока не нажали "Продолжить".
+	-- конец дуэли доигрывают свои колбэки) и переутверждаем каждые 0.5 с.
 	Timers:CreateTimer({
 		endTime = 0.1,
 		useGameTime = false,
@@ -78,6 +90,7 @@ function M:Decide(team)
 			return 0.5
 		end,
 	})
+
 	return true
 end
 
@@ -110,10 +123,49 @@ function M:Resume()
 	if HudAlerts then pcall(HudAlerts.Show, HudAlerts, "match_over_free", nil, nil, true) end
 end
 
--- клиент: "Продолжить" - первое нажатие снимает паузу и закрывает экран у всех
-function M:OnContinue(pid)
-	print(string.format("[MatchOver] pid %d pressed continue", pid or -1))
-	if self.winner then self:Resume() end
+-- клиент: "Продолжить". Пауза снимается, когда нажали все люди в игре или вышло RESUME_DELAY
+-- how: "continue" | "leave". Первое "Продолжить" запускает отсчёт.
+function M:OnContinue(pid, how)
+	print(string.format("[MatchOver] pid %d pressed %s", pid or -1, how or "continue"))
+	if not self.winner or self.free or pid == nil then return end
+	self.pressed = self.pressed or {}
+	self.pressed[pid] = 1
+	if how ~= "leave" then self:StartCountdown() end
+	self:Publish()
+
+	if self:AllPressed() then self:Resume() end
+end
+
+-- RESUME_DELAY реальных секунд (игра на паузе - игровое время стоит)
+function M:StartCountdown()
+	if self.left then return end
+	self.left = RESUME_DELAY
+
+	Timers:CreateTimer({
+		endTime = 1,
+		useGameTime = false,
+		callback = function()
+			if self.free or self.finished then return nil end
+			self.left = math.max(0, self.left - 1)
+			-- кто не нажал, мог отключиться - тогда остальные уже не ждут
+			if self.left <= 0 or self:AllPressed() then self:Resume() return nil end
+			self:Publish()
+			return 1
+		end,
+	})
+end
+
+-- нажали все люди, кто сейчас в игре (боты и отключившиеся не в счёт)
+function M:AllPressed()
+	local pressed = self.pressed or {}
+	for p = 0, DOTA_MAX_TEAM_PLAYERS - 1 do
+		if PlayerResource:IsValidPlayerID(p) and not PlayerResource:IsFakeClient(p)
+			and PlayerResource:GetConnectionState(p) == DOTA_CONNECTION_STATE_CONNECTED
+			and not pressed[p] then
+			return false
+		end
+	end
+	return true
 end
 
 -- никого нет EMPTY_TIMEOUT сек - сервер закрывает игру победой той же команды
@@ -278,7 +330,7 @@ CustomGameEventManager:RegisterListener("aa_stats_request", function()
 	if EndGameStats and EndGameStats.Snapshot then EndGameStats:Snapshot() end
 end)
 CustomGameEventManager:RegisterListener("aa_match_continue", function(_, data)
-	local ok, err = pcall(M.OnContinue, M, data and tonumber(data.PlayerID))
+	local ok, err = pcall(M.OnContinue, M, data and tonumber(data.PlayerID), data and data.how == "leave" and "leave" or "continue")
 	if not ok then print("[MatchOver] continue: " .. tostring(err)) end
 end)
 
