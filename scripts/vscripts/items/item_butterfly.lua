@@ -185,6 +185,9 @@ function modifier_item_butterfly_flutter_aa:OnDestroy()
 end
 
 modifier_item_butterfly_replay_aa = class({
+	-- снятие уклонения с владельца (Bloodthorn и т.п.) на повторные удары не действует
+	GetPriority = function(self) return MODIFIER_PRIORITY_SUPER_ULTRA end,
+	CheckState = function(self) return { [MODIFIER_STATE_EVADE_DISABLED] = false } end,
 	IsHidden = function(self) return false end,
 	IsPurgable = function(self) return false end,
 	IsDebuff = function(self) return true end,
@@ -217,10 +220,13 @@ function modifier_item_butterfly_replay_aa:OnIntervalThink()
 
 	-- проигрываем не урон, а сам удар: полноценная атака того, кто бил (крит, баш, молнии
 	-- Mjollnir и прочие эффекты при попадании срабатывают). Уклонение и True Strike - как у
-	-- обычной атаки. Мёртвый или исчезнувший атакующий удар не наносит.
+	-- обычной атаки, но True Strike атакующего не учитывается: на время удара он выключен
+	-- (удар мгновенный, без снаряда). Мёртвый или исчезнувший атакующий удар не наносит.
 	local attacker = hit.attacker
 	if attacker and not attacker:IsNull() and attacker:IsAlive() then
+		local noTs = attacker:AddNewModifier(parent, self:GetAbility(), "modifier_item_butterfly_no_truestrike_aa", { duration = 0.1 })
 		attacker:PerformAttack(parent, true, true, true, true, false, false, false)
+		if noTs and not noTs:IsNull() then noTs:Destroy() end
 	end
 
 	if self.index > #self.hits then self:Destroy() end
