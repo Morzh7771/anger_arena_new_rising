@@ -118,6 +118,9 @@ function M:Resume()
 	if self.free or self.finished then return end
 	self.free = true
 	self:Hold(false)
+	if EndGameStats and EndGameStats.StartAfterMatch then
+		pcall(EndGameStats.StartAfterMatch, EndGameStats, self.winner)
+	end
 	if DuelController and DuelController.ResetAfterMatch then
 		pcall(DuelController.ResetAfterMatch, DuelController)
 	end
@@ -314,34 +317,49 @@ function M:SweepLeavers()
 	if changed then self:Publish() end
 end
 
--- Смена команды после конца матча (продолжение без рейтинга): игрок со всем,
--- что у него есть, переходит к противнику. Герой - на фонтан новой команды.
-function M:ChangeTeam(pid)
-	if not self.free then return false, "not_now" end
+-- Перенос игрока в другую команду - только механика, без проверок. Отдельно от
+-- ChangeTeam, чтобы звать из чит-меню и консоли (aa_change_team) и видеть в логе,
+-- на каком шаге встало. PlayerResource:SetPlayerTeam в движке НЕТ (это хелпер
+-- из чужих модов) - из-за него кнопка "Сменить команду" молча падала (лог 09.12).
+-- Порядок как в рабочем team changer'е aabs: слот в команде, назначение, сущность игрока.
+function M:MoveToTeam(pid, newTeam)
+	local oldTeam = PlayerResource:GetTeam(pid)
+	if oldTeam == newTeam then return false, "same_team" end
+
+	local function Step(name, fn)
+		local ok, err = pcall(fn)
+		if not ok then print(string.format("[MatchOver] move pid %d: %s failed: %s", pid, name, tostring(err))) end
+		return ok
+	end
+
+	Step("max+", function()
+		GameRules:SetCustomGameTeamMaxPlayers(newTeam, GameRules:GetCustomGameTeamMaxPlayers(newTeam) + 1)
+	end)
+	Step("UpdateTeamSlot", function()
+		PlayerResource:UpdateTeamSlot(pid, newTeam, PlayerResource:GetPlayerCountForTeam(newTeam))
+	end)
+	Step("SetCustomTeamAssignment", function() PlayerResource:SetCustomTeamAssignment(pid, newTeam) end)
+	Step("player:SetTeam", function()
+		local player = PlayerResource:GetPlayer(pid)
+		if player then player:SetTeam(newTeam) end
+	end)
+	Step("max-", function()
+		GameRules:SetCustomGameTeamMaxPlayers(oldTeam, math.max(0, GameRules:GetCustomGameTeamMaxPlayers(oldTeam) - 1))
+	end)
+
+	local now = PlayerResource:GetTeam(pid)
+	if now ~= newTeam then
+		print(string.format("[MatchOver] move pid %d: движок оставил в команде %d (хотели %d)", pid, now, newTeam))
+		return false, "engine"
+	end
+	if ReconnectTeamFix then ReconnectTeamFix:Remember(pid, newTeam) end
 
 	local hero = PlayerResource:GetSelectedHeroEntity(pid)
-	if not hero or hero:IsNull() then return false, "no_hero" end
-	if DuelLibrary and DuelLibrary.IsDuelActive and DuelLibrary:IsDuelActive() then return false, "duel" end
-	if not hero:IsAlive() then return false, "dead" end
-
-	local oldTeam = PlayerResource:GetTeam(pid)
-	local newTeam = oldTeam == DOTA_TEAM_GOODGUYS and DOTA_TEAM_BADGUYS or DOTA_TEAM_GOODGUYS
-
-	-- считаем всех, кто держит место в команде (портрет); ушедших совсем убирает SweepLeavers
-	local newCount, oldCount = self:ActiveCount(newTeam), self:ActiveCount(oldTeam)
-	if newCount >= TEAM_LIMIT then return false, "team_full" end
-	-- только в команду, где игроков меньше (после перехода не станет перекоса в другую сторону)
-	if newCount >= oldCount then return false, "fewer_only" end
-
-	GameRules:SetCustomGameTeamMaxPlayers(newTeam, GameRules:GetCustomGameTeamMaxPlayers(newTeam) + 1)
-	PlayerResource:SetPlayerTeam(pid, newTeam)
-	if ReconnectTeamFix then ReconnectTeamFix:Remember(pid, newTeam) end
-	GameRules:SetCustomGameTeamMaxPlayers(oldTeam, math.max(0, GameRules:GetCustomGameTeamMaxPlayers(oldTeam) - 1))
-
-	local units = { hero }
+	local units = {}
+	if hero and not hero:IsNull() then table.insert(units, hero) end
 	local courier = Structures and Structures.GetCourier and Structures:GetCourier(pid)
 	if courier and not courier:IsNull() then table.insert(units, courier) end
-	if LoneDruidBear and LoneDruidBear.GetBears then
+	if hero and LoneDruidBear and LoneDruidBear.GetBears then
 		for _, b in ipairs(LoneDruidBear:GetBears(hero)) do table.insert(units, b) end
 	end
 
@@ -349,8 +367,10 @@ function M:ChangeTeam(pid)
 	local base = fountain and fountain:GetAbsOrigin()
 
 	for _, u in ipairs(units) do
-		if u:GetTeamNumber() ~= newTeam then u:SetTeam(newTeam) end
-		if base then FindClearSpaceForUnit(u, base + RandomVector(150), true) end
+		Step("unit team", function()
+			if u:GetTeamNumber() ~= newTeam then u:SetTeam(newTeam) end
+			if base then FindClearSpaceForUnit(u, base + RandomVector(150), true) end
+		end)
 		Timers:CreateTimer(function()
 			if not u:IsNull() and ReloadUnitModifiers then pcall(ReloadUnitModifiers, u) end
 		end)
@@ -359,6 +379,47 @@ function M:ChangeTeam(pid)
 	print(string.format("[MatchOver] pid %d team %d -> %d", pid, oldTeam, newTeam))
 	return true
 end
+
+-- Смена команды после конца матча (продолжение без рейтинга): игрок со всем,
+-- что у него есть, переходит к противнику. Герой - на фонтан новой команды.
+-- force - без проверок (чит-меню, консоль).
+function M:ChangeTeam(pid, force)
+	local oldTeam = PlayerResource:GetTeam(pid)
+	local newTeam = oldTeam == DOTA_TEAM_GOODGUYS and DOTA_TEAM_BADGUYS or DOTA_TEAM_GOODGUYS
+
+	if not force then
+		if not self.free then return false, "not_now" end
+
+		local hero = PlayerResource:GetSelectedHeroEntity(pid)
+		if not hero or hero:IsNull() then return false, "no_hero" end
+		if DuelLibrary and DuelLibrary.IsDuelActive and DuelLibrary:IsDuelActive() then return false, "duel" end
+		if not hero:IsAlive() then return false, "dead" end
+
+		-- считаем всех, кто держит место в команде (портрет); ушедших совсем убирает SweepLeavers
+		local newCount, oldCount = self:ActiveCount(newTeam), self:ActiveCount(oldTeam)
+		print(string.format("[MatchOver] change team pid %d: %d -> %d, игроков %d -> %d", pid, oldTeam, newTeam, oldCount, newCount))
+		if newCount >= TEAM_LIMIT then return false, "team_full" end
+		-- только в команду, где игроков меньше (после перехода не станет перекоса в другую сторону)
+		if newCount >= oldCount then return false, "fewer_only" end
+	end
+
+	return self:MoveToTeam(pid, newTeam)
+end
+
+-- консоль: aa_change_team [pid] [force]. Без pid - свой игрок; force - без проверок
+Convars:RegisterCommand("aa_change_team", function(_, a, b)
+	local client = Convars:GetCommandClient()
+	if not IsInToolsMode() and not GameRules:IsCheatMode() then
+		print("[MatchOver] aa_change_team: только в тулзах или с читами")
+		return
+	end
+	local pid = tonumber(a)
+	if pid == nil then pid = client and client:GetPlayerID() or 0 end
+	local force = a == "force" or b == "force"
+	local ok, done, reason = pcall(M.ChangeTeam, M, pid, force)
+	print(string.format("[MatchOver] aa_change_team %d%s: %s", pid, force and " force" or "",
+		not ok and ("ошибка " .. tostring(done)) or (done and "готово" or ("отказ " .. tostring(reason)))))
+end, "Смена команды: aa_change_team [pid] [force]", 0)
 
 -- кнопка статистики у звезды: свежие цифры в end_game_stats (после финала - итог)
 CustomGameEventManager:RegisterListener("aa_stats_request", function()

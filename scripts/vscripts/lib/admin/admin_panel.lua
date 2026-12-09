@@ -358,6 +358,32 @@ ACTIONS.open_repick = function(pid, d)
 	return true, "меню репика открыто"
 end
 
+-- смена команды цели: тот же код, что кнопка игрока после конца матча
+-- (MatchOver:ChangeTeam). force - без проверок (до конца матча, мёртвым, в дуэль)
+local CHANGE_TEAM_REASONS = {
+	not_now = "только после конца матча (пауза снята)",
+	no_hero = "нет героя",
+	duel = "идёт дуэль",
+	dead = "герой мёртв",
+	team_full = "в команде уже 5",
+	fewer_only = "только в команду, где игроков меньше",
+	same_team = "уже в этой команде",
+	engine = "движок не перенёс, см. лог сервера",
+}
+
+local function ChangeTeamAction(pid, d, force)
+	local tpid = ResolveTarget(pid, d)
+	if not tpid or not MatchOver or not MatchOver.ChangeTeam then return false, "смена команды недоступна" end
+
+	local done, reason = MatchOver:ChangeTeam(tpid, force)
+	if not done then return false, "команда не сменена: " .. (CHANGE_TEAM_REASONS[reason] or tostring(reason)) end
+
+	return true, "команда сменена: игрок " .. tpid
+end
+
+ACTIONS.change_team = function(pid, d) return ChangeTeamAction(pid, d, false) end
+ACTIONS.change_team_force = function(pid, d) return ChangeTeamAction(pid, d, true) end
+
 ACTIONS.start_game = function()
 	local state = GameRules:State_Get()
 

@@ -141,7 +141,8 @@ local function Engine(method, id)
 end
 
 function EndGameStats:_Get(playerID)
-	if self.finalized then return nil end
+	-- после победы копим снова, когда игра продолжилась (StartAfterMatch)
+	if self.finalized and not self.afterMatch then return nil end
 	if not playerID or playerID < 0 then return nil end
 	if not PlayerResource:IsValidPlayerID(playerID) then return nil end
 
@@ -471,12 +472,13 @@ end
 local SNAPSHOT_COOLDOWN = 3
 
 function EndGameStats:Snapshot()
-	if self.finalized then return end
+	if self.finalized and not self.afterMatch then return end
 	local now = GameRules:GetGameTime()
 	if self.lastSnapshot and now - self.lastSnapshot < SNAPSHOT_COOLDOWN then return end
 	self.lastSnapshot = now
 
-	local ok, err = pcall(self._Finalize, self, 0, true)
+	-- после победы - с победителем: заголовок и бонус MVP победившей команде как в итоге
+	local ok, err = pcall(self._Finalize, self, self.afterMatch or 0, true)
 	if not ok then print("[AA] end_game_stats Snapshot: " .. tostring(err)) end
 end
 
@@ -689,6 +691,23 @@ function EndGameStats:_Serialize(s)
 	return out
 end
 
+-- Победа, пауза снята, игра идёт дальше без рейтинга: статистика снова копится
+-- (убийства, нетворс, самый сильный удар...) и пересчитывается вместе с MVP раз
+-- в AFTER_MATCH_REFRESH сек и по кнопке статистики. Рейтинг уже ушёл с итогом победы.
+local AFTER_MATCH_REFRESH = 60
+
+function EndGameStats:StartAfterMatch(winnerTeam)
+	if self.afterMatch then return end
+	self.afterMatch = winnerTeam
+
+	Timers:CreateTimer(AFTER_MATCH_REFRESH, function()
+		if GameRules:State_Get() > DOTA_GAMERULES_STATE_GAME_IN_PROGRESS then return nil end
+		self.lastSnapshot = nil
+		self:Snapshot()
+		return AFTER_MATCH_REFRESH
+	end)
+end
+
 function EndGameStats:_Finalize(winnerTeam, live)
 	local now = GameRules:GetGameTime()
 	local rows = {}
@@ -753,7 +772,8 @@ function EndGameStats:_Finalize(winnerTeam, live)
 		leaders     = leaders,
 		first_blood = self.first_blood or -1,
 		teams       = teams,
-		live        = live and 1 or 0,
+		-- 1 - статистика посреди матча; пересчёт после победы (с победителем) - итог
+		live        = (live and (winnerTeam or 0) == 0) and 1 or 0,
 	})
 
 	if live then return end
