@@ -15,7 +15,7 @@ function PercentDamage:_init()
 	PercentDamage:ListenAbilityCallback("lion_mana_drain",						lion_mana_drain )
 	PercentDamage:ListenAbilityCallback("beastmaster_drums_of_slom",						beastmaster_drums_of_slom )
 	PercentDamage:ListenAbilityCallback("ancient_apparition_death_rime",						ancient_apparition_death_rime )
-	PercentDamage:ListenAbilityCallback("shadow_shaman_shackles",					shadow_shaman_shackles )
+	-- PercentDamage:ListenAbilityCallback("shadow_shaman_shackles", shadow_shaman_shackles ) -- теперь modifier_aa_stat_scaling, хил ванильный от урона
 	-- PercentDamage:ListenAbilityCallback("oracle_purifying_flames",					oracle_purifying_flames ) -- теперь modifier_aa_stat_scaling
 	-- Ethereal Blade: урон от суммы атрибутов ЦЕЛИ, а не кастера (движковый множитель в KV = 0)
 	PercentDamage:ListenAbilityCallback("item_ethereal_blade",					EtherealBlast )

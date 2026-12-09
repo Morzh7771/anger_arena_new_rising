@@ -91,7 +91,7 @@ AA_STAT_SCALING.tiny_toss = { stat = "str", base = "toss_damage", keys = { toss_
 AA_STAT_SCALING.tusk_snowball = { stat = "str", base = "snowball_damage", keys = { snowball_damage = true } }
 
 -- перевод со старой схемы percent_damage.lua (разовый урон и урон за тик)
-AA_STAT_SCALING.ember_spirit_flame_guard = { stat = "agi", base = "damage_per_second", keys = { damage_per_second = true } }
+AA_STAT_SCALING.ember_spirit_flame_guard = { stat = "agi", base = "damage_per_second", keys = { damage_per_second = true, absorb_amount = "aa_heal_pct" } }
 AA_STAT_SCALING.ember_spirit_searing_chains = { stat = "agi", base = "damage_per_second", keys = { damage_per_second = true } }
 AA_STAT_SCALING.batrider_firefly = { stat = "all", base = "damage_per_second", keys = { damage_per_second = true } }
 AA_STAT_SCALING.crystal_maiden_frostbite = { stat = "int", base = "damage_per_second", keys = { damage_per_second = true } }
@@ -210,3 +210,4 @@ AA_STAT_SCALING.sniper_headshot = { stat = "attack", base = "damage", keys = { d
 
 -- 1.11g: старая схема давала 50% интеллекта на каждый тик (0.25 с) -> 200% в секунду, лечение идёт от урона
 AA_STAT_SCALING.pugna_life_drain = { stat = "int", base = "health_drain", keys = { health_drain = true, ally_healing = true } }
+AA_STAT_SCALING.shadow_shaman_shackles = { stat = "int", base = "total_damage", keys = { total_damage = true } }	-- хил = heal_percentage от урона, растёт сам
