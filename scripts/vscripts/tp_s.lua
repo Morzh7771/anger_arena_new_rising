@@ -42,6 +42,9 @@ function hc_menu_close(trigger)
 
 	if not player then return end
 
+	-- закрывает только выход собственного героя (бот игрока, курьер или иллюзия меню не трогают)
+	if PlayerResource:GetSelectedHeroEntity(player:GetPlayerID()) ~= trigger.activator then return end
+
 	RepickMenu:Close( player )
 end
 
