@@ -94,6 +94,8 @@ function P:OnAction(data)
 		end
 	elseif action == "buy_item" or action == "sell_item" then
 		body.item_id = tostring(data.item_id or "")
+	elseif action == "redeem_promo" then
+		body.code = string.sub(tostring(data.code or ""), 1, 64)
 	elseif action == "claim_quest" or action == "reroll_quest" then
 		body.period = tostring(data.period or "d")
 		body.slot = tonumber(data.slot) or 0
@@ -167,6 +169,20 @@ function P:OnAction(data)
 			out.slot = res.shop.slot or ""
 			out.price = res.shop.price or 0
 			out.gain = res.shop.gain or 0
+		end
+
+		-- промокод: премиум включаем сразу, без перезахода (бэкенд уже записал срок)
+		if type(res.promo) == "table" then
+			out.days = tonumber(res.promo.days) or 0
+			out.code = tostring(res.promo.code or "")
+
+			if CosmeticsCore and CosmeticsCore.premium then
+				CosmeticsCore.premium[pid] = true
+				pcall(CosmeticsCore.Publish, CosmeticsCore, pid)
+
+				local hero = PlayerResource:GetSelectedHeroEntity(pid)
+				if hero and hero:IsRealHero() and CosmeticsCore.ApplyToHero then pcall(CosmeticsCore.ApplyToHero, CosmeticsCore, hero) end
+			end
 		end
 
 		if action == "sell_item" and CosmeticsCore and CosmeticsCore.Publish then pcall(CosmeticsCore.Publish, CosmeticsCore, pid) end
