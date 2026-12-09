@@ -116,16 +116,30 @@ function modifier_item_butterfly_flutter_aa:OnAttackFail(params)
 end
 
 -- атаку по владельцу начали: у атакующего выключаем True Strike против владельца, пока идёт Flutter
+-- Событие глобальное (все атаки на карте). Атака началась по владельцу - у атакующего
+-- выключаем True Strike (модификатор без условий: состояния движок пересчитывает при
+-- добавлении/снятии модификатора, а не каждый кадр - условие внутри CheckState не
+-- срабатывало, и Desolator 3 / MKB пробивали Flutter). Тот же атакующий начал атаку
+-- по другой цели - модификатор снимаем, там True Strike работает как обычно.
 function modifier_item_butterfly_flutter_aa:OnAttackStart(params)
 	if not IsServer() then return end
 	local parent = self:GetParent()
-	if params.target ~= parent then return end
 	local attacker = params.attacker
 	if not attacker or attacker:IsNull() or attacker == parent then return end
+
+	if params.target ~= parent then
+		if self.blinded and self.blinded[attacker] then
+			attacker:RemoveModifierByNameAndCaster("modifier_item_butterfly_no_truestrike_aa", parent)
+			self.blinded[attacker] = nil
+		end
+		return
+	end
+
 	if attacker:GetTeamNumber() == parent:GetTeamNumber() then return end
+	self.blinded = self.blinded or {}
+	if self.blinded[attacker] and attacker:HasModifier("modifier_item_butterfly_no_truestrike_aa") then return end
 
 	attacker:AddNewModifier(parent, self:GetAbility(), "modifier_item_butterfly_no_truestrike_aa", { duration = self:GetRemainingTime() + 1 })
-	self.blinded = self.blinded or {}
 	self.blinded[attacker] = true
 end
 
@@ -224,7 +238,7 @@ function modifier_item_butterfly_replay_aa:OnIntervalThink()
 	-- (удар мгновенный, без снаряда). Мёртвый или исчезнувший атакующий удар не наносит.
 	local attacker = hit.attacker
 	if attacker and not attacker:IsNull() and attacker:IsAlive() then
-		local noTs = attacker:AddNewModifier(parent, self:GetAbility(), "modifier_item_butterfly_no_truestrike_aa", { duration = 0.1, forced = 1 })
+		local noTs = attacker:AddNewModifier(parent, self:GetAbility(), "modifier_item_butterfly_no_truestrike_aa", { duration = 0.1 })
 		attacker:PerformAttack(parent, true, true, true, true, false, false, false)
 		if noTs and not noTs:IsNull() then noTs:Destroy() end
 	end
@@ -232,9 +246,8 @@ function modifier_item_butterfly_replay_aa:OnIntervalThink()
 	if self.index > #self.hits then self:Destroy() end
 end
 
--- На атакующем, пока у цели (caster модификатора) Flutter: True Strike выключен только
--- против неё - пока он атакует именно её (GetAttackTarget) или на время повторного удара
--- (forced). По другим целям True Strike работает как обычно.
+-- True Strike выключен у атакующего, пока он бьёт владельца Flutter (вешает/снимает
+-- modifier_item_butterfly_flutter_aa:OnAttackStart) и на время повторного удара.
 modifier_item_butterfly_no_truestrike_aa = class({
 	IsHidden = function(self) return true end,
 	IsPurgable = function(self) return false end,
@@ -244,15 +257,8 @@ modifier_item_butterfly_no_truestrike_aa = class({
 	GetPriority = function(self) return MODIFIER_PRIORITY_SUPER_ULTRA end,
 })
 
-function modifier_item_butterfly_no_truestrike_aa:OnCreated(kv)
-	self.forced = kv and tonumber(kv.forced) == 1
-end
-
+-- Висит на атакующем, только пока он бьёт владельца Flutter (или на время повторного
+-- удара) - поэтому без условий. Перебивает True Strike любого источника (приоритет).
 function modifier_item_butterfly_no_truestrike_aa:CheckState()
-	if not IsServer() then return {} end
-	local owner = self:GetCaster()
-	if self.forced or (owner and not owner:IsNull() and self:GetParent():GetAttackTarget() == owner) then
-		return { [MODIFIER_STATE_CANNOT_MISS] = false }
-	end
-	return {}
+	return { [MODIFIER_STATE_CANNOT_MISS] = false }
 end
