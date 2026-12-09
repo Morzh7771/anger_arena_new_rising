@@ -46,7 +46,40 @@ modifier_item_vision = class({
     IsHidden = function(self) return true end,
     IsPurgable = function(self) return false end,
     RemoveOnDeath = function(self) return true end,
+    DeclareFunctions = function(self) return { MODIFIER_EVENT_ON_DEATH } end,
 })
+
+-- Отмеченный враг умер, а владелец глаза - убийца или в ассисте (как у золота
+-- за героя, lib/economy/hero_kill_bounty.lua: бил жертву или живой рядом в
+-- ASSIST_RADIUS) -> текущий КД глаза меньше на kill_cd_reduction_pct%.
+local ASSIST_RADIUS = 1300
+
+local function IsKillOrAssist(owner, victim, killer)
+    if killer and not killer:IsNull() and killer.GetPlayerOwnerID
+        and killer:GetPlayerOwnerID() == owner:GetPlayerOwnerID() then return true end
+    local pid = owner:GetPlayerOwnerID()
+    if victim.GetNumAttackers then
+        for i = 0, victim:GetNumAttackers() - 1 do
+            if victim:GetAttacker(i) == pid then return true end
+        end
+    end
+    return owner:IsAlive() and (owner:GetAbsOrigin() - victim:GetAbsOrigin()):Length2D() <= ASSIST_RADIUS
+end
+
+function modifier_item_vision:OnDeath(params)
+    if not IsServer() then return end
+    local victim = self:GetParent()
+    if params.unit ~= victim or victim:IsReincarnating() then return end
+    local item, owner = self:GetAbility(), self:GetCaster()
+    if not item or item:IsNull() or not owner or owner:IsNull() then return end
+    if not IsKillOrAssist(owner, victim, params.attacker) then return end
+
+    local left = item:GetCooldownTimeRemaining()
+    if left <= 0 then return end
+    local pct = item:GetSpecialValueFor("kill_cd_reduction_pct")
+    item:EndCooldown()
+    item:StartCooldown(left * (1 - pct / 100))
+end
 
 -- вьюер раз в 0.1 с, а не каждый кадр: живёт чуть дольше тика (без мигания),
 -- радиус - обзор героя (~1800), сдвиг цели за 0.1 с на его фоне не виден

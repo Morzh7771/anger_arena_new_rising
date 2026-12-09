@@ -25,7 +25,7 @@
 		"AbilityTextureName"			"third_eye"
 
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
-        "AbilityCooldown"				"80"
+        "AbilityCooldown"				"100"
         "ItemBaseLevel"                 "1"
         "AbilityValues"
 		{
@@ -34,6 +34,7 @@
             "night_vision"              "200"
             "bonus_str"                 "25"
             "bonus_int"                 "45"
+            "kill_cd_reduction_pct"     "40"
 		}
     }
 }

@@ -3003,7 +3003,7 @@ The spire has health pips: %base_hits% + 1 per %mana_per_hit% Lich max mana. Eac
 		"DOTA_Tooltip_modifier_aa_disarm_undispellable"				"Disarm"
 		"DOTA_Tooltip_modifier_aa_disarm_undispellable_Description"	"Cannot attack. Cannot be dispelled."
 		"DOTA_Tooltip_ability_item_vision"								"THIRD EYE"
-		"DOTA_Tooltip_ability_item_vision_Description"					"<h1>Active: Third Eye</h1> Grants vision of a random enemy hero for %duration% seconds. Vision radius is equal to the hero's base vision radius.<br><br><b><font color='#FF0000'>Placing the item removes the vision</font></b><br><br><b><font color='#FF0000'>If a target is already visible, activating the effect refreshes the vision on the target</font></b><br><br><b><font color='#FF0000'>If the item owner dies, the vision on the target is lost</font></b>"
+		"DOTA_Tooltip_ability_item_vision_Description"					"<h1>Active: Third Eye</h1> Grants vision of a random enemy hero for %duration% seconds. Vision radius is equal to the hero's base vision radius.<br><br>Killing the marked hero or assisting in the kill reduces the current cooldown by %kill_cd_reduction_pct%%%.<br><br><b><font color='#FF0000'>Placing the item removes the vision</font></b><br><br><b><font color='#FF0000'>If a target is already visible, activating the effect refreshes the vision on the target</font></b><br><br><b><font color='#FF0000'>If the item owner dies, the vision on the target is lost</font></b>"
 		"DOTA_Tooltip_ability_item_vision_bonus_str"					"+$str"
 		"DOTA_Tooltip_ability_item_vision_bonus_int"					"+$int"
 		"DOTA_Tooltip_ability_item_vision_day_vision"					"+ to day vision radius"
