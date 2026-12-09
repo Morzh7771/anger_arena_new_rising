@@ -115,7 +115,7 @@ function modifier_item_butterfly_flutter_aa:OnAttackFail(params)
 	self:SetStackCount(#self.hits)
 end
 
--- атаку по владельцу начали: у атакующего выключаем True Strike, пока идёт Flutter
+-- атаку по владельцу начали: у атакующего выключаем True Strike против владельца, пока идёт Flutter
 function modifier_item_butterfly_flutter_aa:OnAttackStart(params)
 	if not IsServer() then return end
 	local parent = self:GetParent()
@@ -224,7 +224,7 @@ function modifier_item_butterfly_replay_aa:OnIntervalThink()
 	-- (удар мгновенный, без снаряда). Мёртвый или исчезнувший атакующий удар не наносит.
 	local attacker = hit.attacker
 	if attacker and not attacker:IsNull() and attacker:IsAlive() then
-		local noTs = attacker:AddNewModifier(parent, self:GetAbility(), "modifier_item_butterfly_no_truestrike_aa", { duration = 0.1 })
+		local noTs = attacker:AddNewModifier(parent, self:GetAbility(), "modifier_item_butterfly_no_truestrike_aa", { duration = 0.1, forced = 1 })
 		attacker:PerformAttack(parent, true, true, true, true, false, false, false)
 		if noTs and not noTs:IsNull() then noTs:Destroy() end
 	end
@@ -232,7 +232,9 @@ function modifier_item_butterfly_replay_aa:OnIntervalThink()
 	if self.index > #self.hits then self:Destroy() end
 end
 
--- на атакующем, пока у цели Flutter: "не промахивается" выключено (перебивает True Strike)
+-- На атакующем, пока у цели (caster модификатора) Flutter: True Strike выключен только
+-- против неё - пока он атакует именно её (GetAttackTarget) или на время повторного удара
+-- (forced). По другим целям True Strike работает как обычно.
 modifier_item_butterfly_no_truestrike_aa = class({
 	IsHidden = function(self) return true end,
 	IsPurgable = function(self) return false end,
@@ -240,5 +242,17 @@ modifier_item_butterfly_no_truestrike_aa = class({
 	RemoveOnDeath = function(self) return true end,
 	GetAttributes = function(self) return MODIFIER_ATTRIBUTE_MULTIPLE end,
 	GetPriority = function(self) return MODIFIER_PRIORITY_SUPER_ULTRA end,
-	CheckState = function(self) return { [MODIFIER_STATE_CANNOT_MISS] = false } end,
 })
+
+function modifier_item_butterfly_no_truestrike_aa:OnCreated(kv)
+	self.forced = kv and tonumber(kv.forced) == 1
+end
+
+function modifier_item_butterfly_no_truestrike_aa:CheckState()
+	if not IsServer() then return {} end
+	local owner = self:GetCaster()
+	if self.forced or (owner and not owner:IsNull() and self:GetParent():GetAttackTarget() == owner) then
+		return { [MODIFIER_STATE_CANNOT_MISS] = false }
+	end
+	return {}
+end
