@@ -129,9 +129,11 @@ end
 -- how: "continue" | "leave". Первое "Продолжить" запускает отсчёт.
 function M:OnContinue(pid, how)
 	print(string.format("[MatchOver] pid %d pressed %s", pid or -1, how or "continue"))
-	if not self.winner or self.free or pid == nil then return end
+	if not self.winner or pid == nil then return end
 	self.pressed = self.pressed or {}
 	self.pressed[pid] = 1
+	-- пауза уже снята: только запомнить нажатие (перезагруженный экран не откроется снова)
+	if self.free then self:Publish() return end
 	if how ~= "leave" then self:StartCountdown() end
 	self:Publish()
 

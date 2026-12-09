@@ -58,6 +58,10 @@ function DuelController:IsLastDuelTeam( val )
 end
 
 function DuelController:AddLastDuelTeam( val )
+	-- матч уже решён (продолжение без рейтинга): лимит убийств решающую дуэль не запускает -
+	-- ни обычным убийством, ни -kl, ни сменой лимита из чит-меню
+	if MatchOver and MatchOver:IsDecided() then return end
+
 	-- плашки "выиграйте дуэль - победа" / "враги набрали лимит" (lib/match/hud_alerts.lua)
 	if HudAlerts then pcall(HudAlerts.OnKillLimitReached, HudAlerts, val) end
 
