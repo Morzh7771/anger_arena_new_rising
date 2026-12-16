@@ -19,6 +19,10 @@ function gyrocopter_wingmen_aa:GetIntrinsicModifierName() return "modifier_gyroc
 function gyrocopter_wingmen_aa:Precache(context)
 	PrecacheResource("particle", FX_ROCKET, context)
 	PrecacheResource("model", "models/heroes/gyro/gyro.vmdl", context)
+	PrecacheResource("model", "models/heroes/gyro/gyro_head.vmdl", context)
+	for _, m in ipairs({ "gyro_carnival_guns", "gyrocopter_goggles", "gyro_carnival_back", "gyro_carnival_propeller", "gyro_carnival_missile" }) do
+		PrecacheResource("model", "models/items/gyrocopter/gyrocopter_dark_carnival/" .. m .. ".vmdl", context)
+	end
 end
 
 --------------------------------------------------------------------------------
@@ -31,7 +35,16 @@ function M:IsHidden() return true end
 function M:IsPurgable() return false end
 function M:RemoveOnDeath() return false end
 
-function M:DeclareFunctions() return { MODIFIER_EVENT_ON_ABILITY_FULLY_CAST } end
+function M:DeclareFunctions() return { MODIFIER_EVENT_ON_ABILITY_FULLY_CAST, MODIFIER_EVENT_ON_ORDER } end
+
+-- точка каста берётся из приказа: GetCursorPosition к моменту каста бывает уже не та,
+-- и вингмены летели по взгляду героя, а не по направлению скилла
+function M:OnOrder(params)
+	if not IsServer() or params.unit ~= self:GetParent() then return end
+	if params.ability and not params.ability:IsNull() and params.ability:GetAbilityName() == "gyrocopter_call_down" and params.new_pos then
+		self.order_pos = params.new_pos
+	end
+end
 
 function M:OnAbilityFullyCast(params)
 	if not IsServer() then return end
@@ -40,35 +53,33 @@ function M:OnAbilityFullyCast(params)
 	if not hero:HasScepter() or hero:IsIllusion() then return end
 
 	local cd, ab = params.ability, self:GetAbility()
-	local point = cd:GetCursorPosition()
+	local point = self.order_pos or cd:GetCursorPosition()
+	self.order_pos = nil
 	local dir = point - hero:GetAbsOrigin()
 	dir.z = 0
 	dir = dir:Length2D() > 1 and dir:Normalized() or hero:GetForwardVector()
 
 	local count = math.max(1, cd:GetSpecialValueFor("total_strikes"))
-	local first = cd:GetSpecialValueFor("missile_delay_tooltip")
-	local step = cd:GetSpecialValueFor("strike_delay")
 	local sep = cd:GetSpecialValueFor("strike_separation")
 
+	-- 2026-12-16: все вингмены вылетают сразу от Gyrocopter и летят в направлении каста
+	-- через всю линию ударов Call Down (не меньше flight_distance) плотным кругом радиуса
+	-- formation_radius, который вращается - так ракеты всех вингменов достают до одних целей
+	local origin = hero:GetAbsOrigin()
+	local reach = (point - origin):Length2D() + sep * (count - 1) + 300
+	local dist = math.max(ab:GetSpecialValueFor("flight_distance"), reach)
+
 	for i = 1, count do
-		-- удары Call Down идут по линии от точки каста; вингмен проходит через свой удар
-		local center = point + dir * sep * (i - 1)
-		Timers:CreateTimer(math.max(0, first - 1 + step * (i - 1)), function()
-			if hero:IsNull() then return end
-			self:Launch(hero, ab, center, dir)
-		end)
+		self:Launch(hero, ab, origin, dir, dist, 2 * math.pi * (i - 1) / count)
 	end
 end
 
-function M:Launch(hero, ab, center, dir)
-	local half = ab:GetSpecialValueFor("flight_distance") / 2
-	local side = Vector(-dir.y, dir.x, 0) * RandomFloat(-200, 200)
-	local from = center - dir * half + side
-	local unit = CreateUnitByName(UNIT, from, false, hero, hero, hero:GetTeamNumber())
+function M:Launch(hero, ab, origin, dir, dist, angle)
+	local unit = CreateUnitByName(UNIT, origin, false, hero, hero, hero:GetTeamNumber())
 	if not unit then return end
 	unit:SetForwardVector(dir)
 	unit:AddNewModifier(hero, ab, "modifier_gyrocopter_wingman_aa_unit", {
-		dx = dir.x, dy = dir.y, dist = half * 2,
+		dx = dir.x, dy = dir.y, dist = dist, ox = origin.x, oy = origin.y, angle = angle,
 	})
 end
 
@@ -102,6 +113,10 @@ function W:OnCreated(kv)
 	local ab = self:GetAbility()
 	self.dir = Vector(kv.dx, kv.dy, 0)
 	self.left = kv.dist
+	self.center = Vector(kv.ox, kv.oy, 0)
+	self.angle = kv.angle or 0
+	self.ring = ab:GetSpecialValueFor("formation_radius")
+	self.spin = math.rad(ab:GetSpecialValueFor("formation_spin"))
 	self.speed = ab:GetSpecialValueFor("flight_speed")
 	self.radius = ab:GetSpecialValueFor("barrage_radius")
 	self.pct = ab:GetSpecialValueFor("wingman_damage_pct") / 100
@@ -115,7 +130,11 @@ function W:OnIntervalThink()
 	local dt = FrameTime()
 	local step = self.speed * dt
 	self.left = self.left - step
-	u:SetAbsOrigin(GetGroundPosition(u:GetAbsOrigin() + self.dir * step, u))
+	-- центр круга летит прямо, вингмен вращается вокруг него
+	self.center = self.center + self.dir * step
+	self.angle = self.angle + self.spin * dt
+	local pos = self.center + Vector(math.cos(self.angle), math.sin(self.angle), 0) * self.ring
+	u:SetAbsOrigin(GetGroundPosition(pos, u))
 	if self.left <= 0 or hero:IsNull() then
 		u:StopSound("Hero_Gyrocopter.Rocket_Barrage")
 		u:ForceKill(false)

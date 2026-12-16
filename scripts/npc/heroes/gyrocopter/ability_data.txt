@@ -282,7 +282,9 @@ DOTAAbilities
 		"AbilityValues"
 		{
 			"flight_distance"		"1400"
-			"flight_speed"		"700"
+			"flight_speed"		"550"
+			"formation_radius"	"120"
+			"formation_spin"	"180"
 			"barrage_radius"		"400"
 			"wingman_damage_pct"	"100"
 		}
@@ -299,7 +301,10 @@ DOTAAbilities
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilitySound"					"Hero_Gyrocopter.FlackCannon"
 		"IsBreakable"					"1"
-		"IsGrantedByShard"			"1" // 2026-12-15: был аганим, аганим теперь - вингмены Call Down
+		// 2026-12-15: был аганим, аганим теперь - вингмены Call Down.
+		// Блок накладывается на ванильный, где IsGrantedByScepter "1" - его надо выключать явно
+		"IsGrantedByScepter"		"0"
+		"IsGrantedByShard"			"1"
 
 		"AbilityCastRange"				"700"
 

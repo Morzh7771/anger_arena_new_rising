@@ -12,6 +12,7 @@ AA_STAT_SCALING = {
 -- mult: множитель к проценту. Axe: damage_pct = урон за 1 брони -> mult 100.
 -- Radiance: aura_damage_stats долей (0.1 = 10%) -> mult 100.
 AA_STAT_SCALING.axe_counter_helix  = { stat = "armor", base = "damage", mult = 100, keys = { damage = true } }
+AA_STAT_SCALING.axe_counter_helix_aa = AA_STAT_SCALING.axe_counter_helix -- Lua-версия (2026-12-16)
 AA_STAT_SCALING.axe_battle_hunger  = { stat = "armor", base = "damage_per_second", mult = 100, keys = { damage_per_second = true } }	-- в секунду
 AA_STAT_SCALING.axe_culling_blade  = { stat = "armor", base = "damage", mult = 100, keys = { damage = true } }
 -- Rot: урон в секунду от силы; по самому Пуджу бонус не убивает (фильтр урона, addon_game_mode.lua)

@@ -7,6 +7,11 @@ mars_arena_warriors_aa = class({})
 
 LinkLuaModifier("modifier_mars_arena_warriors_aa", "heroes/mars/mars_arena_warriors_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_mars_arena_warrior_aa_unit", "heroes/mars/mars_arena_warriors_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_mars_arena_regen_aa", "heroes/mars/mars_arena_warriors_aa", LUA_MODIFIER_MOTION_NONE)
+
+-- Талант 25 уровня special_bonus_unique_mars_arena_of_blood_hp_regen (2026-12-16): союзники внутри
+-- арены восстанавливают regen_pct% макс. здоровья в секунду (в доте было +180 регена числом)
+local REGEN_TALENT = "special_bonus_unique_mars_arena_of_blood_hp_regen"
 
 local UNIT = "npc_aa_mars_arena_warrior"
 
@@ -26,7 +31,23 @@ function M:IsHidden() return true end
 function M:IsPurgable() return false end
 function M:RemoveOnDeath() return false end
 
-function M:DeclareFunctions() return { MODIFIER_EVENT_ON_ABILITY_FULLY_CAST } end
+function M:DeclareFunctions()
+	return { MODIFIER_EVENT_ON_ABILITY_FULLY_CAST, MODIFIER_PROPERTY_OVERRIDE_ABILITY_SPECIAL, MODIFIER_PROPERTY_OVERRIDE_ABILITY_SPECIAL_VALUE }
+end
+
+-- подсказка Arena of Blood: arena_fighters = 1 + 1 за каждые warrior_level_step уровней Mars (как у врождёнок)
+local function FighterCount(mars, ab)
+	return 1 + math.floor(mars:GetLevel() / math.max(1, ab:GetSpecialValueFor("warrior_level_step")))
+end
+
+function M:GetModifierOverrideAbilitySpecial(p)
+	if p.ability and p.ability:GetAbilityName() == "mars_arena_of_blood" and p.ability_special_value == "arena_fighters" then return 1 end
+	return 0
+end
+
+function M:GetModifierOverrideAbilitySpecialValue(p)
+	return FighterCount(self:GetParent(), self:GetAbility())
+end
 
 function M:OnAbilityFullyCast(params)
 	if not IsServer() then return end
@@ -39,7 +60,23 @@ function M:OnAbilityFullyCast(params)
 	local radius = arena:GetSpecialValueFor("radius")
 	local duration = arena:GetSpecialValueFor("duration")
 	local delay = arena:GetSpecialValueFor("formation_time")
-	local count = 1 + math.floor(mars:GetLevel() / math.max(1, ab:GetSpecialValueFor("warrior_level_step")))
+	local count = FighterCount(mars, ab)
+
+	local talent = mars:FindAbilityByName(REGEN_TALENT)
+	if talent and talent:GetLevel() > 0 then
+		local pct = talent:GetSpecialValueFor("regen_pct")
+		local t = 0
+		Timers:CreateTimer(delay, function()
+			if mars:IsNull() or t > duration then return end
+			t = t + 0.25
+			local allies = FindUnitsInRadius(mars:GetTeamNumber(), center, nil, radius, DOTA_UNIT_TARGET_TEAM_FRIENDLY,
+				DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_INVULNERABLE, FIND_ANY_ORDER, false)
+			for _, a in ipairs(allies) do
+				a:AddNewModifier(mars, talent, "modifier_mars_arena_regen_aa", { duration = 0.35, pct = pct })
+			end
+			return 0.25
+		end)
+	end
 
 	Timers:CreateTimer(delay, function()
 		if mars:IsNull() then return end
@@ -140,3 +177,18 @@ function W:OnDestroy()
 		UTIL_Remove(u)
 	end
 end
+
+--------------------------------------------------------------------------------
+-- Реген внутри арены (талант): % макс. здоровья в секунду
+
+modifier_mars_arena_regen_aa = class({})
+
+local R = modifier_mars_arena_regen_aa
+
+function R:IsPurgable() return false end
+function R:GetTexture() return "mars_arena_of_blood" end
+function R:OnCreated(kv) if IsServer() then self:SetStackCount(kv.pct or 0) end end
+function R:OnRefresh(kv) self:OnCreated(kv) end
+function R:DeclareFunctions() return { MODIFIER_PROPERTY_HEALTH_REGEN_PERCENTAGE, MODIFIER_PROPERTY_TOOLTIP } end
+function R:GetModifierHealthRegenPercentage() return self:GetStackCount() end
+function R:OnTooltip() return self:GetStackCount() end

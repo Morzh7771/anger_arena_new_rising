@@ -85,6 +85,12 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_skypiercer"
 		"AbilityTextureName"			"skypiercer_2"
+		// флаги поведения через BaseClass не наследуются - без них у активки не было цели
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES_STRONG"
+		"AbilitySharedCooldown"			"halberd"
 		"FightRecapLevel"				"1"
 		"ItemBaseLevel"					"2"
 		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_ALWAYS"
@@ -131,6 +137,12 @@
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"						"item_skypiercer"
 		"AbilityTextureName"			"skypiercer_3"
+		// флаги поведения через BaseClass не наследуются - без них у активки не было цели
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES_STRONG"
+		"AbilitySharedCooldown"			"halberd"
 		"FightRecapLevel"				"1"
 		"ItemBaseLevel"					"3"
 		"ItemDisassembleRule"			"DOTA_ITEM_DISASSEMBLE_ALWAYS"

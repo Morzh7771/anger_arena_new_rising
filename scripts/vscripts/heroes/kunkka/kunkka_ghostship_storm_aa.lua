@@ -3,19 +3,21 @@
 -- точке в радиусе storm_radius от места крушения бьёт Torrent (урон, оглушение и подброс
 -- текущего уровня Torrent, урон умножается на torrent_damage_pct%).
 -- Ghostship ванильный: место крушения = точка каста, время до крушения = ghostship_distance / ghostship_speed.
--- Талант - ability_lua: его постоянный модификатор ждёт каст Ghostship и проверяет, что талант взят.
+-- Талант - special_bonus_base с цифрами; скрытая kunkka_ghostship_storm_aa ждёт каст Ghostship и проверяет, что талант взят.
 
-special_bonus_unique_kunkka_ghostship_storm_aa = class({})
+kunkka_ghostship_storm_aa = class({})
+
+local TALENT = "special_bonus_unique_kunkka_ghostship_storm_aa"
 
 LinkLuaModifier("modifier_kunkka_ghostship_storm_aa", "heroes/kunkka/kunkka_ghostship_storm_aa", LUA_MODIFIER_MOTION_NONE)
 
 local FX_SPLASH = "particles/units/heroes/hero_kunkka/kunkka_spell_torrent_splash.vpcf"
 
-function special_bonus_unique_kunkka_ghostship_storm_aa:GetIntrinsicModifierName()
+function kunkka_ghostship_storm_aa:GetIntrinsicModifierName()
 	return "modifier_kunkka_ghostship_storm_aa"
 end
 
-function special_bonus_unique_kunkka_ghostship_storm_aa:Precache(context)
+function kunkka_ghostship_storm_aa:Precache(context)
 	PrecacheResource("particle", FX_SPLASH, context)
 	PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_kunkka.vsndevts", context)
 end
@@ -32,7 +34,8 @@ function M:DeclareFunctions() return { MODIFIER_EVENT_ON_ABILITY_FULLY_CAST } en
 
 function M:OnAbilityFullyCast(params)
 	if not IsServer() then return end
-	local talent, caster = self:GetAbility(), self:GetParent()
+	local caster = self:GetParent()
+	local talent = caster:FindAbilityByName(TALENT)
 	if params.unit ~= caster or not params.ability or params.ability:GetAbilityName() ~= "kunkka_ghostship" then return end
 	if not talent or talent:GetLevel() < 1 then return end
 
@@ -44,7 +47,8 @@ function M:OnAbilityFullyCast(params)
 	local fleet = math.max(1, ship:GetSpecialValueFor("fleet_count"))
 	local gap = ship:GetSpecialValueFor("fleet_interval")
 	for k = 0, fleet - 1 do
-		Timers:CreateTimer(delay + gap * k, function()
+		-- шторм начинается через storm_delay сек. после крушения корабля
+		Timers:CreateTimer(delay + gap * k + talent:GetSpecialValueFor("storm_delay"), function()
 			if caster:IsNull() then return end
 			self:Storm(caster, talent, point)
 		end)

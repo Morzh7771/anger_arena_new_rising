@@ -166,5 +166,18 @@
 		"TeamName"					"DOTA_TEAM_NEUTRALS"
 		"BoundsHullName"			"DOTA_HULL_SIZE_SMALL"
 		"HealthBarOffset"			"200"
+		// голая gyro.vmdl - только пилот на ящике, вертолёт собирается из вещей (сет Big Top Bombardier, Dark Carnival)
+		"Creature"
+		{
+			"AttachWearables"
+			{
+				"Wearable1"	{ "ItemDef" "131" }
+				"Wearable2"	{ "ItemDef" "34501" }
+				"Wearable3"	{ "ItemDef" "34502" }
+				"Wearable4"	{ "ItemDef" "34503" }
+				"Wearable5"	{ "ItemDef" "34504" }
+				"Wearable6"	{ "ItemDef" "34505" }
+			}
+		}
 	}
 }

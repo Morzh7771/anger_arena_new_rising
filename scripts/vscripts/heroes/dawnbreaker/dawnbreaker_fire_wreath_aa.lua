@@ -84,13 +84,19 @@ function M:OnCreated(kv)
 	self.smash_distance = ab:GetSpecialValueFor("smash_distance_from_hero")
 	self.self_stun = ab:GetSpecialValueFor("self_stun_duration")
 	self.attacks = math.max(1, ab:GetSpecialValueFor("total_attacks"))
-	-- прок от таланта: proc_attacks_pct% ударов (последний всё равно Smash)
-	if self.proc then
-		self.attacks = math.max(1, math.ceil(self.attacks * ab:GetSpecialValueFor("proc_attacks_pct") / 100))
-	end
 	-- duration - пауза между ударами (у нас 0.5); первый взмах сразу
 	self.interval = math.max(0.1, ab:GetSpecialValueFor("duration"))
 	self.speed = ab:GetSpecialValueFor("movement_speed")
+	-- прок от таланта: вся серия (все удары этого уровня, последний - Smash) укладывается в
+	-- proc_duration сек. на месте; больше ударов - чаще, но не дольше. Анимация вращения
+	-- (в доте на серию duration_anim сек.) ускоряется под это время
+	self.anim_rate = 1
+	if self.proc then
+		self.speed = 0
+		local total = ab:GetSpecialValueFor("proc_duration")
+		self.interval = math.max(0.03, total / math.max(1, self.attacks - 1))
+		self.anim_rate = ab:GetSpecialValueFor("anim_duration") / math.max(0.1, total)
+	end
 	self.turn_rate = ab:GetSpecialValueFor("turn_rate")
 	self.shard_penalty = ab:GetSpecialValueFor("shard_movement_penalty")
 
@@ -100,7 +106,8 @@ function M:OnCreated(kv)
 	self.timer = 0
 
 	self.parent:SetForwardVector(self.forward)
-	self.parent:StartGesture(ACT_DOTA_OVERRIDE_ABILITY_1) -- вращение молотом на всю серию, как в доте
+	-- вращение молотом на всю серию, как в доте; у сжатого прока быстрее
+	self.parent:StartGestureWithPlaybackRate(ACT_DOTA_OVERRIDE_ABILITY_1, self.anim_rate)
 
 	-- как в доте: во время приёма нельзя Celestial Hammer и Solar Guardian
 	self.locked = {}
@@ -130,8 +137,9 @@ function M:OnIntervalThink()
 	self:ApplyHorizontalMotionController()
 
 	self.timer = self.timer + FrameTime()
+	-- остаток не теряем, иначе на частых ударах прока серия растягивается на лишние кадры
 	if self.timer >= self.interval then
-		self.timer = 0
+		self.timer = self.timer - self.interval
 		self:Hit()
 	end
 end
@@ -195,7 +203,10 @@ function M:Smash()
 	end
 	self.bonus = 0
 
-	p:AddNewModifier(p, ab, "modifier_stunned", { duration = self.self_stun })
+	-- после удара молотом Dawnbreaker стоит; прок - нет, вращение сразу заканчивается
+	if not self.proc then
+		p:AddNewModifier(p, ab, "modifier_stunned", { duration = self.self_stun })
+	end
 
 	local fx = ParticleManager:CreateParticle(FX_SMASH, PATTACH_WORLDORIGIN, nil)
 	ParticleManager:SetParticleControl(fx, 0, center)
@@ -215,6 +226,7 @@ function M:UpdateHorizontalMotion(me, dt)
 	me:SetForwardVector(self.forward)
 
 	local speed = self.speed
+	if self.proc then return end -- прок не двигает героя (только поворот)
 	if self.shard then
 		speed = math.max(speed, me:GetIdealSpeed() * (1 - self.shard_penalty / 100))
 	end

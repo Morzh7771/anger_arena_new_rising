@@ -471,18 +471,28 @@ DOTAAbilities
         	}
         }
     }
-    "special_bonus_unique_kunkka_ghostship_storm_aa"
+    // Скрытая способность героя: ждёт каст Ghostship, работает, если взят талант ниже (2026-12-16:
+    // талант на ability_lua не изучался в дереве, поэтому логика вынесена сюда)
+    "kunkka_ghostship_storm_aa"
     {
-        // Lua: vscripts/heroes/kunkka/kunkka_ghostship_storm_aa.lua (2026-12-15), по реликвии Captain's Wheel
         "BaseClass"                 "ability_lua"
         "ScriptFile"                "heroes/kunkka/kunkka_ghostship_storm_aa"
-        "AbilityType"               "DOTA_ABILITY_TYPE_ATTRIBUTES"
+        "AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+        "Innate"                    "1"
+        "MaxLevel"                  "1"
+    }
+    "special_bonus_unique_kunkka_ghostship_storm_aa"
+    {
+        // цифры шторма; логика - kunkka_ghostship_storm_aa (vscripts/heroes/kunkka/kunkka_ghostship_storm_aa.lua)
+        "BaseClass"                 "special_bonus_base"
+        "AbilityType"               "ABILITY_TYPE_ATTRIBUTES"
         "AbilityBehavior"           "DOTA_ABILITY_BEHAVIOR_PASSIVE"
         "MaxLevel"                  "1"
         "AbilityValues"
         {
             "storm_duration"        "3"
-            "storm_interval"        "0.25"
+            "storm_delay"           "1"
+            "storm_interval"        "0.4"
             "storm_radius"          "300"
             "torrent_damage_pct"    "100"
         }
