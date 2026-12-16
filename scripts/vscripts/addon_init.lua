@@ -252,7 +252,7 @@ LinkLuaModifier("modifier_ringmaster_the_box_buff_aa", "heroes/ringmaster/ringma
 LinkLuaModifier("modifier_scepter_charges_aa", "modifiers/modifier_scepter_charges_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_possessed_lifesteal", "creeps/boss/possessed/modifiers/modifier_possessed_lifesteal", LUA_MODIFIER_MOTION_NONE)
 
--- префиксы элитов (тест, в игру не подключены): модификаторы нужны и клиенту
+-- префиксы элитов (вешаются элитам с кемпов): модификаторы нужны и клиенту
 require('lib/spawners/elite_affixes')
 
 -- заряды Дагона за убийства: модификатор нужен и клиенту

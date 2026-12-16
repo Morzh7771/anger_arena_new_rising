@@ -1,9 +1,11 @@
--- Префиксы элитных крипов (черновик, 2026-12-15). В игру НЕ подключены: спавнер их не вешает.
+-- Префиксы элитных крипов. В игре: элитный крип с кемпа получает случайный префикс
+-- (lib/spawners/creep_leveling.lua -> EliteAffixes:ApplyRandom после расчёта статов).
 -- Посмотреть: консоль aa_elite [имя|all] / aa_elite_clear, в чате -aa_elite [имя|all], -aa_elite_clear.
 -- Каждый префикс - пассивка elite_affix_<имя> (цифры в npc/abilities/elite_affixes.txt) с
 -- модификатором modifier_elite_affix_<имя>: свой цвет модели + свой эффект + одна механика.
 
 EliteAffixes = EliteAffixes or { spawned = {} }
+EliteAffixes.onHit = EliteAffixes.onHit or {}
 
 local FILE = "lib/spawners/elite_affixes"
 
@@ -45,6 +47,10 @@ local ALL_FX = {
 	"particles/units/heroes/hero_venomancer/venomancer_poison_debuff.vpcf",
 	"particles/units/heroes/hero_venomancer/venomancer_ward_cast.vpcf",
 	"particles/units/heroes/hero_zuus/zuus_lightning_bolt_glow_fx.vpcf",
+	"particles/units/heroes/hero_batrider/batrider_firefly_path.vpcf",
+	"particles/units/heroes/hero_batrider/batrider_firefly_debuff.vpcf",
+	"particles/units/heroes/hero_crystalmaiden/maiden_crystal_nova.vpcf",
+	"particles/units/heroes/hero_alchemist/alchemist_unstable_concoction_projectile.vpcf",
 }
 
 local function Mod(name) return "modifier_elite_affix_" .. name end
@@ -110,6 +116,16 @@ local function Define(name, t)
 		for _, f in ipairs(ALL_FX) do PrecacheResource("particle", f, context) end
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_techies.vsndevts", context)
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_ancient_apparition.vsndevts", context)
+		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_crystalmaiden.vsndevts", context)
+		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_alchemist.vsndevts", context)
+		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_batrider.vsndevts", context)
+	end
+	-- снаряды префикса (колба Frozen): попадание отдаём функции из ExtraData-таблицы
+	ab.OnProjectileHit_ExtraData = function(self, target, loc, data)
+		local fn = EliteAffixes.onHit[name]
+		if fn then fn(self, target, loc, data) end
+		if target and not target:IsNull() and target:GetUnitName() == "npc_dota_thinker" then UTIL_Remove(target) end
+		return true
 	end
 	_G["elite_affix_" .. name] = ab
 	return m
@@ -120,14 +136,78 @@ local function OnOwnDeath(self, params, fn)
 end
 
 --------------------------------------------------------------------------------
--- Volatile: после смерти через 1.5 с взрыв 300, 25% макс. ХП крипа, круг виден заранее
+-- Volatile (огненный): оставляет за собой горящий след (ожог от макс. ХП крипа, пока стоишь
+-- в огне); после смерти через 1.5 с взрыв 300, 25% макс. ХП крипа, круг виден заранее
+
+modifier_elite_affix_burn = class({})
+function modifier_elite_affix_burn:IsDebuff() return true end
+function modifier_elite_affix_burn:GetTexture() return "batrider_firefly" end
+function modifier_elite_affix_burn:GetEffectName() return "particles/units/heroes/hero_batrider/batrider_firefly_debuff.vpcf" end
+function modifier_elite_affix_burn:GetEffectAttachType() return PATTACH_ABSORIGIN_FOLLOW end
+function modifier_elite_affix_burn:OnCreated(kv)
+	if not IsServer() then return end
+	self.dps = kv.dps or 0
+	self:StartIntervalThink(0.5)
+end
+function modifier_elite_affix_burn:OnRefresh(kv)
+	if IsServer() then self.dps = math.max(self.dps or 0, kv.dps or 0) end
+end
+function modifier_elite_affix_burn:OnIntervalThink()
+	local c = self:GetCaster()
+	ApplyDamage({ victim = self:GetParent(), attacker = (c and not c:IsNull()) and c or self:GetParent(), damage = self.dps * 0.5,
+		damage_type = DAMAGE_TYPE_MAGICAL, damage_flags = DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION })
+end
+LinkLuaModifier("modifier_elite_affix_burn", FILE, LUA_MODIFIER_MOTION_NONE)
+
+local TRAIL_FX = "particles/units/heroes/hero_batrider/batrider_firefly_path.vpcf"
 
 Define("volatile", {
+	Init = function(self)
+		self.patches = {}
+		self.lastPos = self:GetParent():GetAbsOrigin()
+		self:StartIntervalThink(0.25)
+	end,
+	OnIntervalThink = function(self)
+		local p = self:GetParent()
+		local now = GameRules:GetGameTime()
+		local pos = p:GetAbsOrigin()
+		-- новый огонь каждые trail_step пройденных единиц
+		if (pos - self.lastPos):Length2D() >= self:V("trail_step") then
+			self.lastPos = pos
+			local fx = Fx(TRAIL_FX, PATTACH_WORLDORIGIN, nil, pos)
+			table.insert(self.patches, { pos = pos, die = now + self:V("trail_duration"), fx = fx })
+		end
+		local radius, dps = self:V("trail_radius"), p:GetMaxHealth() * self:V("trail_burn_pct") / 100
+		for i = #self.patches, 1, -1 do
+			local s = self.patches[i]
+			if now >= s.die then
+				ParticleManager:DestroyParticle(s.fx, false)
+				ParticleManager:ReleaseParticleIndex(s.fx)
+				table.remove(self.patches, i)
+			else
+				for _, e in pairs(Enemies(p, s.pos, radius)) do
+					e:AddNewModifier(p, nil, "modifier_elite_affix_burn", { duration = 1, dps = dps })
+				end
+			end
+		end
+	end,
+	Done = function(self)
+		-- след догорает сам ещё trail_duration, но без урона: гасим частицы с задержкой
+		local list = self.patches or {}
+		self.patches = {}
+		Timers:CreateTimer(1.5, function()
+			for _, s in ipairs(list) do
+				ParticleManager:DestroyParticle(s.fx, false)
+				ParticleManager:ReleaseParticleIndex(s.fx)
+			end
+		end)
+	end,
 	DeclareFunctions = function() return { MODIFIER_EVENT_ON_DEATH } end,
 	OnDeath = function(self, params)
 		OnOwnDeath(self, params, function()
 			local p = self:GetParent()
 			local pos, team, dmg = p:GetAbsOrigin(), p:GetTeamNumber(), p:GetMaxHealth() * self:V("damage_pct") / 100
+			local src = p
 			local radius, delay = self:V("radius"), self:V("delay")
 			Warn(pos, radius, delay)
 			EmitSoundOnLocationWithCaster(pos, "Hero_Techies.RemoteMine.Plant", nil)
@@ -138,7 +218,8 @@ Define("volatile", {
 				EmitSoundOnLocationWithCaster(pos, "Hero_Techies.LandMine.Detonate", nil)
 				for _, e in pairs(FindUnitsInRadius(team, pos, nil, radius, DOTA_UNIT_TARGET_TEAM_ENEMY,
 						DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)) do
-					ApplyDamage({ victim = e, attacker = e, damage = dmg, damage_type = DAMAGE_TYPE_MAGICAL,
+					-- урон от имени (мёртвого) крипа, а не самоурон: иначе смерть героя шла как суицид
+					ApplyDamage({ victim = e, attacker = (src and not src:IsNull()) and src or e, damage = dmg, damage_type = DAMAGE_TYPE_MAGICAL,
 						damage_flags = DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION })
 				end
 			end)
@@ -147,47 +228,77 @@ Define("volatile", {
 })
 
 --------------------------------------------------------------------------------
--- Frozen: атаки замедляют на 30% на 2 с; после смерти лужа 250 на 3 с, замедление 40%
+-- Frozen (ледяной): атаки замедляют; после смерти разбрасывает ледяные колбы во врагов вокруг
 
 modifier_elite_affix_slow = class({})
 function modifier_elite_affix_slow:IsDebuff() return true end
 function modifier_elite_affix_slow:GetTexture() return "crystal_maiden_frostbite" end
 function modifier_elite_affix_slow:GetStatusEffectName() return "particles/status_fx/status_effect_frost.vpcf" end
-function modifier_elite_affix_slow:OnCreated(kv) self.slow = kv and kv.slow or -30 end
+-- сила замедления в стаках: kv есть только на сервере, клиенту число нужно для скорости в HUD
+function modifier_elite_affix_slow:OnCreated(kv) if IsServer() then self:SetStackCount(math.abs(kv.slow or 30)) end end
+function modifier_elite_affix_slow:OnRefresh(kv) if IsServer() then self:SetStackCount(math.max(self:GetStackCount(), math.abs(kv.slow or 30))) end end
 function modifier_elite_affix_slow:DeclareFunctions() return { MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE } end
-function modifier_elite_affix_slow:GetModifierMoveSpeedBonus_Percentage() return self.slow end
+function modifier_elite_affix_slow:GetModifierMoveSpeedBonus_Percentage() return -self:GetStackCount() end
 LinkLuaModifier("modifier_elite_affix_slow", FILE, LUA_MODIFIER_MOTION_NONE)
+
+-- пустой модификатор-думатель: точка падения колбы
+modifier_elite_affix_marker = class({})
+function modifier_elite_affix_marker:IsHidden() return true end
+LinkLuaModifier("modifier_elite_affix_marker", FILE, LUA_MODIFIER_MOTION_NONE)
+
+-- Колба: падает через flask_flight с в отмеченную кругом точку,
+-- Crystal Nova: урон от макс. ХП крипа + замедление.
+local FLASK_FX = "particles/units/heroes/hero_alchemist/alchemist_unstable_concoction_projectile.vpcf"
+local NOVA_FX = "particles/units/heroes/hero_crystalmaiden/maiden_crystal_nova.vpcf"
+
+EliteAffixes.onHit.frozen = function(ability, target, loc, data)
+	local caster = ability:GetCaster()
+	if not caster or caster:IsNull() then return end
+	local pos = (target and not target:IsNull()) and target:GetAbsOrigin() or loc
+	local radius = ability:GetSpecialValueFor("flask_radius")
+	local nova = Fx(NOVA_FX, PATTACH_WORLDORIGIN, nil, pos)
+	ParticleManager:SetParticleControl(nova, 1, Vector(radius, 2, radius * 2))
+	ParticleManager:ReleaseParticleIndex(nova)
+	EmitSoundOnLocationWithCaster(pos, "Hero_Crystal.CrystalNova", caster)
+	for _, e in pairs(FindUnitsInRadius(caster:GetTeamNumber(), pos, nil, radius, DOTA_UNIT_TARGET_TEAM_ENEMY,
+			DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)) do
+		ApplyDamage({ victim = e, attacker = caster, damage = tonumber(data.dmg) or 0, damage_type = DAMAGE_TYPE_MAGICAL,
+			damage_flags = DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION, ability = ability })
+		e:AddNewModifier(caster, nil, "modifier_elite_affix_slow", { duration = ability:GetSpecialValueFor("flask_slow_duration"), slow = -ability:GetSpecialValueFor("flask_slow") })
+	end
+end
 
 Define("frozen", {
 	DeclareFunctions = function() return { MODIFIER_EVENT_ON_ATTACK_LANDED, MODIFIER_EVENT_ON_DEATH } end,
 	OnAttackLanded = function(self, params)
 		if IsServer() and params.attacker == self:GetParent() and params.target and not params.target:IsNull() then
-			params.target:AddNewModifier(self:GetParent(), nil, "modifier_elite_affix_slow", { duration = self:V("attack_slow_duration"), slow = -self:V("attack_slow") })
+			params.target:AddNewModifier(self:GetParent(), nil, "modifier_elite_affix_slow", { duration = self:V("attack_slow_duration"), slow = self:V("attack_slow") })
 		end
 	end,
+	-- смерть: ледяной взрыв и колба в каждого врага в flask_search (до flask_count), место падения видно кругом
 	OnDeath = function(self, params)
 		OnOwnDeath(self, params, function()
-			local p = self:GetParent()
+			local p, ab = self:GetParent(), self:GetAbility()
 			local pos, team = p:GetAbsOrigin(), p:GetTeamNumber()
-			local radius, slow, dur = self:V("pool_radius"), self:V("pool_slow"), self:V("pool_duration")
-			Warn(pos, radius, 0.75)
-			local fx
-			local t = 0
-			Timers:CreateTimer(0.75, function()
-				if not fx then
-					fx = Fx("particles/units/heroes/hero_ancient_apparition/ancient_ice_vortex.vpcf", PATTACH_WORLDORIGIN, nil, pos)
-					ParticleManager:SetParticleControl(fx, 5, Vector(radius, radius, radius))
-					EmitSoundOnLocationWithCaster(pos, "Hero_Ancient_Apparition.IceVortex", nil)
-				end
-				for _, e in pairs(FindUnitsInRadius(team, pos, nil, radius, DOTA_UNIT_TARGET_TEAM_ENEMY,
-						DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)) do
-					e:AddNewModifier(e, nil, "modifier_elite_affix_slow", { duration = 0.6, slow = -slow })
-				end
-				t = t + 0.5
-				if t < dur then return 0.5 end
-				ParticleManager:DestroyParticle(fx, false)
-				ParticleManager:ReleaseParticleIndex(fx)
-			end)
+			local flight, radius = self:V("flask_flight"), self:V("flask_radius")
+			local dmg = p:GetMaxHealth() * self:V("flask_damage_pct") / 100
+			local burst = Fx(NOVA_FX, PATTACH_WORLDORIGIN, nil, pos)
+			ParticleManager:SetParticleControl(burst, 1, Vector(200, 2, 400))
+			ParticleManager:ReleaseParticleIndex(burst)
+			EmitSoundOnLocationWithCaster(pos, "Hero_Alchemist.UnstableConcoction.Throw", p)
+			local list = FindUnitsInRadius(team, pos, nil, self:V("flask_search"), DOTA_UNIT_TARGET_TEAM_ENEMY,
+				DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_CLOSEST, false)
+			for i = 1, math.min(#list, self:V("flask_count")) do
+				local at = list[i]:GetAbsOrigin()
+				Warn(at, radius, flight)
+				-- колба летит в точку (думатель), а не в цель: от неё можно уйти
+				local mark = CreateModifierThinker(p, ab, "modifier_elite_affix_marker", { duration = flight + 2 }, at, team, false)
+				ProjectileManager:CreateTrackingProjectile({
+					Target = mark, Source = p, vSourceLoc = pos + Vector(0, 0, 100), Ability = ab, EffectName = FLASK_FX,
+					iMoveSpeed = math.max(300, (at - pos):Length2D() / flight), bDodgeable = false, bProvidesVision = false,
+					ExtraData = { dmg = dmg },
+				})
+			end
 		end)
 	end,
 })
@@ -416,6 +527,24 @@ function EliteAffixes:Apply(unit, name)
 	unit.aa_elite = true -- элиток нельзя приручить: проверка в фильтре приказов (addon_game_mode, forbidden_dominate)
 	local ab = unit:AddAbility("elite_affix_" .. name)
 	if ab then ab:SetLevel(1) end
+end
+
+-- Частицы и звуки префиксов прекешим один раз асинхронно при первом элите
+function EliteAffixes:PrecacheAll()
+	if self.precached then return end
+	self.precached = true
+	for _, name in ipairs(self.ORDER) do PrecacheItemByNameAsync("elite_affix_" .. name, function() end) end
+end
+
+-- Элит с кемпа: случайный префикс. Звать после того, как creep_leveling выставил ХП и награду
+-- (щит, урон и награда префиксов считаются от них).
+function EliteAffixes:ApplyRandom(unit)
+	if not unit or unit:IsNull() then return end
+	self:PrecacheAll()
+	local name = self.ORDER[RandomInt(1, #self.ORDER)]
+	self:Apply(unit, name)
+	unit:SetCustomHealthLabel(name:sub(1, 1):upper() .. name:sub(2), AFFIX[name].color.x, AFFIX[name].color.y, AFFIX[name].color.z)
+	return name
 end
 
 local TEST_UNIT = "npc_dota_neutral_centaur_khan"

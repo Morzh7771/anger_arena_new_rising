@@ -1,4 +1,4 @@
-// Префиксы элитных крипов (2026-12-15), в игру не подключены. Lua: lib/spawners/elite_affixes.lua
+// Префиксы элитных крипов (2026-12-15), случайный на каждом элите с кемпа. Lua: lib/spawners/elite_affixes.lua
 "DOTAAbilities"
 {
 	"elite_affix_volatile"
@@ -13,6 +13,10 @@
 			"delay"		"1.5"
 			"radius"		"300"
 			"damage_pct"		"25"
+			"trail_step"		"90"
+			"trail_radius"		"110"
+			"trail_duration"		"3"
+			"trail_burn_pct"		"2"
 		}
 	}
 	"elite_affix_frozen"
@@ -26,9 +30,13 @@
 		{
 			"attack_slow"		"30"
 			"attack_slow_duration"		"2"
-			"pool_radius"		"250"
-			"pool_slow"		"40"
-			"pool_duration"		"3"
+			"flask_search"		"500"
+			"flask_count"		"5"
+			"flask_flight"		"1"
+			"flask_radius"		"275"
+			"flask_damage_pct"		"10"
+			"flask_slow"		"50"
+			"flask_slow_duration"		"2.5"
 		}
 	}
 	"elite_affix_vampiric"

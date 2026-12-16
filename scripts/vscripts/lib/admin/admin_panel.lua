@@ -1,5 +1,5 @@
 -- Админ-панель: отдельная панель слева (клиент: panorama/layout/custom_game/admin_panel.xml).
--- Доступ: Steam-аккаунт 960329385 в любом матче, а также любой игрок при
+-- Доступ: Steam-аккаунты из ADMIN_STEAM_IDS в любом матче, а также любой игрок при
 -- GameRules:IsCheatMode(). Не-владельцу цель - только свой герой.
 --
 -- Сервер - единственный источник правды. Каждое действие заново проверяет
@@ -13,7 +13,10 @@
 
 if not IsServer() then return end
 
-local ADMIN_STEAM_ID = 960329385
+local ADMIN_STEAM_IDS = {
+	[960329385] = true, -- morzh
+	[185669472] = true, -- big
+}
 
 local EV_HELLO  = "aa_admin_hello"
 local EV_ACTION = "aa_admin_action"
@@ -43,7 +46,7 @@ local function IsAccountAdmin(pid)
 	if pid == nil or pid < 0 then return false end
 	if not PlayerResource:IsValidPlayerID(pid) then return false end
 
-	return PlayerResource:GetSteamAccountID(pid) == ADMIN_STEAM_ID
+	return ADMIN_STEAM_IDS[PlayerResource:GetSteamAccountID(pid)] == true
 end
 
 -- панель доступна владельцу всегда и всем игрокам в лобби с читами.

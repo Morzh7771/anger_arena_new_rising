@@ -193,6 +193,10 @@ function CreepLeveling:OnSpawnCallback( event )
 	creep:SetMana( creep:GetMaxMana() )
 	creep:SetHealth( creep:GetMaxHealth() )
 
+	-- элит: случайный префикс (lib/spawners/elite_affixes.lua). После статов: щит, урон и
+	-- награда префикса считаются от выставленных здесь ХП и баунти
+	if elite and EliteAffixes then EliteAffixes:ApplyRandom(creep) end
+
 	--creep:AddNewModifier(nil,nil,"modifier_creep_level",{duration = -1}):SetStackCount(level)
 end
 
