@@ -12,7 +12,7 @@
 		{
 			"delay"		"1.5"
 			"radius"		"300"
-			"damage_pct"		"25"
+			"damage_pct"		"15"
 			"trail_step"		"90"
 			"trail_radius"		"110"
 			"trail_duration"		"3"
@@ -30,13 +30,10 @@
 		{
 			"attack_slow"		"30"
 			"attack_slow_duration"		"2"
-			"flask_search"		"500"
-			"flask_count"		"5"
-			"flask_flight"		"1"
-			"flask_radius"		"275"
-			"flask_damage_pct"		"10"
-			"flask_slow"		"50"
-			"flask_slow_duration"		"2.5"
+			"frost_radius"		"500"
+			"frost_duration"		"2.5"
+			"frost_duration_hero"		"1.5"
+			"frost_damage_pct"		"8"
 		}
 	}
 	"elite_affix_vampiric"
@@ -50,7 +47,7 @@
 		{
 			"lifesteal"		"40"
 			"heal_radius"		"500"
-			"heal_pct"		"2"
+			"heal_pct"		"30"
 		}
 	}
 	"elite_affix_shielded"
@@ -89,6 +86,7 @@
 		"AbilityValues"
 		{
 			"return_pct"		"25"
+			"return_pct_ranged"		"12"
 		}
 	}
 	"elite_affix_swift"

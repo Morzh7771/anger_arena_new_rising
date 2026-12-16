@@ -5,7 +5,6 @@
 -- модификатором modifier_elite_affix_<имя>: свой цвет модели + свой эффект + одна механика.
 
 EliteAffixes = EliteAffixes or { spawned = {} }
-EliteAffixes.onHit = EliteAffixes.onHit or {}
 
 local FILE = "lib/spawners/elite_affixes"
 
@@ -50,7 +49,8 @@ local ALL_FX = {
 	"particles/units/heroes/hero_batrider/batrider_firefly_path.vpcf",
 	"particles/units/heroes/hero_batrider/batrider_firefly_debuff.vpcf",
 	"particles/units/heroes/hero_crystalmaiden/maiden_crystal_nova.vpcf",
-	"particles/units/heroes/hero_alchemist/alchemist_unstable_concoction_projectile.vpcf",
+	"particles/units/heroes/hero_crystalmaiden/maiden_frostbite.vpcf",
+	"particles/units/heroes/hero_crystalmaiden/maiden_frostbite_buff.vpcf",
 }
 
 local function Mod(name) return "modifier_elite_affix_" .. name end
@@ -117,15 +117,7 @@ local function Define(name, t)
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_techies.vsndevts", context)
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_ancient_apparition.vsndevts", context)
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_crystalmaiden.vsndevts", context)
-		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_alchemist.vsndevts", context)
 		PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_batrider.vsndevts", context)
-	end
-	-- снаряды префикса (колба Frozen): попадание отдаём функции из ExtraData-таблицы
-	ab.OnProjectileHit_ExtraData = function(self, target, loc, data)
-		local fn = EliteAffixes.onHit[name]
-		if fn then fn(self, target, loc, data) end
-		if target and not target:IsNull() and target:GetUnitName() == "npc_dota_thinker" then UTIL_Remove(target) end
-		return true
 	end
 	_G["elite_affix_" .. name] = ab
 	return m
@@ -137,7 +129,7 @@ end
 
 --------------------------------------------------------------------------------
 -- Volatile (огненный): оставляет за собой горящий след (ожог от макс. ХП крипа, пока стоишь
--- в огне); после смерти через 1.5 с взрыв 300, 25% макс. ХП крипа, круг виден заранее
+-- в огне); после смерти через delay с взрыв, % макс. ХП крипа, круг виден заранее
 
 modifier_elite_affix_burn = class({})
 function modifier_elite_affix_burn:IsDebuff() return true end
@@ -241,32 +233,30 @@ function modifier_elite_affix_slow:DeclareFunctions() return { MODIFIER_PROPERTY
 function modifier_elite_affix_slow:GetModifierMoveSpeedBonus_Percentage() return -self:GetStackCount() end
 LinkLuaModifier("modifier_elite_affix_slow", FILE, LUA_MODIFIER_MOTION_NONE)
 
--- пустой модификатор-думатель: точка падения колбы
-modifier_elite_affix_marker = class({})
-function modifier_elite_affix_marker:IsHidden() return true end
-LinkLuaModifier("modifier_elite_affix_marker", FILE, LUA_MODIFIER_MOTION_NONE)
-
--- Колба: падает через flask_flight с в отмеченную кругом точку,
--- Crystal Nova: урон от макс. ХП крипа + замедление.
-local FLASK_FX = "particles/units/heroes/hero_alchemist/alchemist_unstable_concoction_projectile.vpcf"
-local NOVA_FX = "particles/units/heroes/hero_crystalmaiden/maiden_crystal_nova.vpcf"
-
-EliteAffixes.onHit.frozen = function(ability, target, loc, data)
-	local caster = ability:GetCaster()
-	if not caster or caster:IsNull() then return end
-	local pos = (target and not target:IsNull()) and target:GetAbsOrigin() or loc
-	local radius = ability:GetSpecialValueFor("flask_radius")
-	local nova = Fx(NOVA_FX, PATTACH_WORLDORIGIN, nil, pos)
-	ParticleManager:SetParticleControl(nova, 1, Vector(radius, 2, radius * 2))
-	ParticleManager:ReleaseParticleIndex(nova)
-	EmitSoundOnLocationWithCaster(pos, "Hero_Crystal.CrystalNova", caster)
-	for _, e in pairs(FindUnitsInRadius(caster:GetTeamNumber(), pos, nil, radius, DOTA_UNIT_TARGET_TEAM_ENEMY,
-			DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)) do
-		ApplyDamage({ victim = e, attacker = caster, damage = tonumber(data.dmg) or 0, damage_type = DAMAGE_TYPE_MAGICAL,
-			damage_flags = DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION, ability = ability })
-		e:AddNewModifier(caster, nil, "modifier_elite_affix_slow", { duration = ability:GetSpecialValueFor("flask_slow_duration"), slow = -ability:GetSpecialValueFor("flask_slow") })
-	end
+-- Frostbite (как 2-й скилл Crystal Maiden): рут и запрет атак, урон за всё время
+modifier_elite_affix_frostbite = class({})
+function modifier_elite_affix_frostbite:IsDebuff() return true end
+function modifier_elite_affix_frostbite:IsPurgable() return true end
+function modifier_elite_affix_frostbite:GetTexture() return "crystal_maiden_frostbite" end
+function modifier_elite_affix_frostbite:GetEffectName() return "particles/units/heroes/hero_crystalmaiden/maiden_frostbite_buff.vpcf" end
+function modifier_elite_affix_frostbite:GetEffectAttachType() return PATTACH_ABSORIGIN_FOLLOW end
+function modifier_elite_affix_frostbite:CheckState()
+	return { [MODIFIER_STATE_ROOTED] = true, [MODIFIER_STATE_DISARMED] = true, [MODIFIER_STATE_INVISIBLE] = false }
 end
+function modifier_elite_affix_frostbite:OnCreated(kv)
+	if not IsServer() then return end
+	self.tick = (kv.damage or 0) / math.max(1, math.floor(self:GetDuration() / 0.5))
+	self:StartIntervalThink(0.5)
+end
+function modifier_elite_affix_frostbite:OnIntervalThink()
+	local c = self:GetCaster()
+	ApplyDamage({ victim = self:GetParent(), attacker = (c and not c:IsNull()) and c or self:GetParent(), damage = self.tick,
+		damage_type = DAMAGE_TYPE_MAGICAL, damage_flags = DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION })
+end
+LinkLuaModifier("modifier_elite_affix_frostbite", FILE, LUA_MODIFIER_MOTION_NONE)
+
+local NOVA_FX = "particles/units/heroes/hero_crystalmaiden/maiden_crystal_nova.vpcf"
+local FROSTBITE_FX = "particles/units/heroes/hero_crystalmaiden/maiden_frostbite.vpcf"
 
 Define("frozen", {
 	DeclareFunctions = function() return { MODIFIER_EVENT_ON_ATTACK_LANDED, MODIFIER_EVENT_ON_DEATH } end,
@@ -275,55 +265,55 @@ Define("frozen", {
 			params.target:AddNewModifier(self:GetParent(), nil, "modifier_elite_affix_slow", { duration = self:V("attack_slow_duration"), slow = self:V("attack_slow") })
 		end
 	end,
-	-- смерть: ледяной взрыв и колба в каждого врага в flask_search (до flask_count), место падения видно кругом
+	-- смерть: ледяная вспышка, Frostbite на всех врагов в frost_radius (рут + урон от макс. ХП крипа)
 	OnDeath = function(self, params)
 		OnOwnDeath(self, params, function()
-			local p, ab = self:GetParent(), self:GetAbility()
-			local pos, team = p:GetAbsOrigin(), p:GetTeamNumber()
-			local flight, radius = self:V("flask_flight"), self:V("flask_radius")
-			local dmg = p:GetMaxHealth() * self:V("flask_damage_pct") / 100
+			local p = self:GetParent()
+			local pos, radius = p:GetAbsOrigin(), self:V("frost_radius")
+			local dur = self:V("frost_duration")
+			local hero_dur = self:V("frost_duration_hero")
+			local dmg = p:GetMaxHealth() * self:V("frost_damage_pct") / 100
 			local burst = Fx(NOVA_FX, PATTACH_WORLDORIGIN, nil, pos)
-			ParticleManager:SetParticleControl(burst, 1, Vector(200, 2, 400))
+			ParticleManager:SetParticleControl(burst, 1, Vector(radius, 2, radius * 2))
 			ParticleManager:ReleaseParticleIndex(burst)
-			EmitSoundOnLocationWithCaster(pos, "Hero_Alchemist.UnstableConcoction.Throw", p)
-			local list = FindUnitsInRadius(team, pos, nil, self:V("flask_search"), DOTA_UNIT_TARGET_TEAM_ENEMY,
-				DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_CLOSEST, false)
-			for i = 1, math.min(#list, self:V("flask_count")) do
-				local at = list[i]:GetAbsOrigin()
-				Warn(at, radius, flight)
-				-- колба летит в точку (думатель), а не в цель: от неё можно уйти
-				local mark = CreateModifierThinker(p, ab, "modifier_elite_affix_marker", { duration = flight + 2 }, at, team, false)
-				ProjectileManager:CreateTrackingProjectile({
-					Target = mark, Source = p, vSourceLoc = pos + Vector(0, 0, 100), Ability = ab, EffectName = FLASK_FX,
-					iMoveSpeed = math.max(300, (at - pos):Length2D() / flight), bDodgeable = false, bProvidesVision = false,
-					ExtraData = { dmg = dmg },
-				})
+			EmitSoundOnLocationWithCaster(pos, "Hero_Crystal.CrystalNova", p)
+			for _, e in pairs(Enemies(p, pos, radius)) do
+				local fx = ParticleManager:CreateParticle(FROSTBITE_FX, PATTACH_CUSTOMORIGIN, nil)
+				ParticleManager:SetParticleControl(fx, 0, pos + Vector(0, 0, 100))
+				ParticleManager:SetParticleControlEnt(fx, 1, e, PATTACH_POINT_FOLLOW, "attach_hitloc", e:GetAbsOrigin(), true)
+				ParticleManager:ReleaseParticleIndex(fx)
+				e:AddNewModifier(p, nil, "modifier_elite_affix_frostbite", { duration = e:IsHero() and hero_dur or dur, damage = dmg })
+				e:EmitSound("hero_Crystal.frostbite")
 			end
 		end)
 	end,
 })
 
+
 --------------------------------------------------------------------------------
--- Vampiric: вампиризм 40% с атак; раз в секунду лечит своих в 500 на 2% их макс. ХП
+-- Vampiric: вампиризм с атак; при смерти кровавый пир - свои крипы вокруг лечатся на % их макс. ХП
 
 Define("vampiric", {
-	Init = function(self) self:StartIntervalThink(1) end,
-	OnIntervalThink = function(self)
-		local p = self:GetParent()
-		for _, a in pairs(FindUnitsInRadius(p:GetTeamNumber(), p:GetAbsOrigin(), nil, self:V("heal_radius"), DOTA_UNIT_TARGET_TEAM_FRIENDLY,
-				DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)) do
-			if a ~= p and a:GetHealth() < a:GetMaxHealth() then
-				a:Heal(a:GetMaxHealth() * self:V("heal_pct") / 100, nil)
-				ParticleManager:ReleaseParticleIndex(Fx("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, a))
-			end
-		end
-	end,
-	DeclareFunctions = function() return { MODIFIER_EVENT_ON_ATTACK_LANDED } end,
+	DeclareFunctions = function() return { MODIFIER_EVENT_ON_ATTACK_LANDED, MODIFIER_EVENT_ON_DEATH } end,
 	OnAttackLanded = function(self, params)
-		if IsServer() and params.attacker == self:GetParent() then
+		if IsServer() and params.attacker == self:GetParent() and params.damage and params.damage > 0 then
 			self:GetParent():Heal(params.damage * self:V("lifesteal") / 100, nil)
 			ParticleManager:ReleaseParticleIndex(Fx("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, self:GetParent()))
 		end
+	end,
+	OnDeath = function(self, params)
+		OnOwnDeath(self, params, function()
+			local p = self:GetParent()
+			local pos = p:GetAbsOrigin()
+			EmitSoundOnLocationWithCaster(pos, "DOTA_Item.Satanic.Activate", p)
+			for _, a in pairs(FindUnitsInRadius(p:GetTeamNumber(), pos, nil, self:V("heal_radius"), DOTA_UNIT_TARGET_TEAM_FRIENDLY,
+					DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)) do
+				if a ~= p then
+					a:Heal(a:GetMaxHealth() * self:V("heal_pct") / 100, nil)
+					ParticleManager:ReleaseParticleIndex(Fx("particles/generic_gameplay/generic_lifesteal.vpcf", PATTACH_ABSORIGIN_FOLLOW, a))
+				end
+			end
+		end)
 	end,
 })
 
@@ -395,14 +385,16 @@ Define("splitting", {
 })
 
 --------------------------------------------------------------------------------
--- Thorns: возвращает 25% урона атак ближнего боя
+-- Thorns: возвращает часть урона атак (дальникам меньше)
 
 Define("thorns", {
 	DeclareFunctions = function() return { MODIFIER_EVENT_ON_ATTACK_LANDED } end,
 	OnAttackLanded = function(self, params)
 		local p = self:GetParent()
-		if not IsServer() or params.target ~= p or not params.attacker or params.attacker:IsRangedAttacker() then return end
-		ApplyDamage({ victim = params.attacker, attacker = p, damage = params.damage * self:V("return_pct") / 100, damage_type = DAMAGE_TYPE_PHYSICAL,
+		if not IsServer() or params.target ~= p or not params.attacker or params.attacker:IsNull() or params.attacker:GetTeamNumber() == p:GetTeamNumber() then return end
+		-- дальникам отражение слабее (return_pct_ranged)
+		local pct = params.attacker:IsRangedAttacker() and self:V("return_pct_ranged") or self:V("return_pct")
+		ApplyDamage({ victim = params.attacker, attacker = p, damage = params.damage * pct / 100, damage_type = DAMAGE_TYPE_PHYSICAL,
 			damage_flags = DOTA_DAMAGE_FLAG_REFLECTION + DOTA_DAMAGE_FLAG_NO_SPELL_AMPLIFICATION })
 		local fx = Fx("particles/units/heroes/hero_centaur/centaur_return.vpcf", PATTACH_POINT_FOLLOW, p)
 		ParticleManager:SetParticleControlEnt(fx, 0, p, PATTACH_POINT_FOLLOW, "attach_hitloc", p:GetAbsOrigin(), true)
