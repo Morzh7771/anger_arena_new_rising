@@ -505,4 +505,18 @@ DOTAAbilities
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
         "BaseClass"                     "special_bonus_base"
     }   
+	"slardar_crush_wave_aa"
+	{
+		// Волна Crush каждые N атак, без стана (2026-12-15): Lua vscripts/heroes/slardar/slardar_crush_wave_aa.lua
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"heroes/slardar/slardar_crush_wave_aa"
+		"AbilityTextureName"	"slardar_slithereen_crush"
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"Innate"				"1"
+		"MaxLevel"				"1"
+		"AbilityValues"
+		{
+			"attacks_needed"	"5"
+		}
+	}
 }

@@ -8,7 +8,13 @@ function item_giants_ring:GetIntrinsicModifierName()
 	return "modifier_item_giants_ring_aa"
 end
 
-local THINK = 0.5
+-- раз в секунду удар под ногами: видно, что кольцо работает (раньше урон шёл без эффекта)
+local THINK = 1
+local FX = "particles/units/heroes/hero_sandking/sandking_epicenter.vpcf"
+
+function item_giants_ring:Precache(context)
+	PrecacheResource("particle", FX, context)
+end
 
 modifier_item_giants_ring_aa = class({
 	IsHidden = function() return true end,
@@ -51,6 +57,11 @@ function modifier_item_giants_ring_aa:OnIntervalThink()
 	local enemies = FindUnitsInRadius(parent:GetTeamNumber(), parent:GetAbsOrigin(), nil, radius,
 		DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC,
 		DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)
+	if #enemies == 0 then return end -- без врагов рядом не трясём землю зря
+	local fx = ParticleManager:CreateParticle(FX, PATTACH_ABSORIGIN, parent)
+	ParticleManager:SetParticleControl(fx, 1, Vector(radius, radius, radius))
+	ParticleManager:ReleaseParticleIndex(fx)
+
 	for _, enemy in pairs(enemies) do
 		ApplyDamage({ victim = enemy, attacker = parent, damage = damage, damage_type = DAMAGE_TYPE_MAGICAL, ability = ability })
 	end

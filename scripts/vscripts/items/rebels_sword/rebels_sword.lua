@@ -258,8 +258,11 @@ modifier_rebels_sword_passive = class({
 			cd = self.cooldown_leash
 		end
 
-		target:AddNewModifier(target, ability, DISARMOR_CD_MNAME, { duration = cd })
-		target:AddNewModifier(target, ability, DISARMOR_MNAME, { duration = self.duration })
+		-- без ability: движок не пускал дебафф с предмета (SPELL_IMMUNITY_ENEMIES_NO - это про
+		-- активку) на цель в BKB, а уже висящий стакался. Пассивка стакается всегда, но
+		-- дебафф развеивается (IsPurgable) - 2026-12-14
+		target:AddNewModifier(target, nil, DISARMOR_CD_MNAME, { duration = cd })
+		target:AddNewModifier(target, nil, DISARMOR_MNAME, { duration = self.duration })
 		target:SetModifierStackCount(DISARMOR_MNAME, target, total_stack_count)
 	end,
 })

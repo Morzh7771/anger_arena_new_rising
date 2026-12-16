@@ -93,6 +93,7 @@
 		"AbilityValues"
 		{
 			"damage_constant"			"100 160 220 280 340 400 460"
+			"aa_base_damage"			"0"		// база урона без маны - для блока механики
 			"damage_for_mana_pct"		"8 10 12 14 16 18 20"			// % от макс. маны Харона
 			"mana_cost_pct"											// = damage_for_mana_pct, держать равными
 			{

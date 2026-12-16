@@ -44,7 +44,8 @@ function charon_overload:OnProjectileHit(hTarget, vLocation)
 		local info = {
 			victim = hTarget,
 			attacker = self:GetCaster(),
-			damage = self.damage_constant + self:GetCaster():GetMaxMana() / 100 * self.damage_for_mana_pct,
+			-- damage_constant уже с бонусом от макс. маны (modifier_aa_stat_scaling, charon_overload)
+			damage = self.damage_constant,
 			damage_type = DAMAGE_TYPE_MAGICAL,
 			ability = self, -- без него урон шёл без источника и журнал считал его атакой с руки
 		}

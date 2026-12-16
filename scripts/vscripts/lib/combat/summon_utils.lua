@@ -100,6 +100,7 @@ end
 SummonUtils.POWER_EXTRA_NAME_PARTS = {
 	"venomancer_plague_ward",
 	"witch_doctor_death_ward",
+	"npc_dota_bex_tendril",	-- бьёт способностью (NO_ATTACK)
 }
 
 -- кому положен modifier_summon_power

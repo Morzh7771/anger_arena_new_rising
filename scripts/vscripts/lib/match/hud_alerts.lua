@@ -409,10 +409,11 @@ function H:OnRune(kind, team)
 end
 
 -- Underdog: у команды появился бафф отстающих.
-function H:OnUnderdog(team, pct)
-	if not IsPlayTeam(team) then return end
+-- бафф отстающих личный (lib/economy/underdog.lua): плашка игроку, один раз за игру
+function H:OnUnderdog(pid, pct)
+	if pid == nil or pid < 0 then return end
 
-	self:ShowOnce("underdog_" .. team, "underdog", { team = team }, { pct = pct })
+	self:ShowOnce("underdog_p" .. pid, "underdog", { pid = pid }, { pct = pct })
 end
 
 -- Купил или собрал Aghanim's Scepter - подсказка, что с Тормента падает

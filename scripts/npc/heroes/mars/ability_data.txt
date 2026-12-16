@@ -454,4 +454,20 @@ DOTAAbilities
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_PASSIVE"
         "BaseClass"                     "special_bonus_base"
     }
+	"mars_arena_warriors_aa"
+	{
+		// Бойцы Arena of Blood (2026-12-15): Lua vscripts/heroes/mars/mars_arena_warriors_aa.lua
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"heroes/mars/mars_arena_warriors_aa"
+		"AbilityTextureName"	"mars_arena_of_blood"
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"Innate"				"1"
+		"MaxLevel"				"1"
+		"AbilityValues"
+		{
+			"warrior_level_step"	"10"
+			"warrior_damage_pct"	"150"
+			"warrior_movespeed"		"400"
+		}
+	}
 }

@@ -1,7 +1,7 @@
 -- Huskar: Life Break на Lua (2026-12-02). Кит 7.42:
 -- прыжок к цели со скоростью charge_speed; в прыжке Хускар невосприимчив к дебаффам (снимает их при старте)
 -- и получает immunity_resist% сопротивления магии. Прыжок нельзя сбить невидимостью/блинком цели (не disjoint),
--- он обрывается, если Хускара обездвижили или цель сместилась больше чем на 1400 за кадр.
+-- он обрывается, если Хускара оглушили или цель дальше 1450 (движение как в 1х6).
 -- При ударе: health_damage (доля) от ТЕКУЩЕГО здоровья цели магическим уроном
 -- (Util:Damage pct_cur_hp - половина Spell Amp, правило мода), Хускар получает health_cost_percent
 -- своего текущего здоровья магическим уроном (как в доте, полный Spell Amp),
@@ -20,12 +20,12 @@ LinkLuaModifier("modifier_huskar_life_break_aa_taunt", "heroes/huskar/huskar_lif
 local CAST_FX = "particles/units/heroes/hero_huskar/huskar_life_break_cast.vpcf"
 local IMPACT_FX = "particles/units/heroes/hero_huskar/huskar_life_break.vpcf"
 local STATUS_FX = "particles/status_fx/status_effect_huskar_lifebreak.vpcf"
-local BREAK_JUMP = 1400	-- смещение цели за кадр, при котором прыжок обрывается
 local MAX_TIME = 5		-- страховка от бесконечной погони
 
 function huskar_life_break:Precache(context)
 	PrecacheResource("particle", CAST_FX, context)
 	PrecacheResource("particle", IMPACT_FX, context)
+	PrecacheResource("particle", "particles/units/heroes/hero_huskar/huskar_life_break_spellstart.vpcf", context)
 	PrecacheResource("particle", STATUS_FX, context)
 	PrecacheResource("soundfile", "soundevents/game_sounds_heroes/game_sounds_huskar.vsndevts", context)
 end
@@ -104,82 +104,83 @@ end
 
 modifier_huskar_life_break_aa_charge = class({})
 
+-- Движение как в 1х6 (custom_huskar_life_break, 2026-12-14): каждый кадр шаг charge_speed*dt
+-- прямо к текущей позиции цели, разворот на неё, анимация прыжка Хускара. Удар - когда
+-- подлетел ближе MIN_RANGE; обрыв - цель дальше BREAK_RANGE, Хускар оглушён или цель пропала.
+-- Препятствия, юниты и чужие зоны не мешают: SetOrigin без проверок пути (сквозь всё, как в доте).
+local MIN_RANGE = 128
+local BREAK_RANGE = 1450
+local SPELLSTART_FX = "particles/units/heroes/hero_huskar/huskar_life_break_spellstart.vpcf"
+
 function modifier_huskar_life_break_aa_charge:IsHidden() return true end
 function modifier_huskar_life_break_aa_charge:IsPurgable() return false end
-function modifier_huskar_life_break_aa_charge:GetEffectName() return CAST_FX end
-function modifier_huskar_life_break_aa_charge:GetEffectAttachType() return PATTACH_ABSORIGIN_FOLLOW end
 
 function modifier_huskar_life_break_aa_charge:OnCreated(kv)
 	local ab = self:GetAbility()
 	self.resist = ab and ab:GetSpecialValueFor("immunity_resist") or 0
 	if not IsServer() then return end
+	local parent = self:GetParent()
 	self.target = EntIndexToHScript(kv.target)
 	self.speed = ab:GetSpecialValueFor("charge_speed")
 	self.elapsed = 0
 	self.hit = false
 	if not self.target or self.target:IsNull() then self:Destroy() return end
-	self.target_pos = self.target:GetAbsOrigin()
 	-- невосприимчивость к дебаффам, как BKB, снимает текущие дебаффы
-	self:GetParent():Purge(false, true, false, false, false)
-	if not self:ApplyHorizontalMotionController() then self:Destroy() end
+	parent:Purge(false, true, false, false, false)
+
+	local cast = ParticleManager:CreateParticle(CAST_FX, PATTACH_ABSORIGIN_FOLLOW, parent)
+	self:AddParticle(cast, false, false, -1, false, false)
+	local fx = ParticleManager:CreateParticle(SPELLSTART_FX, PATTACH_POINT_FOLLOW, parent)
+	for _, cp in ipairs({ 0, 1, 5 }) do
+		ParticleManager:SetParticleControlEnt(fx, cp, parent, PATTACH_POINT_FOLLOW, "attach_hitloc", parent:GetAbsOrigin(), true)
+	end
+	ParticleManager:ReleaseParticleIndex(fx)
+
+	if self:ApplyHorizontalMotionController() == false then self:Destroy() end
 end
 
 function modifier_huskar_life_break_aa_charge:CheckState()
 	return {
 		[MODIFIER_STATE_DEBUFF_IMMUNE] = true,
 		[MODIFIER_STATE_NO_UNIT_COLLISION] = true,
+		[MODIFIER_STATE_DISARMED] = true,
 	}
 end
 
 function modifier_huskar_life_break_aa_charge:DeclareFunctions()
-	return { MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS, MODIFIER_PROPERTY_OVERRIDE_ANIMATION }
+	return { MODIFIER_PROPERTY_MAGICAL_RESISTANCE_BONUS, MODIFIER_PROPERTY_OVERRIDE_ANIMATION, MODIFIER_PROPERTY_DISABLE_TURNING }
 end
 
 function modifier_huskar_life_break_aa_charge:GetModifierMagicalResistanceBonus() return self.resist end
-function modifier_huskar_life_break_aa_charge:GetOverrideAnimation() return ACT_DOTA_CAST_ABILITY_4 end
+function modifier_huskar_life_break_aa_charge:GetOverrideAnimation() return ACT_DOTA_CAST_LIFE_BREAK_START end
+function modifier_huskar_life_break_aa_charge:GetModifierDisableTurning() return 1 end
 
-function modifier_huskar_life_break_aa_charge:UpdateHorizontalMotion(parent, dt)
+function modifier_huskar_life_break_aa_charge:UpdateHorizontalMotion(me, dt)
+	if not IsServer() then return end
 	local target = self.target
 	if not target or target:IsNull() or not target:IsAlive() then self:Destroy() return end
-	if parent:IsStunned() or parent:IsHexed() or parent:IsRooted() or parent:IsFrozen() then self:Destroy() return end
-
-	local tpos = target:GetAbsOrigin()
-	if (tpos - self.target_pos):Length2D() > BREAK_JUMP then self:Destroy() return end
-	self.target_pos = tpos
 
 	self.elapsed = self.elapsed + dt
 	if self.elapsed > MAX_TIME then self:Destroy() return end
 
-	local pos = parent:GetAbsOrigin()
-	local dir = tpos - pos
+	local tpos = target:GetAbsOrigin()
+	me:FaceTowards(tpos)
+
+	local dir = tpos - me:GetOrigin()
 	dir.z = 0
-	local dist = dir:Length2D()
-	local reach = parent:GetHullRadius() + target:GetHullRadius()
-	local step = self.speed * dt
-	if dist - reach <= step then
-		if dist > reach then
-			parent:SetAbsOrigin(GetGroundPosition(pos + dir:Normalized() * (dist - reach), parent))
-		end
+	me:SetOrigin(me:GetOrigin() + dir:Normalized() * self.speed * dt)
+
+	local dist = (me:GetAbsOrigin() - tpos):Length2D()
+	if dist <= MIN_RANGE then
 		self.hit = true
 		self:Destroy()
-		return
+	elseif dist > BREAK_RANGE or me:IsStunned() then
+		self:Destroy()
 	end
-	dir = dir:Normalized()
-	parent:SetForwardVector(dir)
-	parent:SetAbsOrigin(GetGroundPosition(pos + dir * step, parent))
 end
 
-function modifier_huskar_life_break_aa_charge:GetPriority() return DOTA_MOTION_CONTROLLER_PRIORITY_HIGHEST end
-
--- чужой контроллер перехватил движение: возвращаем себе в следующем кадре, прыжок не обрывается
 function modifier_huskar_life_break_aa_charge:OnHorizontalMotionInterrupted()
-	if not IsServer() or self.reclaiming then return end
-	self.reclaiming = true
-	Timers:CreateTimer(FrameTime(), function()
-		if self:IsNull() then return end
-		self.reclaiming = false
-		if not self:ApplyHorizontalMotionController() then self:Destroy() end
-	end)
+	self:Destroy()
 end
 
 function modifier_huskar_life_break_aa_charge:OnDestroy()
@@ -189,6 +190,7 @@ function modifier_huskar_life_break_aa_charge:OnDestroy()
 	FindClearSpaceForUnit(parent, parent:GetAbsOrigin(), true)
 	local ab = self:GetAbility()
 	if self.hit and ab and parent:IsAlive() then
+		parent:StartGesture(ACT_DOTA_CAST_LIFE_BREAK_END)
 		ab:Impact(self.target)
 	end
 end

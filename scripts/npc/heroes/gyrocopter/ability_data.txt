@@ -144,7 +144,7 @@ DOTAAbilities
 
 		"AbilityDraftExtraAbilities"
 		{
-			"gyrocopter_side_gunner_spawn_ability" "scepter"
+			"gyrocopter_side_gunner_spawn_ability" "shard"
 		}
 
 		"AbilityCastPoint"				"0"
@@ -191,6 +191,7 @@ DOTAAbilities
 	}	
 	"gyrocopter_call_down"
 	{
+		"HasScepterUpgrade"			"1"
 		// General
 		//-------------------------------------------------------------------------------------------------------------
 		"BaseClass"			"gyrocopter_call_down"
@@ -268,6 +269,24 @@ DOTAAbilities
 				"damage_pct"				"40"
 		}
 	}
+	"gyrocopter_wingmen_aa"
+	{
+		// Аганим Call Down (2026-12-15), по сувениру Wingman's Badge: Lua vscripts/heroes/gyrocopter/gyrocopter_wingmen_aa.lua
+		// Скрытая; вингменов = total_strikes Call Down, ракеты = Rocket Barrage
+		"BaseClass"				"ability_lua"
+		"ScriptFile"			"heroes/gyrocopter/gyrocopter_wingmen_aa"
+		"AbilityTextureName"	"gyrocopter_call_down"
+		"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"Innate"				"1" // сам получает 1 уровень
+		"MaxLevel"				"1"
+		"AbilityValues"
+		{
+			"flight_distance"		"1400"
+			"flight_speed"		"700"
+			"barrage_radius"		"400"
+			"wingman_damage_pct"	"100"
+		}
+	}
 	"gyrocopter_side_gunner_spawn_ability"
 	{
 		// General
@@ -280,7 +299,7 @@ DOTAAbilities
 		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilitySound"					"Hero_Gyrocopter.FlackCannon"
 		"IsBreakable"					"1"
-		"IsGrantedByScepter"			"1"
+		"IsGrantedByShard"			"1" // 2026-12-15: был аганим, аганим теперь - вингмены Call Down
 
 		"AbilityCastRange"				"700"
 

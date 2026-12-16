@@ -220,9 +220,15 @@ function modifier_aa_hero:CalcMoveSpeedLimit()
 	-- Обычный лимит: 700, Fleetfooted (чара в нейтральном пассивном слоте) +movespeed_limit_bonus.
 	-- Руна Haste даёт этот же текущий лимит. Скиллы, снимающие лимит, - без изменений.
 	local limit = 700
-	local enh = parent.GetItemInSlot and parent:GetItemInSlot(DOTA_ITEM_NEUTRAL_PASSIVE_SLOT or 17)
-	if enh and not enh:IsNull() and enh:GetAbilityName() == "item_aa_enhancement_fleetfooted" then
-		limit = limit + enh:GetSpecialValueFor("movespeed_limit_bonus")
+	-- чару ищем в обоих нейтральных слотах: константа слота в сборке может не совпасть
+	if parent.GetItemInSlot then
+		for _, slot in ipairs({ DOTA_ITEM_NEUTRAL_PASSIVE_SLOT or 17, DOTA_ITEM_NEUTRAL_ACTIVE_SLOT or 16 }) do
+			local enh = parent:GetItemInSlot(slot)
+			if enh and not enh:IsNull() and enh:GetAbilityName() == "item_aa_enhancement_fleetfooted" then
+				limit = limit + enh:GetSpecialValueFor("movespeed_limit_bonus")
+				break
+			end
+		end
 	end
 	if     self:GetParent():HasModifier("modifier_rune_haste") then
 		return limit

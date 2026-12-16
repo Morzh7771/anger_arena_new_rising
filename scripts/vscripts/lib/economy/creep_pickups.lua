@@ -40,7 +40,7 @@ local KINDS = {
 local VISUAL = {
 	heal  = { model = "models/props_gameplay/salve.vmdl",     particle = "particles/items3_fx/fish_bones_active.vpcf",        sound = "DOTA_Item.FaerieSpark.Activate" },
 	mana  = { model = "models/props_gameplay/clarity.vmdl",   particle = "particles/items_fx/arcane_boots_recipient.vpcf",    sound = "DOTA_Item.ArcaneBoots.Activate" },
-	gold  = { model = "models/props_gameplay/gold_bag.vmdl",  particle = "particles/generic_gameplay/rune_bounty_owner.vpcf",  sound = "General.Coins" },
+	gold  = { model = "models/props_gameplay/gold_bag_2_bag.vmdl", particle = "particles/generic_gameplay/rune_bounty_owner.vpcf",  sound = "General.Coins" },
 	xp    = { model = "models/props_gameplay/rune_goldxp.vmdl", particle = "particles/generic_hero_status/hero_levelup.vpcf", sound = "Item.TomeOfKnowledge" },
 	shard_haste  = { model = "models/props_gameplay/rune_haste01.vmdl",        sound = "Rune.Haste",  modifier = "modifier_creep_shard_haste" },
 	shard_damage = { model = "models/props_gameplay/rune_doubledamage01.vmdl", sound = "Rune.DD",     modifier = "modifier_creep_shard_damage" },

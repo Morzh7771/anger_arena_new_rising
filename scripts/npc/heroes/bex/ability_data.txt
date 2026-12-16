@@ -1,0 +1,438 @@
+DOTAAbilities
+{
+	// Bex 7.42, уровни под мод (7, ульт 3). Урон от статов: lib/combat/stat_scaling_config.lua
+	"bex_cosmic_horrors"
+	{
+		"BaseClass"						"bex_cosmic_horrors"
+		"MaxLevel"						"7"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"				"1"
+		"HasShardUpgrade"				"1"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCastRange"				"900"
+		"AbilityCastPoint"				"0.3"
+		"AbilityManaCost"				"90 110 130 150 170 190 210"
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"											"16"
+				"special_bonus_unique_bex_cosmic_horrors_cooldown"	"-2"
+			}
+			"projectile_width"				"0"
+			"min_range"						"200"
+			"projectile_travel_time"		"0.75"
+			"secondary_projectile_time_min"	"0.3"
+			"secondary_projectile_time_max"	"0.7"
+			"horror_split_range_min"		"150"
+			"horror_split_range_max"		"250"
+			"horror_eject_range_min"		"250"
+			"horror_eject_range_max"		"400"
+			"horror_overshoot_range"		"150"
+			"projectile_vision"				"400"
+			"impact_radius"
+			{
+				"value"						"275"
+				"affected_by_aoe_increase"	"1"
+			}
+			"impact_damage"					"50 85 120 155 190 225 260"
+			"aa_base_damage"				"0"
+			"damage_pct"					"80"
+			"impact_madness"				"8"
+			"root_duration"					"1.0 1.25 1.5 1.75 2.0 2.25 2.5"
+			"horrors_per_hero"
+			{
+				"value"						"1"
+				"special_bonus_unique_bex_cosmic_horrors_horrors_per_hero"	"+1"
+			}
+			"horror_split_on_death"
+			{
+				"value"						"0"
+				"special_bonus_shard"		"+1"
+			}
+			"horror_health"
+			{
+				"value"						"110 160 210 260 310 360 410"
+				"special_bonus_unique_bex_cosmic_horrors_health"	"+175"
+			}
+			"horror_lesser_health_percent"
+			{
+				"value"						"0"
+				"special_bonus_shard"		"+50"
+			}
+			"horror_resistance_share_percent"	"50"
+			"horror_damage_tooltip"
+			{
+				"value"						"18 24 30 36 42 48 54"
+				"special_bonus_unique_bex_horror_damage"	"+20"
+				"DamageTypeTooltip"			"DAMAGE_TYPE_MAGICAL"
+			}
+			"horror_damage_min"
+			{
+				"value"						"16 22 28 34 40 46 52"
+				"special_bonus_unique_bex_horror_damage"	"+20"
+			}
+			"horror_damage_max"
+			{
+				"value"						"20 26 32 38 44 50 56"
+				"special_bonus_unique_bex_horror_damage"	"+20"
+			}
+			"horror_lesser_damage_percent"
+			{
+				"value"						"0"
+				"special_bonus_shard"		"+50"
+			}
+			"horror_xp_bounty"				"5"
+			"horror_gold_bounty_min"		"8"
+			"horror_gold_bounty_max"		"10"
+			"horror_lesser_bounty_percent"
+			{
+				"value"						"0"
+				"special_bonus_shard"		"+50"
+			}
+			"horror_speed"
+			{
+				"value"						"350 355 360 365 370 375 380"
+				"special_bonus_unique_bex_horror_haste"	"+100"
+			}
+			"horror_attack_speed"
+			{
+				"value"						"0"
+				"special_bonus_unique_bex_horror_haste"	"+100"
+			}
+			"horror_lifetime"
+			{
+				"value"						"14"
+				"special_bonus_unique_bex_horror_lifetime"	"+5"
+				"special_bonus_shard"		"+5"
+			}
+			"horror_search_radius"			"2000"
+			"madness_on_hit"				"4"
+			"horror_lesser_madness_on_hit"	"2"
+			"building_damage_multiplier"	"25"
+		}
+	}
+
+	"bex_eldritch_grasp"
+	{
+		"BaseClass"						"bex_eldritch_grasp"
+		"MaxLevel"						"7"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_BUILDING | DOTA_UNIT_TARGET_OTHER"
+		"AbilityUnitTargetFlags"		"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"FightRecapLevel"				"1"
+		"AbilitySound"					"Hero_Warlock.ShadowWordCastGood"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_2"
+		"AbilityCastGestureSlot"		"DEFAULT"
+		"AbilityManaCost"				"80 90 100 110 120 130 140"
+		"AbilityCastRange"				"700"
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"						"26 24 22 20 18 16 14"
+				"special_bonus_unique_bex_eldritch_grasp_cooldown"	"-4"
+			}
+			"think_interval"				"0.1"
+			"duration"						"3.0"
+			"tentacle_range"
+			{
+				"value"						"425 475 525 575 625 675 725"
+				"special_bonus_unique_bex_eldritch_grasp_radius"	"+50"
+				"affected_by_aoe_increase"	"1"
+			}
+			"latch_range"
+			{
+				"value"						"650 700 750 800 850 900 950"
+				"special_bonus_unique_bex_eldritch_grasp_radius"	"+50"
+				"affected_by_aoe_increase"	"1"
+			}
+			"damage_per_second"				"10 15 20 25 30 35 40"
+			"dps_int_pct"					"10 12 13 15 17 18 20"
+			"madness_per_second"			"4"
+			"latch_first_tick_delay"		"0.25"
+			"latch_tick_count"				"6"
+			"tentacle_pull_to_range"		"150"
+			"pull_speed"					"1800"
+			"pull_damage"					"60 90 120 150 180 210 240"
+			"aa_base_damage"				"0"
+			"pull_int_pct"					"70 75 80 85 90 95 100"
+			"pull_madness"					"14"
+			"max_pull_time"					"2.0"
+			"stun_duration"					"0.0"
+			"attackspeed_slow"
+			{
+				"value"						"0"
+				"special_bonus_unique_bex_eldritch_grasp_attack_slow"	"90"
+			}
+			"slow_pct"						"25 28 30 33 35 38 40"
+			"pull_break_distance"			"425"
+		}
+	}
+
+	"bex_shriek"
+	{
+		"BaseClass"						"bex_shriek"
+		"MaxLevel"						"7"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"LinkedAbility"					"bex_shriek_stop"
+		"AbilityCastRange"				"1100"
+		"AbilityCastPoint"				"0.3"
+		"AbilityCastAnimation"			"ACT_DOTA_CHANNEL_ABILITY_3"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"AbilityDuration"				"4.0"
+		"AbilityChannelTime"			"4.0"
+		"AbilityManaCost"				"100 110 120 130 140 150 160"
+		"AbilityValues"
+		{
+			"AbilityCooldown"				"21 19.5 18 16.5 15 13.5 12"
+			"projectile_count"				"20"
+			"projectile_speed"				"1500"
+			"projectile_width_start"		"80"
+			"projectile_width_end"
+			{
+				"value"						"300"
+				"affected_by_aoe_increase"	"1"
+			}
+			// урон снаряда; 20 снарядов за 4 с = 5 в секунду
+			"damage"
+			{
+				"value"						"10 20 30 40 50 60 70"
+				"special_bonus_unique_bex_shriek_damage"	"+8"
+			}
+			"aa_base_damage"				"0"
+			"attack_pct"					"8 10 12 14 16 18 20"
+			"damage_per_second_tooltip"		"50 100 150 200 250 300 350"
+			"attack_dps_pct"				"40 50 60 70 80 90 100"
+			"madness"						"4.0"
+			"madness_per_second_tooltip"	"20"
+			"projectile_vision"				"200"
+			"turn_rate"						"70"
+			"permanent_radial_shriek"		"0"
+			"radial_blast_penalty"
+			{
+				"value"						"0"
+				"display_type"				"kDebuffPercentage"
+			}
+			"radial_blast_speed"			"750"
+			"radial_blast_radius"
+			{
+				"value"						"550"
+				"affected_by_aoe_increase"	"1"
+			}
+			"radial_blast_wave_thickness"	"150"
+			"shuffle_parameter_blend_per_second"	"3"
+		}
+	}
+
+	"bex_tendril"
+	{
+		"BaseClass"						"bex_tendril"
+		"MaxLevel"						"1"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityValues"
+		{
+			"tentacle_health"				"60"
+			"hits_to_destroy_tooltip"		"15"
+			"initial_cooldown"				"1.5"
+			"attack_rate_tooltip"			"1.5"
+			"damage"						"350"
+			"aa_base_damage"				"0"
+			"attack_pct"					"100"
+			"attack_range"					"800"
+			"madness_on_hit"				"15"
+			"slow_duration"					"0.25"
+			"slow_pct"						"-100"
+			"spawn_projectile_speed"		"2000"
+		}
+	}
+
+	"bex_howling_mass"
+	{
+		"BaseClass"						"bex_howling_mass"
+		"MaxLevel"						"7"
+		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"HasShardUpgrade"				"1"
+		"AbilityManaCost"				"200 275 350 425 500 575 650"
+		"AbilityCastPoint"				"1.0"
+		"AbilityValues"
+		{
+			"AbilityCooldown"
+			{
+				"value"						"110 106 103 100 96 93 90"
+				"special_bonus_unique_bex_howling_mass_cooldown"	"-15"
+			}
+			"transform_duration"			"0.5"
+			"duration"
+			{
+				"value"						"12 12.5 13 13.5 14 14.5 15"
+				"special_bonus_unique_bex_howling_mass_duration"	"+3"
+			}
+			// барьер: shield_base + shield_hp_pct% макс. ХП
+			"shield_base"
+			{
+				"value"						"300 600 900 1200 1500 1800 2100"
+				"special_bonus_unique_bex_howling_mass_shield_base"	"+550"
+			}
+			"aa_base_damage"				"0"
+			"shield_hp_pct"					"60 70 80 90 100 110 120"
+			"status_resistance"
+			{
+				"value"						"0"
+				"special_bonus_unique_bex_howling_mass_status_resistance"	"+20"
+			}
+			"slow_resistance"				"100"
+			"max_velocity"					"550.0"
+			"constant_movement_force"		"500"
+			"tentacle_cooldown"				"0.3"
+			"tentacle_min_distance"			"300.0"
+			"tentacle_max_distance"			"800.0"
+			"tentacle_duration"				"3.0"
+			"tentacle_pull_delay"			"0.2"
+			"tentacle_strength_ramp_time"	"0.4"
+			"tentacle_spring_k"				"5.0"
+			"tentacle_initial_rest_length_mult"	"0.25"
+			"resistance_coefficient"		"0.0100"
+			"resistance_coefficient_while_engorging"	"0.0800"
+			"resistance_power"				"2.0"
+			"mass_while_engorging"			"8.0"
+			"break_distance"				"425"
+			"horror_release_interval"
+			{
+				"value"						"0"
+				"special_bonus_shard"		"0.05"
+			}
+			// шард: ужас за каждые 10% барьера = 10% от shield_base + 10% от shield_hp_pct
+			"horror_release_threshold"
+			{
+				"value"						"0"
+				"special_bonus_shard"		"+30 +60 +90 +120 +150 +180 +210"
+			}
+			// без шарда ужасы не выпускаются (horror_release_interval 0), процент виден в тултипе шарда
+			"threshold_hp_pct"				"6 7 8 9 10 11 12"
+			"knockback_self_duration"		"0.3"
+			"knockback_self_distance"		"200"
+			"knockback_self_height"			"0"
+			"damage_tick_rate"				"0.25"
+			"damage_per_second"				"100 160 220 280 340 400 460"
+			"attack_dps_pct"				"40 42 43 45 47 48 50"
+			"damage_radius"
+			{
+				"value"						"300"
+				"affected_by_aoe_increase"	"1"
+			}
+			"madness_per_second"			"20"
+			"tree_destroy_radius"			"300"
+			"permanent_radial_shriek"		"0"
+			"model_scale_animate_time"		"0.2"
+		}
+	}
+
+	"bex_engorge"
+	{
+		"BaseClass"						"bex_engorge"
+		"MaxLevel"						"7"
+		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value"						"400"
+				"affected_by_aoe_increase"	"1"
+			}
+			"engorge_duration"				"2.0"
+			"engorge_damage"
+			{
+				"value"						"150 225 300 375 450 525 600"
+				"DamageTypeTooltip"			"DAMAGE_TYPE_MAGICAL"
+			}
+			"aa_base_damage"				"0"
+			"attack_pct"					"100"
+			"engorge_madness"				"25"
+			"knockback_reduction"
+			{
+				"value"						"40"
+				"display_type"				"kBuffPercentage"
+			}
+			"knockback_enemy_angle_variance"	"60"
+			"knockback_enemy_duration"		"0.5"
+			"knockback_enemy_distance"		"250"
+			"knockback_enemy_height"		"300"
+			"knockback_magnitude_variance"	"0.6"
+			"modelscale"					"30"
+			"break_distance"				"425"
+			// талант: барьер за каждого съеденного героя = 350 + 10% макс. ХП Bex
+			"shield_per_hero"
+			{
+				"value"						"0"
+				"special_bonus_unique_bex_engorge_shield_per_hero"	"350"
+			}
+			"shield_hero_hp_pct"
+			{
+				"value"						"0"
+				"special_bonus_unique_bex_engorge_shield_per_hero"	"10"
+			}
+		}
+	}
+
+	"bex_madness"
+	{
+		"BaseClass"						"bex_madness"
+		"MaxLevel"						"1"
+		"Innate"						"1"
+		"AbilityValues"
+		{
+			"max_madness"					"100"
+			"debuff_duration"
+			{
+				"value"						"2.5"
+				"special_bonus_unique_bex_madness_debuff_duration"	"+1.0"
+			}
+			"madness_recovery_delay"		"6.0"
+			"madness_recovery_rate"			"20.0"
+			// 10 + 1 за 20 уровней: на 100-м 15, как у ванили на 30-м
+			"madness_on_hit"
+			{
+				"value"						"10"
+				"hero_levelup"				"+1"
+				"levelup_interval"			"20"
+			}
+			"victim_madness_on_hit"			"10"
+			"force_attack_buffer"			"200"
+			"attack_speed"					"150"
+			"attack_range_bonus"			"150"
+			"attack_damage_pct"				"35"
+			"attack_range_min"				"600"
+			// ваниль 20 + 8/ур. (260 на 30-м) -> 260 на нашем 100-м
+			"bonus_magic_damage"
+			{
+				"value"						"20"
+				"hero_levelup"				"+12"
+				"levelup_interval"			"5"
+			}
+			"movement_speed_pct"			"35"
+			"tick_interval"					"0.05"
+			"magic_resist_debuff_per_stack"
+			{
+				"value"						"0"
+				"special_bonus_unique_bex_madness_magic_resist_debuff_per_stack"	"0.2"
+			}
+			"fake_self_attack_lifetime"		"0.8"
+			"ability_draft_spell_damage_madness"	"3"
+			"display_overhead_numbers"		"1"
+			"display_health_bar_fx"			"1"
+		}
+	}
+}

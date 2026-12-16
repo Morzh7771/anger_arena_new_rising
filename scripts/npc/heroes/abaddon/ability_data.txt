@@ -123,12 +123,10 @@ DOTAAbilities
 			"target_damage"
 			{
 				"value"			"140.0 200.0 260.0 320.0 380.0 440.0 500.0"
-				"special_bonus_unique_abaddon_2"	"+100"
 			}
 			"heal_amount"
 			{
 				"value"			"140.0 200.0 260.0 320.0 380.0 440.0 500.0"
-				"special_bonus_unique_abaddon_2"	"+100"
 			}			
 			
 			"effect_radius"
@@ -149,18 +147,15 @@ DOTAAbilities
 			"damage_heal"
 			{
 				"value"				"95 170 245 320 395 470 545"
-				"special_bonus_unique_abaddon_2"				"+35"
 			}
 			"perform_attack"
 			{
 				"value"				"0"
-				"special_bonus_unique_abaddon_2"				"0"
 				"special_bonus_scepter"			"1"
 			}
 			"damage_percentage_on_perform_attack"
 			{
 				"value"				"0"
-				"special_bonus_unique_abaddon_2"				"0"
 				"special_bonus_scepter"			"+100"
 			}
 			"AbilityCastRange"
@@ -238,14 +233,13 @@ DOTAAbilities
 				"value"				"0"
 				"special_bonus_shard"				"75"
 			}
-			"absorb_damage_aoe"
+			// талант "+2 заряда" (special_bonus_unique_abaddon_2, как в 7.42)
+			"AbilityCharges"
 			{
 				"value"				"0"
-				"special_bonus_shard"				"675"
-				"affected_by_aoe_increase"				"1"
-				"CalculateSpellDamageTooltip"				"0"
-				"DamageTypeTooltip"				"DAMAGE_TYPE_NONE"
+				"special_bonus_unique_abaddon_2"				"+2"
 			}
+			"AbilityChargeRestoreTime"				"11.0 10.5 10.0 9.5 9.0 8.5 8.0"
 			"AbilityCharges"
 			{
 				"value"				"0"

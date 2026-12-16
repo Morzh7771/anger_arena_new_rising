@@ -19,6 +19,8 @@ AA_STAT_SCALING.pudge_rot          = { stat = "str", base = "rot_damage", keys =
 AA_STAT_SCALING.item_radiance      = { stat = "all", base = "aura_damage", mult = 100, keys = { aura_damage = "aura_damage_stats" } }
 AA_STAT_SCALING.item_radiance_2    = AA_STAT_SCALING.item_radiance
 AA_STAT_SCALING.item_radiance_3    = AA_STAT_SCALING.item_radiance
+-- Charon Overload: урон = damage_constant + damage_for_mana_pct% макс. маны; строка "УРОН:" в тултипе - итог
+AA_STAT_SCALING.charon_overload    = { stat = "max_mana", base = "damage_constant", keys = { damage_constant = "damage_for_mana_pct" } }
 
 -- перевод со старой схемы percent_damage.lua (разовый урон и урон за тик)
 AA_STAT_SCALING.bloodseeker_blood_bath = { stat = "agi", base = "damage", keys = { damage = true } }
@@ -95,7 +97,8 @@ AA_STAT_SCALING.ember_spirit_flame_guard = { stat = "agi", base = "damage_per_se
 AA_STAT_SCALING.ember_spirit_searing_chains = { stat = "agi", base = "damage_per_second", keys = { damage_per_second = true } }
 AA_STAT_SCALING.batrider_firefly = { stat = "all", base = "damage_per_second", keys = { damage_per_second = true } }
 AA_STAT_SCALING.crystal_maiden_frostbite = { stat = "int", base = "damage_per_second", keys = { damage_per_second = true } }
-AA_STAT_SCALING.dark_seer_ion_shell = { stat = "str", base = "damage_per_second", keys = { damage_per_second = true } }
+AA_STAT_SCALING.dark_seer_ion_shell = { stat = "all", base = "damage_per_second", keys = { damage_per_second = true } }	-- в секунду
+AA_STAT_SCALING.dark_seer_vacuum = { stat = "all", base = "damage", keys = { damage = true } }
 AA_STAT_SCALING.dragon_knight_fireball = { stat = "str", base = "damage", keys = { damage = true } }
 AA_STAT_SCALING.earth_spirit_magnetize = { stat = "str", base = "damage_per_second", keys = { damage_per_second = true } }
 AA_STAT_SCALING.night_stalker_crippling_fear = { stat = "str", base = "dps", keys = { dps = true } }
@@ -211,3 +214,16 @@ AA_STAT_SCALING.sniper_headshot = { stat = "attack", base = "damage", keys = { d
 -- 1.11g: старая схема давала 50% интеллекта на каждый тик (0.25 с) -> 200% в секунду, лечение идёт от урона
 AA_STAT_SCALING.pugna_life_drain = { stat = "int", base = "health_drain", keys = { health_drain = true, ally_healing = true } }
 AA_STAT_SCALING.shadow_shaman_shackles = { stat = "int", base = "total_damage", keys = { total_damage = true } }	-- хил = heal_percentage от урона, растёт сам
+
+-- Bex: урон от интеллекта и атаки, барьер ульты от макс. ХП.
+-- key_stat: свой стат для отдельного ключа (иначе cfg.stat). Shriek: attack_pct за снаряд (5 снарядов/с).
+AA_STAT_SCALING.bex_cosmic_horrors = { stat = "int", base = "impact_damage", keys = { impact_damage = true } }
+AA_STAT_SCALING.bex_eldritch_grasp = { stat = "int", base = "pull_damage", keys = { pull_damage = "pull_int_pct", damage_per_second = "dps_int_pct" } }	-- в секунду
+AA_STAT_SCALING.bex_shriek = { stat = "attack", base = "damage", keys = { damage = "attack_pct", damage_per_second_tooltip = "attack_dps_pct" } }
+AA_STAT_SCALING.bex_tendril = { stat = "attack", base = "damage", keys = { damage = "attack_pct" } }
+AA_STAT_SCALING.bex_howling_mass = { stat = "attack", base = "damage_per_second",
+	keys = { damage_per_second = "attack_dps_pct", shield_base = "shield_hp_pct", horror_release_threshold = "threshold_hp_pct" },
+	key_stat = { shield_base = "max_health", horror_release_threshold = "max_health" } }
+AA_STAT_SCALING.bex_engorge = { stat = "attack", base = "engorge_damage",
+	keys = { engorge_damage = "attack_pct", shield_per_hero = "shield_hero_hp_pct" },
+	key_stat = { shield_per_hero = "max_health" } }

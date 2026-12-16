@@ -37,11 +37,13 @@ function mod:GetModifierBaseAttackTimeConstant()
 	return self.bat
 end
 
-function mod:GetModifierTotalDamageOutgoing_Percentage()
+function mod:GetModifierTotalDamageOutgoing_Percentage(params)
+	-- physicalOnly (винтовка): бонус только к физическому урону, не к заклинаниям
+	if self.physicalOnly and params and params.damage_type ~= DAMAGE_TYPE_PHYSICAL then return 0 end
 	return self.damageModifier
 end
 
-function MakeBaseGunModifier( rangeBonusName, batName, damageModifierName )
+function MakeBaseGunModifier( rangeBonusName, batName, damageModifierName, physicalOnly )
 	local result = class({})
 
 	for i,x in pairs(mod) do
@@ -51,6 +53,10 @@ function MakeBaseGunModifier( rangeBonusName, batName, damageModifierName )
 	result.batName 			  = batName
 	result.damageModifierName = damageModifierName
 	result.rangeBonusName 	  = rangeBonusName
+	result.physicalOnly 	  = physicalOnly == true
+	-- BAT стойки задаётся как есть, даже если он больше базового (винтовка 1.85):
+	-- modifier_bat иначе брал min() с базой и стойка не меняла скорость атаки (2026-12-14)
+	result.AA_BAT_FORCE 	  = true
 
 	return result
 end

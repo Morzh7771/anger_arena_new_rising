@@ -25,8 +25,8 @@ sys.stdout.reconfigure(encoding='utf-8', errors='replace')
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 HEROES = os.path.join(ROOT, 'scripts', 'npc', 'heroes')
-PATCH_HEROES = r"C:\Users\admin\Desktop\Dota 2 7.42\scripts\npc\npc_heroes.txt"
-PATCH_ABILS = r"C:\Users\admin\Desktop\Dota 2 7.42\scripts\npc\heroes"
+PATCH_HEROES = r"C:\Users\admin\dota_vanilla\scripts\npc\npc_heroes.txt"
+PATCH_ABILS = r"C:\Users\admin\dota_vanilla\scripts\npc\heroes"
 
 _v = {'__file__': os.path.join(HERE, 'validate.py')}
 _src = open(os.path.join(HERE, 'validate.py'), encoding='utf-8').read().split('def check_hero(')[0]

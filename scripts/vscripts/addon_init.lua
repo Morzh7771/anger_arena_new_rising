@@ -54,6 +54,7 @@ LinkLuaModifier("modifier_aa_match_freeze", "modifiers/match/modifier_aa_match_f
 LinkLuaModifier("modifier_aa_match_removed", "modifiers/match/modifier_aa_match_removed", LUA_MODIFIER_MOTION_NONE)
 -- "Отстающая команда" - механика камбэка (lib/economy/underdog.lua)
 LinkLuaModifier("modifier_aa_underdog", "modifiers/modifier_aa_underdog", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_aa_dominating", "modifiers/modifier_aa_dominating", LUA_MODIFIER_MOTION_NONE)
 -- мана выше 65 535: видимый бафф с настоящими числами (1.11f)
 LinkLuaModifier("modifier_aa_mana_display", "modifiers/modifier_aa_mana_display", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_aa_stat_scaling", "modifiers/modifier_aa_stat_scaling", LUA_MODIFIER_MOTION_NONE)
@@ -221,6 +222,9 @@ LinkLuaModifier("modifier_phantom_assassin_fan_of_knives_aa", "heroes/phantom_as
 LinkLuaModifier("modifier_phantom_assassin_fan_of_knives_ring_aa", "heroes/phantom_assassin/phantom_assassin_fan_of_knives", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_bloodseeker_rupture_aa", "heroes/bloodseeker/bloodseeker_rupture", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_bloodseeker_bloodrage_aa", "heroes/bloodseeker/bloodseeker_bloodrage", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_dawnbreaker_fire_wreath_aa", "heroes/dawnbreaker/dawnbreaker_fire_wreath_aa", LUA_MODIFIER_MOTION_HORIZONTAL)
+LinkLuaModifier("modifier_dawnbreaker_fire_wreath_aa_slow", "heroes/dawnbreaker/dawnbreaker_fire_wreath_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_dawnbreaker_fire_wreath_aa_proc", "heroes/dawnbreaker/dawnbreaker_fire_wreath_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_huskar_life_break_aa_charge", "heroes/huskar/huskar_life_break", LUA_MODIFIER_MOTION_HORIZONTAL)
 LinkLuaModifier("modifier_huskar_life_break_aa_slow", "heroes/huskar/huskar_life_break", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_huskar_life_break_aa_taunt", "heroes/huskar/huskar_life_break", LUA_MODIFIER_MOTION_NONE)
@@ -246,3 +250,16 @@ LinkLuaModifier("modifier_enigma_black_hole_pull_scepter_aa", "heroes/enigma/eni
 LinkLuaModifier("modifier_ringmaster_the_box_buff_aa", "heroes/ringmaster/ringmaster_the_box", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_scepter_charges_aa", "modifiers/modifier_scepter_charges_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_possessed_lifesteal", "creeps/boss/possessed/modifiers/modifier_possessed_lifesteal", LUA_MODIFIER_MOTION_NONE)
+
+-- префиксы элитов (тест, в игру не подключены): модификаторы нужны и клиенту
+require('lib/spawners/elite_affixes')
+
+-- заряды Дагона за убийства: модификатор нужен и клиенту
+require('items/dagon_kills')
+LinkLuaModifier("modifier_gyrocopter_wingmen_aa", "heroes/gyrocopter/gyrocopter_wingmen_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_gyrocopter_wingman_aa_unit", "heroes/gyrocopter/gyrocopter_wingmen_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_mars_arena_warriors_aa", "heroes/mars/mars_arena_warriors_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_mars_arena_warrior_aa_unit", "heroes/mars/mars_arena_warriors_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_axe_helix_rotor_aa_frenzy", "heroes/axe/axe_helix_rotor_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_slardar_crush_wave_aa", "heroes/slardar/slardar_crush_wave_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_slardar_crush_wave_aa_slow", "heroes/slardar/slardar_crush_wave_aa", LUA_MODIFIER_MOTION_NONE)

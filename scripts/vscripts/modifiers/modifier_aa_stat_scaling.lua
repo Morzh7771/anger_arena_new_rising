@@ -26,7 +26,7 @@ function modifier_aa_stat_scaling:DeclareFunctions()
 	}
 end
 
-local function StatValue(hero, stat)
+local function StatValue(hero, stat, mod)
 	if stat == "int" then return hero:GetIntellect(false) end
 	if stat == "str" then return hero:GetStrength() end
 	if stat == "agi" then return hero:GetAgility() end
@@ -34,8 +34,15 @@ local function StatValue(hero, stat)
 	if stat == "armor" then return hero:GetPhysicalArmorValue(false) end
 	-- урон атаки: средний итоговый (база + бонусы). Читается под self.lock, иначе бонус
 	-- самого прока (Jinada/Tidebringer дают урон к атаке) зациклил бы подмену.
-	if stat == "attack" then return hero:GetAverageTrueAttackDamage(nil) end
+	-- на клиенте метода нет: сервер кладёт урон атаки в стаки модификатора (OnIntervalThink)
+	if stat == "attack" then
+		if IsServer() and hero.GetAverageTrueAttackDamage then return hero:GetAverageTrueAttackDamage(nil) end
+		if IsServer() then return (hero:GetDamageMin() + hero:GetDamageMax()) / 2 end
+		return mod and mod:GetStackCount() or 0
+	end
 	if stat == "primary" then return hero.GetPrimaryStatValue and hero:GetPrimaryStatValue() or 0 end
+	if stat == "max_mana" then return hero:GetMaxMana() end
+	if stat == "max_health" then return hero:GetMaxHealth() end
 	return 0
 end
 
@@ -52,6 +59,11 @@ end
 
 function modifier_aa_stat_scaling:OnIntervalThink()
 	local parent = self:GetParent()
+	self.lock = true
+	local atk = parent.GetAverageTrueAttackDamage and parent:GetAverageTrueAttackDamage(nil)
+		or (parent:GetDamageMin() + parent:GetDamageMax()) / 2
+	self:SetStackCount(math.floor(atk + 0.5))
+	self.lock = false
 	for slot = 0, 8 do
 		local item = parent:GetItemInSlot(slot)
 		local cfg = item and SCALING[item:GetAbilityName()]
@@ -102,12 +114,20 @@ function modifier_aa_stat_scaling:GetModifierOverrideAbilitySpecialValue(p)
 	local ability, key, level = p.ability, p.ability_special_value, p.ability_special_level
 
 	-- пока читаем базу, свой оверрайд выключен: так база берётся вместе с талантами
+	-- lock снимается и при ошибке: иначе ломаются все скиллы героя
 	self.lock = true
+	local ok, pct, base, stat = pcall(function()
 	local pctKey = type(cfg.keys[key]) == "string" and cfg.keys[key] or "damage_pct"
 	local pct = key ~= BASE_KEY and (ability:GetLevelSpecialValueFor(pctKey, level) or 0) or 0
 	local base = ability:GetLevelSpecialValueFor(key == BASE_KEY and cfg.base or key, level) or 0
-	local stat = key ~= BASE_KEY and StatValue(self:GetParent(), cfg.stat) or 0
+	local stat = key ~= BASE_KEY and StatValue(self:GetParent(), cfg.key_stat and cfg.key_stat[key] or cfg.stat, self) or 0
+	return pct, base, stat
+	end)
 	self.lock = false
+	if not ok then
+		if not self.err_logged then self.err_logged = true; print("[stat_scaling] " .. tostring(pct)) end
+		return 0
+	end
 
 	if key == BASE_KEY then return base end
 	-- целое: в тултипе без десятых

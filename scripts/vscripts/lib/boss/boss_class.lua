@@ -262,6 +262,8 @@ function BossClass:GetDeathCount()
 	return self.deathCount + 1
 end
 
+local BOSS_KILL_MADSTONES = 10
+
 function BossClass:OnDeath(killerTeam,killer)
 	local unit = self.unit
 
@@ -315,6 +317,14 @@ function BossClass:OnDeath(killerTeam,killer)
 			hero:AddExperience(bountyExp/2, DOTA_ModifyXP_RoshanKill, false, true)
 		end
 	end)
+
+	-- безумруды: каждому в команде убившего (2026-12-14). Через _Grant - с тем же
+	-- потолком "не больше, чем нужно на крафт", что и у кемпов
+	if MadstoneSystem and MadstoneSystem.enabled and (killerTeam == DOTA_TEAM_GOODGUYS or killerTeam == DOTA_TEAM_BADGUYS) then
+		TeamHelper:ApplyForPlayers(killerTeam, function(pid)
+			pcall(MadstoneSystem._Grant, MadstoneSystem, pid, BOSS_KILL_MADSTONES)
+		end)
+	end
 
 	-- усталость: ещё стак -30% урона по боссам на базовое время респавна этого босса
 	local fatigue = self.spawnInterval or 0

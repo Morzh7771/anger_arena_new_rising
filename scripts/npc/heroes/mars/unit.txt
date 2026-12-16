@@ -1,0 +1,35 @@
+// Юниты Mars. Подключается через #base в scripts/npc/npc_units_custom.txt.
+"DOTAUnits"
+{
+	// Боец Arena of Blood (2026-12-15), Lua: vscripts/heroes/mars/mars_arena_warriors_aa.lua
+	// Урон и скорость задаёт модификатор (доля атаки Mars, атака раз в секунду, 400 бег)
+	"npc_aa_mars_arena_warrior"
+	{
+		"BaseClass"					"npc_dota_creature"
+		"Model"						"models/heroes/mars/mars_soldier.vmdl"
+		"ModelScale"				"1"
+		"Level"						"1"
+		"UnitRelationshipClass"		"DOTA_NPC_UNIT_RELATIONSHIP_TYPE_DEFAULT"
+		"AttackCapabilities"		"DOTA_UNIT_CAP_MELEE_ATTACK"
+		"AttackDamageMin"			"1"
+		"AttackDamageMax"			"1"
+		"AttackRate"				"1"
+		"AttackAnimationPoint"		"0.3"
+		"AttackAcquisitionRange"	"600"
+		"AttackRange"				"150"
+		"MovementCapabilities"		"DOTA_UNIT_CAP_MOVE_GROUND"
+		"MovementSpeed"				"400"
+		"MovementTurnRate"			"1.0"
+		"StatusHealth"				"1000"
+		"StatusMana"				"0"
+		"BountyXP"					"0"
+		"BountyGoldMin"				"0"
+		"BountyGoldMax"				"0"
+		"VisionDaytimeRange"		"600"
+		"VisionNighttimeRange"		"600"
+		"BoundsHullName"			"DOTA_HULL_SIZE_SMALL"
+		"TeamName"					"DOTA_TEAM_NEUTRALS"
+		"CombatClassAttack"			"DOTA_COMBAT_CLASS_ATTACK_HERO"
+		"CombatClassDefend"			"DOTA_COMBAT_CLASS_DEFEND_HERO"
+	}
+}

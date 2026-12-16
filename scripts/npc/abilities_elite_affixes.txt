@@ -1,0 +1,142 @@
+// Префиксы элитных крипов (2026-12-15), в игру не подключены. Lua: lib/spawners/elite_affixes.lua
+"DOTAAbilities"
+{
+	"elite_affix_volatile"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"techies_land_mines"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"delay"		"1.5"
+			"radius"		"300"
+			"damage_pct"		"25"
+		}
+	}
+	"elite_affix_frozen"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"crystal_maiden_frostbite"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"attack_slow"		"30"
+			"attack_slow_duration"		"2"
+			"pool_radius"		"250"
+			"pool_slow"		"40"
+			"pool_duration"		"3"
+		}
+	}
+	"elite_affix_vampiric"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"life_stealer_feast"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"lifesteal"		"40"
+			"heal_radius"		"500"
+			"heal_pct"		"2"
+		}
+	}
+	"elite_affix_shielded"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"abaddon_aphotic_shield"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"shield_pct"		"25"
+			"regen_delay"		"4"
+		}
+	}
+	"elite_affix_splitting"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"venomancer_plague_ward"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"copies"		"2"
+			"copy_health_pct"		"30"
+		}
+	}
+	"elite_affix_thorns"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"centaur_return"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"return_pct"		"25"
+		}
+	}
+	"elite_affix_swift"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"antimage_blink"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"movespeed"		"40"
+			"blink_cooldown"		"6"
+			"blink_min"		"350"
+			"blink_max"		"900"
+		}
+	}
+	"elite_affix_commander"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"vengefulspirit_command_aura"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"radius"		"600"
+			"damage_pct"		"25"
+			"attack_speed"		"50"
+		}
+	}
+	"elite_affix_storm"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"zuus_arc_lightning"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"interval"		"4"
+			"radius"		"600"
+			"targets"		"3"
+			"damage_pct"		"8"
+		}
+	}
+	"elite_affix_gilded"
+	{
+		"BaseClass"			"ability_lua"
+		"ScriptFile"			"lib/spawners/elite_affixes"
+		"AbilityTextureName"	"alchemist_goblins_greed"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"			"1"
+		"AbilityValues"
+		{
+			"bounty_mult"		"3"
+		}
+	}
+}

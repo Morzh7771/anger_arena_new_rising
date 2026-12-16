@@ -2,6 +2,7 @@
 -- бонус дальности), плюс лечение владельца на active_heal% нанесённого урона.
 -- Dagon 7 (AoE) - items/item_dagon_custom.lua.
 
+require("items/dagon_kills")
 LinkLuaModifier("modifier_item_dagon_aa", "items/item_dagon_aa", LUA_MODIFIER_MOTION_NONE)
 
 item_dagon_aa = class({
@@ -20,7 +21,7 @@ function item_dagon_aa:OnSpellStart()
 	caster:EmitSound("DOTA_Item.Dagon.Activate")
 	target:EmitSound("DOTA_Item.Dagon5.Target")
 
-	local damage = self:GetSpecialValueFor("damage")
+	local damage = self:GetSpecialValueFor("damage") * DagonKills:Mult(caster) -- заряды за убийства (items/dagon_kills.lua)
 
 	local fx = ParticleManager:CreateParticle("particles/items_fx/dagon.vpcf", PATTACH_RENDERORIGIN_FOLLOW, caster)
 	ParticleManager:SetParticleControlEnt(fx, 0, caster, PATTACH_POINT_FOLLOW, "attach_attack1", caster:GetAbsOrigin(), false)
@@ -31,6 +32,7 @@ function item_dagon_aa:OnSpellStart()
 
 	if target:TriggerSpellAbsorb(self) then return end
 
+	DagonKills:OnHit(caster, target)
 	local dealt = ApplyDamage({ attacker = caster, victim = target, ability = self, damage = damage, damage_type = DAMAGE_TYPE_MAGICAL })
 	local heal = (dealt or 0) * self:GetSpecialValueFor("active_heal") / 100
 	if heal > 0 then caster:Heal(heal, self) end

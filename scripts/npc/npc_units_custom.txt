@@ -56,6 +56,8 @@
 #base heroes/witch_doctor/unit.txt
 #base heroes/abyssal_underlord/unit.txt
 #base heroes/muerta/unit.txt
+#base heroes/mars/unit.txt
+#base heroes/bex/unit.txt
 #base neutral_creeps_unit.txt
 "DOTAUnits"
 {	
@@ -1325,15 +1327,15 @@
 		"Ability8" 					""
 		
 		"ArmorPhysical" 			"0" 
-		"MagicalResistance" 		"35"
+		"MagicalResistance" 		"30"
 		
 		"AttackCapabilities" 		"DOTA_UNIT_CAP_MELEE_ATTACK"
 		"AttackDamageMin" 			"0"
 		"AttackDamageMax" 			"0"
 		"AttackRate" 				"0.7" 
 		"AttackAnimationPoint" 		"0.7" 
-		"AttackAcquisitionRange" 	"300" 
-		"AttackRange" 				"240" 
+		"AttackAcquisitionRange" 	"380" 
+		"AttackRange" 				"320" 
 		"ProjectileModel" 			"" 
 		"ProjectileSpeed" 			""
 		"HealthBarOffset"           "500"		
@@ -2633,7 +2635,7 @@
 		// Armor
 		//----------------------------------------------------------------
 		"ArmorPhysical"				"20"			// Physical protection.
-		"MagicalResistance"				"55"									// Magical protection (percentage).
+		"MagicalResistance"				"50"									// Magical protection (percentage).
 
 		// Attack
 		//----------------------------------------------------------------

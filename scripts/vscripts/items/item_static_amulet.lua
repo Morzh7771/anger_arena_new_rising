@@ -98,6 +98,7 @@ local blocked_abilities = {
     ["item_tome_int_60"] = 1,
     ["item_tome_lvlup"] = 1,
     ["item_tome_med"] = 1,
+    ["item_tome_med_big"] = 1,
     ["item_branches"] = 1,
     ["item_tome_un_3"] = 1,
     ["item_tome_un_6"] = 1,

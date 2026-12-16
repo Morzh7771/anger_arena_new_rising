@@ -675,6 +675,54 @@
         }
         //special
     }
+    "item_tome_med_big"
+    {       
+        // Большой трактат (2026-12-15): 5 обычных за 5-кратную цену, как большие книги статов
+        // General
+        //-------------------------------------------------------------------------------------------------------------
+        "BaseClass"						"item_datadriven"
+        "ID"							"15605"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+        
+        "AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_FRIENDLY"
+        "AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO"
+        
+        "AbilityTextureName"	        "tome_med"
+
+
+        // Stats
+        //-------------------------------------------------------------------------------------------------------------
+        "AbilityCastPoint"				"0.0"
+        
+        // Item Info
+        //-------------------------------------------------------------------------------------------------------------
+        "ItemCost"						"35000"
+        "ItemAliases"					"medical;book;tome;health;mana;med;книга;жизней;медецинский"
+        "ItemQuality"					"component"
+        "ItemStackable"					"1"
+        "ItemPermanent"					"0"
+        "ItemInitialCharges"			"1"
+        "ItemKillable"                  "1"
+        "ItemSellable"                  "1"
+        "ItemDroppable"                 "1"
+        "ItemPurchasable"				"1"
+
+        
+        "OnSpellStart"
+        {
+            "RunScript"
+            {
+                "Target"			"CASTER"
+                "ScriptFile"		"tome.lua"
+                "Function"			"MedicalTractat"
+                "Count"				"5"
+            }
+            "SpendCharge"
+            {
+            }        
+        }
+        //special
+    }
     //"item_tome_med_2"
     //{       
     //    // General

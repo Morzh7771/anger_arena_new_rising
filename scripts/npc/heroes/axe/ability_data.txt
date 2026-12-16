@@ -283,4 +283,30 @@ DOTAAbilities
 		}
 	
 	}
+	"axe_helix_rotor_aa"
+	{
+		// Raging Rotor (2026-12-15), по сувениру Dark Carnival: Lua vscripts/heroes/axe/axe_helix_rotor_aa.lua
+		// Урон/радиус - текущий уровень Counter Helix
+		"BaseClass"					"ability_lua"
+		"ScriptFile"				"heroes/axe/axe_helix_rotor_aa"
+		"AbilityTextureName"		"axe_counter_helix"
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+		"AbilityUnitDamageType"		"DAMAGE_TYPE_PURE"
+		"IsGrantedByScepter"		"1"
+		"MaxLevel"					"1"
+		"AbilityCastPoint"			"0"
+		"AbilityCooldown"			"0.2"
+		"AbilityManaCost"			"0"
+		"AbilityCharges"			"3"
+		"AbilityChargeRestoreTime"	"4"
+		"AbilityValues"
+		{
+			"spins_per_charge"		"2"
+			"spin_interval"			"0.3"
+			"frenzy_charges"		"3"
+			"frenzy_window"			"2"
+			"frenzy_duration"		"1.5"
+			"frenzy_interval"		"0.25"
+		}
+	}
 }

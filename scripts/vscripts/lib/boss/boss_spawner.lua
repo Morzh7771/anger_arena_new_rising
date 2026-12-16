@@ -3,6 +3,7 @@ require("lib/spawners/camp_respawn_ring")
 require("lib/boss/tormentor_gates")
 
 local TORMENTOR_UNIT = "npc_dota_miniboss_aa"
+local TORMENTOR_HOME_RADIUS = 100
 
 -- ротация: канал телепорта и как часто проверяем, пора ли
 local ROTATION_CHANNEL = 5
@@ -240,6 +241,25 @@ function BossSpawner:SpawnBoss(boss)
 			unit:SetMaxHealth(1)
 			unit:SetHealth(1)
 		end
+
+		-- Торментор стоит на месте. Игроки ловили его идущим к фонтану Dire (агр Radiance,
+		-- толчки) - причину не нашли, поэтому страховка: отошёл от точки спавна дальше
+		-- TORMENTOR_HOME_RADIUS - телепорт назад. Во время толчка/прыжка не трогаем.
+		local home = unit:GetAbsOrigin()
+		local face = unit:GetForwardVector()
+
+		Timers:CreateTimer(0.5, function()
+			if unit:IsNull() or not unit:IsAlive() then return nil end
+
+			if not unit:IsCurrentlyHorizontalMotionControlled()
+				and (unit:GetAbsOrigin() - home):Length2D() > TORMENTOR_HOME_RADIUS then
+				unit:Stop()
+				FindClearSpaceForUnit(unit, home, true)
+				unit:SetForwardVector(face)
+			end
+
+			return 0.5
+		end)
 	end
 
 	unit:AddNewModifier(unit, nil, "modifier_boss_power", { duration = -1 })

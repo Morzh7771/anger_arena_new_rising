@@ -1,3 +1,4 @@
+require("items/dagon_kills")
 LinkLuaModifier("modifier_item_dagon_custom", "items/item_dagon_custom", LUA_MODIFIER_MOTION_NONE)
 
 item_dagon_custom = class({
@@ -52,7 +53,7 @@ function item_dagon_custom:OnSpellStart()
         damage = (self:GetCaster():GetIntellect(false) * int)
     end
 
-    damage = damage + damage_kv
+    damage = (damage + damage_kv) * DagonKills:Mult(self:GetCaster()) -- заряды за убийства (items/dagon_kills.lua)
     --damage = (damage * difference_lvl) + damage_kv    
     
 
@@ -66,6 +67,7 @@ function item_dagon_custom:OnSpellStart()
         ParticleManager:SetParticleControl(dagon_pfx, 3, Vector(0.3, 0, 0))
         ParticleManager:ReleaseParticleIndex(dagon_pfx)
 
+        DagonKills:OnHit(self:GetCaster(), enemy)
         local damage = ApplyDamage({ attacker = self:GetCaster(), victim = enemy, ability = self, damage = damage, damage_type = DAMAGE_TYPE_MAGICAL })
         
         if enemy == self:GetCursorTarget() then 

@@ -26,6 +26,7 @@ AAPick = {
 	n = 0,
 	premium = {},
 	picks = {},
+	hovers = {},         -- pid -> герой, на которого премиум смотрит (серый портрет вверху)
 	applied = {},
 	heroes = {},
 	enabled = {},
@@ -106,12 +107,17 @@ function P:Publish()
 
 	for pid, v in pairs(self.premium) do if v then prem[tostring(pid)] = 1 end end
 
+	local hovers = {}
+
+	for pid, hero in pairs(self.hovers) do hovers[tostring(pid)] = hero end
+
 	CustomNetTables:SetTableValue("aa_pick", "state", {
 		stage = self.stage,
 		ends_at = self.ends_at,
 		n = self.n,
 		premium = prem,
 		picks = picks,
+		hovers = hovers,
 	})
 end
 
@@ -339,9 +345,28 @@ function P:OnSelect(data)
 
 	self:Assign(pid, hero)
 	self:Publish()
-
-	if self:AllPremiumPicked() then self:Next() end
+	-- стадию не закрываем досрочно: премиум досиживает свои T_PREMIUM в окне премиум-пика,
+	-- иначе его выкидывало в ванильный экран, где он мог вернуться и нажать бан (2026-12-14)
 end
+
+-- премиум смотрит героя: остальные видят его портрет серым вверху (как в ванильном драфте)
+function P:OnHover(data)
+	local pid = data and tonumber(data.PlayerID)
+	local hero = data and tostring(data.hero or "")
+
+	if pid == nil or self.stage ~= "premium" or not self.premium[pid] or self.picks[pid] then return end
+	if hero ~= "" and not self.enabled[hero] then return end
+	if (self.hovers[pid] or "") == hero then return end
+
+	self.hovers[pid] = hero ~= "" and hero or nil
+	self:Publish()
+end
+
+CustomGameEventManager:RegisterListener("aa_pick_hover", function(_, data)
+	local ok, err = pcall(P.OnHover, P, data)
+
+	if not ok then print("[AAPick] hover: " .. tostring(err)) end
+end)
 
 CustomGameEventManager:RegisterListener("aa_pick_select", function(_, data)
 	local ok, err = pcall(P.OnSelect, P, data)

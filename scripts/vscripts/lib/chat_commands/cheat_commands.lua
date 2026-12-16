@@ -16,6 +16,7 @@ Cheat lobby commands
  -endgame [radiant|dire] -- закончить игру сейчас (проверка финального экрана)
  -kl [r|d] 50            -- поставить команде счёт убийств (без r/d - своей команде)
  -aa_boss pudge [2]      -- тестовый босс перед героем (2 = как после 2 смертей), -aa_boss_clear, -aa_boss_list
+ -aa_elite [имя|all]     -- элиты со всеми префиксами перед героем, -aa_elite_clear
  -bf                     -- снять с себя (и своих самонов) усталость после убийства боссов
  -alert <id>|all         -- показать себе плашку-алерт (lib/match/hud_alerts.lua), без id - список
 ]]
@@ -144,6 +145,15 @@ end
 
 function Commands:aa_boss_clear(player, arg)
 	BossTest:Clear()
+end
+
+-- элиты с префиксами (lib/spawners/elite_affixes.lua): -aa_elite [имя|all], -aa_elite_clear
+function Commands:aa_elite(player, arg)
+	EliteAffixes:Spawn(player and player:GetAssignedHero(), arg and arg[1])
+end
+
+function Commands:aa_elite_clear(player, arg)
+	EliteAffixes:Clear()
 end
 
 -- снять усталость после убийства боссов (modifier_boss_slayer_fatigue) со

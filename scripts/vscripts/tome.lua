@@ -117,7 +117,8 @@ function MedicalTractat(keys)
 	local n = TakeWholeStack(keys.ability)
 	AddTomeGold(caster, keys.ability, n)
 	CountTome(caster, keys.ability, n)
-	caster.medical_tractates = caster.medical_tractates + n
+	-- Count в KV: сколько обычных трактатов в одной книге (большой трактат - 5)
+	caster.medical_tractates = caster.medical_tractates + n * (tonumber(keys.Count) or 1)
 
 	if MatchTelemetry and MatchTelemetry.OnTome then
 		local ok, err = pcall(MatchTelemetry.OnTome, caster, keys.ability:GetAbilityName(), { tractate = n })

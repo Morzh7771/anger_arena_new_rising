@@ -174,7 +174,7 @@ function DuelController:_StartDuel()
 	end
 
 	local no_refresh_skill = {
-		["faceless_void_chronosphere"] = 15,
+		["faceless_void_chronosphere"] = 20, -- остаток кулдауна на старте дуэли урезается до 20 с
 	}
 	local refresher_shared = {
 		["item_refresher"] = 20, 
@@ -186,9 +186,11 @@ function DuelController:_StartDuel()
 					local ability = hero:GetAbilityByIndex( i )
 					if ability then
 						if no_refresh_skill[ ability:GetAbilityName() ] then
-							if not ability:IsCooldownReady() then  
+							-- не больше N с; если осталось меньше - не трогаем (раньше ставило ровно N и могло удлинить)
+							local cap = no_refresh_skill[ ability:GetAbilityName() ]
+							if not ability:IsCooldownReady() and ability:GetCooldownTimeRemaining() > cap then
 								ability:EndCooldown()
-								ability:StartCooldown(no_refresh_skill[ ability:GetAbilityName()])
+								ability:StartCooldown(cap)
 							end
 						else
 							ability:EndCooldown()

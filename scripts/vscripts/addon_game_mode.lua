@@ -430,6 +430,17 @@ local forbidden_ability_boss = {
 	['item_bloodthorn_3'] = 1,
 	['item_orchid'] = 1,
 }
+-- приручение и перехват: на элитных крипах (EliteAffixes) запрещены
+local forbidden_dominate = {
+	["chen_holy_persuasion"] = 1,
+	["enchantress_enchant"] = 1,
+	["item_helm_of_the_dominator"] = 1,
+	["item_helm_of_the_overlord"] = 1,
+	["item_helm_of_the_overlord_2"] = 1,
+	["item_helm_of_the_overlord_3"] = 1,
+	["life_stealer_infest"] = 1,
+	["item_devour_helm"] = 1,
+}
 local crash_abilities = {
 	["shadow_demon_disruption"] = 1,
 	["obsidian_destroyer_astral_imprisonment"] = 1,
@@ -608,7 +619,7 @@ local is_game_start = false
 local is_game_end = false
 local game_start_for_courier = false
 local had_players_on_both_teams = false
-KILL_LIMIT_CONST = 120
+KILL_LIMIT_CONST = 100 -- 10 убийств на игрока (было 12)
 GOLD_PER_TICK = 0
 
 KILL_LIMIT = 80
@@ -1209,6 +1220,15 @@ function AngelArena:GoldFilter(event)
 		local mult = Underdog:GoldMult(event.player_id_const)
 
 		if mult > 1 then event.gold = math.floor(event.gold * mult) end
+
+		-- лидер: крип с вражеской половины (метка из DamageFilter этого же кадра)
+		if event.reason_const == DOTA_ModifyGold_CreepKill or event.reason_const == DOTA_ModifyGold_NeutralKill then
+			local mark = _G.AA_CREEP_KILL and _G.AA_CREEP_KILL[event.player_id_const]
+			if mark and mark.t == GameRules:GetGameTime() then
+				local m = Underdog:CreepGoldMult(event.player_id_const, mark.side)
+				if m < 1 then event.gold = math.floor(event.gold * m) end
+			end
+		end
 	end
 
 	-- золото за убийство героя для своего килфида (lib/match/kill_feed.lua), до
@@ -2056,6 +2076,17 @@ function AngelArena:DamageFilter(event)
 	if (entindex_victim_const) then victim = EntIndexToHScript(entindex_victim_const) end
 	if (entindex_attacker_const) then attacker = EntIndexToHScript(entindex_attacker_const) end
 
+	-- Смертельный удар по крипу лагеря: запоминаем сторону карты крипа для GoldFilter
+	-- (Underdog:CreepGoldMult - лидер получает меньше золота с крипов вражеской половины).
+	-- Золото за убийство приходит в фильтр в тот же кадр.
+	if Underdog and victim and attacker and victim.spawner_info and damage >= victim:GetHealth() then
+		local pid = attacker.GetPlayerOwnerID and attacker:GetPlayerOwnerID()
+		if pid and pid >= 0 then
+			_G.AA_CREEP_KILL = _G.AA_CREEP_KILL or {}
+			_G.AA_CREEP_KILL[pid] = { side = Underdog:CreepSide(victim), t = GameRules:GetGameTime() }
+		end
+	end
+
 
 
 	-----------------------------------------------------------------------------------------------------
@@ -2398,6 +2429,10 @@ function AngelArena:ExecuteOrderFilterCustom( ord )
 			end
 
 			if forbidden_ability_boss[ability:GetName()] and BossSpawner:IsBoss(target) then
+				return UF_FAIL_DISABLE_HELP
+			end
+
+			if forbidden_dominate[ability:GetName()] and EliteAffixes and EliteAffixes:IsElite(target) then
 				return UF_FAIL_DISABLE_HELP
 			end
 

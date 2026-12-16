@@ -321,6 +321,8 @@ function modifier_visage_familiar_lua:RemoveOnDeath() return true end
 function modifier_visage_familiar_lua:OnCreated()
 	self.cloak = 0
 	self.grave_damage = 0
+	self.chill_ms = 0
+	self.chill_as = 0
 
 	local ability = self:GetAbility()
 	self.range_bonus = ability and (ability:GetSpecialValueFor("familiar_attack_range") - UNIT_BASE_ATTACK_RANGE) or 0
@@ -333,13 +335,15 @@ function modifier_visage_familiar_lua:OnCreated()
 end
 
 function modifier_visage_familiar_lua:AddCustomTransmitterData()
-	return { cloak = self.cloak, grave_damage = self.grave_damage, range_bonus = self.range_bonus }
+	return { cloak = self.cloak, grave_damage = self.grave_damage, range_bonus = self.range_bonus, chill_ms = self.chill_ms, chill_as = self.chill_as }
 end
 
 function modifier_visage_familiar_lua:HandleCustomTransmitterData(data)
 	self.cloak = data.cloak
 	self.grave_damage = data.grave_damage
 	self.range_bonus = data.range_bonus
+	self.chill_ms = data.chill_ms
+	self.chill_as = data.chill_as
 end
 
 -- защита плащом: слои Визажа * damage_reduction, пока птица в радиусе плаща
@@ -391,9 +395,22 @@ function modifier_visage_familiar_lua:OnIntervalThink()
 		invis:Destroy()
 	end
 
-	if cloak ~= self.cloak or grave_damage ~= self.grave_damage then
+	-- Grave Chill: как в доте, украденные скорости получают и птицы в радиусе от Визажа.
+	-- Движок даёт бафф только ванильным фамильярам, наши - свои юниты (2026-12-14)
+	local chill_ms, chill_as = 0, 0
+	local chill = hero:FindAbilityByName("visage_grave_chill")
+
+	if chill and chill:GetLevel() > 0 and hero:HasModifier("modifier_visage_grave_chill_buff")
+		and (hero:GetAbsOrigin() - parent:GetAbsOrigin()):Length2D() <= chill:GetSpecialValueFor("radius") then
+		chill_ms = chill:GetSpecialValueFor("movespeed_bonus")
+		chill_as = chill:GetSpecialValueFor("attackspeed_bonus")
+	end
+
+	if cloak ~= self.cloak or grave_damage ~= self.grave_damage or chill_ms ~= self.chill_ms or chill_as ~= self.chill_as then
 		self.cloak = cloak
 		self.grave_damage = grave_damage
+		self.chill_ms = chill_ms
+		self.chill_as = chill_as
 		self:SendBuffRefreshToClients()
 	end
 end
@@ -404,8 +421,13 @@ function modifier_visage_familiar_lua:DeclareFunctions()
 		MODIFIER_PROPERTY_DAMAGEOUTGOING_PERCENTAGE,
 		MODIFIER_PROPERTY_ATTACK_RANGE_BONUS,
 		MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
+		MODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE,
 		MODIFIER_EVENT_ON_ATTACK_LANDED,
 	}
+end
+
+function modifier_visage_familiar_lua:GetModifierMoveSpeedBonus_Percentage()
+	return self.chill_ms or 0
 end
 
 function modifier_visage_familiar_lua:GetModifierIncomingDamage_Percentage()
@@ -419,7 +441,8 @@ end
 -- 1.11f: скорость атаки птиц
 function modifier_visage_familiar_lua:GetModifierAttackSpeedBonus_Constant()
 	local ability = self:GetAbility()
-	return ability and not ability:IsNull() and ability:GetSpecialValueFor("familiar_attack_speed") or 0
+	local base = ability and not ability:IsNull() and ability:GetSpecialValueFor("familiar_attack_speed") or 0
+	return base + (self.chill_as or 0)
 end
 
 function modifier_visage_familiar_lua:GetModifierAttackRangeBonus()

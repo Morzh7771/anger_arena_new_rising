@@ -59,8 +59,15 @@ end
 function modifier_life_stealer_feast_aa:GetModifierProcAttack_BonusDamage_Physical( params )
 	if IsServer() then
 		if self:GetParent():PassivesDisabled() then return end
-			local leech = params.target:GetMaxHealth() * self.leech_percent
-			local damage = params.target:GetMaxHealth() * self.damage_percent
+			-- 2026-12-15: чем меньше ХП у Lifestealer, тем сильнее Feast: от 100% при полном ХП
+			-- до 100 + low_hp_bonus_pct % при low_hp_threshold % ХП и ниже (линейно)
+			local ab = self:GetAbility()
+			local thr = ab:GetSpecialValueFor("low_hp_threshold")
+			local hp = self:GetParent():GetHealthPercent()
+			local k = math.min(1, math.max(0, (100 - hp) / math.max(1, 100 - thr)))
+			local mult = 1 + ab:GetSpecialValueFor("low_hp_bonus_pct") / 100 * k
+			local leech = params.target:GetMaxHealth() * self.leech_percent * mult
+			local damage = params.target:GetMaxHealth() * self.damage_percent * mult
 		if BossSpawner:IsBoss(params.target) then 
 			damage = damage / 2
 		else 

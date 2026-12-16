@@ -168,16 +168,16 @@ DOTAAbilities
         //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
         {
-            "damage_per_mana"                       "2.2"
-            "damage_per_mana_per_level"             "0.1"
+            // как в 7.42: рост с уровнем героя через hero_levelup. Ванильные +0.1 рассчитаны на 30
+            // уровней (2 -> 4.9), у нас 100: +0.03 (2.2 -> 5.17 на 100-м)
+            "damage_per_mana"
+            {
+                "value"                             "2.2"
+                "hero_levelup"                      "+0.03"
+            }
             "illusion_percentage"                   "60"
 
             "absorption_pct"                        "98"
-            "damage_per_mana_total"
-            {
-                "dynamic_value"         "true"
-            }
-
             // for the Toggle facet
             "aspd_increase_smoothness"                      "0.015"
             "aspd_increase_rate_pct"                    
