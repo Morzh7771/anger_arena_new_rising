@@ -13,7 +13,8 @@ local AFFIX = {
 	volatile  = { color = Vector(255, 120, 30),  fx = "particles/units/heroes/hero_huskar/huskar_burning_spear_debuff.vpcf" },
 	frozen    = { color = Vector(110, 200, 255), fx = "particles/generic_gameplay/generic_frozen.vpcf" },
 	vampiric  = { color = Vector(160, 0, 20),    fx = "particles/items_fx/aura_vlads.vpcf" },
-	shielded  = { color = Vector(255, 215, 60),  fx = "particles/items_fx/immunity_sphere_buff.vpcf" },
+	-- щит Абаддона (Aphotic Shield): читается как щит, а не как Linken's Sphere
+	shielded  = { color = Vector(255, 215, 60),  fx = "particles/units/heroes/hero_abaddon/abaddon_aphotic_shield.vpcf" },
 	splitting = { color = Vector(90, 255, 90),   fx = "particles/units/heroes/hero_venomancer/venomancer_poison_debuff.vpcf" },
 	thorns    = { color = Vector(170, 60, 255),  fx = "particles/units/heroes/hero_centaur/centaur_return_buff.vpcf" },
 	swift     = { color = Vector(240, 240, 255), fx = "particles/items2_fx/phase_boots.vpcf" },
@@ -35,7 +36,7 @@ local ALL_FX = {
 	"particles/items_fx/blink_dagger_end.vpcf",
 	"particles/items_fx/blink_dagger_start.vpcf",
 	"particles/items_fx/chain_lightning.vpcf",
-	"particles/items_fx/immunity_sphere_buff.vpcf",
+	"particles/units/heroes/hero_abaddon/abaddon_aphotic_shield.vpcf",
 	"particles/status_fx/status_effect_frost.vpcf",
 	"particles/units/heroes/hero_ancient_apparition/ancient_ice_vortex.vpcf",
 	"particles/units/heroes/hero_centaur/centaur_return.vpcf",
@@ -80,6 +81,15 @@ local function Fx(path, attach, owner, pos)
 	return p
 end
 
+-- Aphotic Shield как в ваниле: центр на attach_hitloc, CP1 - размер сферы
+local function ShieldFx(path, unit)
+	local p = ParticleManager:CreateParticle(path, PATTACH_ABSORIGIN_FOLLOW, unit)
+	local size = 75 * unit:GetModelScale()
+	ParticleManager:SetParticleControl(p, 1, Vector(size, 0, size))
+	ParticleManager:SetParticleControlEnt(p, 0, unit, PATTACH_POINT_FOLLOW, "attach_hitloc", unit:GetAbsOrigin(), true)
+	return p
+end
+
 --------------------------------------------------------------------------------
 -- Общая база: цвет, эффект, размер, гасит эффект при снятии
 
@@ -93,7 +103,7 @@ function Base:OnCreated()
 	if not IsServer() then return end
 	local p, a = self:GetParent(), AFFIX[self.affix]
 	p:SetRenderColor(a.color.x, a.color.y, a.color.z)
-	self.fx = Fx(a.fx, PATTACH_ABSORIGIN_FOLLOW, p)
+	self.fx = self.affix == "shielded" and ShieldFx(a.fx, p) or Fx(a.fx, PATTACH_ABSORIGIN_FOLLOW, p)
 	if self.Init then self:Init() end
 end
 
@@ -324,14 +334,15 @@ Define("shielded", {
 	Init = function(self)
 		self.max = self:GetParent():GetMaxHealth() * self:V("shield_pct") / 100
 		self.shield, self.last = self.max, 0
-		self:SetStackCount(100)
+		-- стаки = текущие ХП щита: по ним клиент рисует полоску щита (был % - всегда 100)
+		self:SetStackCount(math.ceil(self.shield))
 		self:StartIntervalThink(0.25)
 	end,
 	OnIntervalThink = function(self)
 		if self.shield < self.max and GameRules:GetGameTime() - self.last >= self:V("regen_delay") then
 			self.shield = self.max
-			self:SetStackCount(100)
-			if not self.fx then self.fx = Fx(AFFIX.shielded.fx, PATTACH_ABSORIGIN_FOLLOW, self:GetParent()) end
+			self:SetStackCount(math.ceil(self.shield))
+			if not self.fx then self.fx = ShieldFx(AFFIX.shielded.fx, self:GetParent()) end
 		end
 	end,
 	DeclareFunctions = function() return { MODIFIER_PROPERTY_INCOMING_DAMAGE_CONSTANT } end,
@@ -341,7 +352,7 @@ Define("shielded", {
 		if self.shield <= 0 then return 0 end
 		local absorb = math.min(self.shield, params.damage)
 		self.shield = self.shield - absorb
-		self:SetStackCount(math.ceil(self.shield / self.max * 100))
+		self:SetStackCount(math.ceil(self.shield))
 		if self.shield <= 0 and self.fx then
 			ParticleManager:DestroyParticle(self.fx, false)
 			ParticleManager:ReleaseParticleIndex(self.fx)
