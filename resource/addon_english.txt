@@ -763,8 +763,8 @@
 
 		"DOTA_Tooltip_ability_gun_joe_machine_gun"		"Machine Gun"
 		"DOTA_Tooltip_ability_gun_joe_machine_gun_Description"		"Toggle: Joe switches to a machine gun. Base attack time becomes %bat%, but attack range and base attack damage are reduced. Turns off Rifle."
-		"DOTA_Tooltip_ability_gun_joe_machine_gun_attack_range"		"REDUCING ATTACK RANGE:"
-		"DOTA_Tooltip_ability_gun_joe_machine_gun_damage_decrease_pct"		"%BASE ATTACK DAMAGE:"
+		"DOTA_Tooltip_ability_gun_joe_machine_gun_attack_range"		"ATTACK RANGE REDUCTION:"
+		"DOTA_Tooltip_ability_gun_joe_machine_gun_damage_decrease_pct"		"%BASE ATTACK DAMAGE REDUCTION:"
 
 		"DOTA_Tooltip_ability_gun_joe_rapid"		"Rapid"
 		"DOTA_Tooltip_ability_gun_joe_rapid_Description"		"While Joe has not taken damage from enemy heroes for %cooldown% seconds, he has bonus attack speed and movement speed. The bonus grows with hero level."
@@ -775,7 +775,7 @@
 		"DOTA_Tooltip_ability_gun_joe_rifle"		"Rifle"
 		"DOTA_Tooltip_ability_gun_joe_rifle_Description"		"Toggle: Joe switches to a rifle. Attack range and base attack damage are increased, but base attack time becomes %bat%. Turns off Machine Gun."
 		"DOTA_Tooltip_ability_gun_joe_rifle_attack_range"		"INCREASE ATTACK RANGE:"
-		"DOTA_Tooltip_ability_gun_joe_rifle_damage_increase_pct"		"%BASE ATTACK DAMAGE:"
+		"DOTA_Tooltip_ability_gun_joe_rifle_damage_increase_pct"		"%BASE ATTACK DAMAGE BONUS:"
 		// --- Talents ---
 		"DOTA_Tooltip_ability_special_bonus_unique_gun_joe_calibrated_cast_point"		"{s:bonus_cast_point}s Calibrated Shot Aim Time"
 		"DOTA_Tooltip_ability_special_bonus_unique_gun_joe_explosive_cooldown"		"{s:bonus_AbilityCooldown}s Explosive Bullets Cooldown"
@@ -1236,7 +1236,9 @@ The spire has health pips: %base_hits% + 1 per %mana_per_hit% Lich max mana. Eac
 
 		"DOTA_Tooltip_Ability_lina_dragon_slave_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of Intelligence. The bonus is already included in the ability damage."
 
-		"DOTA_Tooltip_ability_lina_flame_cloak_Description"		"Grants Lina unobstructed movement and increases her spell damage and magic resistance.\n\nWhile the cloak is active, any damage Lina deals has a %echo_chance%%% chance to repeat a random spell of hers (Dragon Slave, Light Strike Array or Laguna Blade) with %echo_damage_pct%%% damage and no stun. Echoes can trigger new echoes. Slow Burn damage does not trigger echoes."
+		"DOTA_Tooltip_ability_lina_flame_cloak_Description"		"Grants Lina unobstructed movement and increases her spell damage and magic resistance.\n\nWhile the cloak is active, any damage Lina deals has a %echo_chance%%% chance to repeat a random spell of hers (Dragon Slave, Light Strike Array or Laguna Blade) with %echo_damage_pct%%% damage and no stun. Any damage Lina deals triggers echoes, echoes included."
+		"DOTA_Tooltip_ability_lina_flame_cloak_Note0"	"Does not trigger from Slow Burn, Desolator and Piercing Blade damage."
+		"DOTA_Tooltip_ability_lina_flame_cloak_echo_cooldown"	"ECHO COOLDOWN:"
 		"DOTA_Tooltip_ability_lina_flame_cloak_echo_chance"		"%ECHO CHANCE:"
 		"DOTA_Tooltip_ability_lina_flame_cloak_echo_damage_pct"		"%ECHO DAMAGE:"
 
