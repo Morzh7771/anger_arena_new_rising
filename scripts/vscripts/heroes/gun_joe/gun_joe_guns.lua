@@ -43,8 +43,11 @@ gun_joe_rifle = make_gun("gun_joe_machine_gun", "modifier_gun_joe_rifle")
 
 --------------------------------------------------------------------------------
 
-local function make_gun_modifier(damage_key)
+local function make_gun_modifier(damage_key, weapon_only)
 	local mod = class({})
+	-- Винтовка: BAT стойки берётся как есть, даже если медленнее базового
+	-- (modifier_bat без AA_BAT_FORCE брал min() с базой и BAT 1.85 не применялся)
+	mod.AA_BAT_FORCE = weapon_only == true
 
 	function mod:IsHidden() return false end
 	function mod:IsPurgable() return false end
@@ -65,16 +68,25 @@ local function make_gun_modifier(damage_key)
 			MODIFIER_PROPERTY_ATTACK_RANGE_BONUS,
 			MODIFIER_PROPERTY_BASE_ATTACK_TIME_CONSTANT,
 			MODIFIER_PROPERTY_TOTALDAMAGEOUTGOING_PERCENTAGE,
+			MODIFIER_PROPERTY_BASEDAMAGEOUTGOING_PERCENTAGE,
 		}
 	end
 
 	function mod:GetModifierAttackRangeBonus() return self.range end
 	function mod:GetModifierBaseAttackTimeConstant() return self.bat end
-	-- Как в Global: множитель на весь исходящий урон, не только на атаки
-	function mod:GetModifierTotalDamageOutgoing_Percentage() return self.damage end
+	-- Винтовка: только бонус к урону атаки (% от базового урона), заклинания и предметы не усиливает.
+	-- Пулемёт: как в Global, множитель на весь исходящий урон.
+	function mod:GetModifierTotalDamageOutgoing_Percentage()
+		if weapon_only then return 0 end
+		return self.damage
+	end
+	function mod:GetModifierBaseDamageOutgoing_Percentage()
+		if weapon_only then return self.damage end
+		return 0
+	end
 
 	return mod
 end
 
 modifier_gun_joe_machine_gun = make_gun_modifier("damage_decrease_pct")
-modifier_gun_joe_rifle = make_gun_modifier("damage_increase_pct")
+modifier_gun_joe_rifle = make_gun_modifier("damage_increase_pct", true)

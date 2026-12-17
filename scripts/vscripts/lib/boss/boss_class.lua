@@ -285,6 +285,9 @@ function BossClass:OnDeath(killerTeam,killer)
 	-- от этого счёта зависит крик "атакуют" (OnDamaged)
 	if killerTeam == DOTA_TEAM_GOODGUYS or killerTeam == DOTA_TEAM_BADGUYS then
 		self.teamKills[killerTeam] = (self.teamKills[killerTeam] or 0) + 1
+		-- все боссы, убитые командой (Pugna: Oblivion Savant)
+		AA_TEAM_BOSS_KILLS = AA_TEAM_BOSS_KILLS or {}
+		AA_TEAM_BOSS_KILLS[killerTeam] = (AA_TEAM_BOSS_KILLS[killerTeam] or 0) + 1
 	end
 
 	local units = FindUnitsInRadius( DOTA_TEAM_NEUTRALS,

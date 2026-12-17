@@ -1710,6 +1710,9 @@ function AngelArena:OnNPCSpawned(keys)
 			npc:AddNewModifier(npc, nil, "modifier_aa_hero", {duration = -1})
 			npc:AddNewModifier(npc, nil, "modifier_aa_mana_display", {duration = -1})
 			npc:AddNewModifier(npc, nil, "modifier_aa_stat_scaling", {duration = -1})
+			local savant = npc:FindAbilityByName("pugna_oblivion_savant")
+			if savant then npc:AddNewModifier(npc, savant, "modifier_pugna_oblivion_savant_bosses_aa", {duration = -1}) end
+			if npc:HasAbility("lina_dragon_slave") then npc:AddNewModifier(npc, nil, "modifier_lina_flame_cloak_echo_aa", {duration = -1}) end
 			npc:AddAbility("divine_intervention")
 			if npc:HasAbility("twin_gate_portal_warp") == true then
                 npc:RemoveAbility("twin_gate_portal_warp");

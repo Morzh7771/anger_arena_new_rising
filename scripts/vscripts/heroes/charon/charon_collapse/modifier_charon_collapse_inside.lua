@@ -52,9 +52,10 @@ function mod:OnCreated(kv)
     self.manaburn_max = ability:GetSpecialValueFor("manaburn_max")
     self.tick_time_mana_burn = ability:GetSpecialValueFor("tick_time_mana_burn")
 
-    if self:ApplyHorizontalMotionController() == false then
-        self:Destroy()
-    end
+    -- рывки/прыжки (абилка древнего дракона и т.п.) перебивают притяжение:
+    -- модификатор не снимаем, а возвращаем controller и не выпускаем за край ульты
+    self:ApplyHorizontalMotionController()
+    self:StartIntervalThink(0.03)
 
     local pct_range_position = 0
     local mana_burn = 0
@@ -114,8 +115,23 @@ end
 
 --------------------------------------------------------------------------------
 function mod:OnHorizontalMotionInterrupted()
-    if IsServer() and self and not self:IsNull() then
-        self:Destroy()
+    -- не снимать: OnIntervalThink заберёт юнита обратно
+end
+
+function mod:OnIntervalThink()
+    local parent = self:GetParent()
+    if not self.vPoint or not parent or parent:IsNull() or not parent:IsAlive() then return end
+
+    local offset = parent:GetAbsOrigin() - self.vPoint
+    offset.z = 0
+    if offset:Length2D() > self.radius then
+        local pos = self.vPoint + offset:Normalized() * (self.radius - 50)
+        parent:InterruptMotionControllers(false)
+        FindClearSpaceForUnit(parent, pos, false)
+    end
+
+    if not parent:IsCurrentlyHorizontalMotionControlled() then
+        self:ApplyHorizontalMotionController()
     end
 end
 

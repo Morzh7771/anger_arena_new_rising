@@ -267,6 +267,18 @@
 			"pct"				"0"
 		}
 	}
+	// +75 силы движком, как ванильные special_bonus_strength_N (Lua-версия base_aa_str_75 у Баланара не давала силу)
+	"special_bonus_strength_75"
+	{
+		"AbilityType"					"ABILITY_TYPE_ATTRIBUTES"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"BaseClass"						"special_bonus_base"
+		"SpecialBonusIntrinsicModifier" "modifier_special_bonus_strength"
+		"AbilityValues"
+		{
+			"value"				"75"
+		}
+	}
 	//faceless_void
 	
 	"special_bonus_base_aa_hpRegen_3" 
