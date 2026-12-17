@@ -85,9 +85,9 @@ DOTAAbilities
 
 		"AbilityValues"
 		{
-				"duration"				"10"
+				"duration"				"15"
 				"charges_per_flurry"	"5"
-				"flurry_bonus_attack_speed"	"50 110 180 280 350 475 620"
+				"flurry_bonus_attack_speed"	"200 275 350 425 700 875 1025"
 				"time_between_flurries"	"0.3"
 				"pulse_radius"          
                 {
@@ -101,7 +101,7 @@ DOTAAbilities
 					"CalculateSpellDamageTooltip" "1"
 				}
 				"pulse_move_slow_pct"	"30.0"
-				"pulse_attack_slow_pct"	"60.0 80.0 100.0 120.0 140.0 160.0 180.0"
+				"pulse_attack_slow_pct"	"60 100 140 180 220 260 300"
 				"max_time_window_per_hit"	"1.0"
 				"bonus_movespeed"		
 				{
@@ -133,7 +133,7 @@ DOTAAbilities
                 {
                     "special_bonus_unique_marci_unleash_extend_duration"        "2.5"
                 }
-			"AbilityCooldown"				"80 77 73 70 67 63 60"
+			"AbilityCooldown"				"60"
 			"AbilityManaCost"				"100 125 150 175 200 225 250"
 		}
 		
@@ -310,6 +310,7 @@ DOTAAbilities
         // General
         //-------------------------------------------------------------------------------------------------------------
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+        "MaxLevel"						"7"
         "AbilityUnitDamageType"         "DAMAGE_TYPE_PHYSICAL"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO"
