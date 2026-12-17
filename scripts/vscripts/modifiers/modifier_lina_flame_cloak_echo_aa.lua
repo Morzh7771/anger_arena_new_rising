@@ -1,7 +1,7 @@
 -- Lina, Flame Cloak (аганим): пока плащ активен, любой урон Лины с шансом echo_chance%
 -- повторяет случайную её способность (Dragon Slave / Light Strike Array / Laguna Blade)
--- с echo_damage_pct% урона этой способности, без оглушения. Урон врождёнки (Slow Burn, отложенный
--- поджог) эхо не вызывает. Эхо может вызвать новое эхо, но бросок один на каждое эхо, а не на каждую
+-- с echo_damage_pct% урона этой способности, без оглушения. Прокает любой урон, кроме поджога Slow Burn, Desolator
+-- и Piercing Blade, не чаще раза в echo_cooldown сек. Эхо может вызвать новое эхо, но бросок один на каждое эхо, а не на каждую
 -- задетую цель: иначе Dragon Slave по толпе давал бы бесконечную цепочку.
 -- Вешается на героя с lina_dragon_slave при первом спавне (addon_game_mode OnNPCSpawned).
 
@@ -14,6 +14,8 @@ function M:IsPurgable() return false end
 function M:RemoveOnDeath() return false end
 
 function M:DeclareFunctions() return { MODIFIER_EVENT_ON_TAKEDAMAGE } end
+
+local EXCLUDED = { "lina_slow_burn", "item_desolator", "item_piercing_blade" }
 
 local SPELLS = { "lina_dragon_slave", "lina_light_strike_array", "lina_laguna_blade" }
 
@@ -93,8 +95,16 @@ function M:OnTakeDamage(params)
 	if not IsServer() then return end
 	local lina = self:GetParent()
 	if params.attacker ~= lina or not lina:HasModifier("modifier_lina_flame_cloak") then return end
-	-- отложенный урон врождёнки не прокает
-	if params.inflictor and not params.inflictor:IsNull() and params.inflictor:GetAbilityName() == "lina_slow_burn" then return end
+	-- прокает любой урон Лины (атаки, скиллы, предметы: Radiance, Parasma, Maelstrom, MKB и т.д.),
+	-- кроме самого поджога врождёнки Slow Burn. Частые тики сдерживает echo_cooldown
+	-- исключения: поджог Slow Burn, Desolator и Piercing Blade (их урон идёт от другого урона и тикает)
+	local inf = params.inflictor
+	if inf and not inf:IsNull() then
+		local n = inf:GetAbilityName()
+		for _, prefix in ipairs(EXCLUDED) do
+			if string.sub(n, 1, #prefix) == prefix then return end
+		end
+	end
 	-- урон эха: один бросок на всё эхо
 	local parent_echo = self.in_echo
 	if parent_echo then
@@ -105,7 +115,12 @@ function M:OnTakeDamage(params)
 	if not target or target:IsNull() or target:GetTeamNumber() == lina:GetTeamNumber() or target:IsBuilding() then return end
 
 	local cloak = lina:FindAbilityByName("lina_flame_cloak")
-	if not cloak or not RollPercentage(cloak:GetSpecialValueFor("echo_chance")) then return end
+	if not cloak then return end
+	-- внутренний кулдаун: не чаще одного эха за echo_cooldown сек.
+	local now = GameRules:GetGameTime()
+	if self.next_echo and now < self.next_echo then return end
+	if not RollPercentage(cloak:GetSpecialValueFor("echo_chance")) then return end
+	self.next_echo = now + cloak:GetSpecialValueFor("echo_cooldown")
 	local pct = cloak:GetSpecialValueFor("echo_damage_pct") / 100
 
 	local learned = {}

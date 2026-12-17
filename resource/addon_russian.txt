@@ -757,7 +757,7 @@
 		"DOTA_Tooltip_ability_gun_joe_machine_gun"		"Machine Gun"
 		"DOTA_Tooltip_ability_gun_joe_machine_gun_Description"		"Переключаемое: Джо берёт пулемёт. Базовое время атаки становится %bat%, но дальность атаки и базовый урон атаки снижаются. Выключает Rifle."
 		"DOTA_Tooltip_ability_gun_joe_machine_gun_attack_range"		"СНИЖЕНИЕ ДАЛЬНОСТИ АТАКИ НА:"
-		"DOTA_Tooltip_ability_gun_joe_machine_gun_damage_decrease_pct"		"%БАЗОВЫЙ УРОН АТАКИ:"
+		"DOTA_Tooltip_ability_gun_joe_machine_gun_damage_decrease_pct"		"%СНИЖЕНИЕ БАЗОВОГО УРОНА АТАКИ:"
 
 		"DOTA_Tooltip_ability_gun_joe_rapid"		"Rapid"
 		"DOTA_Tooltip_ability_gun_joe_rapid_Description"		"Пока Джо %cooldown% сек. не получает урона от вражеских героев, у него повышены скорость атаки и скорость передвижения. Бонус растёт с уровнем героя."
@@ -768,7 +768,7 @@
 		"DOTA_Tooltip_ability_gun_joe_rifle"		"Rifle"
 		"DOTA_Tooltip_ability_gun_joe_rifle_Description"		"Переключаемое: Джо берёт винтовку. Дальность атаки и базовый урон атаки растут, но базовое время атаки становится %bat%. Выключает Machine Gun."
 		"DOTA_Tooltip_ability_gun_joe_rifle_attack_range"		"УВЕЛИЧЕНИЕ ДАЛЬНОСТИ АТАКИ НА:"
-		"DOTA_Tooltip_ability_gun_joe_rifle_damage_increase_pct"		"%БАЗОВЫЙ УРОН АТАКИ:"
+		"DOTA_Tooltip_ability_gun_joe_rifle_damage_increase_pct"		"%БОНУС К БАЗОВОМУ УРОНУ АТАКИ:"
 		// --- Talents ---
 		"DOTA_Tooltip_ability_special_bonus_unique_gun_joe_calibrated_cast_point"		"{s:bonus_cast_point}с. к прицеливанию Calibrated Shot"
 		"DOTA_Tooltip_ability_special_bonus_unique_gun_joe_explosive_cooldown"		"{s:bonus_AbilityCooldown}с. перезарядки Explosive Bullets"
@@ -1229,7 +1229,9 @@
 
 		"DOTA_Tooltip_Ability_lina_dragon_slave_aa_changes"		"Получает бонус к урону в размере %damage_pct%%% от интеллекта. Бонус уже учтён в уроне способности."
 
-		"DOTA_Tooltip_ability_lina_flame_cloak_Description"		"Дарует герою беспрепятственное передвижение. Увеличивает его урон от заклинаний и сопротивление магии.\n\nПока плащ активен, любой урон Лины с шансом %echo_chance%%% повторяет случайную её способность (Dragon Slave, Light Strike Array или Laguna Blade) с %echo_damage_pct%%% урона, без оглушения. Эхо может вызвать новое эхо. Урон Slow Burn эхо не вызывает."
+		"DOTA_Tooltip_ability_lina_flame_cloak_Description"		"Дарует герою беспрепятственное передвижение. Увеличивает его урон от заклинаний и сопротивление магии.\n\nПока плащ активен, любой урон Лины с шансом %echo_chance%%% повторяет случайную её способность (Dragon Slave, Light Strike Array или Laguna Blade) с %echo_damage_pct%%% урона, без оглушения. Эхо вызывает любой урон Лины, в том числе само эхо."
+		"DOTA_Tooltip_ability_lina_flame_cloak_Note0"	"Не срабатывает от урона Slow Burn, Desolator и Piercing Blade."
+		"DOTA_Tooltip_ability_lina_flame_cloak_echo_cooldown"	"ПЕРЕЗАРЯДКА ЭХА:"
 		"DOTA_Tooltip_ability_lina_flame_cloak_echo_chance"		"%ШАНС ЭХА:"
 		"DOTA_Tooltip_ability_lina_flame_cloak_echo_damage_pct"		"%УРОН ЭХА:"
 

@@ -43,7 +43,7 @@ gun_joe_rifle = make_gun("gun_joe_machine_gun", "modifier_gun_joe_rifle")
 
 --------------------------------------------------------------------------------
 
-local function make_gun_modifier(damage_key, force_bat)
+local function make_gun_modifier(damage_key, force_bat, sign_minus)
 	local mod = class({})
 	-- Винтовка: BAT стойки берётся как есть, даже если медленнее базового
 	-- (modifier_bat без AA_BAT_FORCE брал min() с базой и BAT 1.85 не применялся)
@@ -56,9 +56,11 @@ local function make_gun_modifier(damage_key, force_bat)
 	function mod:OnCreated()
 		local ability = self:GetAbility()
 		if not ability then return end
-		self.range = ability:GetSpecialValueFor("attack_range")
+		-- в KV пулемёта значения положительные (подсказка "снижение на X"), знак здесь
+		local sign = sign_minus and -1 or 1
+		self.range = sign * ability:GetSpecialValueFor("attack_range")
 		self.bat = ability:GetSpecialValueFor("bat")
-		self.damage = ability:GetSpecialValueFor(damage_key)
+		self.damage = sign * ability:GetSpecialValueFor(damage_key)
 	end
 
 	mod.OnRefresh = mod.OnCreated
@@ -81,5 +83,5 @@ local function make_gun_modifier(damage_key, force_bat)
 	return mod
 end
 
-modifier_gun_joe_machine_gun = make_gun_modifier("damage_decrease_pct")
+modifier_gun_joe_machine_gun = make_gun_modifier("damage_decrease_pct", false, true)
 modifier_gun_joe_rifle = make_gun_modifier("damage_increase_pct", true)
