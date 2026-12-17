@@ -36,6 +36,7 @@ item_mjolnir_modifier = class({
         MODIFIER_PROPERTY_ATTACKSPEED_BONUS_CONSTANT,
         MODIFIER_PROPERTY_PREATTACK_BONUS_DAMAGE,
         MODIFIER_EVENT_ON_ATTACK_RECORD,
+        MODIFIER_EVENT_ON_ATTACK_RECORD_DESTROY,
     }
     end,
     GetModifierAttackSpeedBonus_Constant = function (self) return self:GetAbility():GetSpecialValueFor("bonus_attack_speed") end,
@@ -50,7 +51,7 @@ end
 function item_mjolnir_modifier:OnAttackRecord(keys)
     if keys.attacker == self:GetParent() then
         if self.pierce_proc then
-            table.insert(self.pierce_records, keys.record)
+            self.pierce_records[keys.record] = true
             self.pierce_proc = false
         end
         
@@ -89,15 +90,18 @@ function modifier_item_mjolnir_shield:OnAttackLanded(keys)
     end
 end
 function item_mjolnir_modifier:OnAttackLanded(keys)
-    if keys.attacker == self:GetParent() then
-        for _, record in pairs(self.pierce_records) do  
-            if record == keys.record then
-            table.remove(self.pierce_records, _)
-                self:GetParent():AddNewModifier(self:GetParent(), self:GetAbility(), "item_mjolnir_modifier_tinkerer", {
-                    starting_unit_entindex = keys.target:entindex(),self_casted = 0
-                })
-            end
-        end
+    if keys.attacker == self:GetParent() and self.pierce_records[keys.record] then
+        self.pierce_records[keys.record] = nil
+        self:GetParent():AddNewModifier(self:GetParent(), self:GetAbility(), "item_mjolnir_modifier_tinkerer", {
+            starting_unit_entindex = keys.target:entindex(),self_casted = 0
+        })
+    end
+end
+-- атака с проком не долетела (конец дуэли, телепорт, неуязвимость цели): прок не теряем
+function item_mjolnir_modifier:OnAttackRecordDestroy(keys)
+    if keys.attacker == self:GetParent() and self.pierce_records[keys.record] then
+        self.pierce_records[keys.record] = nil
+        self.pierce_proc = true
     end
 end
 item_mjolnir_modifier_tinkerer = class({
@@ -155,6 +159,11 @@ function item_mjolnir_modifier_tinkerer:OnCreated(keys)
 end
 function item_mjolnir_modifier_tinkerer:OnIntervalThink()
 	self.zapped = false
+	if not self.current_unit or self.current_unit:IsNull() or not self:GetCaster() or self:GetCaster():IsNull() then
+		self:StartIntervalThink(-1)
+		self:Destroy()
+		return
+	end
 	
 	for _, enemy in pairs(FindUnitsInRadius(
             self:GetCaster():GetTeamNumber(),
