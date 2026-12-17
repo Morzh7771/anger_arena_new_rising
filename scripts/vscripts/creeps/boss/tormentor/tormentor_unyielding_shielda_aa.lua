@@ -237,6 +237,9 @@ end
 function modifier_tormentor_unyielding_shielda_aa:CheckState()
 	return {
 		[MODIFIER_STATE_CANNOT_BE_MOTION_CONTROLLED] = true,
+		-- стоит как строение: не ходит и не бьёт, только щит и отражение
+		[MODIFIER_STATE_ROOTED]   = true,
+		[MODIFIER_STATE_DISARMED] = true,
 	}
 end
 
