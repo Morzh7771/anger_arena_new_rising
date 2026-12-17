@@ -276,8 +276,12 @@ function BossSpawner:SpawnBoss(boss)
 		unit:AddNewModifier(unit, nil, "modifier_boss_mechanics", { duration = -1 })
 	end
 
-	-- далеко от пита: бежит домой и не получает урона
-	unit:AddNewModifier(unit, nil, "modifier_boss_leash", { duration = -1 })
+	-- далеко от пита: бежит домой и не получает урона.
+	-- Торментору нельзя: поводок отдаёт приказы MoveTo/атаковать и даёт
+	-- FLYING_FOR_PATHING - с ним торментор ходил несмотря на MOVE_NONE.
+	if not IsTormentor(boss) then
+		unit:AddNewModifier(unit, nil, "modifier_boss_leash", { duration = -1 })
+	end
 
 	-- сколько раз уже убили этот слот: от этого растут скиллы (BossKit:Deaths)
 	unit.aa_boss_deaths = boss.deathCount + 1
