@@ -79,11 +79,11 @@ DOTAAbilities
         {
                 "duration"      
                 {
-                    "value"     "2.5"
+                    "value"     "2.25"
                 }
                 "radius"        
                 {
-                    "value"         "300"
+                    "value"         "350"
                     "affected_by_aoe_increase"  "1"
                 }
         }
@@ -432,10 +432,10 @@ DOTAAbilities
 			
 			"duration"					
 			{	
-				"value"			"3.0 3.25 3.5 3.75 4.0 4.25 4.5"
-				"special_bonus_unique_slark_3" "+1.25"
+				"value"			"3.0 3.2 3.4 3.6 3.8 4.0 4.2"
+				"special_bonus_unique_slark_3" "+1"
 			}
-			"fade_time"					"0.0"
+			"fade_time"					"0.25"
 			"bonus_movement_speed"		"20.0 25.0 30.0 35.0 40.0 45.0 50.0"
 			"bonus_regen"			
 			{
@@ -446,7 +446,7 @@ DOTAAbilities
 			"neutral_disable"			"2.0"
 			"attack_speed"
 			{
-				"special_bonus_unique_slark_7"				"100"
+				"special_bonus_unique_slark_7"				"150"
 			}
 		}
 	}
