@@ -38,7 +38,11 @@ DOTAAbilities
 				"value"						"275"
 				"affected_by_aoe_increase"	"1"
 			}
-			"impact_damage"					"50 85 120 155 190 225 260"
+			"impact_damage"
+			{
+				"value"						"50 85 120 155 190 225 260"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"aa_base_damage"				"0"
 			"damage_pct"					"80"
 			"impact_madness"				"8"
@@ -155,14 +159,22 @@ DOTAAbilities
 				"special_bonus_unique_bex_eldritch_grasp_radius"	"+50"
 				"affected_by_aoe_increase"	"1"
 			}
-			"damage_per_second"				"10 15 20 25 30 35 40"
+			"damage_per_second"
+			{
+				"value"						"10 15 20 25 30 35 40"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"dps_int_pct"					"10 12 13 15 17 18 20"
 			"madness_per_second"			"4"
 			"latch_first_tick_delay"		"0.25"
 			"latch_tick_count"				"6"
 			"tentacle_pull_to_range"		"150"
 			"pull_speed"					"1800"
-			"pull_damage"					"60 90 120 150 180 210 240"
+			"pull_damage"
+			{
+				"value"						"60 90 120 150 180 210 240"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"aa_base_damage"				"0"
 			"pull_int_pct"					"70 75 80 85 90 95 100"
 			"pull_madness"					"14"
@@ -209,11 +221,16 @@ DOTAAbilities
 			"damage"
 			{
 				"value"						"10 20 30 40 50 60 70"
+				"CalculateSpellDamageTooltip"	"1"
 				"special_bonus_unique_bex_shriek_damage"	"+8"
 			}
 			"aa_base_damage"				"0"
 			"attack_pct"					"8 10 12 14 16 18 20"
-			"damage_per_second_tooltip"		"50 100 150 200 250 300 350"
+			"damage_per_second_tooltip"
+			{
+				"value"						"50 100 150 200 250 300 350"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"attack_dps_pct"				"40 50 60 70 80 90 100"
 			"madness"						"4.0"
 			"madness_per_second_tooltip"	"20"
@@ -247,7 +264,11 @@ DOTAAbilities
 			"hits_to_destroy_tooltip"		"15"
 			"initial_cooldown"				"1.5"
 			"attack_rate_tooltip"			"1.5"
-			"damage"						"350"
+			"damage"
+			{
+				"value"						"350"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"aa_base_damage"				"0"
 			"attack_pct"					"100"
 			"attack_range"					"800"
@@ -326,7 +347,11 @@ DOTAAbilities
 			"knockback_self_distance"		"200"
 			"knockback_self_height"			"0"
 			"damage_tick_rate"				"0.25"
-			"damage_per_second"				"100 160 220 280 340 400 460"
+			"damage_per_second"
+			{
+				"value"						"100 160 220 280 340 400 460"
+				"CalculateSpellDamageTooltip"	"1"
+			}
 			"attack_dps_pct"				"40 42 43 45 47 48 50"
 			"damage_radius"
 			{
@@ -356,6 +381,7 @@ DOTAAbilities
 			"engorge_damage"
 			{
 				"value"						"150 225 300 375 450 525 600"
+				"CalculateSpellDamageTooltip"	"1"
 				"DamageTypeTooltip"			"DAMAGE_TYPE_MAGICAL"
 			}
 			"aa_base_damage"				"0"

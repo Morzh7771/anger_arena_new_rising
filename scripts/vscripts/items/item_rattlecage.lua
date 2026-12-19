@@ -73,6 +73,11 @@ function modifier_item_rattlecage_passive:OnTakeDamage(kv)
 
 	local parent = self:GetParent()
 	if kv.unit ~= parent or not kv.damage or kv.damage <= 0 then return end
+	-- не копим отражённый урон (Blade Mail и т.п.), свой урон и снаряды чужой Rattlecage:
+	-- две Rattlecage рядом перекидывались снарядами без конца (2026-12-19)
+	if kv.attacker == parent then return end
+	if kv.damage_flags and bit.band(kv.damage_flags, DOTA_DAMAGE_FLAG_REFLECTION) ~= 0 then return end
+	if kv.inflictor and not kv.inflictor:IsNull() and kv.inflictor:GetAbilityName() == "item_rattlecage" then return end
 
 	local ability = self:GetAbility()
 	if not ability or ability:IsNull() then return end

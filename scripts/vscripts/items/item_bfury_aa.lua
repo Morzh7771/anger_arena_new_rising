@@ -125,9 +125,18 @@ function modifier_item_bfury_aa:GetModifierBonusStats_Agility()
 	return	self.bonus_agi
 end
 
+-- дальникам сплеш BF не положен, исключение - Vengeful Spirit (и её иллюзии);
+-- дальние сплеши (item_ranged_cleave) при этом работают как обычно
+local BFURY_RANGED_ALLOWED = {
+	npc_dota_hero_vengefulspirit = true,
+}
+local function BfuryCleaveAllowed(unit)
+	return not unit:IsRangedAttacker() or BFURY_RANGED_ALLOWED[unit:GetUnitName()] == true
+end
+
 function modifier_item_bfury_aa:OnAttackLanded( params )
 	if params.attacker ~= self:GetParent() then return end
-	if self:GetParent():IsRangedAttacker() then	return end
+	if not BfuryCleaveAllowed(self:GetParent()) then return end
 	if not IsServer() then return end
 	if params.damage_flags and Util:testflag(params.damage_flags, DOTA_DAMAGE_FLAG_TRISULA) then return end
 
@@ -136,7 +145,7 @@ function modifier_item_bfury_aa:OnAttackLanded( params )
 	local radius = self.cleave_range
 
 	if not caster or not target then return end
-	if not params.ranged_attack and caster:IsRangedAttacker() then return end
+	if not params.ranged_attack and not BfuryCleaveAllowed(caster) then return end
 	-- иллюзии сплэшат с действенностью атаки (Manta 35% и т.п.), см. AttackPotency
 
 	if not IsValidEntity(caster) or not IsValidEntity(target) then return end

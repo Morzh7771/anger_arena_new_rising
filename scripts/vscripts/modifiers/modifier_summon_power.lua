@@ -79,7 +79,11 @@ function modifier_summon_power:OnCreated()
 		-- скелеты Клинкза: в KV 1000 ХП, но удары считает сам класс npc_dota_clinkz_skeleton_archer
 		or string.find(pclass, "clinkz_skeleton", 1, true) ~= nil
 		or string.find(pname, "clinkz_skeleton", 1, true) ~= nil
-
+		-- надгробие Андаинга (база 20-68 = удары) и щупальце Bex (500 = удары): с бонусом ХП
+		-- становились бессмертными - тысячи ударов (2026-12-19)
+		or string.find(pclass, "undying_tombstone", 1, true) ~= nil
+		or string.find(pname, "tombstone", 1, true) ~= nil
+		or string.find(pname, "bex_tendril", 1, true) ~= nil
 	-- Хозяина ищем кадром позже: владельца способности часто ставят сразу после
 	-- создания юнита, а клиент в кадр создания модификатор не знает.
 	-- Своего периодического Think у суммона больше НЕТ (2026-11-28): раньше каждый

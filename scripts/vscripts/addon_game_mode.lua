@@ -161,6 +161,8 @@ safe_require('lib/combat/attack_capability_guard')
 safe_require('lib/economy/hero_farm')
 safe_require('lib/combat/attack_pct_bonus') -- доп. урон проков от урона атаки (Jinada, Tidebringer, Bash, Headshot)
 safe_require('lib/combat/cog_immune_limit') -- Clockwerk: иммунитет в когах только первые 3 сек
+safe_require('lib/combat/nether_swap_barrier') -- Vengeful: барьер Nether Swap от суммы макс. ХП
+safe_require('lib/combat/wave_of_terror_armor') -- Vengeful: % снижения брони Wave of Terror от таланта
 -- премиум: точное время респавна боссов по Alt
 safe_require('lib/boss/boss_timers_premium')
 safe_require('lib/boss/boss_fight_stats')
@@ -2078,6 +2080,18 @@ function AngelArena:DamageFilter(event)
 	if (entindex_inflictor_const) then skill_name = EntIndexToHScript(entindex_inflictor_const):GetName() end
 	if (entindex_victim_const) then victim = EntIndexToHScript(entindex_victim_const) end
 	if (entindex_attacker_const) then attacker = EntIndexToHScript(entindex_attacker_const) end
+
+	-- (2026-12-19) удар босса по юниту, живущему по ударам (зомби Андаинга и т.п.: ХП = число
+	-- ударов), убивает его сразу: десятки зомби танковали боссов, те не успевали их бить
+	if victim and attacker and not entindex_inflictor_const and BossSpawner and BossSpawner.IsBoss
+		and not victim:IsNull() and not attacker:IsNull() and victim:IsAlive()
+		and not victim:IsHero() and BossSpawner:IsBoss(attacker) then
+		local vname = victim:GetUnitName() or ""
+		if string.find(vname, "undying_zombie", 1, true) or victim:GetBaseMaxHealth() <= 20 then
+			victim:Kill(nil, attacker)
+			return false
+		end
+	end
 
 	-- Смертельный удар по крипу лагеря: запоминаем сторону карты крипа для GoldFilter
 	-- (Underdog:CreepGoldMult - лидер получает меньше золота с крипов вражеской половины).

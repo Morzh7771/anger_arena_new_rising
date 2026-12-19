@@ -1,9 +1,13 @@
 "DOTAAbilities"
 {
-	"nevermore_shadowraze1"
+	"nevermore_shadowraze1_aa"
 	{
 		// 1.11f: блок перенесён из Dota 7.42, наши цифры
-		"BaseClass"						"nevermore_shadowraze1"
+		// Lua: vscripts/heroes/nevermore/nevermore_shadowraze_aa.lua (2026-12-19) - рейзы 7.42 целиком,
+		// талант 25 - рейз под целью при атаке (attack_raze_chance у рейза 1)
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"heroes/nevermore/nevermore_shadowraze_aa"
+		"AbilityTextureName"			"nevermore_shadowraze1"
 		"MaxLevel"						"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
@@ -11,7 +15,7 @@
 		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
 		"FightRecapLevel"				"1"
 		"AbilitySound"					"Hero_Nevermore.Shadowraze"
-		"LinkedAbility"					"nevermore_shadowraze2"
+		"LinkedAbility"					"nevermore_shadowraze2_aa"
 		"HasShardUpgrade"				"1"
 		"AbilityCastAnimation"			"ACT_DOTA_RAZE_1"
 		"AbilityCastGestureSlot"		"DEFAULT"
@@ -38,10 +42,10 @@
 				"special_bonus_unique_nevermore_7"	"+35"
 			}
 			"duration"				"8"
-			"procs_attack"
+			"attack_raze_chance"
 			{
 				"value"					"0"
-				"special_bonus_unique_nevermore_raze_procsattacks"		"+1"
+				"special_bonus_unique_nevermore_raze_procsattacks"		"+20"
 			}
 			"movement_speed_debuff"
 			{
@@ -59,10 +63,14 @@
 			"damage_pct"			"50"		// % от ловкости, lib/combat/percent_damage.lua
 		}
 	}
-	"nevermore_shadowraze2"
+	"nevermore_shadowraze2_aa"
 	{
 		// 1.11f: блок перенесён из Dota 7.42, наши цифры
-		"BaseClass"						"nevermore_shadowraze2"
+		// Lua: vscripts/heroes/nevermore/nevermore_shadowraze_aa.lua (2026-12-19) - рейзы 7.42 целиком,
+		// талант 25 - рейз под целью при атаке (attack_raze_chance у рейза 1)
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"heroes/nevermore/nevermore_shadowraze_aa"
+		"AbilityTextureName"			"nevermore_shadowraze2"
 		"MaxLevel"						"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
@@ -70,7 +78,7 @@
 		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
 		"FightRecapLevel"				"1"
 		"AbilitySound"					"Hero_Nevermore.Shadowraze"
-		"LinkedAbility"					"nevermore_shadowraze3"
+		"LinkedAbility"					"nevermore_shadowraze3_aa"
 		"HasShardUpgrade"				"1"
 		"AbilityCastAnimation"			"ACT_DOTA_RAZE_2"
 		"AbilityCastGestureSlot"		"DEFAULT"
@@ -97,11 +105,6 @@
 				"special_bonus_unique_nevermore_7"	"+35"
 			}
 			"duration"				"8"
-			"procs_attack"
-			{
-				"value"					"0"
-				"special_bonus_unique_nevermore_raze_procsattacks"		"+1"
-			}
 			"movement_speed_debuff"
 			{
 				"value"					"0"
@@ -118,10 +121,14 @@
 			"damage_pct"			"50"		// % от ловкости, lib/combat/percent_damage.lua
 		}
 	}
-	"nevermore_shadowraze3"
+	"nevermore_shadowraze3_aa"
 	{
 		// 1.11f: блок перенесён из Dota 7.42, наши цифры
-		"BaseClass"						"nevermore_shadowraze3"
+		// Lua: vscripts/heroes/nevermore/nevermore_shadowraze_aa.lua (2026-12-19) - рейзы 7.42 целиком,
+		// талант 25 - рейз под целью при атаке (attack_raze_chance у рейза 1)
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"heroes/nevermore/nevermore_shadowraze_aa"
+		"AbilityTextureName"			"nevermore_shadowraze3"
 		"MaxLevel"						"7"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
@@ -129,7 +136,7 @@
 		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
 		"FightRecapLevel"				"1"
 		"AbilitySound"					"Hero_Nevermore.Shadowraze"
-		"LinkedAbility"					"nevermore_shadowraze1"
+		"LinkedAbility"					"nevermore_shadowraze1_aa"
 		"HasShardUpgrade"				"1"
 		"AbilityCastAnimation"			"ACT_DOTA_RAZE_3"
 		"AbilityCastGestureSlot"		"DEFAULT"
@@ -156,11 +163,6 @@
 				"special_bonus_unique_nevermore_7"	"+35"
 			}
 			"duration"				"8"
-			"procs_attack"
-			{
-				"value"					"0"
-				"special_bonus_unique_nevermore_raze_procsattacks"		"+1"
-			}
 			"movement_speed_debuff"
 			{
 				"value"					"0"
@@ -346,6 +348,8 @@
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_6"
 		"AbilityManaCost"				"150 175 200 225 250 275 300"
 		"AbilityModifierSupportValue"	"0.5"
+		// строка "УРОН:" движка: уровни берутся отсюда, без ключа наследовались 3-4 ванильных (2026-12-19)
+		"AbilityDamage"					"80 160 240 320 400 480 560"
 		"AbilityValues"
 		{
 			"AbilityDamage"

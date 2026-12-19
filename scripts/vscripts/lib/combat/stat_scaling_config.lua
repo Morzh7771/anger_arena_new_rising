@@ -32,8 +32,11 @@ AA_STAT_SCALING.hoodwink_sharpshooter = { stat = "agi", base = "max_damage", key
 AA_STAT_SCALING.monkey_king_primal_spring = { stat = "agi", base = "impact_damage", keys = { impact_damage = true } }
 AA_STAT_SCALING.naga_siren_rip_tide = { stat = "agi", base = "damage", keys = { damage = true } }
 AA_STAT_SCALING.nevermore_shadowraze1 = { stat = "agi", base = "shadowraze_damage", keys = { shadowraze_damage = true } }
+AA_STAT_SCALING.nevermore_shadowraze1_aa = AA_STAT_SCALING.nevermore_shadowraze1 -- Lua-версия (2026-12-19)
 AA_STAT_SCALING.nevermore_shadowraze2 = { stat = "agi", base = "shadowraze_damage", keys = { shadowraze_damage = true } }
+AA_STAT_SCALING.nevermore_shadowraze2_aa = AA_STAT_SCALING.nevermore_shadowraze2 -- Lua-версия (2026-12-19)
 AA_STAT_SCALING.nevermore_shadowraze3 = { stat = "agi", base = "shadowraze_damage", keys = { shadowraze_damage = true } }
+AA_STAT_SCALING.nevermore_shadowraze3_aa = AA_STAT_SCALING.nevermore_shadowraze3 -- Lua-версия (2026-12-19)
 AA_STAT_SCALING.razor_eye_of_the_storm = { stat = "agi", base = "damage", keys = { damage = true } }
 AA_STAT_SCALING.razor_plasma_field = { stat = "agi", base = "damage_min", keys = { damage_min = true, damage_max = true } }
 AA_STAT_SCALING.riki_blink_strike = { stat = "agi", base = "bonus_damage", keys = { bonus_damage = true } }
@@ -153,7 +156,7 @@ AA_STAT_SCALING.mirana_starfall = { stat = "agi", base = "damage", keys = { dama
 AA_STAT_SCALING.naga_siren_deluge = { stat = "agi", base = "damage", keys = { damage = true } }
 AA_STAT_SCALING.slark_dark_pact = { stat = "agi", base = "total_damage", keys = { total_damage = true } }
 AA_STAT_SCALING.sniper_assassinate = { stat = "agi", base = "damage", keys = { damage = true } }
-AA_STAT_SCALING.vengefulspirit_magic_missile = { stat = "all", base = "magic_missile_damage", keys = { magic_missile_damage = true } }
+AA_STAT_SCALING.vengefulspirit_magic_missile = { stat = "attack", base = "magic_missile_damage", keys = { magic_missile_damage = true } }
 AA_STAT_SCALING.viper_poison_attack = { stat = "all", base = "damage", keys = { damage = true } }
 AA_STAT_SCALING.void_spirit_resonant_pulse = { stat = "all", base = "damage", keys = { damage = true, base_absorb_amount = true, absorb_per_hero_hit = true } }	-- щит тем же процентом
 AA_STAT_SCALING.bane_brain_sap = { stat = "int", base = "brain_sap_damage", keys = { brain_sap_damage = true } }
@@ -228,3 +231,9 @@ AA_STAT_SCALING.bex_howling_mass = { stat = "attack", base = "damage_per_second"
 AA_STAT_SCALING.bex_engorge = { stat = "attack", base = "engorge_damage",
 	keys = { engorge_damage = "attack_pct", shield_per_hero = "shield_hero_hp_pct" },
 	key_stat = { shield_per_hero = "max_health" } }
+
+-- Largo (2026-12-19): урон Fight Song и хил Good Vibrations от силы - нативно в ключах песен.
+-- Раньше - отдельный урон/хил по dota_player_used_ability (lib/combat/attack_pct_bonus.lua),
+-- песни гитары это событие не шлют, и надстройка не срабатывала.
+AA_STAT_SCALING.largo_song_fight_song = { stat = "str", base = "burst_damage", keys = { burst_damage = true } }
+AA_STAT_SCALING.largo_song_good_vibrations = { stat = "str", base = "heal_burst", keys = { heal_burst = "str_heal_pct" } }

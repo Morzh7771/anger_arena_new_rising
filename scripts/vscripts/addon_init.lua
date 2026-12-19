@@ -272,3 +272,7 @@ LinkLuaModifier("modifier_axe_counter_helix_aa_frenzy", "heroes/axe/axe_counter_
 LinkLuaModifier("modifier_axe_counter_helix_aa_combo", "heroes/axe/axe_counter_helix_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_slardar_crush_wave_aa", "heroes/slardar/slardar_crush_wave_aa", LUA_MODIFIER_MOTION_NONE)
 LinkLuaModifier("modifier_slardar_crush_wave_aa_slow", "heroes/slardar/slardar_crush_wave_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_nether_swap_barrier_aa", "modifiers/modifier_nether_swap_barrier_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_wave_of_terror_armor_pct_aa", "modifiers/modifier_wave_of_terror_armor_pct_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_nevermore_shadowraze_debuff_aa", "heroes/nevermore/nevermore_shadowraze_aa", LUA_MODIFIER_MOTION_NONE)
+LinkLuaModifier("modifier_nevermore_shadowraze_proc_aa", "heroes/nevermore/nevermore_shadowraze_aa", LUA_MODIFIER_MOTION_NONE)

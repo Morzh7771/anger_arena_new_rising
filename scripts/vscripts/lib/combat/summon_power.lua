@@ -187,7 +187,21 @@ function SummonPower:RecalculateGroup(hero)
 	local group = self.groups[hero]
 	if not group or not hero or hero:IsNull() then return false end
 
-	local count, hp_count, alive = 0, 0, 0
+	local count, hp_count, alive, kept = 0, 0, 0, 0
+
+	-- (2026-12-19) из группы выкидываем только уничтоженные модификаторы. Юнит, который
+	-- временно "не жив" (Cosmic Horror Bex и т.п.), остаётся в группе: раньше его выкидывали
+	-- навсегда (поиск хозяина у него уже остановлен), и он до конца жизни носил долю из момента
+	-- выпадения - +146 ХП и 3% пробития против +856 и 38.5% у свежих малых.
+	-- Умерший юнит снимает модификатор сам (RemoveOnDeath -> Unregister).
+	for mod, _ in pairs(group.members) do
+		local parent = mod and not mod:IsNull() and mod:GetParent()
+		if not parent or parent:IsNull() then
+			group.members[mod] = nil
+		else
+			kept = kept + 1
+		end
+	end
 
 	for mod, _ in pairs(group.members) do
 		if IsLiveMember(mod) then
@@ -197,12 +211,11 @@ function SummonPower:RecalculateGroup(hero)
 				count = count + 1
 				if not mod.no_health then hp_count = hp_count + 1 end
 			end
-		else
-			group.members[mod] = nil
 		end
 	end
 
-	if alive == 0 then return false end
+	if kept == 0 then return false end
+	if alive == 0 then return true end
 
 	local full = self:GetFullValues(hero)
 	local share, solo = {}, {}
@@ -217,7 +230,9 @@ function SummonPower:RecalculateGroup(hero)
 	local hp_share = hp_count > 0 and full.health / hp_count or 0
 
 	for mod, _ in pairs(group.members) do
-		if IsSoloMember(mod) then
+		if not IsLiveMember(mod) then
+			-- пропуск: долю получит на следующем пересчёте, когда снова будет жив
+		elseif IsSoloMember(mod) then
 			solo.health = mod.no_health and 0 or full.health
 			mod:ApplyShare(solo)
 		else

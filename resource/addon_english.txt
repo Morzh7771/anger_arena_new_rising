@@ -1171,8 +1171,10 @@
 		// ============================================================
 		// --- Abilities ---
 		"DOTA_Tooltip_ability_largo_song_fight_song_damage_pct"		"%DAMAGE FROM STRENGTH:"
+		"DOTA_Tooltip_Ability_largo_song_fight_song_aa_changes"		"The burst gains bonus damage equal to %damage_pct%%% of Strength. The bonus is already included in the ability damage."
 
-		"DOTA_Tooltip_ability_largo_song_good_vibrations_heal_max_hp_pct"		"%HEAL FROM MAX HEALTH:"
+		"DOTA_Tooltip_ability_largo_song_good_vibrations_str_heal_pct"		"%HEAL FROM STRENGTH:"
+		"DOTA_Tooltip_Ability_largo_song_good_vibrations_aa_changes"		"The burst gains bonus healing equal to %str_heal_pct%%% of Strength. The bonus is already included in the ability healing."
 
 		// ============================================================
 		// Legion Commander  (npc_dota_hero_legion_commander)
@@ -1892,11 +1894,43 @@ DISPEL TYPE: Strong Dispel"
 		"DOTA_Tooltip_Ability_nevermore_requiem_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
 		"DOTA_Tooltip_ability_nevermore_requiem_AbilityDamage"		"DAMAGE:"
 
-		"DOTA_Tooltip_Ability_nevermore_shadowraze1_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
+		"DOTA_Tooltip_Ability_nevermore_shadowraze1_aa_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
 
-		"DOTA_Tooltip_Ability_nevermore_shadowraze2_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
+		"DOTA_Tooltip_Ability_nevermore_shadowraze2_aa_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
 
-		"DOTA_Tooltip_Ability_nevermore_shadowraze3_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
+		"DOTA_Tooltip_Ability_nevermore_shadowraze3_aa_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of Agility. The bonus is already included in the ability damage."
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa"		"Shadowraze"
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_Description"		"Shadow Fiend razes the ground directly in front of him, dealing damage to enemy units in the area, dealing bonus damage based on his current Necromastery Soul amount. Adds a stacking damage amplifier on the target that causes the enemy to take bonus Shadowraze damage per stack."
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_shard_Description"		"Cooldown reduced by %cooldown_reduction_on_hero_hit%s per enemy hero hit. Applies a stacking %movement_speed_debuff%%% movement speed debuff on enemies hit."
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_Lore"		"Nevermore's trademark for harvesting souls."
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_shadowraze_range"		"RANGE:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_stack_bonus_damage"		"BONUS DAMAGE PER STACK:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_duration"		"STACK DURATION:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_shadowraze_damage"		"BASE DAMAGE:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_damage_per_soul"		"BONUS DAMAGE PER SOUL:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa"		"Shadowraze"
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa_Description"		"Shadow Fiend razes the ground a short distance away from him, dealing damage to enemy units in the area, dealing bonus damage based on his current Necromastery Soul amount. Adds a stacking damage amplifier on the target that causes the enemy to take bonus Shadowraze damage per stack."
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa_shard_Description"		"Cooldown reduced by %cooldown_reduction_on_hero_hit%s per enemy hero hit. Applies a stacking %movement_speed_debuff%%% movement speed debuff on enemies hit."
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa_Lore"		"Nevermore's trademark for harvesting souls."
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa_shadowraze_range"		"RANGE:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa_stack_bonus_damage"		"BONUS DAMAGE PER STACK:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa_duration"		"STACK DURATION:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa_shadowraze_damage"		"BASE DAMAGE:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze2_aa_damage_per_soul"		"BONUS DAMAGE PER SOUL:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa"		"Shadowraze"
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa_Description"		"Shadow Fiend razes the ground a longer distance away from him, dealing damage to enemy units in the area, dealing bonus damage based on his current Necromastery Soul amount. Adds a stacking damage amplifier on the target that causes the enemy to take bonus Shadowraze damage per stack."
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa_shard_Description"		"Cooldown reduced by %cooldown_reduction_on_hero_hit%s per enemy hero hit. Applies a stacking %movement_speed_debuff%%% movement speed debuff on enemies hit."
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa_Lore"		"Nevermore's trademark for harvesting souls."
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa_shadowraze_range"		"RANGE:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa_stack_bonus_damage"		"BONUS DAMAGE PER STACK:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa_duration"		"STACK DURATION:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa_shadowraze_damage"		"BASE DAMAGE:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze3_aa_damage_per_soul"		"BONUS DAMAGE PER SOUL:"
+		"DOTA_Tooltip_ability_nevermore_shadowraze1_aa_attack_raze_chance"		"%RAZE ON ATTACK CHANCE:"
+		"DOTA_Tooltip_ability_special_bonus_unique_nevermore_raze_procsattacks"		"Attacks Have 20% Chance To Cast Shadowraze Under The Target"
+		"DOTA_Tooltip_ability_special_bonus_unique_nevermore_raze_procsattacks_Description"		"Free, no cooldown: uses the current level Shadowraze whose range is closest to the target distance."
+		"DOTA_Tooltip_modifier_nevermore_shadowraze_debuff_aa"		"Shadowraze"
+		"DOTA_Tooltip_modifier_nevermore_shadowraze_debuff_aa_Description"		"Receiving %dMODIFIER_PROPERTY_TOOLTIP% bonus damage from each Shadowraze. Slowed by %dMODIFIER_PROPERTY_MOVESPEED_BONUS_PERCENTAGE%%%."
 		// --- Talents ---
 		"DOTA_Tooltip_ability_special_bonus_unique_nevermore_presence_of_the_dark_lord"		"+{s:bonus_presence_armor_reduction_pct}% to Presence of the Dark Lord armor reduction"
 		// --- Modifiers ---
@@ -2330,7 +2364,15 @@ DISPEL TYPE: Strong Dispel"
 		// Vengeful Spirit  (npc_dota_hero_vengefulspirit)
 		// ============================================================
 		// --- Abilities ---
-		"DOTA_Tooltip_Ability_vengefulspirit_magic_missile_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of total attributes. The bonus is already included in the ability damage."
+		"DOTA_Tooltip_Ability_vengefulspirit_magic_missile_aa_changes"		"Gains bonus damage equal to %damage_pct%%% of attack damage. The bonus is already included in the ability damage."
+		"DOTA_Tooltip_Ability_vengefulspirit_nether_swap_aa_changes"		"The barrier is %barrier_hp_pct%%% of the combined max health of Vengeful Spirit and the swap target (instead of the damage dealt)."
+		"DOTA_Tooltip_ability_vengefulspirit_nether_swap_barrier_hp_pct"		"%BARRIER FROM COMBINED HEALTH:"
+		"DOTA_Tooltip_modifier_nether_swap_barrier_aa"		"Nether Swap"
+		"DOTA_Tooltip_modifier_nether_swap_barrier_aa_Description"		"Absorbing damage."
+		"DOTA_Tooltip_ability_vengefulspirit_wave_of_terror_armor_reduction_pct"		"%ARMOR REDUCTION FROM TARGET ARMOR:"
+		"DOTA_Tooltip_ability_special_bonus_unique_vengeful_spirit_wave_of_terror_steal"		"Wave of Terror Steals 12% Damage And Armor And Reduces Armor By An Extra 15%"
+		"DOTA_Tooltip_modifier_wave_of_terror_armor_pct_aa"		"Wave of Terror"
+		"DOTA_Tooltip_modifier_wave_of_terror_armor_pct_aa_Description"		"Armor reduced by %dMODIFIER_PROPERTY_PHYSICAL_ARMOR_BONUS%."
 
 		// ============================================================
 		// Venomancer  (npc_dota_hero_venomancer)

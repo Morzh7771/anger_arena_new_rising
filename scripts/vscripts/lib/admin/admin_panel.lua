@@ -167,6 +167,23 @@ ACTIONS.give_gold = function(pid, d)
 	return true, "золото: +" .. amount
 end
 
+-- безумруды напрямую, мимо потолка "не копить впрок" (тест крафта нейтралок)
+ACTIONS.give_madstones = function(pid, d)
+	local amount = Num(d.amount, 1, 100000)
+	if not amount then return false, "неверное количество" end
+
+	local tpid, hero = ResolveTarget(pid, d)
+	if not hero then return false, "цель не найдена" end
+
+	if not MadstoneSystem or not MadstoneSystem.madstones then return false, "безумруды недоступны" end
+
+	MadstoneSystem.madstones[tpid] = (MadstoneSystem.madstones[tpid] or 0) + amount
+	MadstoneSystem:_TryMakeOffer(tpid)
+	MadstoneSystem:_Push(tpid)
+
+	return true, "Madstones: +" .. amount
+end
+
 ACTIONS.give_xp = function(pid, d)
 	local amount = Num(d.amount, 1, 1000000)
 	if not amount then return false, "неверное количество опыта" end

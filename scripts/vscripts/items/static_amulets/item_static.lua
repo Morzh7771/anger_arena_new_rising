@@ -33,6 +33,11 @@ local ABILITY_NOT_TRIGGER = {
 	["phantom_lancer_phantom_edge"] = 1,
 	["leshrac_pulse_nova"] = 1,
 	["shadow_demon_shadow_poison_release"] = 1,
+	-- Largo (2026-12-19): гитара (ульта-переключатель) и песни не дают зарядов Magic Singularity
+	["largo_amphibian_rhapsody"] = 1,
+	["largo_song_fight_song"] = 1,
+	["largo_song_double_time"] = 1,
+	["largo_song_good_vibrations"] = 1,
 }
 
 --------------------------------------------------------------------------------

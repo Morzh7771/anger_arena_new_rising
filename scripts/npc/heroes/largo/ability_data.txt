@@ -105,7 +105,8 @@ DOTAAbilities
 			{
 				"value"		"1"
 			}
-			"damage_pct"				"15"
+			"aa_base_damage"				"0"
+			"damage_pct"				"15"		// % силы к burst_damage, modifier_aa_stat_scaling (2026-12-19)
 			"AbilityManaCost"
 			{
 				"value"			"25 35 45 55 65 75 85"
@@ -192,7 +193,8 @@ DOTAAbilities
 				"value"			"34 56 78 100 122 144 166"
 				"special_bonus_unique_largo_7" "+30%"
 			}
-			"heal_max_hp_pct"			"1 1.5 2 2.5 3 3.5 4"
+			"aa_base_damage"				"0"
+			"str_heal_pct"				"20"		// % силы к heal_burst, modifier_aa_stat_scaling (2026-12-19)
 			"AbilityManaCost"
 			{
 				"value"			"25 35 45 55 65 75 85"

@@ -40,42 +40,7 @@ ListenToGameEvent("npc_spawned", function(event)
 	end)
 end, nil)
 
--- 1.11f: Largo. Песни ванильные, вклиниться в их бурст нельзя - в момент каста песни
--- отдельным событием: Good Vibrations доп. хил heal_max_hp_pct % макс. ХП союзным героям
--- в radius, Fight Song доп. урон damage_pct % силы врагам в radius (только бурст каста,
--- тики аганима не трогаем). Урон от атрибутов Spell Amp не усиливается.
-ListenToGameEvent("dota_player_used_ability", function(event)
-	local name = event.abilityname
-	if name ~= "largo_song_good_vibrations" and name ~= "largo_song_fight_song" then return end
-	local caster = event.caster_entindex and EntIndexToHScript(event.caster_entindex)
-	if not caster or caster:IsNull() or not caster:IsAlive() then return end
-	local ab = caster:FindAbilityByName(name)
-	if not ab or ab:GetLevel() < 1 then return end
-	local radius = ab:GetSpecialValueFor("radius")
-	local origin = caster:GetAbsOrigin()
-
-	if name == "largo_song_good_vibrations" then
-		local pct = ab:GetSpecialValueFor("heal_max_hp_pct")
-		if pct <= 0 then return end
-		local allies = FindUnitsInRadius(caster:GetTeamNumber(), origin, nil, radius,
-			DOTA_UNIT_TARGET_TEAM_FRIENDLY, DOTA_UNIT_TARGET_HERO, DOTA_UNIT_TARGET_FLAG_INVULNERABLE, FIND_ANY_ORDER, false)
-		for _, u in pairs(allies) do
-			if u:IsAlive() and not u:IsIllusion() then
-				Util:HealPercentMaxHp(u, caster, ab, pct)
-			end
-		end
-	else
-		local pct = ab:GetSpecialValueFor("damage_pct")
-		if pct <= 0 then return end
-		local enemies = FindUnitsInRadius(caster:GetTeamNumber(), origin, nil, radius,
-			DOTA_UNIT_TARGET_TEAM_ENEMY, DOTA_UNIT_TARGET_HERO + DOTA_UNIT_TARGET_BASIC, DOTA_UNIT_TARGET_FLAG_NONE, FIND_ANY_ORDER, false)
-		for _, u in pairs(enemies) do
-			if u:IsAlive() then
-				Util:DealDamageFromStr(u, caster, ab, DAMAGE_TYPE_MAGICAL, pct)
-			end
-		end
-	end
-end, nil)
+-- Largo: урон/хил песен от силы перенесён в stat_scaling_config.lua (2026-12-19)
 
 -- 1.11f: Slardar, Corrosive Haze дополнительно снижает броню цели на armor_reduction_pct %
 -- от её брони. Ванильный дебафф цели не отдаёт - после каста ищем юнитов с хейзом этого

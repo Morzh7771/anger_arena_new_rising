@@ -171,11 +171,46 @@ function DuelLibrary:_ValidatePositions()
 	end
 end
 
+-- иллюзия Vengeful Spirit от Aghanim's Scepter (появляется при её смерти) считается живым
+-- участником: дуэль не закрывается, пока она жива
+function DuelLibrary:_HasDuelIllusion(team)
+	local teamHeroes = self.teamHeroes and self.teamHeroes[team]
+	if not teamHeroes then return false end
+	local units = FindUnitsInRadius(team, Vector(0, 0, 0), nil, FIND_UNITS_EVERYWHERE,
+		DOTA_UNIT_TARGET_TEAM_FRIENDLY, DOTA_UNIT_TARGET_HERO,
+		DOTA_UNIT_TARGET_FLAG_INVULNERABLE + DOTA_UNIT_TARGET_FLAG_OUT_OF_WORLD,
+		FIND_ANY_ORDER, false)
+	for _, unit in ipairs(units) do
+		if unit and not unit:IsNull() and unit:IsIllusion() and unit:IsAlive()
+			and unit:GetUnitName() == "npc_dota_hero_vengefulspirit" then
+			local pid = unit:GetPlayerOwnerID() or -1
+			local owner = pid >= 0 and PlayerResource:GetSelectedHeroEntity(pid)
+			if owner and teamHeroes[owner] ~= nil then return true end
+		end
+	end
+	return false
+end
+
+-- команда без живых героев проигрывает после короткой задержки (иллюзия создаётся
+-- в тот же кадр, что и смерть) и только если у неё не осталось иллюзии Венги
+function DuelLibrary:_CheckPendingEnd()
+	if not self.pendingEnd or not self:IsDuelActive() then return end
+	local now = GameRules:GetGameTime()
+	for team, t in pairs(self.pendingEnd) do
+		if now >= t and (self.alives[team] or 0) <= 0 and not self:_HasDuelIllusion(team) then
+			self.pendingEnd = {}
+			self:EndDuel(team == DOTA_TEAM_GOODGUYS and DOTA_TEAM_BADGUYS or DOTA_TEAM_GOODGUYS)
+			return
+		end
+	end
+end
+
 function DuelLibrary:_StartTimers()
 	self:_CancelTimers()
 
 	self.backTimer = Timers:CreateTimer(0.1, function()
 		self:_ValidatePositions()
+		self:_CheckPendingEnd()
 		return 0.1
 	end)
 end
@@ -211,6 +246,7 @@ function DuelLibrary:EndDuel(teamNumber)
 	self.oldPoints = {}
 	self.alives = {}
 	self.teamHeroes = {}
+	self.pendingEnd = {}
 
 	DuelLibrary:SetDoorsState( true )
 
@@ -450,6 +486,7 @@ function DuelLibrary:StartDuel(radiant_heroes, dire_heroes, hero_count, onDuelEn
 	end
 
 	self.currentWarriors = currentWarriors
+	self.pendingEnd = {}
 
 	self:_StartTimers()
 end
@@ -506,13 +543,9 @@ function DuelLibrary:_OnHeroDeathOnDuel( hero )
 	self.alives[heroTeam] = nAlives
 
 	if nAlives == 0 then
-		if heroTeam == DOTA_TEAM_GOODGUYS then
-			winnerTeam = DOTA_TEAM_BADGUYS
-		else
-			winnerTeam = DOTA_TEAM_GOODGUYS
-		end
-
-		self:EndDuel( winnerTeam )
+		-- закрытие через _CheckPendingEnd: ждём иллюзию Венги (Aghanim's Scepter)
+		self.pendingEnd = self.pendingEnd or {}
+		self.pendingEnd[heroTeam] = GameRules:GetGameTime() + 0.1
 	end
 end
 

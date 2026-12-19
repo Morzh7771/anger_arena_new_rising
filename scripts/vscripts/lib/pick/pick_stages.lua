@@ -107,18 +107,39 @@ function P:Publish()
 
 	for pid, v in pairs(self.premium) do if v then prem[tostring(pid)] = 1 end end
 
-	local hovers = {}
-
-	for pid, hero in pairs(self.hovers) do hovers[tostring(pid)] = hero end
-
+	-- hover не в нет-таблице (её читает любой клиент): как в драфте доты, наведение видит
+	-- только своя команда - SendHovers шлёт каждой команде её часть (2026-12-19)
 	CustomNetTables:SetTableValue("aa_pick", "state", {
 		stage = self.stage,
 		ends_at = self.ends_at,
 		n = self.n,
 		premium = prem,
 		picks = picks,
-		hovers = hovers,
 	})
+
+	self:SendHovers()
+end
+
+function P:TeamHovers(team)
+	local out = {}
+
+	for pid, hero in pairs(self.hovers) do
+		if PlayerResource:GetTeam(pid) == team then out[tostring(pid)] = hero end
+	end
+
+	return out
+end
+
+-- player - только этому игроку (запрос при загрузке панорамы), иначе всем командам
+function P:SendHovers(player)
+	if player then
+		CustomGameEventManager:Send_ServerToPlayer(player, "aa_pick_hovers", { hovers = self:TeamHovers(player:GetTeamNumber()) })
+		return
+	end
+
+	for _, team in ipairs({ DOTA_TEAM_GOODGUYS, DOTA_TEAM_BADGUYS }) do
+		CustomGameEventManager:Send_ServerToTeam(team, "aa_pick_hovers", { hovers = self:TeamHovers(team) })
+	end
 end
 
 function P:IsTaken(hero)
@@ -349,7 +370,7 @@ function P:OnSelect(data)
 	-- иначе его выкидывало в ванильный экран, где он мог вернуться и нажать бан (2026-12-14)
 end
 
--- премиум смотрит героя: остальные видят его портрет серым вверху (как в ванильном драфте)
+-- премиум смотрит героя: союзники видят его портрет серым вверху, враги - нет (как в ванильном драфте)
 function P:OnHover(data)
 	local pid = data and tonumber(data.PlayerID)
 	local hero = data and tostring(data.hero or "")
@@ -359,8 +380,15 @@ function P:OnHover(data)
 	if (self.hovers[pid] or "") == hero then return end
 
 	self.hovers[pid] = hero ~= "" and hero or nil
-	self:Publish()
+	self:SendHovers()
 end
+
+CustomGameEventManager:RegisterListener("aa_pick_hovers_request", function(_, data)
+	local pid = data and tonumber(data.PlayerID)
+	local player = pid and PlayerResource:GetPlayer(pid)
+
+	if player then pcall(P.SendHovers, P, player) end
+end)
 
 CustomGameEventManager:RegisterListener("aa_pick_hover", function(_, data)
 	local ok, err = pcall(P.OnHover, P, data)

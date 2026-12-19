@@ -137,6 +137,11 @@ local blocked_abilities = {
     ["fireblade_weapon_quenching"] = 1,
     ["phantom_lancer_phantom_edge"] = 1,
     ["item_slice_amulet"] = 1,
+    -- Largo (2026-12-19): гитара (ульта-переключатель) и песни не дают зарядов Magic Singularity
+    ["largo_amphibian_rhapsody"] = 1,
+    ["largo_song_fight_song"] = 1,
+    ["largo_song_double_time"] = 1,
+    ["largo_song_good_vibrations"] = 1,
 }
 function modifier_item_static_amulet:IsDebuff() return false end
 function modifier_item_static_amulet:IsHidden() return true end

@@ -106,7 +106,13 @@ function modifier_item_dagon_custom:OnTakeDamage(params)
     if params.unit:IsIllusion() then return end
     if (params.unit:GetAbsOrigin() - self:GetParent():GetAbsOrigin()):Length2D() > 2000 then return end
 
-    self.lifesteal = self:GetAbility():GetSpecialValueFor("spell_lifesteal")/100
+    if params.unit:GetTeamNumber() == self:GetParent():GetTeamNumber() then return end
+    if params.unit:IsBuilding() then return end
+    local ability = self:GetAbility()
+    if not ability or ability:IsNull() then return end
+
+    self.lifesteal = ability:GetSpecialValueFor("spell_lifesteal")/100
+    if self.lifesteal <= 0 then return end
 
     local lifesteal = self.lifesteal
 
