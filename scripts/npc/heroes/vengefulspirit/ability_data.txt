@@ -38,7 +38,7 @@
 				"value"			"1.2 1.4 1.6 1.8 2 2.2 2.4"
 				"special_bonus_unique_vengeful_spirit_1"	"+0.3"
 			}
-			"damage_pct"				"40"
+			"damage_pct"				"50"
 			"magic_missile_damage"
 			{
 				"value"	"100 180 260 340 420 500 580"
@@ -87,8 +87,8 @@
 		{
 			"bonus_base_damage"
 			{
-				"value" "10 15 20 25 30 35 40"
-				"special_bonus_unique_vengeful_spirit_2" "+16"
+				"value" "18 25 32 39 46 53 60"
+				"special_bonus_unique_vengeful_spirit_2" "+25"
 
 				// "damage" in attribute name but it's a percentage-based effect
 				"CalculateSpellDamageTooltip"	"0"
@@ -96,8 +96,8 @@
 			}
 			"self_multiplier"
 			{
-				"value"						"25"
-				"special_bonus_scepter"		"+10"
+				"value"						"30"
+				"special_bonus_scepter"		"+15"
 			}
 			"aura_radius"
 			{
@@ -162,8 +162,8 @@
 
 		// Time
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityCooldown"				"16 15 14 13 12 11 10"
-		"AbilityDuration"				"8"
+		"AbilityCooldown"				"8"
+		"AbilityDuration"				"10"
 
 		// Cost
 		//-------------------------------------------------------------------------------------------------------------
@@ -231,7 +231,7 @@
 
 		// Cost
 		//-------------------------------------------------------------------------------------------------------------
-		"AbilityManaCost"				"100 150 200 250 300 350 400"
+		"AbilityManaCost"				"100 120 140 160 180 200 220"
 
 		// Special
 		//-------------------------------------------------------------------------------------------------------------
@@ -254,8 +254,8 @@
 			}
 			"AbilityCooldown"
 			{
-				"value"										"46 43.33 40.67 38 35.33 32.67 30"
-				"special_bonus_unique_vengeful_spirit_9"	"-18"
+				"value"										"30"
+				"special_bonus_unique_vengeful_spirit_9"	"-20"
 			}
 		}
 	}
