@@ -287,33 +287,44 @@ DOTAAbilities
 		//-------------------------------------------------------------------------------------------------------------
 		"AbilityValues"
 		{
-			"crit_chance"
-			{
-				"value"			"12"
-				"special_bonus_unique_phantom_assassin_2"	"+6"
-			}
+			"crit_chance"               
+            {
+                "value"         "17"
+                "special_bonus_unique_phantom_assassin_2"   "+10"
+                "special_bonus_facet_phantom_assassin_methodical"       "=0"
+            }
 			"dagger_crit_chance"
-			{
-				"value"			"24"
-				"special_bonus_unique_phantom_assassin_2"	"+12"
-			}
-
+            {
+                "value"         "34"
+                "special_bonus_unique_phantom_assassin_2"   "+10"
+                "special_bonus_facet_phantom_assassin_methodical"       "=0"
+            }
 			"crit_bonus"
 			{
 				"value"													"150 200 280 360 440 520 600 680"
+				"special_bonus_facet_phantom_assassin_methodical"       "+220"
 			}
 			"attacks_to_proc"
-			{
-				"value"										"6"
-				"special_bonus_unique_phantom_assassin_2"	"-1"
-			}
+            {
+                "special_bonus_facet_phantom_assassin_methodical"
+                {
+                    "value"                                     "6"
+                    "special_bonus_unique_phantom_assassin_2"   "-1"
+                }
+            }
 			"attacks_to_proc_creeps"
-			{
-				"value"										"4"
-				"special_bonus_unique_phantom_assassin_2"	"-1"
-			}
+            {
+                "special_bonus_facet_phantom_assassin_methodical"
+                {
+                    "value"                                     "4"
+                    "special_bonus_unique_phantom_assassin_2"   "-1"
+                }
+            }
 			"duration"				"6"
-			"two_tooltip"				"0"
+			"two_tooltip"
+            {
+                "special_bonus_facet_phantom_assassin_methodical"       "+2"
+            }
 		}
 	}
 	"special_bonus_unique_phantom_assassin"
